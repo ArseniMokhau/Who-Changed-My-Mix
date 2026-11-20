@@ -99,6 +99,43 @@ npm run deploy:localhost   # in a second terminal: deploys AudioRegistry
 Or with Docker: cd API && docker compose up -d blockchain blockchain-deploy
 Details in BLOCKCHAIN/README.md.
 
+⛓ Registering originals
+The API keeps the registered songs in the `songs` table, a fast index of the chain. Writing to a chain takes blocks, so registration runs in the background: every few seconds the API sends all waiting songs in one `registerBatch` transaction and marks them confirmed once enough blocks are on top.
+
+| Endpoint | What it does |
+|---|---|
+| `POST /api/songs` (multipart: `file`, `title`, optional `artist`) | Saves the song as `PENDING`. 201 with `Location`, or 200 if the same file was registered before. |
+| `GET /api/songs/:id` | Status: `PENDING` → `SUBMITTED` (tx sent) → `CONFIRMED` (with `blockNumber`, `registeredAt`), or `FAILED` after the last attempt. |
+| `POST /audio/verify` | Now also returns `blockchain.match` for the uploaded file. |
+
+Values of `blockchain.match`:
+- `REGISTERED`: the exact file is registered and the chain confirms it.
+- `PENDING`: the file is registered but not on the chain yet.
+- `NOT_REGISTERED`: the file is unknown.
+- `CHAIN_MISMATCH`: the database says the file is registered, but the chain does not know it (usually the chain was wiped).
+- `CHAIN_UNAVAILABLE`: the chain could not be asked.
+
+Register a whole folder of songs (the file name becomes the title):
+Bash
+cd API/main-api
+npm run register:folder -- "path/to/folder" "Optional Artist"
+
+Settings (environment variables, all optional for local use):
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `BLOCKCHAIN_RPC_URL` | `http://127.0.0.1:8545` | Chain node. |
+| `BLOCKCHAIN_DEPLOYMENT_FILE` | `../../BLOCKCHAIN/deployments/localhost.json` | Written by the deploy step. It is reloaded when it changes. |
+| `BLOCKCHAIN_PRIVATE_KEY` | Hardhat test account #0 on chain 31337 | Registrar wallet. Required on any other chain. |
+| `BLOCKCHAIN_CONFIRMATIONS` | `2` | Blocks needed before a song is `CONFIRMED`. |
+| `BLOCKCHAIN_BATCH_INTERVAL_MS` | `5000` | How often waiting songs are sent. |
+| `BLOCKCHAIN_BATCH_SIZE` | `100` | Maximum songs per transaction. |
+| `BLOCKCHAIN_SUBMIT_TIMEOUT_MS` | `120000` | A transaction not mined in this time is sent again. |
+| `BLOCKCHAIN_MAX_ATTEMPTS` | `3` | Attempts before a song is `FAILED`. |
+| `BLOCKCHAIN_READ_TIMEOUT_MS` | `3000` | Timeout for chain reads. |
+
+Known limitation: the local chain lives in memory. After it is wiped, songs registered earlier show up as `CHAIN_MISMATCH` until they are registered again.
+
 🧪 How it Works
 Open the frontend and upload an audio file (.wav or .mp3).
 
