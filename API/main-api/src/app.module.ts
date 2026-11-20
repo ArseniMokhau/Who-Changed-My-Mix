@@ -3,6 +3,7 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { BullModule } from '@nestjs/bull';
 import { AudioModule } from './audio/audio.module';
+import { SongsModule } from './songs/songs.module';
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { AudioModule } from './audio/audio.module';
       },
     }),
     AudioModule,
+    SongsModule,
   ],
 })
 export class AppModule {}
