@@ -13,3 +13,31 @@ services:
     image: redis:7
     ports:
       - "6379:6379"
+
+  # Local test blockchain. State is in memory: restarting it wipes the chain,
+  # and blockchain-deploy must run again (docker compose up does that).
+  blockchain:
+    build: ../BLOCKCHAIN
+    image: wcmm-blockchain
+    environment:
+      BLOCK_TIME: ${BLOCK_TIME:-12}
+    ports:
+      - "8545:8545"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8545',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',method:'eth_chainId',params:[],id:1})}).then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 3s
+      retries: 20
+
+  # One-off job: deploys AudioRegistry and writes BLOCKCHAIN/deployments/localhost.json.
+  blockchain-deploy:
+    build: ../BLOCKCHAIN
+    image: wcmm-blockchain
+    command: ["npm", "run", "deploy:localhost"]
+    environment:
+      RPC_URL: http://blockchain:8545
+    volumes:
+      - ../BLOCKCHAIN/deployments:/app/deployments
+    depends_on:
+      blockchain:
+        condition: service_healthy
+    restart: "no"
