@@ -97,7 +97,7 @@ npm install
 npm run node               # local chain on http://127.0.0.1:8545, one block every 12 s
 npm run deploy:localhost   # in a second terminal: deploys AudioRegistry
 Or with Docker: cd API && docker compose up -d blockchain blockchain-deploy
-Details in BLOCKCHAIN/README.md.
+Details in BLOCKCHAIN/README.md. How it all works, with the code explained: docs/blockchain.pdf.
 
 ⛓ Registering originals
 The API keeps the registered songs in the `songs` table, a fast index of the chain. Writing to a chain takes blocks, so registration runs in the background: every few seconds the API sends all waiting songs in one `registerBatch` transaction and marks them confirmed once enough blocks are on top.

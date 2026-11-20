@@ -5,6 +5,9 @@ SHA-256 hash of each original song. The chain is the source of truth for "this e
 was registered, at this time, by this account". Song details (title, artist) stay in the
 backend database, which also keeps an index of the hashes for fast lookups.
 
+For a full walkthrough of the contract and the backend code that uses it, see
+[docs/blockchain.pdf](../docs/blockchain.pdf).
+
 ## Contract
 
 | Function | Who | What it does |
