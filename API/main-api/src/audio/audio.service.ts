@@ -4,6 +4,8 @@ import { Repository } from 'typeorm';
 import { InjectQueue } from '@nestjs/bull';
 import type { Queue } from 'bull';
 import { AudioMetadata } from './audio.entity';
+import { sha256Hex } from '../blockchain/file-hash';
+import { SongsService } from '../songs/songs.service';
 import * as fs from 'fs';
 import * as path from 'path';
 
@@ -12,8 +14,9 @@ export class AudioService {
   constructor(
     @InjectRepository(AudioMetadata)
     private audioRepository: Repository<AudioMetadata>,
-    @InjectQueue('audio-analysis') 
+    @InjectQueue('audio-analysis')
     private audioQueue: Queue,
+    private readonly songsService: SongsService,
   ) {}
 
   async processNewFile(file: Express.Multer.File): Promise<AudioMetadata> {
@@ -29,9 +32,15 @@ export class AudioService {
 
     fs.writeFileSync(storagePath, file.buffer);
 
+    const fileHash = sha256Hex(file.buffer);
+    const { match, song } = await this.songsService.findMatch(fileHash);
+
     const metadata = this.audioRepository.create({
       originalFileName: file.originalname,
       storagePath: storagePath,
+      blockchainHash: fileHash,
+      blockchainMatch: match,
+      matchedSongId: song?.id ?? null,
     });
     const savedMetadata = await this.audioRepository.save(metadata);
 

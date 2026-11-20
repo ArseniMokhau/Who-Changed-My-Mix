@@ -5,6 +5,7 @@ import { BullModule } from '@nestjs/bull';
 import { AudioController } from './audio.controller';
 import { AudioService } from './audio.service';
 import { AudioMetadata } from './audio.entity';
+import { SongsModule } from '../songs/songs.module';
 
 @Module({
   imports: [
@@ -12,6 +13,7 @@ import { AudioMetadata } from './audio.entity';
     BullModule.registerQueue({
       name: 'audio-analysis',
     }),
+    SongsModule,
   ],
   controllers: [AudioController],
   providers: [AudioService],

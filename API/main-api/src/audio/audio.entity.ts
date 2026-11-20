@@ -1,4 +1,5 @@
 import { Entity, Column, PrimaryGeneratedColumn, CreateDateColumn } from 'typeorm';
+import type { BlockchainMatch } from '../songs/registration-rules';
 
 @Entity('audio_metadata')
 export class AudioMetadata {
@@ -16,6 +17,13 @@ export class AudioMetadata {
 
   @Column({ nullable: true })
   blockchainHash: string;
+
+  /** REGISTERED, PENDING, NOT_REGISTERED, CHAIN_MISMATCH or CHAIN_UNAVAILABLE at upload time. */
+  @Column({ type: 'varchar', nullable: true })
+  blockchainMatch: BlockchainMatch | null;
+
+  @Column({ type: 'uuid', nullable: true })
+  matchedSongId: string | null;
 
   @CreateDateColumn()
   createdAt: Date;

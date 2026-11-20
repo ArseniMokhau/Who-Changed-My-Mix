@@ -16,6 +16,11 @@ export class AudioController {
       message: 'File accepted for processing.',
       trackingId: metadata.id,
       status: metadata.status,
+      blockchain: {
+        fileHash: metadata.blockchainHash,
+        match: metadata.blockchainMatch,
+        matchedSongId: metadata.matchedSongId,
+      },
     };
   }
 
