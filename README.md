@@ -90,6 +90,15 @@ npm install
 npm run dev
 The Dashboard will run on http://localhost:3001
 
+5. Blockchain (Hardhat)
+Bash
+cd BLOCKCHAIN
+npm install
+npm run node               # local chain on http://127.0.0.1:8545, one block every 12 s
+npm run deploy:localhost   # in a second terminal: deploys AudioRegistry
+Or with Docker: cd API && docker compose up -d blockchain blockchain-deploy
+Details in BLOCKCHAIN/README.md.
+
 🧪 How it Works
 Open the frontend and upload an audio file (.wav or .mp3).
 

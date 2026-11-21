@@ -1,0 +1,68 @@
+# Blockchain: AudioRegistry
+
+A local test blockchain (Hardhat 3) with one contract, `AudioRegistry`, that stores the
+SHA-256 hash of each original song. The chain is the source of truth for "this exact file
+was registered, at this time, by this account". Song details (title, artist) stay in the
+backend database, which also keeps an index of the hashes for fast lookups.
+
+## Contract
+
+| Function | Who | What it does |
+|---|---|---|
+| `registerBatch(bytes32[] hashes)` | registrar only | Registers many hashes in one transaction. Already registered hashes are skipped, so a batch can be resubmitted safely. Returns how many were new. |
+| `isRegistered(bytes32 hash)` | anyone, free | `true` if the hash is registered. |
+| `getRecord(bytes32 hash)` | anyone, free | `(registeredAt, registrant)`. `(0, 0x0)` if not registered. |
+| event `SongRegistered(hash, registrant, registeredAt)` | | One per newly registered hash. Lets a backend rebuild its index from the chain. |
+
+The registrar is the backend's wallet, set once at deployment.
+
+## A slow chain on purpose
+
+On a real chain a write takes one or more blocks (Ethereum: ~12 s per block). The local node
+copies that: it mines a block every `BLOCK_TIME` seconds (default `12`). Reads are instant.
+Set `BLOCK_TIME=0` to mine every transaction immediately. Tests always mine instantly.
+
+## Run in the console
+
+```bash
+cd BLOCKCHAIN
+npm install
+npm run node               # terminal 1: chain at http://127.0.0.1:8545 (chain id 31337)
+npm run deploy:localhost   # terminal 2: deploys and writes deployments/localhost.json
+```
+
+With PowerShell, set a different block time with `$env:BLOCK_TIME=2; npm run node`.
+
+## Run in Docker
+
+```bash
+cd API
+docker compose up -d blockchain blockchain-deploy
+```
+
+`blockchain-deploy` waits until the node is healthy, deploys, writes
+`BLOCKCHAIN/deployments/localhost.json` on the host and exits.
+
+## The deployment file
+
+`deployments/localhost.json` holds `address`, `chainId`, `registrar`, `deployBlock` and the
+`abi`. A backend reads this file instead of hardcoding the address, so it works the same from
+NestJS (ethers) or C# (Nethereum). The file is generated, so it is not committed.
+
+The chain lives in memory. **Restarting the node wipes it**, so deploy again afterwards
+(`docker compose up -d` reruns the deploy job). On a fresh chain the contract always lands at
+`0x5FbDB2315678afecb367f032d93F642f64180aa3`.
+
+## Test accounts
+
+The node starts with 20 funded accounts from Hardhat's public test mnemonic. The deployer and
+default registrar is account #0, `0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266`. Its private key
+is printed by `npm run node`. These keys are public: never use them on a real network.
+
+## Checks
+
+```bash
+npm run build       # compile the contract
+npm test            # contract tests (mocha + chai)
+npm run typecheck   # TypeScript check of config, script and tests
+```
