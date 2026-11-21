@@ -25,7 +25,7 @@ export default function Home() {
 
         setResponse(data);
 
-        if (data.status === 'completed') {
+        if (data.status === 'completed' || data.status === 'failed') {
           setIsPolling(false);
         } else {
           setTimeout(check, 2000);
