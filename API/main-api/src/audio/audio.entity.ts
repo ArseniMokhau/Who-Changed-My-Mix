@@ -29,8 +29,12 @@ export class AudioMetadata {
   createdAt: Date;
 
   @Column({ type: 'float', nullable: true })
-  manipulationScore: number;
+  manipulationScore: number | null;
 
   @Column({ type: 'boolean', nullable: true })
-  isManipulated: boolean;
+  isManipulated: boolean | null;
+
+  /** Why the AI analysis failed, when status is 'failed'. */
+  @Column({ type: 'varchar', nullable: true })
+  aiError: string | null;
 }

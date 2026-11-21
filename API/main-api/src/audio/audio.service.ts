@@ -4,6 +4,8 @@ import { Repository } from 'typeorm';
 import { InjectQueue } from '@nestjs/bull';
 import type { Queue } from 'bull';
 import { AudioMetadata } from './audio.entity';
+import { toAiResultUpdate } from './ai-result';
+import type { AiResultBody } from './ai-result';
 import { sha256Hex } from '../blockchain/file-hash';
 import { SongsService } from '../songs/songs.service';
 import * as fs from 'fs';
@@ -52,15 +54,13 @@ export class AudioService {
     return savedMetadata;
   }
 
-  async saveAiResult(metadataId: string, score: number, isManipulated: boolean) {
-    const record = await this.audioRepository.findOne({ where: { id: metadataId } });
-    
+  async saveAiResult(body: AiResultBody) {
+    const record = await this.audioRepository.findOne({ where: { id: body.metadataId } });
+
     if (record) {
-      record.manipulationScore = score;
-      record.isManipulated = isManipulated;
-      record.status = 'completed';
+      Object.assign(record, toAiResultUpdate(body));
       await this.audioRepository.save(record);
-      console.log(`Updated database for file ID: ${metadataId}`);
+      console.log(`Updated database for file ID: ${body.metadataId} (AI ${record.status})`);
     }
   }
 
