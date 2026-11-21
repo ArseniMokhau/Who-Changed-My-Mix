@@ -83,6 +83,11 @@ pip install -r requirements.txt
 uvicorn main:app --reload --port 8000
 The Worker will run on http://localhost:8000 and immediately start listening to the Redis queue.
 
+Worker tests and lint:
+pip install -r requirements-dev.txt
+python -m pytest
+python -m ruff check webhook.py tests
+
 4. Frontend (Next.js)
 Bash
 cd frontend
@@ -143,11 +148,11 @@ The UI will switch to a polling state: AI is Analyzing....
 
 Check your Python terminal—you will see the AI Worker pick up the file, generate the Mel Spectrogram, and calculate the manipulation score.
 
-The Python worker fires a Webhook back to NestJS.
+The Python worker fires a Webhook back to NestJS, also when the analysis fails (for example missing model weights or a file that cannot be decoded).
 
-NestJS updates PostgreSQL.
+NestJS updates PostgreSQL: status `completed` with the score, or `failed` with the reason in `aiError`.
 
-The frontend loop detects the completed status and displays the final validation report.
+The frontend loop detects the final status and displays the validation report or the failure reason.
 
 👥 Team
 Arseni Mokhau * Kateryna Dryzhakova * (Add remaining team members here)
