@@ -1,3 +1,4 @@
+import type { SongCounts } from './song-counts';
 import { Song, SongStatus } from './song.entity';
 
 export interface RegisterSongBody {
@@ -16,6 +17,12 @@ export interface SongResponse {
   registeredAt: string | null;
   lastError: string | null;
   createdAt: string;
+}
+
+export interface SongListResponse {
+  items: SongResponse[];
+  /** Number of songs in each status, over the whole table. */
+  counts: SongCounts;
 }
 
 export function toSongResponse(song: Song): SongResponse {

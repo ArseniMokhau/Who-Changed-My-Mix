@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { In, Repository } from 'typeorm';
 import { BlockchainService } from '../blockchain/blockchain.service';
 import { sha256Hex } from '../blockchain/file-hash';
 import {
@@ -8,6 +8,7 @@ import {
   ChainCheck,
   resolveBlockchainMatch,
 } from './registration-rules';
+import { countByStatus, SongCounts } from './song-counts';
 import { Song, SongStatus } from './song.entity';
 
 export interface SongDetails {
@@ -46,6 +47,26 @@ export class SongsService {
 
   findById(id: string): Promise<Song | null> {
     return this.songs.findOne({ where: { id } });
+  }
+
+  findByIds(ids: string[]): Promise<Song[]> {
+    return ids.length === 0
+      ? Promise.resolve([])
+      : this.songs.findBy({ id: In(ids) });
+  }
+
+  /** The newest songs, plus how many songs are in each status overall. */
+  async list(limit: number): Promise<{ items: Song[]; counts: SongCounts }> {
+    const [items, rows] = await Promise.all([
+      this.songs.find({ order: { createdAt: 'DESC' }, take: limit }),
+      this.songs
+        .createQueryBuilder('song')
+        .select('song.status', 'status')
+        .addSelect('COUNT(*)', 'count')
+        .groupBy('song.status')
+        .getRawMany<{ status: SongStatus; count: string }>(),
+    ]);
+    return { items, counts: countByStatus(rows) };
   }
 
   /** Fast lookup in the index; a confirmed match is double-checked with a free chain read. */

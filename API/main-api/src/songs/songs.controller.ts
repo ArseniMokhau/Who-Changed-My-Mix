@@ -8,13 +8,19 @@ import {
   Param,
   ParseUUIDPipe,
   Post,
+  Query,
   Res,
   UploadedFile,
   UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import type { Response } from 'express';
-import type { RegisterSongBody, SongResponse } from './song.dto';
+import { parseLimit } from '../common/limit';
+import type {
+  RegisterSongBody,
+  SongListResponse,
+  SongResponse,
+} from './song.dto';
 import { toSongResponse } from './song.dto';
 import { SongsService } from './songs.service';
 
@@ -56,6 +62,15 @@ export class SongsController {
       res.status(HttpStatus.OK);
     }
     return toSongResponse(song);
+  }
+
+  /** Newest songs first (default 50, at most 200), with counts per status. */
+  @Get()
+  async list(@Query('limit') limit?: string): Promise<SongListResponse> {
+    const { items, counts } = await this.songsService.list(
+      parseLimit(limit, 50, 200),
+    );
+    return { items: items.map(toSongResponse), counts };
   }
 
   @Get(':id')
