@@ -25,7 +25,8 @@ export class AudioMetadata {
   @Column({ type: 'uuid', nullable: true })
   matchedSongId: string | null;
 
-  @CreateDateColumn()
+  // With time zone: a plain timestamp is read back as local time and shifts by the UTC offset.
+  @CreateDateColumn({ type: 'timestamptz' })
   createdAt: Date;
 
   @Column({ type: 'float', nullable: true })
