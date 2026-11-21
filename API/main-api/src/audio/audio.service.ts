@@ -6,6 +6,11 @@ import type { Queue } from 'bull';
 import { AudioMetadata } from './audio.entity';
 import { toAiResultUpdate } from './ai-result';
 import type { AiResultBody } from './ai-result';
+import { toVerificationResponse } from './verification.dto';
+import type {
+  VerificationListResponse,
+  VerificationResponse,
+} from './verification.dto';
 import { sha256Hex } from '../blockchain/file-hash';
 import { SongsService } from '../songs/songs.service';
 import * as fs from 'fs';
@@ -62,6 +67,31 @@ export class AudioService {
       await this.audioRepository.save(record);
       console.log(`Updated database for file ID: ${body.metadataId} (AI ${record.status})`);
     }
+  }
+
+  /** The newest verifications, plus totals over all of them. */
+  async listVerifications(limit: number): Promise<VerificationListResponse> {
+    const [records, total, manipulated] = await Promise.all([
+      this.audioRepository.find({ order: { createdAt: 'DESC' }, take: limit }),
+      this.audioRepository.count(),
+      this.audioRepository.count({ where: { isManipulated: true } }),
+    ]);
+    return { items: await this.toVerifications(records), total, manipulated };
+  }
+
+  async getVerification(id: string): Promise<VerificationResponse | null> {
+    const record = await this.audioRepository.findOne({ where: { id } });
+    return record ? (await this.toVerifications([record]))[0] : null;
+  }
+
+  async toVerifications(records: AudioMetadata[]): Promise<VerificationResponse[]> {
+    const songIds = [
+      ...new Set(records.map((r) => r.matchedSongId).filter((id): id is string => id !== null)),
+    ];
+    const songs = new Map((await this.songsService.findByIds(songIds)).map((s) => [s.id, s]));
+    return records.map((r) =>
+      toVerificationResponse(r, r.matchedSongId ? (songs.get(r.matchedSongId) ?? null) : null),
+    );
   }
 
   async getAudioStastus(metadataId: string): Promise<AudioMetadata> {

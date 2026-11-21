@@ -4,6 +4,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { BullModule } from '@nestjs/bull';
 import { AudioController } from './audio.controller';
 import { AudioService } from './audio.service';
+import { VerificationsController } from './verifications.controller';
 import { AudioMetadata } from './audio.entity';
 import { SongsModule } from '../songs/songs.module';
 
@@ -15,7 +16,7 @@ import { SongsModule } from '../songs/songs.module';
     }),
     SongsModule,
   ],
-  controllers: [AudioController],
+  controllers: [AudioController, VerificationsController],
   providers: [AudioService],
 })
 export class AudioModule {}
