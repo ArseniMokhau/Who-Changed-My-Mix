@@ -90,10 +90,12 @@ python -m ruff check webhook.py tests
 
 4. Frontend (Next.js)
 Bash
-cd frontend
+cd FRONTEND/frontend
 npm install
 npm run dev
-The Dashboard will run on http://localhost:3001
+The Dashboard will run on http://localhost:3001. It shows the chain status, totals, a form to verify a file, a form to register an original, the recent verifications and the registered songs, and refreshes itself while something is in progress. It talks to the API at `NEXT_PUBLIC_API_URL` (default `http://localhost:3000`).
+
+Frontend checks: `npm test` (Vitest), `npm run typecheck`, `npm run lint`, `npm run build`. Run `npm test` from PowerShell or cmd: from Git Bash the lower-case drive letter in the path makes Vitest load itself twice and fail.
 
 5. Blockchain (Hardhat)
 Bash
@@ -110,8 +112,13 @@ The API keeps the registered songs in the `songs` table, a fast index of the cha
 | Endpoint | What it does |
 |---|---|
 | `POST /api/songs` (multipart: `file`, `title`, optional `artist`) | Saves the song as `PENDING`. 201 with `Location`, or 200 if the same file was registered before. |
+| `GET /api/songs` | Newest songs (`?limit`, default 50, max 200) and `counts` of songs in each status. |
 | `GET /api/songs/:id` | Status: `PENDING` → `SUBMITTED` (tx sent) → `CONFIRMED` (with `blockNumber`, `registeredAt`), or `FAILED` after the last attempt. |
-| `POST /audio/verify` | Now also returns `blockchain.match` for the uploaded file. |
+| `POST /api/verifications` (multipart: `file`) | Checks the file against the chain and queues the AI analysis. 201 with `Location`. |
+| `GET /api/verifications` | Newest verifications (`?limit`, default 20, max 100) with `total` and `manipulated` counts. |
+| `GET /api/verifications/:id` | One verification: `blockchain.match`, the matched song, and `ai.status` (`PENDING`, `COMPLETED` or `FAILED` with `ai.error`). |
+| `GET /api/blockchain` | Whether the chain answers, the current block and whether the contract is deployed. Always 200. |
+| `POST /audio/verify`, `GET /audio/status/:id` | The older verify routes; same flow as `/api/verifications`. |
 
 Values of `blockchain.match`:
 - `REGISTERED`: the exact file is registered and the chain confirms it.
