@@ -1,5 +1,6 @@
 # 🎵 Audio-VIPS: Who changed my mix?
-**Blockchain + AI for auditing song versions**
+
+**Blockchain + AI do audytu wersji utworów** · Polski | [English](README.en.md)
 
 ![Next.js](https://img.shields.io/badge/Next.js-black?style=flat&logo=next.js)
 ![NestJS](https://img.shields.io/badge/NestJS-E0234E?style=flat&logo=nestjs&logoColor=white)
@@ -8,118 +9,288 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=flat&logo=postgresql&logoColor=white)
 ![Solidity](https://img.shields.io/badge/Solidity-363636?style=flat&logo=solidity&logoColor=white)
 
-A dual-module distributed system designed to verify the authenticity of audio files and protect intellectual property in the music industry. The system detects unauthorized manipulations (such as time-stretching, pitch-shifting, and AI voice cloning) using Deep Learning, while securing the original cryptographic fingerprints of songs on the Blockchain.
+System sprawdzający, czy plik audio jest zarejestrowanym oryginałem, czy zmienioną kopią. Oryginalne utwory dostają odcisk cyfrowy, który jest rejestrowany w blockchainie; przesłane pliki są porównywane z tym rejestrem i analizowane przez sieć neuronową, która szuka zmian takich jak przyspieszenie lub zwolnienie (time-stretching) i zmiana wysokości dźwięku (pitch-shifting).
 
-Developed as a Team Research Project at the Gdańsk University of Technology.
-
----
-
-## 🧠 Core Architecture
-
-The system operates on a fully asynchronous, event-driven architecture to handle heavy audio processing without blocking the main server thread.
-
-1. **The Fast Path (Blockchain Verification):** The API generates a lightweight cryptographic Hash of the uploaded audio file and queries the smart contract to verify its original registration.
-2. **The Heavy Path (AI Analysis):** The API drops the audio job into a Redis Queue. An isolated Python worker picks up the job, converts the audio into a Mel Spectrogram, and passes it through a Convolutional Neural Network (CNN) to detect visual artifacts left by unauthorized editing. 
-
-Results are combined and sent back to the Next.js frontend via an automated polling mechanism.
+Projekt powstał w ramach Zespołowego Projektu Badawczego na Politechnice Gdańskiej. To **proof of concept**: wszystko działa lokalnie, blockchain jest lokalnym łańcuchem testowym, a backend w NestJS zostanie później zastąpiony backendem w C#.
 
 ---
 
-## 🛠 Tech Stack
+## Spis treści
 
-* **Frontend:** Next.js (React), TypeScript, Tailwind CSS
-* **Backend API:** Node.js, NestJS, TypeScript, TypeORM
-* **AI Worker:** Python, FastAPI, PyTorch, Torchaudio
-* **Database & Queues:** PostgreSQL, Redis (BullMQ)
-* **Blockchain:** Solidity, Hardhat
+- [Jak to działa](#jak-to-działa)
+- [Technologie](#technologie)
+- [Struktura projektu](#struktura-projektu)
+- [Wymagania](#wymagania)
+- [Szybki start](#szybki-start)
+- [Części systemu](#części-systemu)
+- [Opis API](#opis-api)
+- [Konfiguracja](#konfiguracja)
+- [Testy i sprawdzenia](#testy-i-sprawdzenia)
+- [Znane ograniczenia](#znane-ograniczenia)
+- [Dalsza dokumentacja](#dalsza-dokumentacja)
+- [Zespół](#zespół)
 
 ---
 
-## 📂 Project Structure
+## Jak to działa
+
+Każdy przesłany plik przechodzi jednocześnie dwie ścieżki.
+
+1. **Ścieżka blockchain (szybka).** API liczy skrót SHA-256 pliku i szuka go wśród zarejestrowanych oryginałów. Tabela `songs` w PostgreSQL jest szybkim indeksem łańcucha; gdy według niej utwór jest zarejestrowany, API potwierdza to bezpłatnym odczytem ze smart kontraktu `AudioRegistry`. Wynik wraca razem z odpowiedzią na przesłanie pliku.
+2. **Ścieżka AI (wolna).** API wstawia zadanie do kolejki Redis. Worker w Pythonie zamienia dźwięk na spektrogram Mel, przepuszcza go przez sieć CNN i odsyła wynik do API przez webhook, także wtedy, gdy analiza się nie powiedzie.
+
+**Rejestracja oryginału** zapisuje jego skrót w łańcuchu. Zapis w łańcuchu trwa kilka bloków, więc API nigdy na niego nie czeka: utwór zapisuje się jako `PENDING`, a zadanie w tle co kilka sekund wysyła wszystkie oczekujące utwory w jednej transakcji `registerBatch` i oznacza je jako `CONFIRMED`, gdy nad nią pojawi się wystarczająco dużo bloków.
+
+**Panel (dashboard)** pokazuje stan łańcucha, podsumowania, oba formularze i najnowsze wyniki, a sam się odświeża, dopóki coś jest w toku.
+
+```text
+ Przeglądarka (panel :3001)
+        │ HTTP
+        ▼
+ NestJS API (:3000) ──── PostgreSQL (songs, audio_metadata)
+   │        │   ▲
+   │        │   └── webhook z wynikiem AI
+   │        ▼
+   │     kolejka Redis ──► worker AI w Pythonie (:8000)
+   │
+   └── JSON-RPC ──► węzeł Hardhat (:8545) z kontraktem AudioRegistry
+```
+
+---
+
+## Technologie
+
+- **Frontend:** Next.js 16 (React 19), TypeScript, Tailwind CSS 4, TanStack Query, Vitest
+- **Backend API:** NestJS 11, TypeScript, TypeORM, Bull, ethers 6, Jest
+- **Worker AI:** Python 3.14, FastAPI, PyTorch, torchaudio, librosa, pytest, ruff
+- **Baza danych i kolejka:** PostgreSQL 15, Redis 7
+- **Blockchain:** Solidity 0.8.28, Hardhat 3, mocha i chai
+- **Infrastruktura:** Docker Compose
+
+---
+
+## Struktura projektu
 
 ```text
 /
-├── frontend/          # Next.js web application
-├── main-api/          # NestJS central hub (HTTP handling, Database, Webhooks)
-├── ai-worker/         # Python/FastAPI service for PyTorch audio analysis
-└── contracts/         # Hardhat environment for Solidity smart contracts
+├── API/
+│   ├── docker-compose.yml   # PostgreSQL, Redis, lokalny łańcuch i zadanie wdrażające kontrakt
+│   └── main-api/            # NestJS API: pliki, utwory, weryfikacje, blockchain, webhooki
+├── AI/
+│   └── ai-worker/           # Worker FastAPI: odbiór z kolejki, model, skrypty treningowe
+├── BLOCKCHAIN/              # Projekt Hardhat: kontrakt AudioRegistry, testy, skrypt wdrożenia
+├── FRONTEND/
+│   └── frontend/            # Panel w Next.js (src/app, src/api, src/components, src/lib)
+├── docs/
+│   └── blockchain.pdf       # Jak działa część blockchain, z objaśnieniem kodu
+└── CLAUDE.md                # Zasady projektu dotyczące kodu, API, testów i commitów
 ```
 
-🚀 Local Development Setup
-Because this project spans multiple environments, you will need several dependencies installed globally on your machine before running the system.
+---
 
-Prerequisites
-Node.js (v18+)
+## Wymagania
 
-Python (v3.10+)
+- **Node.js 22.13 lub nowszy** (projekt rozwijany na Node 24). Hardhat 3 nie uruchomi się na starszej wersji.
+- **Python 3.14** dla workera AI.
+- **Docker Desktop** dla PostgreSQL, Redis i opcjonalnie łańcucha.
+- **FFmpeg** w `PATH`, tylko do treningu: `prepare_musdb.py` używa go do konwersji MUSDB18. Sam worker dekoduje dźwięk biblioteką `soundfile`, więc przesyłane pliki muszą być w obsługiwanym przez nią formacie, np. WAV, FLAC lub MP3.
+- **Wytrenowane wagi modelu** w `AI/ai-worker/weights/mixauditor.pt`. Plików wag nie ma w Git; trzeba je wytrenować (zob. [Worker AI](#worker-ai)) albo dostać od kogoś z zespołu. Bez nich każda analiza kończy się stanem `failed` z podaną przyczyną.
 
-PostgreSQL (Running locally or via Docker)
+---
 
-Redis (Running locally or via Docker)
+## Szybki start
 
-FFmpeg (CRITICAL: Must be installed and added to your system PATH for Torchaudio to decode audio files).
+Każdy blok uruchom w osobnym terminalu, z katalogu głównego repozytorium.
 
-1. Database & Queue
-Ensure your local PostgreSQL and Redis instances are running. Create a new database in PostgreSQL named audio_vips (or update your .env to match your DB name).
+```bash
+# 1. PostgreSQL, Redis, lokalny łańcuch i wdrożenie kontraktu
+cd API
+docker compose up -d postgres redis blockchain blockchain-deploy
+```
 
-2. Main API (NestJS)
-Bash
-cd main-api
+```bash
+# 2. API pod adresem http://localhost:3000
+cd API/main-api
 npm install
-# Configure your .env file with DB and Redis credentials
 npm run start:dev
-The API will run on http://localhost:3000
+```
 
-3. AI Worker (Python)
-Bash
-cd ai-worker
+```bash
+# 3. Worker AI pod adresem http://localhost:8000
+cd AI/ai-worker
 python -m venv .venv
+.venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
+pip install fastapi uvicorn redis requests torch torchaudio librosa soundfile numpy
+uvicorn main:app --port 8000
+```
 
-# Activate the virtual environment
-# Windows: .venv\Scripts\activate
-# Mac/Linux: source .venv/bin/activate
-
-pip install -r requirements.txt
-uvicorn main:app --reload --port 8000
-The Worker will run on http://localhost:8000 and immediately start listening to the Redis queue.
-
-4. Frontend (Next.js)
-Bash
-cd frontend
+```bash
+# 4. Panel pod adresem http://localhost:3001
+cd FRONTEND/frontend
 npm install
 npm run dev
-The Dashboard will run on http://localhost:3001
+```
 
-5. Blockchain (Hardhat)
-Bash
+Otwórz http://localhost:3001. Znacznik w prawym górnym rogu powinien pokazywać **Chain online**. Zarejestruj plik w sekcji *Register an original*; po około 20–30 sekundach ma stan `Confirmed`. Weryfikacja tego samego pliku pokaże wtedy **Registered original**, a chwilę później wynik AI.
+
+Aby od razu wypełnić rejestr wieloma utworami:
+
+```bash
+cd API/main-api
+npm run register:folder -- "ścieżka/do/folderu" "Opcjonalny wykonawca"
+```
+
+---
+
+## Części systemu
+
+### Blockchain
+
+`BLOCKCHAIN/` to projekt Hardhat 3 z jednym kontraktem, `AudioRegistry`. Dla każdego skrótu SHA-256 zapisuje, kiedy i z którego konta został zarejestrowany. Rejestrować może tylko portfel backendu (tzw. *registrar*); odczyt jest bezpłatny dla każdego. `registerBatch` pomija skróty już zarejestrowane, więc partię można bezpiecznie wysłać ponownie po przekroczeniu czasu.
+
+Lokalny łańcuch celowo tworzy **jeden blok co 12 sekund**, jak Ethereum, żeby projekt z powolnymi zapisami był sprawdzany na co dzień. `BLOCK_TIME=0` włącza natychmiastowe kopanie bloków.
+
+```bash
+# Konsola zamiast Dockera
 cd BLOCKCHAIN
 npm install
-npm run node               # local chain on http://127.0.0.1:8545, one block every 12 s
-npm run deploy:localhost   # in a second terminal: deploys AudioRegistry
-Or with Docker: cd API && docker compose up -d blockchain blockchain-deploy
-Details in BLOCKCHAIN/README.md.
+npm run node                # terminal 1: łańcuch pod http://127.0.0.1:8545 (chain id 31337)
+npm run deploy:localhost    # terminal 2: zapisuje deployments/localhost.json
+```
 
-🧪 How it Works
-Open the frontend and upload an audio file (.wav or .mp3).
+Krok wdrożenia zapisuje `BLOCKCHAIN/deployments/localhost.json` (adres, chain id, ABI); API czyta ten plik i zauważa nowe wdrożenie bez restartu. Łańcuch istnieje tylko w pamięci: restart usuwa wszystkie bloki, a `docker compose up -d` ponownie uruchamia zadanie wdrażające. Więcej w [BLOCKCHAIN/README.md](BLOCKCHAIN/README.md) i [docs/blockchain.pdf](docs/blockchain.pdf).
 
-The UI will switch to a polling state: AI is Analyzing....
+### API
 
-Check your Python terminal—you will see the AI Worker pick up the file, generate the Mel Spectrogram, and calculate the manipulation score.
+`API/main-api/` to aplikacja NestJS na porcie 3000 (zmiana przez `PORT`).
 
-The Python worker fires a Webhook back to NestJS.
+- moduł `songs`: rejestracja oryginałów, zadanie w tle przenoszące je do łańcucha i lista utworów.
+- moduł `audio`: przesyłanie plików, weryfikacje, kolejka dla workera AI i webhook z jego wynikami.
+- moduł `blockchain`: jedyny kod rozmawiający z łańcuchem, przez ethers.
 
-NestJS updates PostgreSQL.
+TypeORM sam tworzy i aktualizuje tabele (`synchronize: true`, tylko w trybie deweloperskim). Ustawienia połączenia z bazą i z Redis są na razie zapisane w `src/app.module.ts` i pasują do `API/docker-compose.yml`.
 
-The frontend loop detects the completed status and displays the final validation report.
+### Worker AI
 
-👥 Team
-Arseni Mokhau * Kateryna Dryzhakova * (Add remaining team members here)
+`AI/ai-worker/` to aplikacja FastAPI, która pobiera zadania z kolejki Redis `bull:audio-analysis`, analizuje plik i wysyła wynik na `POST /audio/webhook/ai-result`.
 
-Gdańsk University of Technology, 2026
+Model (`model.py`) klasyfikuje 3-sekundowe fragmenty jako `original`, `time_stretch` lub `pitch_shift`. Wskaźnik manipulacji pliku to 1 minus średnie prawdopodobieństwo klasy `original` dla maksymalnie 20 fragmentów; powyżej 0,5 plik uznaje się za zmieniony.
 
+Gdy analiza się nie powiedzie (brak wag, plik, którego nie da się zdekodować), worker i tak to zgłasza, a przesłany plik kończy ze stanem `failed` i przyczyną, zamiast czekać w nieskończoność.
 
+Trening modelu:
 
-cd API && docker-compose up -d
-cd API/main-api && npm run start:dev
-cd frontend/frontend && npm run dev
-cd ai/ai-worker && .venv\Scripts\activate && uvicorn main:app --reload
+```bash
+cd AI/ai-worker
+python prepare_musdb.py ścieżka/do/musdb18 data/music   # konwersja miksów MUSDB18 do WAV (wymaga FFmpeg)
+python train.py --data data/music --epochs 15           # zapisuje weights/mixauditor.pt
+python make_examples.py data/music examples             # opcjonalnie: przykładowe zmienione fragmenty do testów
+```
+
+### Frontend
+
+`FRONTEND/frontend/` to panel w Next.js na porcie 3001:
+
+- nagłówek ze stanem łańcucha (online, bieżący blok, kontrakt)
+- podsumowania: zarejestrowane oryginały, utwory w drodze do łańcucha, nieudane rejestracje, weryfikacje i liczba plików wyglądających na zmienione
+- **Verify a file**: wynik z blockchaina i wynik AI, odświeżane na bieżąco
+- **Register an original**: postęp od Pending przez Submitted do Confirmed, z numerem bloku
+- tabele ostatnich weryfikacji i zarejestrowanych utworów
+
+Panel odświeża się często, gdy coś jest w toku, i rzadko w pozostałych przypadkach. Jeśli AI nie odpowie w ciągu 2 minut, panel o tym informuje i pyta, czy worker działa. Działa od szerokości 360 px i dopasowuje się do jasnego lub ciemnego motywu systemu.
+
+---
+
+## Opis API
+
+| Endpoint | Działanie |
+|---|---|
+| `POST /api/songs` (multipart: `file`, `title`, opcjonalnie `artist`) | Rejestruje oryginał. Zapisany jako `PENDING`; 201 z `Location` albo 200 z istniejącym utworem, jeśli ten sam plik był już zarejestrowany. |
+| `GET /api/songs` | Najnowsze utwory (`?limit`, domyślnie 50, maks. 200) i `counts`, czyli liczba utworów w każdym stanie. |
+| `GET /api/songs/:id` | Jeden utwór: `PENDING` → `SUBMITTED` (transakcja wysłana) → `CONFIRMED` (z `blockNumber`, `registeredAt`) albo `FAILED` po ostatniej próbie. |
+| `POST /api/verifications` (multipart: `file`) | Sprawdza plik w łańcuchu i zleca analizę AI. 201 z `Location`. |
+| `GET /api/verifications` | Najnowsze weryfikacje (`?limit`, domyślnie 20, maks. 100) z licznikami `total` i `manipulated`. |
+| `GET /api/verifications/:id` | Jedna weryfikacja: `blockchain.match`, dopasowany utwór i `ai.status` (`PENDING`, `COMPLETED` albo `FAILED` z `ai.error`). |
+| `GET /api/blockchain` | Czy łańcuch odpowiada, bieżący blok i czy kontrakt jest wdrożony. Zawsze 200. |
+| `POST /audio/verify`, `GET /audio/status/:id` | Starsze ścieżki weryfikacji, działają tak samo jak `/api/verifications`. |
+| `POST /audio/webhook/ai-result` | Używany przez workera AI: `completed` z `score` i `isManipulated` albo `failed` z `error`. |
+
+Wartości `blockchain.match`:
+
+| Wartość | Znaczenie |
+|---|---|
+| `REGISTERED` | Dokładnie ten plik jest zarejestrowany i łańcuch to potwierdza. |
+| `PENDING` | Plik jest zarejestrowany, ale jeszcze nie trafił do łańcucha. |
+| `NOT_REGISTERED` | Żaden zarejestrowany oryginał nie jest dokładnie tym plikiem. |
+| `CHAIN_MISMATCH` | Według bazy plik jest zarejestrowany, ale łańcuch go nie zna (zwykle łańcuch został wyczyszczony). |
+| `CHAIN_UNAVAILABLE` | Nie udało się połączyć z łańcuchem, żeby to potwierdzić. |
+
+Błędy są w formacie JSON z polami `statusCode` i `message`. Niepoprawne dane dają 400, nieznany identyfikator 404.
+
+---
+
+## Konfiguracja
+
+Przy pracy lokalnej wszystkie ustawienia są opcjonalne.
+
+| Zmienna | Używa jej | Domyślnie | Znaczenie |
+|---|---|---|---|
+| `PORT` | API | `3000` | Port API. |
+| `BLOCKCHAIN_RPC_URL` | API | `http://127.0.0.1:8545` | Węzeł łańcucha. |
+| `BLOCKCHAIN_DEPLOYMENT_FILE` | API | `../../BLOCKCHAIN/deployments/localhost.json` | Plik wdrożenia, względem `API/main-api`. Wczytywany ponownie po zmianie. |
+| `BLOCKCHAIN_PRIVATE_KEY` | API | konto testowe Hardhat #0, tylko chain 31337 | Portfel rejestrujący. Wymagany w każdym innym łańcuchu. |
+| `BLOCKCHAIN_CONFIRMATIONS` | API | `2` | Liczba bloków potrzebnych do stanu `CONFIRMED`. |
+| `BLOCKCHAIN_BATCH_INTERVAL_MS` | API | `5000` | Jak często wysyłane są oczekujące utwory. |
+| `BLOCKCHAIN_BATCH_SIZE` | API | `100` | Maksymalna liczba utworów w jednej transakcji. |
+| `BLOCKCHAIN_SUBMIT_TIMEOUT_MS` | API | `120000` | Transakcja niewykopana w tym czasie jest wysyłana ponownie. |
+| `BLOCKCHAIN_MAX_ATTEMPTS` | API | `3` | Liczba prób, po której utwór ma stan `FAILED`. |
+| `BLOCKCHAIN_READ_TIMEOUT_MS` | API | `3000` | Limit czasu odczytów z łańcucha. |
+| `BLOCK_TIME` | łańcuch | `12` | Sekundy między blokami. `0` oznacza natychmiastowe kopanie. |
+| `RPC_URL` | skrypt wdrożenia | `http://127.0.0.1:8545` | Węzeł, z którym łączy się skrypt wdrożenia. |
+| `REGISTRAR_ADDRESS` | skrypt wdrożenia | wdrażający (konto #0) | Konto, które może rejestrować skróty. |
+| `NEXT_PUBLIC_API_URL` | panel | `http://localhost:3000` | Adres API. Ustalany w czasie budowania. |
+
+---
+
+## Testy i sprawdzenia
+
+| Część | Polecenia | Co jest uruchamiane |
+|---|---|---|
+| Blockchain | `cd BLOCKCHAIN` · `npm test` · `npm run typecheck` | 7 testów kontraktu |
+| API | `cd API/main-api` · `npx jest` · `npm run build` | 36 testów jednostkowych |
+| Worker AI | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `python -m pytest` · `python -m ruff check webhook.py tests` | 3 testy webhooka |
+| Frontend | `cd FRONTEND/frontend` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build` | 15 testów jednostkowych |
+
+Testy frontendu uruchamiaj z PowerShella lub cmd. W Git Bash mała litera dysku w ścieżce sprawia, że Vitest wczytuje się dwa razy i testy się nie uruchamiają.
+
+---
+
+## Znane ograniczenia
+
+- **Łańcuch rozpoznaje tylko identyczne kopie.** Odcisk to SHA-256 bajtów pliku, więc ponowne zakodowanie albo przycięcie daje inny skrót. Rozpoznawanie zmienionych wersji to zadanie AI.
+- **AI rozpoznaje dwa rodzaje zmian.** Model zna tylko time-stretching i pitch-shifting.
+- **Lokalny łańcuch zapomina.** Istnieje tylko w pamięci. Po restarcie wcześniej zarejestrowane utwory mają stan `CHAIN_MISMATCH`, dopóki nie zostaną zarejestrowane ponownie.
+- **Wspólne konto testowe.** Wdrażający i rejestrujący to to samo konto testowe Hardhat #0, którego klucz jest publiczny. Do czegokolwiek prawdziwego potrzebny jest osobny klucz.
+- **Nie wszystko działa w Dockerze.** W Dockerze działają tylko PostgreSQL, Redis i łańcuch; API, worker i panel uruchamia się w konsolach, a ustawienia bazy są zapisane w kodzie.
+- **Worker nie ma jeszcze `requirements.txt`.** Jego pakiety są wymienione w [Szybkim starcie](#szybki-start).
+- **Format błędów.** Błędy używają domyślnego JSON-a NestJS, a nie ProblemDetails; to jest zaplanowane razem z backendem w C#.
+- **Istniejące bazy danych.** Kolumna `audio_metadata.createdAt` ma teraz typ `timestamptz`. Przy następnym starcie TypeORM utworzy ją od nowa i wyzeruje dawne czasy przesłania; aby je zachować, najpierw uruchom:
+  ```sql
+  ALTER TABLE audio_metadata ALTER COLUMN "createdAt" TYPE timestamptz USING "createdAt" AT TIME ZONE 'UTC';
+  ```
+
+---
+
+## Dalsza dokumentacja
+
+- [docs/blockchain.pdf](docs/blockchain.pdf): jak działa część blockchain, z objaśnieniem kodu, pomiarami gazu i przypadkami awarii (po angielsku). Opisuje stan sprzed dodania endpointów dla panelu.
+- [BLOCKCHAIN/README.md](BLOCKCHAIN/README.md): kontrakt i uruchamianie lokalnego łańcucha (po angielsku).
+- [CLAUDE.md](CLAUDE.md): zasady dotyczące kodu, API, testów i commitów (po angielsku).
+
+---
+
+## Zespół
+
+Arseni Mokhau · Kateryna Dryzhakova · (dopisz pozostałych członków zespołu)
+
+Politechnika Gdańska, 2026

@@ -1,6 +1,7 @@
 import { Controller, Post, Body, UploadedFile, UseInterceptors, Get, Param } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { AudioService } from './audio.service';
+import type { AiResultBody } from './ai-result';
 
 @Controller('audio')
 export class AudioController {
@@ -16,12 +17,17 @@ export class AudioController {
       message: 'File accepted for processing.',
       trackingId: metadata.id,
       status: metadata.status,
+      blockchain: {
+        fileHash: metadata.blockchainHash,
+        match: metadata.blockchainMatch,
+        matchedSongId: metadata.matchedSongId,
+      },
     };
   }
 
   @Post('webhook/ai-result')
-  async handleAiWebhook(@Body() body: { metadataId: string; score: number; isManipulated: boolean }) {
-    await this.audioService.saveAiResult(body.metadataId, body.score, body.isManipulated);
+  async handleAiWebhook(@Body() body: AiResultBody) {
+    await this.audioService.saveAiResult(body);
     return { success: true };
   }
 

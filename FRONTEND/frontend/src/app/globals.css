@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/* Colour tokens, built on the brand palette (#f1f1fc, #dfe2fa, #d2d7fa, #acb0dc, #545575, #242540). */
+:root {
+  --background: #f1f1fc;
+  --surface: #ffffff;
+  --surface-muted: #f5f6fd;
+  --border: #dfe2fa;
+  --foreground: #242540;
+  --muted: #5d5f80;
+  --accent: #545575;
+  --accent-hover: #242540;
+  --accent-foreground: #ffffff;
+  --focus: #5b61c8;
+
+  --neutral-bg: #eceef8;
+  --neutral-fg: #45476a;
+  --info-bg: #e2e6fb;
+  --info-fg: #303c8f;
+  --success-bg: #e2f3e8;
+  --success-fg: #1c6636;
+  --warning-bg: #fbf0d6;
+  --warning-fg: #7c5200;
+  --danger-bg: #fbe5e5;
+  --danger-fg: #9c2228;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #15162b;
+    --surface: #1d1f38;
+    --surface-muted: #262845;
+    --border: #34375c;
+    --foreground: #ecedfa;
+    --muted: #a6a9cf;
+    --accent: #acb0dc;
+    --accent-hover: #d2d7fa;
+    --accent-foreground: #15162b;
+    --focus: #9ea4ff;
+
+    --neutral-bg: #2b2d4a;
+    --neutral-fg: #c7c9e4;
+    --info-bg: #262e5e;
+    --info-fg: #b9c2fb;
+    --success-bg: #173b26;
+    --success-fg: #93dcac;
+    --warning-bg: #3d3113;
+    --warning-fg: #f0c871;
+    --danger-bg: #461a1e;
+    --danger-fg: #f5a7aa;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-focus: var(--focus);
+  --color-neutral-bg: var(--neutral-bg);
+  --color-neutral-fg: var(--neutral-fg);
+  --color-info-bg: var(--info-bg);
+  --color-info-fg: var(--info-fg);
+  --color-success-bg: var(--success-bg);
+  --color-success-fg: var(--success-fg);
+  --color-warning-bg: var(--warning-bg);
+  --color-warning-fg: var(--warning-fg);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-fg: var(--danger-fg);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
