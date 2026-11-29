@@ -9,6 +9,9 @@ def build_webhook_payload(metadata_id: str, analysis_result: dict[str, Any]) -> 
             "status": "completed",
             "score": analysis_result["manipulation_score"],
             "isManipulated": analysis_result["is_manipulated"],
+            "label": analysis_result["label"],
+            "segments": analysis_result["segments"],
+            "modelVersion": analysis_result["model_version"],
         }
     return {
         "metadataId": metadata_id,

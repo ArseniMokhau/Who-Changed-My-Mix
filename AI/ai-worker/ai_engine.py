@@ -4,6 +4,7 @@ import librosa
 import numpy as np
 import torch
  
+from analysis_result import model_version, summarise_segments
 from model import CLASSES, SEGMENT_LEN, SR, MixAuditorModel, waveform_to_features
  
 WEIGHTS = Path(__file__).parent / "weights" / "mixauditor.pt"
@@ -38,16 +39,13 @@ def analyze_audio(file_path: str) -> dict:
         batch = torch.from_numpy(np.stack([y[s:s + SEGMENT_LEN] for s in starts]).astype(np.float32))
  
         with torch.no_grad():
-            probs = torch.softmax(model(waveform_to_features(batch)), dim=1).mean(0)
- 
-        score = float(1.0 - probs[0])
-        kind = CLASSES[int(probs.argmax())]
+            segment_probs = torch.softmax(model(waveform_to_features(batch)), dim=1).tolist()
+
+        summary = summarise_segments(segment_probs, starts.tolist(), SR, SEGMENT_LEN, CLASSES, THRESHOLD)
         return {
             "status": "success",
-            "manipulation_score": round(score, 4),
-            "is_manipulated": score > THRESHOLD,
-            "predicted_type": kind,
-            "class_probabilities": {c: round(float(p), 4) for c, p in zip(CLASSES, probs)},
+            **summary,
+            "model_version": model_version(WEIGHTS),
             "message": "Analysis complete.",
         }
     except Exception as ex:
