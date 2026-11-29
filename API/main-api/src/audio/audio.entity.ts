@@ -1,5 +1,6 @@
-import { Entity, Column, PrimaryGeneratedColumn, CreateDateColumn } from 'typeorm';
+import { Entity, Column, PrimaryGeneratedColumn, CreateDateColumn, UpdateDateColumn } from 'typeorm';
 import type { BlockchainMatch } from '../songs/registration-rules';
+import type { AiLabel, AiSegment } from './ai-result';
 
 @Entity('audio_metadata')
 export class AudioMetadata {
@@ -38,4 +39,18 @@ export class AudioMetadata {
   /** Why the AI analysis failed, when status is 'failed'. */
   @Column({ type: 'varchar', nullable: true })
   aiError: string | null;
+
+  /** Most likely manipulation, or 'original' when the file was not flagged. */
+  @Column({ type: 'varchar', nullable: true })
+  label: AiLabel | null;
+
+  /** One entry per analysed 3-second fragment, with the class probabilities. */
+  @Column({ type: 'jsonb', nullable: true })
+  segments: AiSegment[] | null;
+
+  @Column({ type: 'varchar', nullable: true })
+  modelVersion: string | null;
+
+  @UpdateDateColumn({ type: 'timestamptz' })
+  updatedAt: Date;
 }

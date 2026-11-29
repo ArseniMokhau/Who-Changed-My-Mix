@@ -1,7 +1,7 @@
 import { Controller, Post, Body, UploadedFile, UseInterceptors, Get, Param } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { AudioService } from './audio.service';
-import type { AiResultBody } from './ai-result';
+import { parseAiResultBody } from './ai-result';
 
 @Controller('audio')
 export class AudioController {
@@ -26,8 +26,8 @@ export class AudioController {
   }
 
   @Post('webhook/ai-result')
-  async handleAiWebhook(@Body() body: AiResultBody) {
-    await this.audioService.saveAiResult(body);
+  async handleAiWebhook(@Body() body: unknown) {
+    await this.audioService.saveAiResult(parseAiResultBody(body));
     return { success: true };
   }
 
