@@ -87,6 +87,10 @@ export class SongRegistrationService implements OnApplicationBootstrap {
       });
 
       if (step === 'WAIT') {
+        // Remember the mining block early, so clients can show "n of N" confirmations.
+        if (mined?.succeeded && song.blockNumber !== mined.blockNumber) {
+          await this.songs.update(song.id, { blockNumber: mined.blockNumber });
+        }
         continue;
       }
       if (step === 'CONFIRM') {
@@ -115,6 +119,7 @@ export class SongRegistrationService implements OnApplicationBootstrap {
       status: SongStatus.Confirmed,
       blockNumber,
       registeredAt: record.registeredAt,
+      registrant: record.registrant,
       lastError: null,
     });
     this.logger.log(`Song ${song.id} confirmed in block ${blockNumber}.`);
@@ -129,6 +134,7 @@ export class SongRegistrationService implements OnApplicationBootstrap {
       status: step === 'RETRY' ? SongStatus.Pending : SongStatus.Failed,
       txHash: null,
       submittedAt: null,
+      blockNumber: null,
       lastError: reason,
     });
     this.logger.warn(

@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { aiView, isSongSettled, songsInFlight } from '@/lib/format';
+import { isSongSettled, songsInFlight } from '@/lib/format';
+import { aiOutcome } from '@/lib/headline';
 import { getChainStatus } from './blockchain';
 import { getSong, listSongs, registerSong } from './songs';
 import { createVerification, getVerification, listVerifications } from './verifications';
@@ -45,7 +46,7 @@ export function useVerifications() {
     queryFn: () => listVerifications(),
     refetchInterval: (query) => {
       const now = new Date();
-      const waiting = query.state.data?.items.some((v) => aiView(v.ai, v.createdAt, now).waiting);
+      const waiting = query.state.data?.items.some((v) => aiOutcome(v.ai, v.createdAt, now).kind === 'pending');
       return waiting ? FAST_MS : SLOW_MS;
     },
   });
@@ -58,7 +59,7 @@ export function useVerification(id: string | null) {
     enabled: id !== null,
     refetchInterval: (query) => {
       const data = query.state.data;
-      return !data || aiView(data.ai, data.createdAt, new Date()).waiting ? FAST_MS : false;
+      return !data || aiOutcome(data.ai, data.createdAt, new Date()).kind === 'pending' ? FAST_MS : false;
     },
   });
 }

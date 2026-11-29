@@ -21,7 +21,6 @@ import type {
   SongListResponse,
   SongResponse,
 } from './song.dto';
-import { toSongResponse } from './song.dto';
 import { SongsService } from './songs.service';
 
 @Controller('api/songs')
@@ -61,7 +60,8 @@ export class SongsController {
     } else {
       res.status(HttpStatus.OK);
     }
-    return toSongResponse(song);
+    const [response] = await this.songsService.describe([song]);
+    return response;
   }
 
   /** Newest songs first (default 50, at most 200), with counts per status. */
@@ -70,7 +70,7 @@ export class SongsController {
     const { items, counts } = await this.songsService.list(
       parseLimit(limit, 50, 200),
     );
-    return { items: items.map(toSongResponse), counts };
+    return { items: await this.songsService.describe(items), counts };
   }
 
   @Get(':id')
@@ -79,6 +79,7 @@ export class SongsController {
     if (!song) {
       throw new NotFoundException(`Song ${id} not found.`);
     }
-    return toSongResponse(song);
+    const [response] = await this.songsService.describe([song]);
+    return response;
   }
 }

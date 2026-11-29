@@ -49,12 +49,17 @@ export class Song {
   @Column({ type: 'timestamptz', nullable: true })
   submittedAt: Date | null;
 
+  /** Block that mined the registration, set as soon as it is mined (before it is confirmed). */
   @Column({ type: 'int', nullable: true })
   blockNumber: number | null;
 
   /** Block timestamp at which the chain registered the hash. */
   @Column({ type: 'timestamptz', nullable: true })
   registeredAt: Date | null;
+
+  /** Account that registered the hash, as recorded by the contract. */
+  @Column({ type: 'varchar', length: 42, nullable: true })
+  registrant: string | null;
 
   @Column({ type: 'varchar', nullable: true })
   lastError: string | null;

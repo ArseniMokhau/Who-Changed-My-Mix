@@ -89,8 +89,16 @@ export class AudioService {
       ...new Set(records.map((r) => r.matchedSongId).filter((id): id is string => id !== null)),
     ];
     const songs = new Map((await this.songsService.findByIds(songIds)).map((s) => [s.id, s]));
+    // The current block is only needed for the proof of registered files.
+    const currentBlock = records.some((r) => r.blockchainMatch === 'REGISTERED')
+      ? await this.songsService.currentBlock()
+      : null;
     return records.map((r) =>
-      toVerificationResponse(r, r.matchedSongId ? (songs.get(r.matchedSongId) ?? null) : null),
+      toVerificationResponse(
+        r,
+        r.matchedSongId ? (songs.get(r.matchedSongId) ?? null) : null,
+        currentBlock,
+      ),
     );
   }
 

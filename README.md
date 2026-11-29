@@ -82,7 +82,8 @@ Każdy przesłany plik przechodzi jednocześnie dwie ścieżki.
 ├── FRONTEND/
 │   └── frontend/            # Panel w Next.js (src/app, src/api, src/components, src/lib)
 ├── docs/
-│   └── blockchain.pdf       # Jak działa część blockchain, z objaśnieniem kodu
+│   ├── blockchain.pdf       # Jak działa część blockchain, z objaśnieniem kodu
+│   └── design-b-verdict-first.png  # Projekt panelu
 └── CLAUDE.md                # Zasady projektu dotyczące kodu, API, testów i commitów
 ```
 
@@ -131,7 +132,7 @@ npm install
 npm run dev
 ```
 
-Otwórz http://localhost:3001. Znacznik w prawym górnym rogu powinien pokazywać **Chain online**. Zarejestruj plik w sekcji *Register an original*; po około 20–30 sekundach ma stan `Confirmed`. Weryfikacja tego samego pliku pokaże wtedy **Registered original**, a chwilę później wynik AI.
+Otwórz http://localhost:3001. Znacznik w prawym górnym rogu powinien pokazywać **Chain online**. Zarejestruj plik w zakładce *Register an original*; sekcja *Your latest registration* pokaże, jak po około 20–30 sekundach dochodzi do stanu `Confirmed`. Upuszczenie tego samego pliku w zakładce *Verify a file* pokaże wtedy **Registered original**, a chwilę później wynik AI.
 
 Aby od razu wypełnić rejestr wieloma utworami:
 
@@ -174,7 +175,9 @@ TypeORM sam tworzy i aktualizuje tabele (`synchronize: true`, tylko w trybie dew
 
 `AI/ai-worker/` to aplikacja FastAPI, która pobiera zadania z kolejki Redis `bull:audio-analysis`, analizuje plik i wysyła wynik na `POST /audio/webhook/ai-result`.
 
-Model (`model.py`) klasyfikuje 3-sekundowe fragmenty jako `original`, `time_stretch` lub `pitch_shift`. Wskaźnik manipulacji pliku to 1 minus średnie prawdopodobieństwo klasy `original` dla maksymalnie 20 fragmentów; powyżej 0,5 plik uznaje się za zmieniony.
+Model (`model.py`) klasyfikuje 3-sekundowe fragmenty jako `original`, `time_stretch` lub `pitch_shift`. Wskaźnik manipulacji pliku to 1 minus średnie prawdopodobieństwo klasy `original` dla maksymalnie 20 fragmentów; powyżej 0,5 plik uznaje się za zmieniony, a jego `label` to bardziej prawdopodobna z dwóch zmian.
+
+Razem z wynikiem worker wysyła każdy przeanalizowany fragment (`index`, `startSec`, `endSec` i prawdopodobieństwo każdej klasy) oraz `modelVersion` (nazwę pliku wag i czas jego zapisu). Logika podsumowania jest w `analysis_result.py`.
 
 Gdy analiza się nie powiedzie (brak wag, plik, którego nie da się zdekodować), worker i tak to zgłasza, a przesłany plik kończy ze stanem `failed` i przyczyną, zamiast czekać w nieskończoność.
 
@@ -189,15 +192,16 @@ python make_examples.py data/music examples             # opcjonalnie: przykład
 
 ### Frontend
 
-`FRONTEND/frontend/` to panel w Next.js na porcie 3001:
+`FRONTEND/frontend/` to panel w Next.js na porcie 3001, zbudowany według projektu B, „Verdict First” ([docs/design-b-verdict-first.png](docs/design-b-verdict-first.png)):
 
-- nagłówek ze stanem łańcucha (online, bieżący blok, kontrakt)
-- podsumowania: zarejestrowane oryginały, utwory w drodze do łańcucha, nieudane rejestracje, weryfikacje i liczba plików wyglądających na zmienione
-- **Verify a file**: wynik z blockchaina i wynik AI, odświeżane na bieżąco
-- **Register an original**: postęp od Pending przez Submitted do Confirmed, z numerem bloku
-- tabele ostatnich weryfikacji i zarejestrowanych utworów
+- **Nagłówek:** odnośniki do *Recent checks* i *Registry* oraz stan łańcucha („Chain online · block N”).
+- **Sekcja główna:** przełącznik między *Verify a file* (pole do przeciągnięcia pliku WAV, FLAC lub MP3) a *Register an original* (plik, tytuł, opcjonalnie wykonawca).
+- **Karta wyniku:** jedno proste zdanie odpowiadające na oba pytania (np. „Not a registered original, and it was probably sped up or slowed down.”), cztery kafelki kroków (skrót pliku → rejestr → model → werdykt z wynikiem względem progu 0,50), wykres z jednym słupkiem na każdy 3-sekundowy fragment, informacja, że model rozpoznaje tylko time-stretching i pitch-shifting, wyjaśnienia problemów z łańcuchem, błędów AI i limitu 2 minut oraz rozwijany dowód z łańcucha (on-chain proof).
+- **Podsumowania:** oryginały w łańcuchu, utwory w drodze do łańcucha, sprawdzone pliki, pliki wyglądające na zmienione.
+- **Recent checks:** kliknięcie otwiera sprawdzenie w karcie wyniku.
+- **Your latest registration:** rejestracja z tej przeglądarki jako lista kroków (Saved → Submitted → Confirming n of N → Confirmed) albo zwarta lista, gdy w drodze jest kilka rejestracji.
 
-Panel odświeża się często, gdy coś jest w toku, i rzadko w pozostałych przypadkach. Jeśli AI nie odpowie w ciągu 2 minut, panel o tym informuje i pyta, czy worker działa. Działa od szerokości 360 px i dopasowuje się do jasnego lub ciemnego motywu systemu.
+Kolor nigdy nie występuje sam: każdy stan ma też ikonę i tekst. Niebieski oznacza oryginał lub rejestrację, pomarańczowy zmianę, a czerwony tylko błędy. Kontrast tekstu wynosi co najmniej 4,5:1, a elementy dotykowe mają co najmniej 44 px. Panel odświeża się często, gdy coś jest w toku, i rzadko w pozostałych przypadkach, działa od szerokości 360 px i dopasowuje się do jasnego lub ciemnego motywu systemu.
 
 ---
 
@@ -207,13 +211,13 @@ Panel odświeża się często, gdy coś jest w toku, i rzadko w pozostałych prz
 |---|---|
 | `POST /api/songs` (multipart: `file`, `title`, opcjonalnie `artist`) | Rejestruje oryginał. Zapisany jako `PENDING`; 201 z `Location` albo 200 z istniejącym utworem, jeśli ten sam plik był już zarejestrowany. |
 | `GET /api/songs` | Najnowsze utwory (`?limit`, domyślnie 50, maks. 200) i `counts`, czyli liczba utworów w każdym stanie. |
-| `GET /api/songs/:id` | Jeden utwór: `PENDING` → `SUBMITTED` (transakcja wysłana) → `CONFIRMED` (z `blockNumber`, `registeredAt`) albo `FAILED` po ostatniej próbie. |
+| `GET /api/songs/:id` | Jeden utwór: `PENDING` → `SUBMITTED` (transakcja wysłana) → `CONFIRMED` albo `FAILED` po ostatniej próbie. `blockNumber` jest ustawiany zaraz po wykopaniu partii; `confirmations` (bieżący blok − `blockNumber` + 1) rośnie do `requiredConfirmations`. Potwierdzone utwory mają też `registeredAt` i `registrant`. |
 | `POST /api/verifications` (multipart: `file`) | Sprawdza plik w łańcuchu i zleca analizę AI. 201 z `Location`. |
 | `GET /api/verifications` | Najnowsze weryfikacje (`?limit`, domyślnie 20, maks. 100) z licznikami `total` i `manipulated`. |
-| `GET /api/verifications/:id` | Jedna weryfikacja: `blockchain.match`, dopasowany utwór i `ai.status` (`PENDING`, `COMPLETED` albo `FAILED` z `ai.error`). |
+| `GET /api/verifications/:id` | Jedna weryfikacja: `blockchain.match`, dopasowany utwór, `updatedAt` oraz `ai` ze `status` (`PENDING`, `COMPLETED` albo `FAILED` z `error`), `score`, `isManipulated`, `label`, `segments` i `modelVersion`. Dla pliku `REGISTERED` także `blockchain.proof`: `blockNumber`, `confirmations`, `txHash`, `registrar`, `registeredAt`. Dopóki AI pracuje, odpowiedź ma nagłówek `Retry-After: 2`. |
 | `GET /api/blockchain` | Czy łańcuch odpowiada, bieżący blok i czy kontrakt jest wdrożony. Zawsze 200. |
 | `POST /audio/verify`, `GET /audio/status/:id` | Starsze ścieżki weryfikacji, działają tak samo jak `/api/verifications`. |
-| `POST /audio/webhook/ai-result` | Używany przez workera AI: `completed` z `score` i `isManipulated` albo `failed` z `error`. |
+| `POST /audio/webhook/ai-result` | Używany przez workera AI: `completed` z `score`, `isManipulated`, `label`, `segments` (maks. 20) i `modelVersion` albo `failed` z `error`. Treść jest sprawdzana; odpowiedź 400 wymienia każdy problem. |
 
 Wartości `blockchain.match`:
 
@@ -257,9 +261,9 @@ Przy pracy lokalnej wszystkie ustawienia są opcjonalne.
 | Część | Polecenia | Co jest uruchamiane |
 |---|---|---|
 | Blockchain | `cd BLOCKCHAIN` · `npm test` · `npm run typecheck` | 7 testów kontraktu |
-| API | `cd API/main-api` · `npx jest` · `npm run build` | 36 testów jednostkowych |
-| Worker AI | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `python -m pytest` · `python -m ruff check webhook.py tests` | 3 testy webhooka |
-| Frontend | `cd FRONTEND/frontend` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build` | 15 testów jednostkowych |
+| API | `cd API/main-api` · `npx jest` · `npm run build` | 55 testów jednostkowych |
+| Worker AI | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `python -m pytest` · `python -m ruff check analysis_result.py webhook.py tests` | 8 testów (treść webhooka, podsumowanie fragmentów) |
+| Frontend | `cd FRONTEND/frontend` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build` | 79 testów (nagłówek wyniku, wykres fragmentów, kroki wyniku, lista kroków rejestracji, formatowanie) |
 
 Testy frontendu uruchamiaj z PowerShella lub cmd. W Git Bash mała litera dysku w ścieżce sprawia, że Vitest wczytuje się dwa razy i testy się nie uruchamiają.
 
@@ -284,6 +288,7 @@ Testy frontendu uruchamiaj z PowerShella lub cmd. W Git Bash mała litera dysku 
 ## Dalsza dokumentacja
 
 - [docs/blockchain.pdf](docs/blockchain.pdf): jak działa część blockchain, z objaśnieniem kodu, pomiarami gazu i przypadkami awarii (po angielsku). Opisuje stan sprzed dodania endpointów dla panelu.
+- [docs/design-b-verdict-first.png](docs/design-b-verdict-first.png): projekt, według którego zbudowany jest panel.
 - [BLOCKCHAIN/README.md](BLOCKCHAIN/README.md): kontrakt i uruchamianie lokalnego łańcucha (po angielsku).
 - [CLAUDE.md](CLAUDE.md): zasady dotyczące kodu, API, testów i commitów (po angielsku).
 
