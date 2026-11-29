@@ -82,7 +82,8 @@ The **dashboard** shows the chain status, totals, both forms and the latest resu
 ├── FRONTEND/
 │   └── frontend/            # Next.js dashboard (src/app, src/api, src/components, src/lib)
 ├── docs/
-│   └── blockchain.pdf       # How the blockchain part works, with the code explained
+│   ├── blockchain.pdf       # How the blockchain part works, with the code explained
+│   └── design-b-verdict-first.png  # The dashboard design
 └── CLAUDE.md                # Project rules for code, API, tests and commits
 ```
 
@@ -131,7 +132,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3001. The badge in the top right should say **Chain online**. Register a file under *Register an original*; after about 20–30 seconds it is `Confirmed`. Verifying the same file then shows **Registered original** and, a moment later, the AI result.
+Open http://localhost:3001. The badge in the top right should say **Chain online**. Register a file under *Register an original*; *Your latest registration* follows it to `Confirmed` in about 20–30 seconds. Dropping the same file under *Verify a file* then shows **Registered original** and, a moment later, the AI result.
 
 To fill the registry with many songs at once:
 
@@ -174,7 +175,9 @@ TypeORM creates and updates the tables itself (`synchronize: true`, development 
 
 `AI/ai-worker/` is a FastAPI app that reads jobs from the Redis queue `bull:audio-analysis`, analyses the file and posts the result to `POST /audio/webhook/ai-result`.
 
-The model (`model.py`) classifies 3-second segments into `original`, `time_stretch` and `pitch_shift`. The manipulation score of a file is 1 minus the average probability of `original` over up to 20 segments; above 0.5 the file counts as edited.
+The model (`model.py`) classifies 3-second segments into `original`, `time_stretch` and `pitch_shift`. The manipulation score of a file is 1 minus the average probability of `original` over up to 20 segments; above 0.5 the file counts as edited, and its `label` is the more likely of the two edits.
+
+With the result the worker sends every analysed segment (`index`, `startSec`, `endSec` and the probability of each class) and the `modelVersion` (weights file name and when it was written). The summary logic is in `analysis_result.py`.
 
 When the analysis fails (missing weights, a file that cannot be decoded), the worker still reports it, and the upload ends as `failed` with the reason instead of waiting forever.
 
@@ -189,15 +192,16 @@ python make_examples.py data/music examples             # optional: example edit
 
 ### Frontend
 
-`FRONTEND/frontend/` is a Next.js dashboard on port 3001:
+`FRONTEND/frontend/` is a Next.js dashboard on port 3001, built after design B, "Verdict First" ([docs/design-b-verdict-first.png](docs/design-b-verdict-first.png)):
 
-- a header with the chain status (online, current block, contract)
-- totals: registered originals, songs on their way, failed registrations, verifications and how many look edited
-- **Verify a file**: the blockchain result and the AI result, updated live
-- **Register an original**: progress from Pending through Submitted to Confirmed, with the block number
-- tables of the recent verifications and the registered songs
+- **Header:** links to *Recent checks* and *Registry*, and the chain status ("Chain online · block N").
+- **Hero:** a toggle between *Verify a file* (a drag-and-drop zone for WAV, FLAC or MP3) and *Register an original* (file, title, optional artist).
+- **Result card:** one plain sentence that answers both questions (for example "Not a registered original, and it was probably sped up or slowed down."), four step tiles (hashed the file → registry → model → verdict with the score against the 0.50 line), a chart with one bar per 3-second segment, the note that the model only recognises time-stretching and pitch-shifting, explanations for chain problems, AI failures and the 2-minute timeout, and an expandable on-chain proof.
+- **Totals:** originals on chain, on their way to chain, files checked, looked modified.
+- **Recent checks:** clicking one opens it in the result card.
+- **Your latest registration:** the registration made in this browser as a stepper (Saved → Submitted → Confirming n of N → Confirmed), or a compact list when several are on their way.
 
-It refreshes quickly while something is in progress and slowly otherwise. If the AI has not answered after 2 minutes, it says so and asks whether the worker is running. It works down to 360 px wide and follows the system's light or dark mode.
+Colour never stands alone: every state also has an icon and text. Blue means original or registered, orange means modified, red is only for errors. Text contrast is at least 4.5:1 and touch targets at least 44 px. The page refreshes quickly while something is in progress and slowly otherwise, works down to 360 px wide and follows the system's light or dark mode.
 
 ---
 
@@ -207,13 +211,13 @@ It refreshes quickly while something is in progress and slowly otherwise. If the
 |---|---|
 | `POST /api/songs` (multipart: `file`, `title`, optional `artist`) | Registers an original. Saved as `PENDING`; 201 with `Location`, or 200 with the existing song if the same file was registered before. |
 | `GET /api/songs` | Newest songs (`?limit`, default 50, max 200) and `counts` of songs in each status. |
-| `GET /api/songs/:id` | One song: `PENDING` → `SUBMITTED` (transaction sent) → `CONFIRMED` (with `blockNumber`, `registeredAt`), or `FAILED` after the last attempt. |
+| `GET /api/songs/:id` | One song: `PENDING` → `SUBMITTED` (transaction sent) → `CONFIRMED`, or `FAILED` after the last attempt. `blockNumber` is set as soon as the batch is mined; `confirmations` (current block − `blockNumber` + 1) counts up to `requiredConfirmations`. Confirmed songs also have `registeredAt` and `registrant`. |
 | `POST /api/verifications` (multipart: `file`) | Checks a file against the chain and queues the AI analysis. 201 with `Location`. |
 | `GET /api/verifications` | Newest verifications (`?limit`, default 20, max 100) with `total` and `manipulated` counts. |
-| `GET /api/verifications/:id` | One verification: `blockchain.match`, the matched song, and `ai.status` (`PENDING`, `COMPLETED`, or `FAILED` with `ai.error`). |
+| `GET /api/verifications/:id` | One verification: `blockchain.match`, the matched song, `updatedAt`, and `ai` with `status` (`PENDING`, `COMPLETED`, or `FAILED` with `error`), `score`, `isManipulated`, `label`, `segments` and `modelVersion`. For a `REGISTERED` file also `blockchain.proof`: `blockNumber`, `confirmations`, `txHash`, `registrar`, `registeredAt`. While the AI is pending the response has `Retry-After: 2`. |
 | `GET /api/blockchain` | Whether the chain answers, the current block and whether the contract is deployed. Always 200. |
 | `POST /audio/verify`, `GET /audio/status/:id` | Older verify routes, same flow as `/api/verifications`. |
-| `POST /audio/webhook/ai-result` | Used by the AI worker: `completed` with `score` and `isManipulated`, or `failed` with `error`. |
+| `POST /audio/webhook/ai-result` | Used by the AI worker: `completed` with `score`, `isManipulated`, `label`, `segments` (at most 20) and `modelVersion`, or `failed` with `error`. The body is validated; a 400 lists every problem. |
 
 Values of `blockchain.match`:
 
@@ -257,9 +261,9 @@ All settings are optional for local use.
 | Part | Commands | What runs |
 |---|---|---|
 | Blockchain | `cd BLOCKCHAIN` · `npm test` · `npm run typecheck` | 7 contract tests |
-| API | `cd API/main-api` · `npx jest` · `npm run build` | 36 unit tests |
-| AI worker | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `python -m pytest` · `python -m ruff check webhook.py tests` | 3 webhook tests |
-| Frontend | `cd FRONTEND/frontend` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build` | 15 unit tests |
+| API | `cd API/main-api` · `npx jest` · `npm run build` | 55 unit tests |
+| AI worker | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `python -m pytest` · `python -m ruff check analysis_result.py webhook.py tests` | 8 tests (webhook payload, segment summary) |
+| Frontend | `cd FRONTEND/frontend` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build` | 79 tests (headline, segment chart, result steps, stepper, formatting) |
 
 Run the frontend tests from PowerShell or cmd. From Git Bash the lower-case drive letter in the path makes Vitest load itself twice and fail.
 
@@ -284,6 +288,7 @@ Run the frontend tests from PowerShell or cmd. From Git Bash the lower-case driv
 ## Further documentation
 
 - [docs/blockchain.pdf](docs/blockchain.pdf): how the blockchain part works, with the code explained, gas measurements and failure cases. It describes the state before the dashboard endpoints were added.
+- [docs/design-b-verdict-first.png](docs/design-b-verdict-first.png): the design the dashboard follows.
 - [BLOCKCHAIN/README.md](BLOCKCHAIN/README.md): the contract and running the local chain.
 - [CLAUDE.md](CLAUDE.md): rules for code, the API, tests and commits.
 
