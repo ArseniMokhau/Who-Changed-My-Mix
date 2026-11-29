@@ -52,13 +52,18 @@ export class VerificationsController {
     return this.audioService.listVerifications(parseLimit(limit, 20, 100));
   }
 
+  /** While the AI is still working, Retry-After tells clients when to ask again. */
   @Get(':id')
   async findOne(
     @Param('id', ParseUUIDPipe) id: string,
+    @Res({ passthrough: true }) res: Response,
   ): Promise<VerificationResponse> {
     const verification = await this.audioService.getVerification(id);
     if (!verification) {
       throw new NotFoundException(`Verification ${id} not found.`);
+    }
+    if (verification.ai.status === 'PENDING') {
+      res.setHeader('Retry-After', '2');
     }
     return verification;
   }
