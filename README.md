@@ -83,7 +83,9 @@ Każdy przesłany plik przechodzi jednocześnie dwie ścieżki.
 │   └── frontend/            # Panel w Next.js (src/app, src/api, src/components, src/lib)
 ├── docs/
 │   ├── blockchain.pdf       # Jak działa część blockchain, z objaśnieniem kodu
-│   └── design-b-verdict-first.png  # Projekt panelu
+│   ├── design-b-verdict-first.png  # Projekt panelu
+│   └── CHANGES.md           # Wszystkie zmiany z 20–29 listopada 2026 (po angielsku)
+├── docker-compose.yml       # Cały projekt jednym poleceniem (dołącza API/docker-compose.yml)
 └── CLAUDE.md                # Zasady projektu dotyczące kodu, API, testów i commitów
 ```
 
@@ -93,13 +95,31 @@ Każdy przesłany plik przechodzi jednocześnie dwie ścieżki.
 
 - **Node.js 22.13 lub nowszy** (projekt rozwijany na Node 24). Hardhat 3 nie uruchomi się na starszej wersji.
 - **Python 3.14** dla workera AI.
-- **Docker Desktop** dla PostgreSQL, Redis i opcjonalnie łańcucha.
+- **Docker Desktop**: wystarczy sam, żeby uruchomić cały projekt. Node.js i Python są potrzebne tylko do uruchamiania lub rozwijania części w konsolach.
 - **FFmpeg** w `PATH`, tylko do treningu: `prepare_musdb.py` używa go do konwersji MUSDB18. Sam worker dekoduje dźwięk biblioteką `soundfile`, więc przesyłane pliki muszą być w obsługiwanym przez nią formacie, np. WAV, FLAC lub MP3.
 - **Wytrenowane wagi modelu** w `AI/ai-worker/weights/mixauditor.pt`. Plików wag nie ma w Git; trzeba je wytrenować (zob. [Worker AI](#worker-ai)) albo dostać od kogoś z zespołu. Bez nich każda analiza kończy się stanem `failed` z podaną przyczyną.
 
 ---
 
 ## Szybki start
+
+### Wszystko jednym poleceniem (Docker)
+
+```bash
+docker compose up -d --build
+```
+
+Uruchom je w katalogu głównym repozytorium. Buduje i uruchamia PostgreSQL, Redis, lokalny łańcuch (i wdraża kontrakt), API, workera AI i panel. Pierwsze budowanie trwa kilka minut, głównie przez PyTorch.
+
+- Panel: http://localhost:3001
+- API: http://localhost:3000
+- Łańcuch: http://localhost:8545
+
+Worker korzysta z wytrenowanych wag z `AI/ai-worker/weights/` na Twoim komputerze; bez nich każda analiza kończy się stanem `failed`. `docker compose logs -f api ai-worker` pokazuje, co się dzieje, a `docker compose down` zatrzymuje wszystko (łańcuch zostaje wyczyszczony; baza danych zostaje do `docker compose down -v`).
+
+Główny `docker-compose.yml` dołącza `API/docker-compose.yml`, więc używaj jednego albo drugiego: oba publikują te same porty. Zatrzymaj jeden, zanim uruchomisz drugi.
+
+### Części w konsolach (do pracy nad kodem)
 
 Każdy blok uruchom w osobnym terminalu, z katalogu głównego repozytorium.
 
@@ -121,7 +141,7 @@ npm run start:dev
 cd AI/ai-worker
 python -m venv .venv
 .venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
-pip install fastapi uvicorn redis requests torch torchaudio librosa soundfile numpy
+pip install -r requirements.txt
 uvicorn main:app --port 8000
 ```
 
@@ -169,7 +189,7 @@ Krok wdrożenia zapisuje `BLOCKCHAIN/deployments/localhost.json` (adres, chain i
 - moduł `audio`: przesyłanie plików, weryfikacje, kolejka dla workera AI i webhook z jego wynikami.
 - moduł `blockchain`: jedyny kod rozmawiający z łańcuchem, przez ethers.
 
-TypeORM sam tworzy i aktualizuje tabele (`synchronize: true`, tylko w trybie deweloperskim). Ustawienia połączenia z bazą i z Redis są na razie zapisane w `src/app.module.ts` i pasują do `API/docker-compose.yml`.
+TypeORM sam tworzy i aktualizuje tabele (`synchronize: true`, tylko w trybie deweloperskim). Ustawienia połączenia z bazą i z Redis pochodzą ze zmiennych środowiskowych (zob. [Konfiguracja](#konfiguracja)); wartości domyślne pasują do `API/docker-compose.yml`.
 
 ### Worker AI
 
@@ -240,6 +260,9 @@ Przy pracy lokalnej wszystkie ustawienia są opcjonalne.
 | Zmienna | Używa jej | Domyślnie | Znaczenie |
 |---|---|---|---|
 | `PORT` | API | `3000` | Port API. |
+| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | API | `localhost`, `5432`, `admin`, `password`, `whocangedmymix` | Połączenie z PostgreSQL. |
+| `REDIS_HOST`, `REDIS_PORT` | API, worker AI | `localhost`, `6379` | Połączenie z Redis. |
+| `API_URL` | worker AI | `http://localhost:3000` | Adres, na który worker wysyła wyniki. |
 | `BLOCKCHAIN_RPC_URL` | API | `http://127.0.0.1:8545` | Węzeł łańcucha. |
 | `BLOCKCHAIN_DEPLOYMENT_FILE` | API | `../../BLOCKCHAIN/deployments/localhost.json` | Plik wdrożenia, względem `API/main-api`. Wczytywany ponownie po zmianie. |
 | `BLOCKCHAIN_PRIVATE_KEY` | API | konto testowe Hardhat #0, tylko chain 31337 | Portfel rejestrujący. Wymagany w każdym innym łańcuchu. |
@@ -261,8 +284,8 @@ Przy pracy lokalnej wszystkie ustawienia są opcjonalne.
 | Część | Polecenia | Co jest uruchamiane |
 |---|---|---|
 | Blockchain | `cd BLOCKCHAIN` · `npm test` · `npm run typecheck` | 7 testów kontraktu |
-| API | `cd API/main-api` · `npx jest` · `npm run build` | 55 testów jednostkowych |
-| Worker AI | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `python -m pytest` · `python -m ruff check analysis_result.py webhook.py tests` | 8 testów (treść webhooka, podsumowanie fragmentów) |
+| API | `cd API/main-api` · `npx jest` · `npm run build` | 58 testów jednostkowych |
+| Worker AI | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `python -m pytest` · `python -m ruff check analysis_result.py settings.py webhook.py tests` | 11 testów (treść webhooka, podsumowanie fragmentów, ustawienia) |
 | Frontend | `cd FRONTEND/frontend` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build` | 79 testów (nagłówek wyniku, wykres fragmentów, kroki wyniku, lista kroków rejestracji, formatowanie) |
 
 Testy frontendu uruchamiaj z PowerShella lub cmd. W Git Bash mała litera dysku w ścieżce sprawia, że Vitest wczytuje się dwa razy i testy się nie uruchamiają.
@@ -275,8 +298,7 @@ Testy frontendu uruchamiaj z PowerShella lub cmd. W Git Bash mała litera dysku 
 - **AI rozpoznaje dwa rodzaje zmian.** Model zna tylko time-stretching i pitch-shifting.
 - **Lokalny łańcuch zapomina.** Istnieje tylko w pamięci. Po restarcie wcześniej zarejestrowane utwory mają stan `CHAIN_MISMATCH`, dopóki nie zostaną zarejestrowane ponownie.
 - **Wspólne konto testowe.** Wdrażający i rejestrujący to to samo konto testowe Hardhat #0, którego klucz jest publiczny. Do czegokolwiek prawdziwego potrzebny jest osobny klucz.
-- **Nie wszystko działa w Dockerze.** W Dockerze działają tylko PostgreSQL, Redis i łańcuch; API, worker i panel uruchamia się w konsolach, a ustawienia bazy są zapisane w kodzie.
-- **Worker nie ma jeszcze `requirements.txt`.** Jego pakiety są wymienione w [Szybkim starcie](#szybki-start).
+- **Docker służy do pracy lokalnej.** Obrazy działają z ustawieniami deweloperskimi (`synchronize: true`, publiczny klucz testowy Hardhat, łańcuch w pamięci) i nie nadają się do wdrożenia.
 - **Format błędów.** Błędy używają domyślnego JSON-a NestJS, a nie ProblemDetails; to jest zaplanowane razem z backendem w C#.
 - **Istniejące bazy danych.** Kolumna `audio_metadata.createdAt` ma teraz typ `timestamptz`. Przy następnym starcie TypeORM utworzy ją od nowa i wyzeruje dawne czasy przesłania; aby je zachować, najpierw uruchom:
   ```sql
@@ -289,6 +311,7 @@ Testy frontendu uruchamiaj z PowerShella lub cmd. W Git Bash mała litera dysku 
 
 - [docs/blockchain.pdf](docs/blockchain.pdf): jak działa część blockchain, z objaśnieniem kodu, pomiarami gazu i przypadkami awarii (po angielsku). Opisuje stan sprzed dodania endpointów dla panelu.
 - [docs/design-b-verdict-first.png](docs/design-b-verdict-first.png): projekt, według którego zbudowany jest panel.
+- [docs/CHANGES.md](docs/CHANGES.md): wszystkie zmiany z 20–29 listopada 2026, z powodami, testami i otwartymi sprawami (po angielsku).
 - [BLOCKCHAIN/README.md](BLOCKCHAIN/README.md): kontrakt i uruchamianie lokalnego łańcucha (po angielsku).
 - [CLAUDE.md](CLAUDE.md): zasady dotyczące kodu, API, testów i commitów (po angielsku).
 

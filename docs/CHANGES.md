@@ -1,0 +1,275 @@
+# Changes and additions, 20–29 November 2026
+
+This document lists every change made to *Who changed my mix?* between 20 and 29 November 2026, starting from commit `ac6bc9f` ("First AI training attempts"). It covers the code, the database, the API, configuration, dependencies, tests, documentation, and the changes made on the development machine outside the repository.
+
+Everything was committed by Azami as Conventional Commits on one branch per milestone. Commits up to `1d10122` (milestones 1–5) are merged into `main` (pull request #2). Milestones 6 and 7 are on their own branches and not merged yet.
+
+## Contents
+
+1. [Overview by milestone](#overview-by-milestone)
+2. [Milestone details](#milestone-details)
+3. [API endpoints](#api-endpoints)
+4. [Database changes](#database-changes)
+5. [Configuration](#configuration)
+6. [New dependencies](#new-dependencies)
+7. [Tests](#tests)
+8. [Bugs found and fixed along the way](#bugs-found-and-fixed-along-the-way)
+9. [Changes outside the repository](#changes-outside-the-repository)
+10. [Open items](#open-items)
+11. [All commits](#all-commits)
+
+---
+
+## Overview by milestone
+
+| # | Milestone | Branch | Commits | State |
+|---|---|---|---|---|
+| 1 | Local blockchain with the `AudioRegistry` contract | `feat/blockchain-contracts` | 3 | merged |
+| 2 | API connected to the blockchain, and the blockchain PDF | `feat/api-blockchain` | 6 | merged |
+| 3 | AI failures reported instead of staying pending | `fix/ai-failure-webhook` | 4 | merged |
+| 4 | First dashboard and its read endpoints | `feat/frontend-dashboard` | 7 | merged |
+| 5 | README in Polish with an English copy | `docs/readme-update` | 1 | merged (#2) |
+| 6 | Dashboard rebuilt as design B, "Verdict First" | `feat/dashboard-verdict-first` | 6 | not merged |
+| 7 | The whole project with one Docker command | `feat/docker-compose` | see [milestone 7](#7-the-whole-project-with-one-docker-command) | not merged |
+
+---
+
+## Milestone details
+
+### 1. Local blockchain with the `AudioRegistry` contract
+
+A Hardhat 3 project in `BLOCKCHAIN/` with one Solidity contract that stores the SHA-256 hash of each original song.
+
+**Added**
+- `BLOCKCHAIN/contracts/AudioRegistry.sol`: `registerBatch(bytes32[])` (registrar only; skips hashes that are already registered, so a batch can be sent again safely), `isRegistered`, `getRecord`, and the `SongRegistered` event.
+- `BLOCKCHAIN/hardhat.config.ts`: three networks. `default` mines instantly for tests, `localchain` mines one block every `BLOCK_TIME` seconds (default 12, like Ethereum), and `localhost` connects to a running node.
+- `BLOCKCHAIN/scripts/deploy.ts`: deploys the contract and writes `deployments/localhost.json` (address, chain id, registrar, deploy block, ABI), so no backend hard-codes the address.
+- `BLOCKCHAIN/test/AudioRegistry.ts`: 7 contract tests.
+- `BLOCKCHAIN/Dockerfile`, `.dockerignore`, `.gitignore`, `package.json`, `package-lock.json`, `tsconfig.json`, `README.md`.
+
+**Changed**
+- `API/docker-compose.yml`: new services `blockchain` (the node, with a health check) and `blockchain-deploy` (a one-off job that deploys and writes the deployment file to the host).
+- `README.md`: how to run the chain.
+
+### 2. API connected to the blockchain, and the blockchain PDF
+
+**Added**
+- `API/main-api/src/blockchain/`: `blockchain.config.ts` (settings from environment variables), `blockchain.service.ts` (the only code that talks to the chain, through ethers), `blockchain.module.ts`, `file-hash.ts` (SHA-256 of the upload as a `bytes32`).
+- `API/main-api/src/songs/`: the `songs` table (`song.entity.ts`), registration (`songs.service.ts`, `songs.controller.ts`), the background batcher (`song-registration.service.ts`, `song-registration.processor.ts`) and its rules as pure functions (`registration-rules.ts`).
+- `API/main-api/scripts/register-songs.mjs` and the npm script `register:folder`: registers every audio file in a folder.
+- `docs/blockchain.pdf`: a 16-page walkthrough of the contract, the local chain and the backend code, with measured gas costs.
+
+**Changed**
+- `audio/*`: `/audio/verify` hashes the upload and stores the blockchain match on `audio_metadata`.
+- `app.module.ts`: imports the songs module.
+- `README.md`, `BLOCKCHAIN/README.md`: registration, settings and a link to the PDF.
+
+**How registration works:** the song is saved as `PENDING`. Every 5 seconds a Bull job sends all waiting songs in one `registerBatch` transaction (`SUBMITTED`) and marks them `CONFIRMED` after 2 confirmations. Stuck or reverted transactions are retried up to 3 times, then marked `FAILED`.
+
+### 3. AI failures reported instead of staying pending
+
+Before, the worker only called the webhook on success. A missing model, an undecodable file or any other error left the upload `PENDING` forever.
+
+**Added**
+- `AI/ai-worker/webhook.py`: builds the webhook payload for success and for failure.
+- `AI/ai-worker/tests/test_webhook.py`, `AI/ai-worker/requirements-dev.txt` (pytest, ruff).
+- `API/main-api/src/audio/ai-result.ts`: turns the webhook body into the stored fields.
+
+**Changed**
+- `AI/ai-worker/main.py`: always calls the webhook.
+- `audio_metadata` gets `aiError`; the status becomes `failed` with the reason.
+- `FRONTEND/frontend/app/page.tsx`: the old page stopped polling on `failed`.
+
+### 4. First dashboard and its read endpoints
+
+**Added (API)**
+- `GET /api/blockchain` (`blockchain.controller.ts`, `BlockchainService.getStatus`).
+- `GET /api/songs` with counts per status (`song-counts.ts`).
+- `POST /api/verifications`, `GET /api/verifications` and `GET /api/verifications/:id` (`verifications.controller.ts`, `verification.dto.ts`).
+- `common/limit.ts`: checks the `?limit=` value.
+
+**Added (frontend)**
+- The app moved from `app/` to `src/app/`. All `fetch` calls are in `src/api/`, with TanStack Query hooks in `src/api/hooks.ts`.
+- A first dashboard: chain status, totals, verify and register panels, two tables. Light and dark themes.
+- Vitest tests for `src/lib/format.ts` and `src/api/client.ts`.
+
+**Fixed:** `audio_metadata.createdAt` was a timestamp without time zone, so every verification looked an hour old (see [bugs](#bugs-found-and-fixed-along-the-way)).
+
+### 5. README in Polish with an English copy
+
+As `CLAUDE.md` requires, `README.md` is now in Polish and `README.en.md` holds the same content in English. Both were rewritten to match the code. Claims the code did not back up were removed: detection of AI voice cloning, an API `.env` file, the `audio_vips` database name and a worker `requirements.txt`.
+
+### 6. Dashboard rebuilt as design B, "Verdict First"
+
+The design is in `docs/design-b-verdict-first.png`.
+
+**Worker**
+- `AI/ai-worker/analysis_result.py` (new): turns the per-segment probabilities into the score, the `label` (the more likely edit, or `original`) and one entry per segment. It also computes `modelVersion` (weights file name and when it was written).
+- `ai_engine.py`, `webhook.py`: the webhook now also sends `segments`, `label` and `modelVersion`.
+
+**API**
+- The webhook body is validated (`parseAiResultBody`); a 400 lists every problem.
+- `audio_metadata` stores `segments` (jsonb), `label`, `modelVersion` and `updatedAt`.
+- `GET /api/verifications/:id` returns them. For a registered file it adds `blockchain.proof` (block, confirmations, transaction, registrar, registration time). While the AI is pending the response has `Retry-After: 2`.
+- The batcher stores the mining block as soon as a batch is mined and the registrant when it confirms. Song responses add `confirmations`, `requiredConfirmations` and `registrant`.
+
+**Frontend** (replaces the components of milestone 4)
+- New components: `Dashboard`, `Hero` (tab toggle), `DropZone`, `RegisterForm`, `ResultCard`, `SegmentChart`, `StatsRow`, `RecentChecks`, `LatestRegistration`, `icons`.
+- New logic in `src/lib/`: `headline.ts` (the one-sentence verdict), `result.ts` (step tiles, summary, explanations), `segments.ts` (the per-segment verdict), `registration.ts` (the stepper), `use-stored-value.ts` (remembers the latest registration in `localStorage`).
+- Accessibility rules: every state has an icon and text, never colour alone. Blue means original, orange modified, red only errors. Text contrast is at least 5.6:1 in both themes, and touch targets are at least 44 px.
+- `vitest.config.mts`: the `@/` path alias for tests.
+
+### 7. The whole project with one Docker command
+
+`docker compose up -d --build` in the repository root builds and starts everything: PostgreSQL, Redis, the local chain and its deploy job, the API, the AI worker and the dashboard.
+
+**Added**
+- `docker-compose.yml` (root): includes `API/docker-compose.yml` and adds `api`, `ai-worker` and `frontend`. The API and the worker share an `uploads` volume, because the worker reads files by the path the API stored. The worker gets the trained weights from `AI/ai-worker/weights`, mounted read-only.
+- `API/main-api/Dockerfile`, `AI/ai-worker/Dockerfile`, `FRONTEND/frontend/Dockerfile`, each with a `.dockerignore`.
+- `AI/ai-worker/requirements.txt`: the worker's packages, pinned to the developed versions. The image installs the CPU-only PyTorch build.
+- `API/main-api/src/config/connections.ts`: database and Redis settings from environment variables, with the previous values as defaults.
+- `AI/ai-worker/settings.py`: Redis host and port and the API address from environment variables.
+
+**Changed**
+- `API/main-api/src/app.module.ts`: uses `connections.ts` instead of fixed `localhost` values.
+- `AI/ai-worker/main.py`: uses `settings.py` instead of fixed `localhost` values.
+- `API/docker-compose.yml`: health checks for PostgreSQL and Redis, so the API starts only when they are ready.
+
+The console setup still works unchanged: every new setting defaults to the old value.
+
+**Checked on 29 November 2026:** `docker compose up -d --build` built and started all 7 services (exit code 0). A song registered through the containerised API was confirmed after 28 seconds. Verifying the same file returned `REGISTERED` with a proof, and the worker container analysed the upload from the shared volume with the mounted weights (5 segments, label `pitch_shift`). The dashboard container loaded its data in a browser.
+
+---
+
+## API endpoints
+
+| Endpoint | Milestone | What it does |
+|---|---|---|
+| `POST /api/songs` | 2 | Registers an original (multipart `file`, `title`, optional `artist`). 201 with `Location`, or 200 if the same file was registered before. |
+| `GET /api/songs/:id` | 2, extended in 6 | One song with its status, `blockNumber`, `confirmations`, `requiredConfirmations`, `registeredAt`, `registrant`. |
+| `GET /api/songs` | 4 | Newest songs (`?limit`, default 50, max 200) and counts per status. |
+| `POST /api/verifications` | 4 | Checks a file against the chain and queues the AI. 201 with `Location`. |
+| `GET /api/verifications` | 4 | Newest verifications (`?limit`, default 20, max 100), `total` and `manipulated`. |
+| `GET /api/verifications/:id` | 4, extended in 6 | One verification with the blockchain match, the matched song, `proof`, `updatedAt` and the AI result with `label`, `segments`, `modelVersion`. `Retry-After: 2` while pending. |
+| `GET /api/blockchain` | 4 | Whether the chain answers, the current block and whether the contract is deployed. |
+| `POST /audio/verify` | changed in 2 | Also returns `blockchain.fileHash`, `match` and `matchedSongId`. |
+| `POST /audio/webhook/ai-result` | changed in 3 and 6 | Accepts `failed` with `error`, and `segments`, `label`, `modelVersion`. Validated since milestone 6. |
+
+## Database changes
+
+TypeORM creates and changes the tables itself (`synchronize: true`).
+
+| Table | Column(s) | Milestone |
+|---|---|---|
+| `songs` (new) | `id`, `title`, `artist`, `originalFileName`, `fileHash` (unique), `status`, `attempts`, `txHash`, `submittedAt`, `blockNumber`, `registeredAt`, `lastError`, `createdAt` | 2 |
+| `songs` | `registrant` | 6 |
+| `audio_metadata` | `blockchainMatch`, `matchedSongId` (`blockchainHash` existed but was never filled before) | 2 |
+| `audio_metadata` | `aiError` | 3 |
+| `audio_metadata` | `createdAt` changed to `timestamptz` | 4 |
+| `audio_metadata` | `segments` (jsonb), `label`, `modelVersion`, `updatedAt` | 6 |
+
+On an existing database the `createdAt` type change re-creates the column and resets old upload times. To keep them, run this before starting the new API:
+
+```sql
+ALTER TABLE audio_metadata ALTER COLUMN "createdAt" TYPE timestamptz USING "createdAt" AT TIME ZONE 'UTC';
+```
+
+## Configuration
+
+All new settings are optional; the defaults fit a local console setup.
+
+| Variable | Used by | Default | Milestone |
+|---|---|---|---|
+| `BLOCK_TIME` | chain | `12` | 1 |
+| `RPC_URL`, `REGISTRAR_ADDRESS`, `DEPLOYMENT_FILE` | deploy script | `http://127.0.0.1:8545`, account #0, `deployments/localhost.json` | 1 |
+| `BLOCKCHAIN_RPC_URL`, `BLOCKCHAIN_DEPLOYMENT_FILE`, `BLOCKCHAIN_PRIVATE_KEY` | API | local node, `../../BLOCKCHAIN/deployments/localhost.json`, Hardhat account #0 on chain 31337 only | 2 |
+| `BLOCKCHAIN_CONFIRMATIONS`, `BLOCKCHAIN_BATCH_INTERVAL_MS`, `BLOCKCHAIN_BATCH_SIZE`, `BLOCKCHAIN_SUBMIT_TIMEOUT_MS`, `BLOCKCHAIN_MAX_ATTEMPTS`, `BLOCKCHAIN_READ_TIMEOUT_MS` | API | `2`, `5000`, `100`, `120000`, `3`, `3000` | 2 |
+| `NEXT_PUBLIC_API_URL` | dashboard | `http://localhost:3000` | 4 |
+| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `REDIS_HOST`, `REDIS_PORT` | API | `localhost`, `5432`, `admin`, `password`, `whocangedmymix`, `localhost`, `6379` | 7 |
+| `REDIS_HOST`, `REDIS_PORT`, `API_URL` | AI worker | `localhost`, `6379`, `http://localhost:3000` | 7 |
+
+## New dependencies
+
+| Package | Where | Why |
+|---|---|---|
+| `hardhat` 3 with `@nomicfoundation/hardhat-ethers`, `-mocha`, `-ethers-chai-matchers`, `ethers`, `chai`, `mocha`, `typescript` | `BLOCKCHAIN` (dev) | Compile, test and run the local chain. Only the plugins that are used, not the full toolbox. |
+| `ethers` 6 | API | Sign transactions and read the contract. |
+| `@tanstack/react-query` 5 | frontend | Server data and polling, required by `CLAUDE.md`. |
+| `vitest` 4 | frontend (dev) | Frontend unit tests. Version 4 because version 5 needs newer Node types than the project uses. |
+| `pytest`, `ruff` | worker (dev, `requirements-dev.txt`) | Tests and lint, required by `CLAUDE.md`. |
+
+The worker's runtime packages were already used but never listed; milestone 7 lists them in `requirements.txt`.
+
+## Tests
+
+| Part | Before | Now | What the new tests cover |
+|---|---|---|---|
+| Blockchain | 0 | 7 | The contract: batches, events, skipping registered hashes, rejected callers and inputs. |
+| API | 0 | 58 | File hash, registration rules, the batcher, song counts, limits, verification and song responses, webhook validation, `Retry-After`, chain status, connection settings. |
+| AI worker | 0 | 11 | Webhook payload, segment summary and label, model version, settings. |
+| Frontend | 0 | 79 | The headline for every blockchain × AI combination, the segment chart (bars, legend, empty state), step tiles, summary, explanations, the stepper, formatting, the API error message. |
+
+## Bugs found and fixed along the way
+
+| Bug | Found in | Fix |
+|---|---|---|
+| On a fresh chain the API could send a batch before the contract existed. It used the deployer's nonce, so the contract was deployed at a different address, and the API kept writing to an empty one. | milestone 2, end-to-end test | The API sends only when the contract address has code, and reloads the deployment file when it changes. |
+| A failed AI analysis left the upload `PENDING` forever. | milestone 3 | The worker always reports, and the API stores `failed` with the reason. |
+| `audio_metadata.createdAt` was read back one hour off (timestamp without time zone, read as local time). | milestone 4, browser test | Column changed to `timestamptz`. |
+| The "Title" label of the register form pointed at a heading with the same `id`. | milestone 4, browser test | Card headings got their own ids. |
+| The segment chart could contradict the verdict: a file flagged as pitch-shifted showed only blue bars and "0 of 4 segments". | milestone 6, browser test | Segments use the same rule as the file: edited when 1 − P(original) > 0.50. |
+| At 360 px the page was 425 px wide, because a one-column grid grew to the longest file name. | milestone 6, browser test | Explicit `grid-cols-1` (minmax(0, 1fr)). |
+
+## Changes outside the repository
+
+These were made on the development machine while working and are not part of any commit:
+
+- **Docker Desktop** was started several times to run PostgreSQL, Redis and the chain. Containers of the old project name `api` were stopped (not removed) before the full-stack test in milestone 7.
+- **Local database:** `audio_metadata.createdAt` was converted in place with the SQL shown under [database changes](#database-changes), so existing upload times were kept. Test songs and test verifications from the end-to-end runs are in this database.
+- **Python:** `pytest` and `ruff` were installed into `AI/ai-worker/.venv`.
+- **Node:** `FRONTEND/frontend/node_modules` was deleted and reinstalled after npm 10.5 hit an internal error. `vitest` was installed with npm 11 through `npx`; the global npm is unchanged.
+- **Generated files:** `BLOCKCHAIN/deployments/localhost.json` is rewritten on every deploy (not committed). `FRONTEND/frontend/next-env.d.ts` is rewritten by Next.js and was left out of the commits.
+
+## Open items
+
+- `docs/blockchain.pdf` describes the state of milestone 2; it does not cover the endpoints and fields added later.
+- `CLAUDE.md` is not tracked in Git, although both READMEs link to it.
+- The local chain lives in memory: after a restart, earlier songs show `CHAIN_MISMATCH` until they are registered again.
+- Errors use NestJS's default JSON, not ProblemDetails; planned with the C# backend.
+- `AI/ai-worker/main.py` has 5 ruff findings that were there before this work.
+- The mockup's "closest registered song by title", per-step timings and track length are not shown, because the API has no data for them.
+- `FRONTEND/frontend/AGENTS.md` and `FRONTEND/frontend/CLAUDE.md` are deleted in the working tree. That deletion was there before this work and is not committed.
+
+## All commits
+
+| Commit | Date | Message |
+|---|---|---|
+| `f0b30ea` | 2026-11-20 | feat(blockchain): add AudioRegistry contract, tests and deploy script |
+| `4b64f5f` | 2026-11-20 | build(blockchain): run local chain and deploy job in Docker |
+| `c69e002` | 2026-11-20 | docs(blockchain): document running the local chain |
+| `6cd6830` | 2026-11-20 | feat(api): add blockchain client for the AudioRegistry contract |
+| `ae42e88` | 2026-11-20 | feat(api): register songs on the chain in background batches |
+| `8b8cf85` | 2026-11-20 | feat(api): report blockchain match when verifying audio |
+| `7e20892` | 2026-11-20 | feat(api): add script to register a folder of songs |
+| `93660c2` | 2026-11-20 | docs: document song registration and blockchain settings |
+| `ea24df4` | 2026-11-20 | docs: add blockchain module walkthrough (PDF) |
+| `21a91e9` | 2026-11-22 | fix(api): store failed AI analyses with their reason |
+| `fc86800` | 2026-11-22 | fix(worker): report failed analyses to the API |
+| `45a1af8` | 2026-11-22 | fix(frontend): stop polling when the AI analysis failed |
+| `d47e0a4` | 2026-11-22 | docs: describe AI failure reporting and worker tests |
+| `99efd78` | 2026-11-22 | feat(api): add GET /api/blockchain with chain status |
+| `6f556e7` | 2026-11-22 | feat(api): list songs with counts per status |
+| `33af153` | 2026-11-22 | feat(api): add /api/verifications endpoints |
+| `a39d457` | 2026-11-22 | fix(api): store verification times with time zone |
+| `c1c4ecb` | 2026-11-22 | feat(frontend): add typed API client and display helpers |
+| `1a40003` | 2026-11-22 | feat(frontend): replace upload page with a dashboard |
+| `793efb3` | 2026-11-22 | docs: describe the dashboard and the new API endpoints |
+| `1d10122` | 2026-11-27 | docs: rewrite README in Polish with an English copy |
+| `00ecd01` | 2026-11-29 | feat(worker): report segments, label and model version |
+| `f16ec11` | 2026-11-29 | feat(api): validate and store the AI segments, label and model version |
+| `f17c802` | 2026-11-29 | feat(api): report confirmations and registrant for songs |
+| `f195815` | 2026-11-29 | feat(api): return AI segments, on-chain proof and Retry-After |
+| `d91296f` | 2026-11-29 | feat(frontend): rebuild the dashboard as design B (Verdict First) |
+| `097d51b` | 2026-11-29 | docs: add design B and describe the new dashboard and API fields |
+
+The commits of milestone 7 are listed in the history of `feat/docker-compose`.

@@ -83,7 +83,9 @@ The **dashboard** shows the chain status, totals, both forms and the latest resu
 │   └── frontend/            # Next.js dashboard (src/app, src/api, src/components, src/lib)
 ├── docs/
 │   ├── blockchain.pdf       # How the blockchain part works, with the code explained
-│   └── design-b-verdict-first.png  # The dashboard design
+│   ├── design-b-verdict-first.png  # The dashboard design
+│   └── CHANGES.md           # Every change made between 20 and 29 November 2026
+├── docker-compose.yml       # The whole project in one command (includes API/docker-compose.yml)
 └── CLAUDE.md                # Project rules for code, API, tests and commits
 ```
 
@@ -93,13 +95,31 @@ The **dashboard** shows the chain status, totals, both forms and the latest resu
 
 - **Node.js 22.13 or newer** (developed with Node 24). Hardhat 3 refuses to start on older versions.
 - **Python 3.14** for the AI worker.
-- **Docker Desktop** for PostgreSQL, Redis and, optionally, the chain.
+- **Docker Desktop**: enough on its own to run the whole project. Node.js and Python are only needed to run or develop the parts in consoles.
 - **FFmpeg** on your `PATH`, only for training: `prepare_musdb.py` uses it to convert MUSDB18. The worker itself decodes audio with `soundfile`, so uploads must be in a format it reads, such as WAV, FLAC or MP3.
 - **Trained model weights** at `AI/ai-worker/weights/mixauditor.pt`. Weight files are not in Git; train them (see [AI worker](#ai-worker)) or get the file from a teammate. Without them every analysis ends as `failed` with the reason.
 
 ---
 
 ## Quick start
+
+### Everything with one command (Docker)
+
+```bash
+docker compose up -d --build
+```
+
+Run it in the repository root. It builds and starts PostgreSQL, Redis, the local chain (and deploys the contract), the API, the AI worker and the dashboard. The first build takes several minutes, mostly for PyTorch.
+
+- Dashboard: http://localhost:3001
+- API: http://localhost:3000
+- Chain: http://localhost:8545
+
+The worker uses the trained weights from `AI/ai-worker/weights/` on your machine; without them every analysis ends as `failed`. `docker compose logs -f api ai-worker` shows what is happening, and `docker compose down` stops everything (the chain is wiped; the database is kept until `docker compose down -v`).
+
+The root `docker-compose.yml` includes `API/docker-compose.yml`, so use one or the other: both publish the same ports. Stop one before starting the other.
+
+### Parts in consoles (for development)
 
 Run each block in its own terminal, from the repository root.
 
@@ -121,7 +141,7 @@ npm run start:dev
 cd AI/ai-worker
 python -m venv .venv
 .venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
-pip install fastapi uvicorn redis requests torch torchaudio librosa soundfile numpy
+pip install -r requirements.txt
 uvicorn main:app --port 8000
 ```
 
@@ -169,7 +189,7 @@ The deploy step writes `BLOCKCHAIN/deployments/localhost.json` (address, chain i
 - `audio` module: uploads, verifications, the queue for the AI worker and the webhook for its results.
 - `blockchain` module: the only code that talks to the chain, through ethers.
 
-TypeORM creates and updates the tables itself (`synchronize: true`, development only). The database and Redis connection settings are currently fixed in `src/app.module.ts` and match `API/docker-compose.yml`.
+TypeORM creates and updates the tables itself (`synchronize: true`, development only). The database and Redis connection settings come from environment variables (see [Configuration](#configuration)); the defaults match `API/docker-compose.yml`.
 
 ### AI worker
 
@@ -240,6 +260,9 @@ All settings are optional for local use.
 | Variable | Used by | Default | Meaning |
 |---|---|---|---|
 | `PORT` | API | `3000` | API port. |
+| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | API | `localhost`, `5432`, `admin`, `password`, `whocangedmymix` | PostgreSQL connection. |
+| `REDIS_HOST`, `REDIS_PORT` | API, AI worker | `localhost`, `6379` | Redis connection. |
+| `API_URL` | AI worker | `http://localhost:3000` | Where the worker posts its results. |
 | `BLOCKCHAIN_RPC_URL` | API | `http://127.0.0.1:8545` | Chain node. |
 | `BLOCKCHAIN_DEPLOYMENT_FILE` | API | `../../BLOCKCHAIN/deployments/localhost.json` | Deployment file, relative to `API/main-api`. Reloaded when it changes. |
 | `BLOCKCHAIN_PRIVATE_KEY` | API | Hardhat test account #0, chain 31337 only | Registrar wallet. Required on any other chain. |
@@ -261,8 +284,8 @@ All settings are optional for local use.
 | Part | Commands | What runs |
 |---|---|---|
 | Blockchain | `cd BLOCKCHAIN` · `npm test` · `npm run typecheck` | 7 contract tests |
-| API | `cd API/main-api` · `npx jest` · `npm run build` | 55 unit tests |
-| AI worker | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `python -m pytest` · `python -m ruff check analysis_result.py webhook.py tests` | 8 tests (webhook payload, segment summary) |
+| API | `cd API/main-api` · `npx jest` · `npm run build` | 58 unit tests |
+| AI worker | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `python -m pytest` · `python -m ruff check analysis_result.py settings.py webhook.py tests` | 11 tests (webhook payload, segment summary, settings) |
 | Frontend | `cd FRONTEND/frontend` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build` | 79 tests (headline, segment chart, result steps, stepper, formatting) |
 
 Run the frontend tests from PowerShell or cmd. From Git Bash the lower-case drive letter in the path makes Vitest load itself twice and fail.
@@ -275,8 +298,7 @@ Run the frontend tests from PowerShell or cmd. From Git Bash the lower-case driv
 - **The AI covers two edits.** The model knows time-stretching and pitch-shifting only.
 - **The local chain forgets.** It lives in memory. After a restart, songs registered earlier show up as `CHAIN_MISMATCH` until they are registered again.
 - **Shared test account.** The deployer and the registrar are both Hardhat test account #0, whose key is public. Use a separate key for anything real.
-- **Not everything runs in Docker yet.** Only PostgreSQL, Redis and the chain do; the API, the worker and the dashboard run in consoles, and the database settings are fixed in code.
-- **No `requirements.txt` for the worker yet.** Its packages are listed in [Quick start](#quick-start).
+- **Docker is for local use.** The images run development settings (`synchronize: true`, the public Hardhat test key, the chain in memory) and are not meant for deployment.
 - **Error format.** Errors use NestJS's default JSON, not ProblemDetails; that is planned with the C# backend.
 - **Existing databases.** `audio_metadata.createdAt` became `timestamptz`. TypeORM re-creates the column on the next start and resets old upload times; to keep them, first run:
   ```sql
@@ -289,6 +311,7 @@ Run the frontend tests from PowerShell or cmd. From Git Bash the lower-case driv
 
 - [docs/blockchain.pdf](docs/blockchain.pdf): how the blockchain part works, with the code explained, gas measurements and failure cases. It describes the state before the dashboard endpoints were added.
 - [docs/design-b-verdict-first.png](docs/design-b-verdict-first.png): the design the dashboard follows.
+- [docs/CHANGES.md](docs/CHANGES.md): every change made between 20 and 29 November 2026, with the reasons, tests and open items.
 - [BLOCKCHAIN/README.md](BLOCKCHAIN/README.md): the contract and running the local chain.
 - [CLAUDE.md](CLAUDE.md): rules for code, the API, tests and commits.
 
