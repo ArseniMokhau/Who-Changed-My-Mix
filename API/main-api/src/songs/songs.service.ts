@@ -1,6 +1,8 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { In, Repository } from 'typeorm';
+import { BLOCKCHAIN_CONFIG } from '../blockchain/blockchain.config';
+import type { BlockchainConfig } from '../blockchain/blockchain.config';
 import { BlockchainService } from '../blockchain/blockchain.service';
 import { sha256Hex } from '../blockchain/file-hash';
 import {
@@ -9,6 +11,8 @@ import {
   resolveBlockchainMatch,
 } from './registration-rules';
 import { countByStatus, SongCounts } from './song-counts';
+import { toSongResponse } from './song.dto';
+import type { SongResponse } from './song.dto';
 import { Song, SongStatus } from './song.entity';
 
 export interface SongDetails {
@@ -24,7 +28,27 @@ export class SongsService {
   constructor(
     @InjectRepository(Song) private readonly songs: Repository<Song>,
     private readonly blockchain: BlockchainService,
+    @Inject(BLOCKCHAIN_CONFIG) private readonly config: BlockchainConfig,
   ) {}
+
+  /** The current block, or null when the chain cannot be reached. */
+  async currentBlock(): Promise<number | null> {
+    try {
+      return await this.blockchain.getBlockNumber();
+    } catch {
+      return null;
+    }
+  }
+
+  /** Response DTOs, with confirmations counted against the current block. */
+  async describe(songs: Song[]): Promise<SongResponse[]> {
+    const block = songs.some((song) => song.blockNumber !== null)
+      ? await this.currentBlock()
+      : null;
+    return songs.map((song) =>
+      toSongResponse(song, block, this.config.confirmations),
+    );
+  }
 
   /**
    * Saves the song as PENDING. The registration batcher puts it on the chain later.

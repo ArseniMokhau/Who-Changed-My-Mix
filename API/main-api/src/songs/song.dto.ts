@@ -1,3 +1,4 @@
+import { confirmationsOf } from './registration-rules';
 import type { SongCounts } from './song-counts';
 import { Song, SongStatus } from './song.entity';
 
@@ -13,8 +14,13 @@ export interface SongResponse {
   fileHash: string;
   status: SongStatus;
   txHash: string | null;
+  /** Block that mined the registration; set before the song is confirmed. */
   blockNumber: number | null;
+  /** Blocks on top of blockNumber, counting it; null while not mined or the chain is unknown. */
+  confirmations: number | null;
+  requiredConfirmations: number;
   registeredAt: string | null;
+  registrant: string | null;
   lastError: string | null;
   createdAt: string;
 }
@@ -25,7 +31,11 @@ export interface SongListResponse {
   counts: SongCounts;
 }
 
-export function toSongResponse(song: Song): SongResponse {
+export function toSongResponse(
+  song: Song,
+  currentBlock: number | null,
+  requiredConfirmations: number,
+): SongResponse {
   return {
     id: song.id,
     title: song.title,
@@ -34,7 +44,13 @@ export function toSongResponse(song: Song): SongResponse {
     status: song.status,
     txHash: song.txHash,
     blockNumber: song.blockNumber,
+    confirmations:
+      song.blockNumber !== null && currentBlock !== null
+        ? confirmationsOf(song.blockNumber, currentBlock)
+        : null,
+    requiredConfirmations,
     registeredAt: song.registeredAt?.toISOString() ?? null,
+    registrant: song.registrant,
     lastError: song.lastError,
     createdAt: song.createdAt.toISOString(),
   };
