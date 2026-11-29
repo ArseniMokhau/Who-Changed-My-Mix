@@ -1,53 +1,69 @@
 @import "tailwindcss";
 
-/* Colour tokens, built on the brand palette (#f1f1fc, #dfe2fa, #d2d7fa, #acb0dc, #545575, #242540). */
+/*
+ * Design B, "Verdict First" (docs/design-b-verdict-first.png). Light by default, dark via the system setting.
+ * Meaning of colour: blue = original/registered, orange = modified, red = errors only. Every coloured state
+ * also has an icon and text, so colour is never the only signal.
+ */
 :root {
-  --background: #f1f1fc;
+  --background: #f3f4f6;
   --surface: #ffffff;
-  --surface-muted: #f5f6fd;
-  --border: #dfe2fa;
-  --foreground: #242540;
-  --muted: #5d5f80;
-  --accent: #545575;
-  --accent-hover: #242540;
+  --surface-muted: #f3f4f6;
+  --border: #e1e4e9;
+  --border-strong: #b9bfc9;
+  --foreground: #16181d;
+  --muted: #545a66;
+  --accent: #16181d;
+  --accent-hover: #353a44;
   --accent-foreground: #ffffff;
-  --focus: #5b61c8;
+  --focus: #2f5bd3;
+  --link: #2447b0;
 
-  --neutral-bg: #eceef8;
-  --neutral-fg: #45476a;
-  --info-bg: #e2e6fb;
-  --info-fg: #303c8f;
-  --success-bg: #e2f3e8;
-  --success-fg: #1c6636;
-  --warning-bg: #fbf0d6;
-  --warning-fg: #7c5200;
-  --danger-bg: #fbe5e5;
-  --danger-fg: #9c2228;
+  --original-bg: #e9effd;
+  --original-fg: #2447b0;
+  --modified-bg: #fdf0e6;
+  --modified-fg: #9c3f0a;
+  --error-bg: #fdeaea;
+  --error-fg: #b3261e;
+  --neutral-bg: #eceef2;
+  --neutral-fg: #454b57;
+  --online-bg: #e6f5ec;
+  --online-fg: #1d6b3c;
+
+  --bar-original: #6f8ee3;
+  --bar-stretch: #d9661f;
+  --bar-pitch: #7a2e0b;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #15162b;
-    --surface: #1d1f38;
-    --surface-muted: #262845;
-    --border: #34375c;
-    --foreground: #ecedfa;
-    --muted: #a6a9cf;
-    --accent: #acb0dc;
-    --accent-hover: #d2d7fa;
-    --accent-foreground: #15162b;
-    --focus: #9ea4ff;
+    --background: #111318;
+    --surface: #1a1d24;
+    --surface-muted: #232731;
+    --border: #2e333d;
+    --border-strong: #4a5160;
+    --foreground: #eef0f4;
+    --muted: #a8aebb;
+    --accent: #eef0f4;
+    --accent-hover: #cfd3dc;
+    --accent-foreground: #111318;
+    --focus: #8fb0ff;
+    --link: #9db8ff;
 
-    --neutral-bg: #2b2d4a;
-    --neutral-fg: #c7c9e4;
-    --info-bg: #262e5e;
-    --info-fg: #b9c2fb;
-    --success-bg: #173b26;
-    --success-fg: #93dcac;
-    --warning-bg: #3d3113;
-    --warning-fg: #f0c871;
-    --danger-bg: #461a1e;
-    --danger-fg: #f5a7aa;
+    --original-bg: #1d2a4d;
+    --original-fg: #b7c9ff;
+    --modified-bg: #3d2414;
+    --modified-fg: #ffbd8f;
+    --error-bg: #44191b;
+    --error-fg: #ffb3ad;
+    --neutral-bg: #262a33;
+    --neutral-fg: #c9ced8;
+    --online-bg: #15331f;
+    --online-fg: #95dcae;
+
+    --bar-original: #7d97d9;
+    --bar-stretch: #e07a34;
+    --bar-pitch: #f6c39c;
   }
 }
 
@@ -56,22 +72,27 @@
   --color-surface: var(--surface);
   --color-surface-muted: var(--surface-muted);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-foreground: var(--accent-foreground);
   --color-focus: var(--focus);
+  --color-link: var(--link);
+  --color-original-bg: var(--original-bg);
+  --color-original-fg: var(--original-fg);
+  --color-modified-bg: var(--modified-bg);
+  --color-modified-fg: var(--modified-fg);
+  --color-error-bg: var(--error-bg);
+  --color-error-fg: var(--error-fg);
   --color-neutral-bg: var(--neutral-bg);
   --color-neutral-fg: var(--neutral-fg);
-  --color-info-bg: var(--info-bg);
-  --color-info-fg: var(--info-fg);
-  --color-success-bg: var(--success-bg);
-  --color-success-fg: var(--success-fg);
-  --color-warning-bg: var(--warning-bg);
-  --color-warning-fg: var(--warning-fg);
-  --color-danger-bg: var(--danger-bg);
-  --color-danger-fg: var(--danger-fg);
+  --color-online-bg: var(--online-bg);
+  --color-online-fg: var(--online-fg);
+  --color-bar-original: var(--bar-original);
+  --color-bar-stretch: var(--bar-stretch);
+  --color-bar-pitch: var(--bar-pitch);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }

@@ -1,55 +1,65 @@
 'use client';
 
 import { useChainStatus } from '@/api/hooks';
-import { shortHash } from '@/lib/format';
+import { Logo } from './icons';
+import { linkClass } from './ui';
 
-function ChainStatusPill() {
+function ChainPill() {
   const { data, isPending, isError, error } = useChainStatus();
 
-  let dot = 'bg-muted';
+  let tone = 'bg-neutral-bg text-neutral-fg';
   let text = 'Checking chain…';
   let title: string | undefined;
   if (isError) {
-    dot = 'bg-danger-fg';
+    tone = 'bg-error-bg text-error-fg';
     text = 'API unreachable';
     title = error.message;
   } else if (data && !data.reachable) {
-    dot = 'bg-danger-fg';
+    tone = 'bg-error-bg text-error-fg';
     text = 'Chain offline';
     title = data.error ?? undefined;
   } else if (data && !data.contractDeployed) {
-    dot = 'bg-warning-fg';
+    tone = 'bg-error-bg text-error-fg';
     text = 'No contract deployed';
   } else if (data) {
-    dot = 'bg-success-fg';
-    text = `Chain online · block #${data.blockNumber}`;
-    title = data.contractAddress ? `AudioRegistry ${data.contractAddress}, chain ${data.chainId}` : undefined;
+    tone = 'bg-online-bg text-online-fg';
+    text = `Chain online · block ${data.blockNumber?.toLocaleString('en-US')}`;
+    title = data.contractAddress ? `AudioRegistry ${data.contractAddress} on chain ${data.chainId}` : undefined;
   }
 
   return (
-    <div
+    <p
       role="status"
-      aria-live="polite"
       title={title}
-      className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-sm"
+      className={`inline-flex min-h-9 items-center gap-2 rounded-full px-3 text-sm font-medium ${tone}`}
     >
-      <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full ${dot} ${isPending ? 'animate-pulse' : ''}`} />
-      <span>{text}</span>
-      {data?.contractAddress && data.reachable && (
-        <span className="hidden font-mono text-xs text-muted sm:inline">{shortHash(data.contractAddress)}</span>
-      )}
-    </div>
+      <span
+        aria-hidden="true"
+        className={`h-2 w-2 rounded-full bg-current ${isPending ? 'animate-pulse' : ''}`}
+      />
+      {text}
+    </p>
   );
 }
 
 export function Header() {
   return (
-    <header className="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h1 className="text-xl font-bold sm:text-2xl">Who changed my mix?</h1>
-        <p className="text-sm text-muted">Register originals on the blockchain and check uploads for edits.</p>
+    <header className="border-b border-border bg-surface">
+      <div className="mx-auto flex max-w-[1080px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3">
+        <a href="#top" className="flex min-h-11 items-center gap-2.5 rounded-md font-semibold">
+          <Logo />
+          <span className="text-lg">Audio-VIPS</span>
+        </a>
+        <nav aria-label="Sections" className="flex flex-wrap items-center gap-x-1 gap-y-2">
+          <a href="#recent-checks" className={linkClass}>
+            Recent checks
+          </a>
+          <a href="#registry" className={linkClass}>
+            Registry
+          </a>
+          <ChainPill />
+        </nav>
       </div>
-      <ChainStatusPill />
     </header>
   );
 }

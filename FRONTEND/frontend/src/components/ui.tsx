@@ -1,90 +1,87 @@
 import type { ReactNode } from 'react';
-import type { Tone } from '@/lib/format';
+import type { IconName, Tone } from '@/lib/headline';
+import { Icon } from './icons';
 
-const TONE_CLASSES: Record<Tone, string> = {
+/** Background and text colour for each tone. Pair with an icon and text, never colour alone. */
+export const TONE_SOFT: Record<Tone, string> = {
+  original: 'bg-original-bg text-original-fg',
+  modified: 'bg-modified-bg text-modified-fg',
+  error: 'bg-error-bg text-error-fg',
   neutral: 'bg-neutral-bg text-neutral-fg',
-  info: 'bg-info-bg text-info-fg',
-  success: 'bg-success-bg text-success-fg',
-  warning: 'bg-warning-bg text-warning-fg',
-  danger: 'bg-danger-bg text-danger-fg',
 };
 
-export function Badge({ tone, children, title }: { tone: Tone; children: ReactNode; title?: string }) {
+/** Tiles: neutral tiles sit on the muted surface, coloured ones on their tone. */
+export const TILE_TONE: Record<Tone, string> = {
+  original: 'bg-original-bg',
+  modified: 'bg-modified-bg',
+  error: 'bg-error-bg',
+  neutral: 'bg-surface-muted',
+};
+
+export const TONE_TEXT: Record<Tone, string> = {
+  original: 'text-original-fg',
+  modified: 'text-modified-fg',
+  error: 'text-error-fg',
+  neutral: 'text-muted',
+};
+
+export function Badge({ tone, icon, children }: { tone: Tone; icon: IconName; children: ReactNode }) {
   return (
     <span
-      title={title}
-      className={`inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ${TONE_CLASSES[tone]}`}
+      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ${TONE_SOFT[tone]}`}
     >
+      <Icon name={icon} className="h-3.5 w-3.5" />
       {children}
     </span>
   );
 }
 
-export function Card({
-  id,
-  title,
-  description,
-  actions,
-  children,
-}: {
-  id: string;
-  title: string;
-  description?: string;
-  actions?: ReactNode;
-  children: ReactNode;
-}) {
-  return (
-    <section
-      id={id}
-      aria-labelledby={`${id}-heading`}
-      className="rounded-xl border border-border bg-surface p-4 shadow-sm sm:p-5"
-    >
-      <div className="mb-4 flex flex-wrap items-start justify-between gap-2">
-        <div>
-          <h2 id={`${id}-heading`} className="text-base font-semibold">
-            {title}
-          </h2>
-          {description && <p className="mt-0.5 text-sm text-muted">{description}</p>}
-        </div>
-        {actions}
-      </div>
-      {children}
-    </section>
-  );
-}
-
 export function ErrorState({ error, onRetry }: { error: Error; onRetry?: () => void }) {
   return (
-    <div role="alert" className="rounded-lg bg-danger-bg p-3 text-sm text-danger-fg">
-      <p>{error.message}</p>
-      {onRetry && (
-        <button type="button" onClick={onRetry} className="mt-2 font-medium underline underline-offset-2">
-          Try again
-        </button>
-      )}
+    <div role="alert" className="flex items-start gap-2 rounded-xl bg-error-bg p-4 text-sm text-error-fg">
+      <Icon name="error" />
+      <div>
+        <p>{error.message}</p>
+        {onRetry && (
+          <button
+            type="button"
+            onClick={onRetry}
+            className="mt-1 min-h-11 font-semibold underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-focus"
+          >
+            Try again
+          </button>
+        )}
+      </div>
     </div>
   );
 }
 
 export function EmptyState({ children }: { children: ReactNode }) {
-  return <p className="rounded-lg border border-dashed border-border p-6 text-center text-sm text-muted">{children}</p>;
+  return (
+    <p className="rounded-xl border border-dashed border-border-strong bg-surface p-6 text-center text-sm text-muted">
+      {children}
+    </p>
+  );
 }
 
-export function LoadingState({ label }: { label: string }) {
+export function LoadingState({ label, rows = 3 }: { label: string; rows?: number }) {
   return (
     <div role="status" aria-label={label} className="space-y-2">
-      {[0, 1, 2].map((row) => (
-        <div key={row} className="h-9 animate-pulse rounded-md bg-surface-muted" />
+      {Array.from({ length: rows }, (_, row) => (
+        <div key={row} className="h-14 animate-pulse rounded-xl bg-surface-muted" />
       ))}
     </div>
   );
 }
 
-export const inputClass =
-  'block w-full rounded-md border border-border bg-surface px-3 py-2 text-sm placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus';
+const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
 
-export const fileInputClass =
-  'block w-full cursor-pointer text-sm text-muted file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-surface-muted file:px-3 file:py-2 file:text-sm file:font-medium file:text-foreground hover:file:bg-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
+export const inputClass = `block min-h-11 w-full rounded-lg border border-border-strong bg-surface px-3 py-2 text-sm placeholder:text-muted ${focusRing}`;
 
-export const buttonClass =
-  'inline-flex w-full items-center justify-center rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:w-auto';
+export const fileInputClass = `block min-h-11 w-full cursor-pointer rounded-lg border border-border-strong bg-surface text-sm text-muted file:mr-3 file:min-h-11 file:cursor-pointer file:border-0 file:border-r file:border-border file:bg-surface-muted file:px-4 file:text-sm file:font-semibold file:text-foreground ${focusRing}`;
+
+export const buttonClass = `inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-accent px-5 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50 ${focusRing}`;
+
+export const linkClass = `inline-flex min-h-11 items-center rounded-md px-3 text-sm text-muted hover:text-foreground ${focusRing}`;
+
+export const focusClass = focusRing;
