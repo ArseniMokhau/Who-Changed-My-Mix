@@ -6,9 +6,11 @@ import asyncio
 from ai_engine import analyze_audio
 import requests
 from webhook import build_webhook_payload
+from settings import load_settings
 
 
-redis_client = redis.Redis(host="localhost", port="6379", db=0, decode_responses=True)
+settings = load_settings()
+redis_client = redis.Redis(host=settings.redis_host, port=settings.redis_port, db=0, decode_responses=True)
 
 QUEUE_NAME = 'bull:audio-analysis:wait'
 
@@ -39,7 +41,7 @@ async def process_queue():
 
                     webhook_payload = build_webhook_payload(metadata_id, analysis_result)
                     try:
-                        response = requests.post("http://localhost:3000/audio/webhook/ai-result", json=webhook_payload)
+                        response = requests.post(settings.webhook_url, json=webhook_payload)
                         print(f"Webhook sent to API! Status: {response.status_code}.")
                     except Exception as e:
                         print(f"Failed to send webhook to API: {e}.")

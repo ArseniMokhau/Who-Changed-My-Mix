@@ -1,0 +1,66 @@
+# The whole project in one command, from the repository root:
+#
+#   docker compose up -d --build
+#
+# Dashboard http://localhost:3001 · API http://localhost:3000 · chain http://localhost:8545
+# PostgreSQL, Redis, the local chain and its deploy job come from API/docker-compose.yml,
+# which can still be used on its own when the API, worker and dashboard run in consoles.
+# Use one or the other: both publish the same ports.
+
+include:
+  - API/docker-compose.yml
+
+services:
+  api:
+    build: API/main-api
+    environment:
+      DB_HOST: postgres
+      REDIS_HOST: redis
+      BLOCKCHAIN_RPC_URL: http://blockchain:8545
+      BLOCKCHAIN_DEPLOYMENT_FILE: /deployments/localhost.json
+    ports:
+      - "3000:3000"
+    volumes:
+      - uploads:/app/storage
+      # Written by blockchain-deploy; the API reloads it when it changes.
+      - ./BLOCKCHAIN/deployments:/deployments:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      blockchain-deploy:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  ai-worker:
+    build: AI/ai-worker
+    environment:
+      REDIS_HOST: redis
+      API_URL: http://api:3000
+    volumes:
+      # The worker reads uploads by the path the API stored, so both mount them at /app/storage.
+      - uploads:/app/storage:ro
+      # Trained weights are not in Git. Without them every analysis ends as "failed" with the reason.
+      - ./AI/ai-worker/weights:/app/weights:ro
+    depends_on:
+      redis:
+        condition: service_healthy
+      api:
+        condition: service_started
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: FRONTEND/frontend
+      args:
+        # The browser calls the API on the host, so this is the published port, not the service name.
+        NEXT_PUBLIC_API_URL: http://localhost:3000
+    ports:
+      - "3001:3001"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  uploads:
