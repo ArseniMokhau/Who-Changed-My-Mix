@@ -1,0 +1,15 @@
+"""Where the experiments keep their files. Audio and weights stay outside Git."""
+
+import os
+from pathlib import Path
+
+WORKER = Path(__file__).resolve().parent.parent
+DATA = Path(os.environ.get("MIXAUDITOR_DATA", "D:/WCMM/Training data/mixauditor"))
+SOURCES = DATA / "sources"  # 44.1 kHz mono WAV, in train/ and test/
+TESTSETS = DATA / "testsets"
+POOLS = DATA / "pools"
+RESULTS = WORKER / "experiments" / "results"
+PREDICTIONS = RESULTS / "predictions"
+WEIGHTS = WORKER / "weights"
+V1_WEIGHTS = WEIGHTS / "v1" / "mixauditor.pt"
+JOBS = max(1, (os.cpu_count() or 2) * 5 // 8)  # leaves a few cores free
