@@ -44,6 +44,29 @@ describe('parseAiResultBody', () => {
     ).toEqual({ metadataId: ID, score: 0.1, isManipulated: false });
   });
 
+  it('accepts the classes of model v2', () => {
+    const body = {
+      metadataId: ID,
+      score: 0.9,
+      isManipulated: true,
+      label: 'resample',
+      segments: [
+        {
+          ...SEGMENT,
+          probs: {
+            original: 0.1,
+            time_stretch: 0.2,
+            pitch_shift: 0.1,
+            resample: 0.9,
+            reverb: 0,
+          },
+        },
+      ],
+    };
+
+    expect(parseAiResultBody(body)).toEqual(body);
+  });
+
   it('accepts a failure with its reason', () => {
     expect(
       parseAiResultBody({
@@ -72,7 +95,7 @@ describe('parseAiResultBody', () => {
   it('rejects an unknown status or label', () => {
     rejects({ metadataId: ID, status: 'done' }, 'status');
     rejects(
-      { metadataId: ID, score: 0.5, isManipulated: true, label: 'reverb' },
+      { metadataId: ID, score: 0.5, isManipulated: true, label: 'chorus' },
       'label',
     );
   });
@@ -90,6 +113,17 @@ describe('parseAiResultBody', () => {
         segments: [{ ...SEGMENT, probs: { ...SEGMENT.probs, original: 2 } }],
       },
       'segments[0].probs.original',
+    );
+    rejects(
+      { ...base, segments: [{ ...SEGMENT, probs: { time_stretch: 1 } }] },
+      'segments[0].probs.original',
+    );
+    rejects(
+      {
+        ...base,
+        segments: [{ ...SEGMENT, probs: { ...SEGMENT.probs, chorus: 0.1 } }],
+      },
+      'segments[0].probs.chorus is not a known class',
     );
     rejects(
       { ...base, segments: [{ ...SEGMENT, endSec: -1 }] },

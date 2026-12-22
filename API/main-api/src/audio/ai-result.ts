@@ -1,17 +1,24 @@
 import { BadRequestException } from '@nestjs/common';
 
-export const AI_LABELS = ['original', 'time_stretch', 'pitch_shift'] as const;
+export const AI_LABELS = [
+  'original',
+  'time_stretch',
+  'pitch_shift',
+  'resample',
+  'reverb',
+] as const;
 export type AiLabel = (typeof AI_LABELS)[number];
 
 /** Must match MAX_SEGMENTS in AI/ai-worker/ai_engine.py. */
 export const MAX_SEGMENTS = 20;
 
-/** One analysed 3-second fragment and the model's probability for each class. */
+/** One analysed 3-second fragment and the model's probability for each class it knows. */
 export interface AiSegment {
   index: number;
   startSec: number;
   endSec: number;
-  probs: Record<AiLabel, number>;
+  /** Model v1 only knows time_stretch and pitch_shift. */
+  probs: { original: number } & Partial<Record<AiLabel, number>>;
 }
 
 /** Body the AI worker posts to /audio/webhook/ai-result. */
@@ -68,8 +75,10 @@ function segmentProblems(segment: unknown, at: string): string[] {
   if (!isObject(segment.probs)) {
     problems.push(`${at}.probs must be an object.`);
   } else {
-    for (const label of AI_LABELS) {
-      if (!isProbability(segment.probs[label])) {
+    for (const label of new Set(['original', ...Object.keys(segment.probs)])) {
+      if (!AI_LABELS.includes(label as AiLabel)) {
+        problems.push(`${at}.probs.${label} is not a known class.`);
+      } else if (!isProbability(segment.probs[label])) {
         problems.push(`${at}.probs.${label} must be a number from 0 to 1.`);
       }
     }
