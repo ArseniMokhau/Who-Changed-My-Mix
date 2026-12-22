@@ -1,6 +1,6 @@
 import pytest
 
-from settings import load_settings
+from settings import MODELS, load_settings
 
 
 def test_defaults_to_the_local_services() -> None:
@@ -22,3 +22,13 @@ def test_reads_the_environment() -> None:
 def test_rejects_an_invalid_port() -> None:
     with pytest.raises(ValueError, match="REDIS_PORT"):
         load_settings({"REDIS_PORT": "not-a-port"})
+
+
+def test_model_v2_is_the_default_and_v1_stays_available() -> None:
+    assert load_settings({}).weights == MODELS["v2"]
+    assert load_settings({"MODEL_VERSION": "v1"}).weights == MODELS["v1"]
+
+
+def test_rejects_an_unknown_model() -> None:
+    with pytest.raises(ValueError, match="MODEL_VERSION"):
+        load_settings({"MODEL_VERSION": "v3"})
