@@ -1,0 +1,1451 @@
+song,condition,true_tempo,tempo,true_pitch,pitch,true_gain,gain,eq_error,dynamics,similarity,marked_share,found_share,seconds
+Al James - Schoolboy Facination,unedited,1.0,0.9999,0.0,0.0,0.0,-0.04,,0.996,0.982,0.0,,2.57
+Al James - Schoolboy Facination,mp3 128,1.0,1.0,0.0,0.0,0.0,-0.46,,0.998,0.991,0.0,,1.0
+Al James - Schoolboy Facination,stretch 0.67,0.67,0.67,0.0,0.0,0.0,-0.09,,1.015,0.855,0.0,,1.04
+Al James - Schoolboy Facination,stretch 0.9,0.9,0.8999,0.0,0.0,0.0,-0.04,,1.013,0.892,0.0,,0.71
+Al James - Schoolboy Facination,stretch 0.99,0.99,0.99,0.0,-0.0,0.0,-0.0,,1.009,0.952,0.0,,0.78
+Al James - Schoolboy Facination,stretch 1.01,1.01,1.0098,0.0,0.01,0.0,-0.0,,0.996,0.952,0.0,,0.79
+Al James - Schoolboy Facination,stretch 1.1,1.1,1.0998,0.0,0.0,0.0,-0.03,,1.007,0.871,0.0,,0.58
+Al James - Schoolboy Facination,stretch 1.5,1.5,1.4995,0.0,0.0,0.0,-0.13,,0.98,0.781,0.0,,0.83
+Al James - Schoolboy Facination,pitch -6,1.0,1.0,-6.0,-6.0,0.0,-0.11,,1.02,0.83,0.0,,0.78
+Al James - Schoolboy Facination,pitch -1,1.0,1.0001,-1.0,-1.0,0.0,-0.03,,1.005,0.917,0.0,,0.76
+Al James - Schoolboy Facination,pitch -0.25,1.0,1.0,-0.25,-0.24,0.0,0.01,,1.008,0.942,0.0,,0.74
+Al James - Schoolboy Facination,pitch 0.25,1.0,0.9999,0.25,0.24,0.0,-0.07,,0.999,0.922,0.0,,0.91
+Al James - Schoolboy Facination,pitch 1,1.0,0.9996,1.0,1.0,0.0,-0.05,,1.003,0.897,0.0,,0.99
+Al James - Schoolboy Facination,pitch 6,1.0,0.9999,6.0,6.0,0.0,-0.1,,1.008,0.866,0.0,,0.78
+Al James - Schoolboy Facination,speed 0.67,0.67,0.6701,-6.933,-6.94,0.0,0.08,,1.012,0.923,0.0,,0.75
+Al James - Schoolboy Facination,speed 0.9,0.9,0.9,-1.824,-1.82,0.0,-0.02,,0.999,0.967,0.0,,0.65
+Al James - Schoolboy Facination,speed 0.99,0.99,0.9899,-0.174,-0.17,0.0,0.01,,1.006,0.971,0.0,,0.6
+Al James - Schoolboy Facination,speed 1.01,1.01,1.01,0.172,0.18,0.0,-0.03,,0.999,0.97,0.0,,0.93
+Al James - Schoolboy Facination,speed 1.1,1.1,1.1,1.65,1.65,0.0,0.01,,1.0,0.959,0.0,,0.84
+Al James - Schoolboy Facination,speed 1.5,1.5,1.4999,7.02,7.02,0.0,-0.06,,0.993,0.947,0.0,,0.67
+Al James - Schoolboy Facination,stretch 0.8 + pitch -3,0.8,0.8,-3.0,-3.0,0.0,-0.18,,1.031,0.853,0.0,,1.01
+Al James - Schoolboy Facination,stretch 1.25 + pitch 3,1.25,1.2496,3.0,3.0,0.0,-0.3,,1.007,0.809,0.0,,0.87
+Al James - Schoolboy Facination,gain_down,1.0,0.9999,0.0,0.0,-6.0,-6.04,,0.996,0.982,0.0,,0.93
+Al James - Schoolboy Facination,eq_bass,1.0,0.9999,0.0,0.0,0.0,-0.01,0.04,0.998,0.982,0.0,,0.99
+Al James - Schoolboy Facination,eq_treble,1.0,0.9999,0.0,0.0,0.0,-0.05,0.09,0.999,0.982,0.0,,0.92
+Al James - Schoolboy Facination,eq_mid,1.0,0.9999,0.0,0.0,0.0,0.35,0.14,0.997,0.982,0.0,,0.95
+Al James - Schoolboy Facination,compression,1.0,0.9999,0.0,0.0,0.0,-5.97,,0.809,0.971,0.0,,0.85
+Al James - Schoolboy Facination,reverb 0.7,1.0,1.0005,0.0,0.0,0.0,2.36,,0.952,0.92,0.0,,0.57
+Al James - Schoolboy Facination,replaced part,1.0,1.0002,0.0,-0.0,0.0,-0.04,,0.999,0.98,0.0021,0.998,
+AM Contra - Heart Peripheral,unedited,1.0,1.0001,0.0,-0.0,0.0,-0.09,,1.001,0.977,0.0,,2.47
+AM Contra - Heart Peripheral,mp3 128,1.0,0.9998,0.0,-0.0,0.0,-0.48,,0.998,0.988,0.0,,0.62
+AM Contra - Heart Peripheral,stretch 0.67,0.67,0.6701,0.0,-0.0,0.0,-0.11,,1.019,0.84,0.0,,1.08
+AM Contra - Heart Peripheral,stretch 0.9,0.9,0.8999,0.0,0.0,0.0,-0.06,,1.024,0.883,0.0,,0.65
+AM Contra - Heart Peripheral,stretch 0.99,0.99,0.9899,0.0,-0.01,0.0,-0.03,,1.007,0.923,0.0,,0.94
+AM Contra - Heart Peripheral,stretch 1.01,1.01,1.0101,0.0,0.01,0.0,-0.02,,1.009,0.923,0.0,,0.69
+AM Contra - Heart Peripheral,stretch 1.1,1.1,1.1,0.0,-0.01,0.0,-0.05,,0.998,0.874,0.0,,0.85
+AM Contra - Heart Peripheral,stretch 1.5,1.5,1.5001,0.0,-0.02,0.0,-0.09,,0.951,0.792,0.0,,0.83
+AM Contra - Heart Peripheral,pitch -6,1.0,0.9996,-6.0,-6.0,0.0,-0.03,,1.025,0.784,0.0,,0.63
+AM Contra - Heart Peripheral,pitch -1,1.0,1.0,-1.0,-1.0,0.0,-0.03,,0.999,0.904,0.0,,0.93
+AM Contra - Heart Peripheral,pitch -0.25,1.0,1.0,-0.25,-0.25,0.0,-0.01,,1.003,0.933,0.0,,0.73
+AM Contra - Heart Peripheral,pitch 0.25,1.0,1.0001,0.25,0.24,0.0,-0.09,,1.001,0.912,0.0,,0.71
+AM Contra - Heart Peripheral,pitch 1,1.0,1.0001,1.0,1.0,0.0,-0.18,,1.002,0.888,0.0,,0.8
+AM Contra - Heart Peripheral,pitch 6,1.0,0.9999,6.0,6.0,0.0,-0.09,,0.974,0.847,0.0,,0.89
+AM Contra - Heart Peripheral,speed 0.67,0.67,0.6701,-6.933,-6.94,0.0,0.02,,1.039,0.888,0.0,,0.87
+AM Contra - Heart Peripheral,speed 0.9,0.9,0.8999,-1.824,-1.82,0.0,0.01,,0.993,0.955,0.0,,0.72
+AM Contra - Heart Peripheral,speed 0.99,0.99,0.99,-0.174,-0.18,0.0,-0.01,,0.998,0.961,0.0,,0.92
+AM Contra - Heart Peripheral,speed 1.01,1.01,1.0099,0.172,0.18,0.0,-0.02,,1.002,0.962,0.0,,0.77
+AM Contra - Heart Peripheral,speed 1.1,1.1,1.1001,1.65,1.64,0.0,-0.04,,0.993,0.947,0.0,,0.96
+AM Contra - Heart Peripheral,speed 1.5,1.5,1.4999,7.02,7.02,0.0,-0.14,,0.937,0.923,0.0,,0.69
+AM Contra - Heart Peripheral,stretch 0.8 + pitch -3,0.8,0.8001,-3.0,-3.0,0.0,-0.28,,1.038,0.84,0.0,,0.78
+AM Contra - Heart Peripheral,stretch 1.25 + pitch 3,1.25,1.2495,3.0,3.01,0.0,-0.26,,0.98,0.81,0.0,,0.89
+AM Contra - Heart Peripheral,gain_down,1.0,1.0001,0.0,-0.0,-6.0,-6.09,,1.001,0.977,0.0,,0.93
+AM Contra - Heart Peripheral,eq_bass,1.0,1.0001,0.0,-0.0,0.0,-0.04,0.09,1.002,0.976,0.0,,0.97
+AM Contra - Heart Peripheral,eq_treble,1.0,1.0001,0.0,-0.0,0.0,-0.16,0.2,0.996,0.977,0.0,,0.97
+AM Contra - Heart Peripheral,eq_mid,1.0,1.0001,0.0,-0.0,0.0,0.38,0.22,1.002,0.976,0.0,,0.99
+AM Contra - Heart Peripheral,compression,1.0,1.0002,0.0,-0.0,0.0,-4.02,,0.888,0.96,0.0,,0.92
+AM Contra - Heart Peripheral,reverb 0.7,1.0,1.0001,0.0,-0.01,0.0,2.76,,0.851,0.859,0.0,,0.6
+AM Contra - Heart Peripheral,replaced part,1.0,1.0,0.0,-0.0,0.0,-0.08,,1.005,0.973,0.0067,1.0,
+Angels In Amplifiers - I'm Alright,unedited,1.0,1.0001,0.0,-0.01,0.0,-0.03,,1.001,0.98,0.0,,2.26
+Angels In Amplifiers - I'm Alright,mp3 128,1.0,1.0,0.0,-0.01,0.0,-0.45,,1.002,0.99,0.0,,1.04
+Angels In Amplifiers - I'm Alright,stretch 0.67,0.67,0.6701,0.0,-0.0,0.0,-0.11,,1.014,0.845,0.0,,0.87
+Angels In Amplifiers - I'm Alright,stretch 0.9,0.9,0.9001,0.0,-0.01,0.0,-0.06,,1.005,0.884,0.0,,0.68
+Angels In Amplifiers - I'm Alright,stretch 0.99,0.99,0.99,0.0,-0.01,0.0,-0.0,,1.005,0.949,0.0,,0.82
+Angels In Amplifiers - I'm Alright,stretch 1.01,1.01,1.0098,0.0,-0.0,0.0,-0.01,,1.003,0.944,0.0,,0.84
+Angels In Amplifiers - I'm Alright,stretch 1.1,1.1,1.0999,0.0,-0.01,0.0,-0.05,,0.991,0.866,0.0,,0.77
+Angels In Amplifiers - I'm Alright,stretch 1.5,1.5,1.5001,0.0,-0.0,0.0,-0.12,,0.986,0.784,0.0,,0.6
+Angels In Amplifiers - I'm Alright,pitch -6,1.0,1.0002,-6.0,-6.01,0.0,-0.05,,1.011,0.805,0.0,,0.89
+Angels In Amplifiers - I'm Alright,pitch -1,1.0,0.9998,-1.0,-1.01,0.0,-0.01,,1.002,0.919,0.0,,0.61
+Angels In Amplifiers - I'm Alright,pitch -0.25,1.0,0.9999,-0.25,-0.25,0.0,-0.0,,0.997,0.941,0.0,,0.9
+Angels In Amplifiers - I'm Alright,pitch 0.25,1.0,1.0001,0.25,0.24,0.0,-0.05,,1.001,0.915,0.0,,0.77
+Angels In Amplifiers - I'm Alright,pitch 1,1.0,1.0001,1.0,0.99,0.0,-0.09,,1.001,0.879,0.0,,0.76
+Angels In Amplifiers - I'm Alright,pitch 6,1.0,0.9998,6.0,5.99,0.0,-0.1,,0.997,0.851,0.0,,0.65
+Angels In Amplifiers - I'm Alright,speed 0.67,0.67,0.6701,-6.933,-6.94,0.0,0.02,,1.024,0.909,0.0,,0.71
+Angels In Amplifiers - I'm Alright,speed 0.9,0.9,0.9,-1.824,-1.83,0.0,0.03,,0.996,0.959,0.0,,0.95
+Angels In Amplifiers - I'm Alright,speed 0.99,0.99,0.99,-0.174,-0.18,0.0,0.01,,1.0,0.967,0.0,,0.58
+Angels In Amplifiers - I'm Alright,speed 1.01,1.01,1.0099,0.172,0.17,0.0,-0.01,,0.999,0.966,0.0,,0.82
+Angels In Amplifiers - I'm Alright,speed 1.1,1.1,1.0999,1.65,1.64,0.0,-0.04,,0.989,0.956,0.0,,0.65
+Angels In Amplifiers - I'm Alright,speed 1.5,1.5,1.5003,7.02,7.01,0.0,-0.01,,0.974,0.942,0.0,,0.63
+Angels In Amplifiers - I'm Alright,stretch 0.8 + pitch -3,0.8,0.8002,-3.0,-3.02,0.0,-0.2,,1.023,0.827,0.0,,0.79
+Angels In Amplifiers - I'm Alright,stretch 1.25 + pitch 3,1.25,1.2503,3.0,2.99,0.0,-0.24,,0.981,0.8,0.0,,0.69
+Angels In Amplifiers - I'm Alright,gain_down,1.0,1.0001,0.0,-0.01,-6.0,-6.03,,1.001,0.98,0.0,,0.54
+Angels In Amplifiers - I'm Alright,eq_bass,1.0,1.0001,0.0,-0.01,0.0,-0.0,0.05,1.005,0.98,0.0,,0.57
+Angels In Amplifiers - I'm Alright,eq_treble,1.0,1.0001,0.0,-0.01,0.0,-0.07,0.16,1.001,0.98,0.0,,0.97
+Angels In Amplifiers - I'm Alright,eq_mid,1.0,1.0001,0.0,-0.01,0.0,0.37,0.16,1.002,0.98,0.0,,0.97
+Angels In Amplifiers - I'm Alright,compression,1.0,0.9999,0.0,-0.01,0.0,-5.59,,0.923,0.97,0.0,,0.96
+Angels In Amplifiers - I'm Alright,reverb 0.7,1.0,1.0,0.0,-0.01,0.0,2.3,,0.917,0.909,0.0,,0.95
+Angels In Amplifiers - I'm Alright,replaced part,1.0,1.0,0.0,0.0,0.0,-0.03,,1.013,0.976,0.0,0.956,
+Arise - Run Run Run,unedited,1.0,1.0001,0.0,-0.0,0.0,-0.03,,1.001,0.982,0.0,,2.34
+Arise - Run Run Run,mp3 128,1.0,1.0,0.0,-0.0,0.0,-0.47,,1.003,0.991,0.0,,0.58
+Arise - Run Run Run,stretch 0.67,0.67,0.67,0.0,-0.0,0.0,-0.1,,1.029,0.854,0.0,,0.72
+Arise - Run Run Run,stretch 0.9,0.9,0.9,0.0,-0.02,0.0,-0.07,,1.01,0.89,0.0,,0.84
+Arise - Run Run Run,stretch 0.99,0.99,0.9899,0.0,-0.02,0.0,-0.02,,0.996,0.948,0.0,,0.7
+Arise - Run Run Run,stretch 1.01,1.01,1.0101,0.0,0.01,0.0,-0.02,,0.998,0.941,0.0,,0.68
+Arise - Run Run Run,stretch 1.1,1.1,1.0998,0.0,0.01,0.0,-0.03,,0.993,0.884,0.0,,0.73
+Arise - Run Run Run,stretch 1.5,1.5,1.4994,0.0,-0.01,0.0,-0.01,,0.944,0.786,0.0,,0.72
+Arise - Run Run Run,pitch -6,1.0,0.9998,-6.0,-6.0,0.0,-0.09,,1.048,0.819,0.0,,0.58
+Arise - Run Run Run,pitch -1,1.0,0.9999,-1.0,-1.0,0.0,-0.02,,0.998,0.92,0.0,,0.89
+Arise - Run Run Run,pitch -0.25,1.0,1.0,-0.25,-0.25,0.0,-0.01,,1.01,0.948,0.0,,0.72
+Arise - Run Run Run,pitch 0.25,1.0,0.9999,0.25,0.24,0.0,-0.09,,0.997,0.93,0.0,,0.84
+Arise - Run Run Run,pitch 1,1.0,1.0,1.0,0.99,0.0,-0.14,,1.012,0.899,0.0,,0.68
+Arise - Run Run Run,pitch 6,1.0,1.0002,6.0,6.0,0.0,-0.03,,1.009,0.86,0.0,,0.86
+Arise - Run Run Run,speed 0.67,0.67,0.6702,-6.933,-6.94,0.0,-0.0,,1.031,0.931,0.0,,1.04
+Arise - Run Run Run,speed 0.9,0.9,0.9,-1.824,-1.83,0.0,-0.01,,1.003,0.966,0.0,,0.96
+Arise - Run Run Run,speed 0.99,0.99,0.99,-0.174,-0.18,0.0,0.01,,1.004,0.973,0.0,,0.84
+Arise - Run Run Run,speed 1.01,1.01,1.01,0.172,0.17,0.0,-0.01,,0.996,0.972,0.0,,0.6
+Arise - Run Run Run,speed 1.1,1.1,1.1001,1.65,1.64,0.0,-0.01,,0.986,0.96,0.0,,0.89
+Arise - Run Run Run,speed 1.5,1.5,1.4999,7.02,7.01,0.0,0.05,,0.938,0.938,0.0,,0.71
+Arise - Run Run Run,stretch 0.8 + pitch -3,0.8,0.8001,-3.0,-3.01,0.0,-0.11,,1.018,0.841,0.0,,0.93
+Arise - Run Run Run,stretch 1.25 + pitch 3,1.25,1.2495,3.0,2.99,0.0,-0.14,,0.958,0.809,0.0,,0.78
+Arise - Run Run Run,gain_down,1.0,1.0001,0.0,-0.0,-6.0,-6.03,,1.001,0.982,0.0,,0.59
+Arise - Run Run Run,eq_bass,1.0,0.9999,0.0,-0.01,0.0,-0.01,0.13,1.003,0.98,0.0,,0.6
+Arise - Run Run Run,eq_treble,1.0,1.0001,0.0,-0.0,0.0,-0.03,0.06,1.01,0.982,0.0,,0.59
+Arise - Run Run Run,eq_mid,1.0,1.0,0.0,-0.0,0.0,0.38,0.25,1.001,0.981,0.0,,0.61
+Arise - Run Run Run,compression,1.0,1.0001,0.0,-0.0,0.0,-7.92,,0.834,0.955,0.0,,0.59
+Arise - Run Run Run,reverb 0.7,1.0,1.0002,0.0,0.0,0.0,3.01,,0.722,0.85,0.0,,0.62
+Arise - Run Run Run,replaced part,1.0,1.0004,0.0,0.02,0.0,-0.05,,0.994,0.98,0.0062,1.0,
+Ben Carrigan - We'll Talk About It All Tonight,unedited,1.0,1.0001,0.0,-0.0,0.0,-0.04,,1.003,0.987,0.0,,2.63
+Ben Carrigan - We'll Talk About It All Tonight,mp3 128,1.0,1.0004,0.0,-0.0,0.0,-0.46,,1.001,0.993,0.0,,0.98
+Ben Carrigan - We'll Talk About It All Tonight,stretch 0.67,0.67,0.6702,0.0,-0.0,0.0,-0.08,,1.001,0.852,0.0,,0.97
+Ben Carrigan - We'll Talk About It All Tonight,stretch 0.9,0.9,0.8997,0.0,0.0,0.0,-0.04,,1.013,0.882,0.0,,0.8
+Ben Carrigan - We'll Talk About It All Tonight,stretch 0.99,0.99,0.9898,0.0,-0.0,0.0,-0.01,,1.003,0.955,0.0,,0.62
+Ben Carrigan - We'll Talk About It All Tonight,stretch 1.01,1.01,1.01,0.0,-0.0,0.0,-0.01,,1.003,0.955,0.0,,0.94
+Ben Carrigan - We'll Talk About It All Tonight,stretch 1.1,1.1,1.0995,0.0,-0.0,0.0,-0.02,,0.991,0.874,0.0,,0.93
+Ben Carrigan - We'll Talk About It All Tonight,stretch 1.5,1.5,1.4985,0.0,-0.0,0.0,-0.07,,0.989,0.798,0.0,,0.81
+Ben Carrigan - We'll Talk About It All Tonight,pitch -6,1.0,0.9996,-6.0,-6.0,0.0,-0.09,,1.001,0.838,0.0,,0.83
+Ben Carrigan - We'll Talk About It All Tonight,pitch -1,1.0,0.9999,-1.0,-1.0,0.0,-0.01,,0.997,0.919,0.0,,0.62
+Ben Carrigan - We'll Talk About It All Tonight,pitch -0.25,1.0,0.9998,-0.25,-0.25,0.0,-0.0,,0.998,0.951,0.0,,0.9
+Ben Carrigan - We'll Talk About It All Tonight,pitch 0.25,1.0,1.0,0.25,0.24,0.0,-0.05,,1.005,0.936,0.0,,0.96
+Ben Carrigan - We'll Talk About It All Tonight,pitch 1,1.0,0.9998,1.0,1.0,0.0,-0.09,,1.003,0.901,0.0,,0.77
+Ben Carrigan - We'll Talk About It All Tonight,pitch 6,1.0,0.9995,6.0,6.0,0.0,-0.08,,1.004,0.851,0.0,,0.69
+Ben Carrigan - We'll Talk About It All Tonight,speed 0.67,0.67,0.67,-6.933,-6.94,0.0,0.03,,1.007,0.933,0.0,,0.7
+Ben Carrigan - We'll Talk About It All Tonight,speed 0.9,0.9,0.9,-1.824,-1.82,0.0,0.04,,0.998,0.973,0.0,,0.69
+Ben Carrigan - We'll Talk About It All Tonight,speed 0.99,0.99,0.99,-0.174,-0.18,0.0,0.0,,0.998,0.976,0.0,,0.74
+Ben Carrigan - We'll Talk About It All Tonight,speed 1.01,1.01,1.01,0.172,0.17,0.0,-0.01,,1.002,0.975,0.0,,0.67
+Ben Carrigan - We'll Talk About It All Tonight,speed 1.1,1.1,1.1001,1.65,1.65,0.0,0.0,,0.988,0.961,0.0,,0.91
+Ben Carrigan - We'll Talk About It All Tonight,speed 1.5,1.5,1.5001,7.02,7.02,0.0,-0.0,,1.005,0.952,0.0,,0.78
+Ben Carrigan - We'll Talk About It All Tonight,stretch 0.8 + pitch -3,0.8,0.7999,-3.0,-3.0,0.0,-0.15,,1.022,0.846,0.0,,0.88
+Ben Carrigan - We'll Talk About It All Tonight,stretch 1.25 + pitch 3,1.25,1.2492,3.0,3.0,0.0,-0.2,,0.998,0.81,0.0,,0.87
+Ben Carrigan - We'll Talk About It All Tonight,gain_down,1.0,1.0001,0.0,-0.0,-6.0,-6.04,,1.003,0.987,0.0,,0.97
+Ben Carrigan - We'll Talk About It All Tonight,eq_bass,1.0,1.0001,0.0,-0.0,0.0,0.0,0.11,1.003,0.987,0.0,,0.95
+Ben Carrigan - We'll Talk About It All Tonight,eq_treble,1.0,1.0001,0.0,-0.0,0.0,-0.07,0.17,1.001,0.987,0.0,,0.92
+Ben Carrigan - We'll Talk About It All Tonight,eq_mid,1.0,1.0001,0.0,-0.0,0.0,0.47,0.15,1.005,0.987,0.0,,0.94
+Ben Carrigan - We'll Talk About It All Tonight,compression,1.0,1.0001,0.0,-0.0,0.0,-3.22,,0.709,0.973,0.0,,0.93
+Ben Carrigan - We'll Talk About It All Tonight,reverb 0.7,1.0,1.0,0.0,-0.0,0.0,2.46,,0.971,0.927,0.0,,0.59
+Ben Carrigan - We'll Talk About It All Tonight,replaced part,1.0,0.9998,0.0,0.01,0.0,-0.03,,0.984,0.979,0.0,0.928,
+BKS - Bulldozer,unedited,1.0,1.0001,0.0,0.0,0.0,-0.08,,1.0,0.977,0.0,,2.3
+BKS - Bulldozer,mp3 128,1.0,1.0,0.0,0.0,0.0,-0.49,,0.997,0.989,0.0,,0.68
+BKS - Bulldozer,stretch 0.67,0.67,0.67,0.0,0.0,0.0,-0.09,,1.018,0.863,0.0,,0.97
+BKS - Bulldozer,stretch 0.9,0.9,0.9003,0.0,-0.0,0.0,-0.06,,1.018,0.899,0.0,,0.94
+BKS - Bulldozer,stretch 0.99,0.99,0.9901,0.0,0.0,0.0,-0.01,,0.998,0.949,0.0,,0.63
+BKS - Bulldozer,stretch 1.01,1.01,1.01,0.0,0.0,0.0,-0.01,,0.998,0.941,0.0,,0.59
+BKS - Bulldozer,stretch 1.1,1.1,1.1001,0.0,0.01,0.0,-0.04,,0.992,0.893,0.0,,0.66
+BKS - Bulldozer,stretch 1.5,1.5,1.5,0.0,0.01,0.0,-0.13,,0.961,0.801,0.0,,0.66
+BKS - Bulldozer,pitch -6,1.0,0.9998,-6.0,-6.0,0.0,-0.03,,1.018,0.822,0.0,,0.83
+BKS - Bulldozer,pitch -1,1.0,1.0001,-1.0,-1.0,0.0,-0.01,,1.012,0.936,0.0,,0.9
+BKS - Bulldozer,pitch -0.25,1.0,1.0002,-0.25,-0.25,0.0,-0.01,,1.004,0.945,0.0,,0.63
+BKS - Bulldozer,pitch 0.25,1.0,0.9999,0.25,0.25,0.0,-0.11,,0.999,0.926,0.0,,0.78
+BKS - Bulldozer,pitch 1,1.0,1.0001,1.0,1.0,0.0,-0.13,,0.999,0.914,0.0,,0.93
+BKS - Bulldozer,pitch 6,1.0,0.9998,6.0,6.0,0.0,-0.08,,1.0,0.872,0.0,,0.95
+BKS - Bulldozer,speed 0.67,0.67,0.6702,-6.933,-6.94,0.0,0.04,,1.023,0.91,0.0,,1.02
+BKS - Bulldozer,speed 0.9,0.9,0.9003,-1.824,-1.82,0.0,0.02,,1.0,0.956,0.0,,0.95
+BKS - Bulldozer,speed 0.99,0.99,0.9901,-0.174,-0.18,0.0,0.0,,1.005,0.963,0.0,,0.84
+BKS - Bulldozer,speed 1.01,1.01,1.0101,0.172,0.17,0.0,-0.03,,1.0,0.962,0.0,,0.57
+BKS - Bulldozer,speed 1.1,1.1,1.1002,1.65,1.65,0.0,-0.0,,0.992,0.952,0.0,,0.79
+BKS - Bulldozer,speed 1.5,1.5,1.4999,7.02,7.02,0.0,-0.06,,0.964,0.932,0.0,,0.71
+BKS - Bulldozer,stretch 0.8 + pitch -3,0.8,0.8002,-3.0,-2.99,0.0,-0.15,,1.027,0.86,0.0,,0.66
+BKS - Bulldozer,stretch 1.25 + pitch 3,1.25,1.2503,3.0,3.01,0.0,-0.21,,1.01,0.835,0.0,,0.57
+BKS - Bulldozer,gain_down,1.0,1.0001,0.0,0.0,-6.0,-6.08,,1.0,0.977,0.0,,0.56
+BKS - Bulldozer,eq_bass,1.0,1.0001,0.0,0.0,0.0,-0.04,0.07,0.997,0.977,0.0,,0.58
+BKS - Bulldozer,eq_treble,1.0,1.0001,0.0,0.0,0.0,-0.08,0.11,1.003,0.977,0.0,,0.59
+BKS - Bulldozer,eq_mid,1.0,1.0001,0.0,0.0,0.0,0.41,0.17,1.004,0.977,0.0,,0.6
+BKS - Bulldozer,compression,1.0,1.0001,0.0,0.0,0.0,-3.92,,0.967,0.949,0.0,,0.6
+BKS - Bulldozer,reverb 0.7,1.0,1.0002,0.0,-0.0,0.0,2.57,,0.881,0.893,0.0,,0.6
+BKS - Bulldozer,replaced part,1.0,1.0,0.0,-0.01,0.0,-0.07,,1.002,0.973,0.0004,0.992,
+BKS - Too Much,unedited,1.0,0.9996,0.0,-0.0,0.0,-0.03,,1.0,0.98,0.0,,2.59
+BKS - Too Much,mp3 128,1.0,0.9998,0.0,-0.0,0.0,-0.46,,0.998,0.991,0.0,,0.7
+BKS - Too Much,stretch 0.67,0.67,0.6699,0.0,0.0,0.0,-0.13,,1.018,0.843,0.0,,0.76
+BKS - Too Much,stretch 0.9,0.9,0.8995,0.0,-0.01,0.0,-0.09,,1.014,0.863,0.0,,1.0
+BKS - Too Much,stretch 0.99,0.99,0.9897,0.0,-0.01,0.0,-0.02,,1.0,0.945,0.0,,0.91
+BKS - Too Much,stretch 1.01,1.01,1.0098,0.0,0.01,0.0,-0.02,,0.997,0.943,0.0,,0.74
+BKS - Too Much,stretch 1.1,1.1,1.1002,0.0,0.0,0.0,-0.09,,0.999,0.854,0.0,,0.71
+BKS - Too Much,stretch 1.5,1.5,1.4989,0.0,0.0,0.0,-0.12,,0.96,0.777,0.0,,0.57
+BKS - Too Much,pitch -6,1.0,0.9999,-6.0,-6.0,0.0,-0.23,,1.007,0.815,0.0,,0.74
+BKS - Too Much,pitch -1,1.0,0.9995,-1.0,-0.99,0.0,-0.03,,1.006,0.912,0.0,,0.6
+BKS - Too Much,pitch -0.25,1.0,1.0,-0.25,-0.25,0.0,-0.02,,1.002,0.948,0.0,,0.69
+BKS - Too Much,pitch 0.25,1.0,0.9996,0.25,0.24,0.0,-0.06,,1.004,0.931,0.0,,0.9
+BKS - Too Much,pitch 1,1.0,0.9993,1.0,1.0,0.0,-0.07,,1.007,0.875,0.0,,0.87
+BKS - Too Much,pitch 6,1.0,0.9997,6.0,6.0,0.0,-0.14,,1.004,0.847,0.0,,0.65
+BKS - Too Much,speed 0.67,0.67,0.6697,-6.933,-6.94,0.0,0.03,,1.004,0.921,0.0,,0.81
+BKS - Too Much,speed 0.9,0.9,0.8998,-1.824,-1.82,0.0,0.01,,1.0,0.964,0.0,,0.74
+BKS - Too Much,speed 0.99,0.99,0.9898,-0.174,-0.18,0.0,-0.01,,1.001,0.969,0.0,,0.91
+BKS - Too Much,speed 1.01,1.01,1.0096,0.172,0.17,0.0,-0.02,,1.004,0.969,0.0,,0.93
+BKS - Too Much,speed 1.1,1.1,1.0996,1.65,1.64,0.0,-0.05,,1.002,0.959,0.0,,0.89
+BKS - Too Much,speed 1.5,1.5,1.4999,7.02,7.01,0.0,-0.03,,0.976,0.949,0.0,,0.65
+BKS - Too Much,stretch 0.8 + pitch -3,0.8,0.7997,-3.0,-3.0,0.0,-0.16,,1.006,0.822,0.0,,0.86
+BKS - Too Much,stretch 1.25 + pitch 3,1.25,1.2492,3.0,3.0,0.0,-0.28,,0.998,0.786,0.0,,0.78
+BKS - Too Much,gain_down,1.0,0.9996,0.0,-0.0,-6.0,-6.03,,1.0,0.98,0.0,,0.61
+BKS - Too Much,eq_bass,1.0,0.9999,0.0,-0.0,0.0,-0.01,0.1,0.999,0.98,0.0,,0.57
+BKS - Too Much,eq_treble,1.0,0.9996,0.0,-0.0,0.0,-0.04,0.11,0.999,0.98,0.0,,0.59
+BKS - Too Much,eq_mid,1.0,0.9996,0.0,-0.0,0.0,0.39,0.13,1.002,0.98,0.0,,0.63
+BKS - Too Much,compression,1.0,0.9998,0.0,-0.0,0.0,-5.4,,0.802,0.963,0.0,,0.59
+BKS - Too Much,reverb 0.7,1.0,0.9995,0.0,-0.01,0.0,2.58,,0.908,0.894,0.0,,0.59
+BKS - Too Much,replaced part,1.0,0.9998,0.0,0.0,0.0,-0.04,,1.011,0.977,0.0,0.938,
+Bobby Nobody - Stitch Up,unedited,1.0,1.0001,0.0,-0.0,0.0,-0.07,,0.999,0.977,0.0,,2.55
+Bobby Nobody - Stitch Up,mp3 128,1.0,1.0002,0.0,-0.0,0.0,-0.49,,1.001,0.989,0.0,,0.92
+Bobby Nobody - Stitch Up,stretch 0.67,0.67,0.67,0.0,-0.02,0.0,-0.13,,1.014,0.812,0.0,,1.12
+Bobby Nobody - Stitch Up,stretch 0.9,0.9,0.8998,0.0,-0.02,0.0,-0.08,,1.017,0.854,0.0,,0.88
+Bobby Nobody - Stitch Up,stretch 0.99,0.99,0.9902,0.0,-0.01,0.0,-0.0,,0.999,0.938,0.0,,0.72
+Bobby Nobody - Stitch Up,stretch 1.01,1.01,1.0102,0.0,0.01,0.0,-0.02,,1.005,0.939,0.0,,0.69
+Bobby Nobody - Stitch Up,stretch 1.1,1.1,1.1001,0.0,-0.0,0.0,-0.07,,0.986,0.828,0.0,,0.71
+Bobby Nobody - Stitch Up,stretch 1.5,1.5,1.5008,0.0,-0.02,0.0,-0.11,,0.971,0.746,0.0,,0.73
+Bobby Nobody - Stitch Up,pitch -6,1.0,1.0001,-6.0,-6.01,0.0,0.04,,0.99,0.776,0.0,,0.59
+Bobby Nobody - Stitch Up,pitch -1,1.0,0.9998,-1.0,-1.01,0.0,-0.01,,0.993,0.899,0.0,,0.84
+Bobby Nobody - Stitch Up,pitch -0.25,1.0,1.0001,-0.25,-0.25,0.0,-0.02,,0.996,0.941,0.0,,0.63
+Bobby Nobody - Stitch Up,pitch 0.25,1.0,1.0002,0.25,0.24,0.0,-0.13,,1.004,0.924,0.0,,0.62
+Bobby Nobody - Stitch Up,pitch 1,1.0,1.0001,1.0,1.0,0.0,-0.2,,0.996,0.861,0.0,,0.77
+Bobby Nobody - Stitch Up,pitch 6,1.0,1.0,6.0,5.99,0.0,-0.11,,0.995,0.817,0.0,,0.67
+Bobby Nobody - Stitch Up,speed 0.67,0.67,0.67,-6.933,-6.94,0.0,0.06,,0.996,0.913,0.0,,1.05
+Bobby Nobody - Stitch Up,speed 0.9,0.9,0.9001,-1.824,-1.83,0.0,0.0,,0.995,0.957,0.0,,0.81
+Bobby Nobody - Stitch Up,speed 0.99,0.99,0.9903,-0.174,-0.18,0.0,-0.02,,1.001,0.963,0.0,,0.94
+Bobby Nobody - Stitch Up,speed 1.01,1.01,1.01,0.172,0.17,0.0,-0.03,,0.995,0.964,0.0,,0.77
+Bobby Nobody - Stitch Up,speed 1.1,1.1,1.1002,1.65,1.64,0.0,0.01,,0.993,0.954,0.0,,0.55
+Bobby Nobody - Stitch Up,speed 1.5,1.5,1.5002,7.02,7.01,0.0,-0.07,,0.982,0.938,0.0,,0.58
+Bobby Nobody - Stitch Up,stretch 0.8 + pitch -3,0.8,0.7999,-3.0,-2.99,0.0,-0.17,,1.01,0.808,0.0,,0.85
+Bobby Nobody - Stitch Up,stretch 1.25 + pitch 3,1.25,1.2502,3.0,2.98,0.0,-0.35,,1.005,0.753,0.0,,0.88
+Bobby Nobody - Stitch Up,gain_down,1.0,1.0001,0.0,-0.0,-6.0,-6.07,,0.999,0.977,0.0,,0.93
+Bobby Nobody - Stitch Up,eq_bass,1.0,1.0001,0.0,-0.0,0.0,-0.06,0.13,0.998,0.977,0.0,,0.97
+Bobby Nobody - Stitch Up,eq_treble,1.0,1.0001,0.0,-0.0,0.0,-0.08,0.11,0.998,0.977,0.0,,0.94
+Bobby Nobody - Stitch Up,eq_mid,1.0,1.0001,0.0,-0.0,0.0,0.36,0.11,1.001,0.977,0.0,,0.95
+Bobby Nobody - Stitch Up,compression,1.0,1.0,0.0,-0.0,0.0,-4.81,,0.889,0.958,0.0,,0.6
+Bobby Nobody - Stitch Up,reverb 0.7,1.0,0.9999,0.0,-0.01,0.0,2.72,,0.841,0.878,0.0,,0.62
+Bobby Nobody - Stitch Up,replaced part,1.0,0.9999,0.0,-0.02,0.0,-0.06,,1.0,0.976,0.0021,0.994,
+Buitraker - Revo X,unedited,1.0,0.9999,0.0,0.0,0.0,-0.03,,0.999,0.981,0.0,,2.55
+Buitraker - Revo X,mp3 128,1.0,1.0,0.0,0.0,0.0,-0.46,,1.0,0.991,0.0,,0.78
+Buitraker - Revo X,stretch 0.67,0.67,0.6699,0.0,0.02,0.0,-0.14,,1.008,0.837,0.0,,0.73
+Buitraker - Revo X,stretch 0.9,0.9,0.8999,0.0,0.01,0.0,-0.07,,1.014,0.888,0.0,,0.88
+Buitraker - Revo X,stretch 0.99,0.99,0.9899,0.0,-0.01,0.0,-0.01,,0.997,0.948,0.0,,0.62
+Buitraker - Revo X,stretch 1.01,1.01,1.0099,0.0,0.01,0.0,-0.0,,1.006,0.947,0.0,,0.62
+Buitraker - Revo X,stretch 1.1,1.1,1.0998,0.0,0.01,0.0,-0.06,,1.01,0.87,0.0,,0.71
+Buitraker - Revo X,stretch 1.5,1.5,1.498,0.0,0.01,0.0,-0.19,,1.0,0.762,0.0,,0.72
+Buitraker - Revo X,pitch -6,1.0,0.9993,-6.0,-5.99,0.0,-0.06,,1.005,0.819,0.0,,0.71
+Buitraker - Revo X,pitch -1,1.0,1.0001,-1.0,-0.99,0.0,-0.04,,1.004,0.915,0.0,,0.83
+Buitraker - Revo X,pitch -0.25,1.0,1.0001,-0.25,-0.24,0.0,-0.02,,1.0,0.948,0.0,,0.74
+Buitraker - Revo X,pitch 0.25,1.0,1.0001,0.25,0.24,0.0,-0.06,,1.002,0.929,0.0,,0.61
+Buitraker - Revo X,pitch 1,1.0,0.9999,1.0,1.0,0.0,-0.09,,0.994,0.897,0.0,,0.98
+Buitraker - Revo X,pitch 6,1.0,1.0002,6.0,6.01,0.0,-0.13,,1.012,0.845,0.0,,0.94
+Buitraker - Revo X,speed 0.67,0.67,0.6701,-6.933,-6.93,0.0,-0.03,,1.01,0.918,0.0,,0.71
+Buitraker - Revo X,speed 0.9,0.9,0.9,-1.824,-1.82,0.0,0.01,,0.999,0.964,0.0,,0.75
+Buitraker - Revo X,speed 0.99,0.99,0.9901,-0.174,-0.17,0.0,-0.01,,0.999,0.971,0.0,,0.76
+Buitraker - Revo X,speed 1.01,1.01,1.01,0.172,0.18,0.0,-0.0,,0.998,0.97,0.0,,0.66
+Buitraker - Revo X,speed 1.1,1.1,1.1001,1.65,1.65,0.0,-0.02,,0.998,0.955,0.0,,0.65
+Buitraker - Revo X,speed 1.5,1.5,1.4997,7.02,7.02,0.0,-0.03,,1.001,0.943,0.0,,0.61
+Buitraker - Revo X,stretch 0.8 + pitch -3,0.8,0.7998,-3.0,-2.99,0.0,-0.15,,0.999,0.837,0.0,,0.91
+Buitraker - Revo X,stretch 1.25 + pitch 3,1.25,1.2496,3.0,3.01,0.0,-0.29,,1.005,0.794,0.0,,0.85
+Buitraker - Revo X,gain_down,1.0,0.9999,0.0,0.0,-6.0,-6.03,,0.999,0.981,0.0,,0.92
+Buitraker - Revo X,eq_bass,1.0,0.9999,0.0,0.0,0.0,-0.02,0.08,1.0,0.981,0.0,,0.92
+Buitraker - Revo X,eq_treble,1.0,0.9999,0.0,0.0,0.0,-0.04,0.14,0.999,0.981,0.0,,0.97
+Buitraker - Revo X,eq_mid,1.0,0.9999,0.0,0.0,0.0,0.41,0.17,0.996,0.981,0.0,,0.97
+Buitraker - Revo X,compression,1.0,1.0,0.0,0.01,0.0,-5.66,,0.924,0.959,0.0,,0.94
+Buitraker - Revo X,reverb 0.7,1.0,0.9998,0.0,-0.01,0.0,2.37,,0.947,0.902,0.0,,0.62
+Buitraker - Revo X,replaced part,1.0,1.0001,0.0,-0.01,0.0,-0.03,,1.003,0.979,0.0025,0.986,
+Carlos Gonzalez - A Place For Us,unedited,1.0,1.0001,0.0,0.0,0.0,-0.03,,0.995,0.979,0.0,,2.21
+Carlos Gonzalez - A Place For Us,mp3 128,1.0,0.9998,0.0,0.0,0.0,-0.45,,1.0,0.99,0.0,,0.7
+Carlos Gonzalez - A Place For Us,stretch 0.67,0.67,0.67,0.0,0.0,0.0,-0.1,,1.002,0.823,0.0,,1.12
+Carlos Gonzalez - A Place For Us,stretch 0.9,0.9,0.9,0.0,0.0,0.0,-0.04,,1.001,0.862,0.0,,0.85
+Carlos Gonzalez - A Place For Us,stretch 0.99,0.99,0.9898,0.0,-0.0,0.0,-0.01,,0.997,0.935,0.0,,0.65
+Carlos Gonzalez - A Place For Us,stretch 1.01,1.01,1.0101,0.0,0.0,0.0,-0.01,,0.999,0.938,0.0,,0.93
+Carlos Gonzalez - A Place For Us,stretch 1.1,1.1,1.1,0.0,0.01,0.0,-0.07,,1.0,0.844,0.0,,0.87
+Carlos Gonzalez - A Place For Us,stretch 1.5,1.5,1.5011,0.0,-0.0,0.0,-0.14,,1.016,0.75,0.0,,0.75
+Carlos Gonzalez - A Place For Us,pitch -6,1.0,0.9995,-6.0,-6.0,0.0,-0.12,,0.997,0.798,0.0,,0.77
+Carlos Gonzalez - A Place For Us,pitch -1,1.0,1.0001,-1.0,-1.0,0.0,-0.0,,0.997,0.909,0.0,,0.73
+Carlos Gonzalez - A Place For Us,pitch -0.25,1.0,1.0002,-0.25,-0.24,0.0,0.01,,1.0,0.939,0.0,,0.85
+Carlos Gonzalez - A Place For Us,pitch 0.25,1.0,0.9999,0.25,0.25,0.0,-0.09,,1.003,0.925,0.0,,0.91
+Carlos Gonzalez - A Place For Us,pitch 1,1.0,0.9999,1.0,1.0,0.0,-0.09,,0.999,0.879,0.0,,0.91
+Carlos Gonzalez - A Place For Us,pitch 6,1.0,1.0001,6.0,6.01,0.0,-0.17,,1.0,0.823,0.0,,0.64
+Carlos Gonzalez - A Place For Us,speed 0.67,0.67,0.6701,-6.933,-6.94,0.0,0.05,,0.989,0.923,0.0,,0.87
+Carlos Gonzalez - A Place For Us,speed 0.9,0.9,0.9001,-1.824,-1.82,0.0,-0.02,,1.002,0.964,0.0,,0.68
+Carlos Gonzalez - A Place For Us,speed 0.99,0.99,0.9901,-0.174,-0.18,0.0,0.01,,1.002,0.968,0.0,,0.93
+Carlos Gonzalez - A Place For Us,speed 1.01,1.01,1.0098,0.172,0.18,0.0,-0.02,,1.001,0.966,0.0,,0.97
+Carlos Gonzalez - A Place For Us,speed 1.1,1.1,1.1,1.65,1.65,0.0,0.01,,1.007,0.958,0.0,,0.9
+Carlos Gonzalez - A Place For Us,speed 1.5,1.5,1.4997,7.02,7.02,0.0,-0.08,,0.993,0.95,0.0,,0.58
+Carlos Gonzalez - A Place For Us,stretch 0.8 + pitch -3,0.8,0.7999,-3.0,-3.0,0.0,-0.21,,1.021,0.817,0.0,,0.97
+Carlos Gonzalez - A Place For Us,stretch 1.25 + pitch 3,1.25,1.2501,3.0,3.0,0.0,-0.3,,0.986,0.756,0.0,,0.69
+Carlos Gonzalez - A Place For Us,gain_down,1.0,1.0001,0.0,0.0,-6.0,-6.03,,0.995,0.979,0.0,,0.6
+Carlos Gonzalez - A Place For Us,eq_bass,1.0,1.0001,0.0,0.0,0.0,0.0,0.09,0.996,0.979,0.0,,0.59
+Carlos Gonzalez - A Place For Us,eq_treble,1.0,1.0001,0.0,0.0,0.0,-0.06,0.16,0.996,0.979,0.0,,0.62
+Carlos Gonzalez - A Place For Us,eq_mid,1.0,1.0001,0.0,0.0,0.0,0.41,0.16,0.995,0.979,0.0,,0.6
+Carlos Gonzalez - A Place For Us,compression,1.0,1.0001,0.0,0.0,0.0,-7.19,,0.938,0.968,0.0,,0.61
+Carlos Gonzalez - A Place For Us,reverb 0.7,1.0,1.0,0.0,-0.0,0.0,2.23,,0.969,0.918,0.0,,0.56
+Carlos Gonzalez - A Place For Us,replaced part,1.0,1.0001,0.0,-0.0,0.0,-0.03,,1.0,0.976,0.0008,0.996,
+Cristina Vane - So Easy,unedited,1.0,0.9999,0.0,0.0,0.0,-0.03,,0.998,0.987,0.0,,0.96
+Cristina Vane - So Easy,mp3 128,1.0,1.0,0.0,0.0,0.0,-0.46,,0.998,0.994,0.0,,0.95
+Cristina Vane - So Easy,stretch 0.67,0.67,0.67,0.0,0.0,0.0,-0.09,,1.01,0.862,0.0,,0.67
+Cristina Vane - So Easy,stretch 0.9,0.9,0.8998,0.0,-0.0,0.0,-0.04,,1.001,0.887,0.0,,0.69
+Cristina Vane - So Easy,stretch 0.99,0.99,0.99,0.0,0.0,0.0,0.0,,1.002,0.955,0.0,,0.69
+Cristina Vane - So Easy,stretch 1.01,1.01,1.0101,0.0,0.01,0.0,0.0,,1.005,0.954,0.0,,1.04
+Cristina Vane - So Easy,stretch 1.1,1.1,1.1,0.0,0.0,0.0,-0.05,,1.007,0.877,0.0,,0.63
+Cristina Vane - So Easy,stretch 1.5,1.5,1.4996,0.0,0.01,0.0,-0.09,,1.007,0.813,0.0,,0.72
+Cristina Vane - So Easy,pitch -6,1.0,0.9999,-6.0,-6.0,0.0,-0.12,,1.009,0.834,0.0,,0.73
+Cristina Vane - So Easy,pitch -1,1.0,0.9999,-1.0,-1.0,0.0,-0.01,,1.004,0.92,0.0,,0.8
+Cristina Vane - So Easy,pitch -0.25,1.0,1.0,-0.25,-0.24,0.0,-0.0,,1.001,0.949,0.0,,0.56
+Cristina Vane - So Easy,pitch 0.25,1.0,0.9999,0.25,0.25,0.0,-0.04,,1.005,0.937,0.0,,0.69
+Cristina Vane - So Easy,pitch 1,1.0,0.9999,1.0,1.0,0.0,-0.07,,0.998,0.893,0.0,,0.6
+Cristina Vane - So Easy,pitch 6,1.0,1.0001,6.0,6.0,0.0,-0.12,,1.007,0.861,0.0,,0.82
+Cristina Vane - So Easy,speed 0.67,0.67,0.6699,-6.933,-6.93,0.0,0.08,,1.0,0.93,0.0,,1.04
+Cristina Vane - So Easy,speed 0.9,0.9,0.8999,-1.824,-1.82,0.0,-0.01,,1.001,0.971,0.0,,0.91
+Cristina Vane - So Easy,speed 0.99,0.99,0.9901,-0.174,-0.17,0.0,0.0,,1.005,0.978,0.0,,0.68
+Cristina Vane - So Easy,speed 1.01,1.01,1.0099,0.172,0.18,0.0,0.0,,0.999,0.976,0.0,,0.92
+Cristina Vane - So Easy,speed 1.1,1.1,1.1,1.65,1.65,0.0,-0.0,,1.0,0.966,0.0,,0.59
+Cristina Vane - So Easy,speed 1.5,1.5,1.5,7.02,7.02,0.0,-0.02,,0.997,0.959,0.0,,0.58
+Cristina Vane - So Easy,stretch 0.8 + pitch -3,0.8,0.8001,-3.0,-3.0,0.0,-0.19,,1.011,0.847,0.0,,0.65
+Cristina Vane - So Easy,stretch 1.25 + pitch 3,1.25,1.2498,3.0,3.0,0.0,-0.22,,1.002,0.818,0.0,,0.81
+Cristina Vane - So Easy,gain_down,1.0,0.9999,0.0,0.0,-6.0,-6.03,,0.998,0.987,0.0,,0.88
+Cristina Vane - So Easy,eq_bass,1.0,0.9999,0.0,0.0,0.0,0.01,0.14,1.0,0.987,0.0,,0.65
+Cristina Vane - So Easy,eq_treble,1.0,0.9999,0.0,0.0,0.0,-0.03,0.09,0.999,0.987,0.0,,0.56
+Cristina Vane - So Easy,eq_mid,1.0,0.9999,0.0,0.0,0.0,0.4,0.18,0.999,0.987,0.0,,0.55
+Cristina Vane - So Easy,compression,1.0,0.9999,0.0,0.0,0.0,-5.92,,0.712,0.97,0.0,,0.59
+Cristina Vane - So Easy,reverb 0.7,1.0,0.9999,0.0,-0.0,0.0,2.21,,0.989,0.935,0.0,,0.61
+Cristina Vane - So Easy,replaced part,1.0,0.9999,0.0,0.0,0.0,-0.03,,1.002,0.986,0.0,0.948,
+Detsky Sad - Walkie Talkie,unedited,1.0,1.0,0.0,0.0,0.0,-0.07,,1.0,0.965,0.0,,0.67
+Detsky Sad - Walkie Talkie,mp3 128,1.0,1.0,0.0,0.0,0.0,-0.48,,1.002,0.983,0.0,,0.97
+Detsky Sad - Walkie Talkie,stretch 0.67,0.67,0.6701,0.0,0.01,0.0,-0.12,,1.01,0.774,0.0,,0.9
+Detsky Sad - Walkie Talkie,stretch 0.9,0.9,0.9002,0.0,0.01,0.0,-0.07,,1.008,0.833,0.0,,0.86
+Detsky Sad - Walkie Talkie,stretch 0.99,0.99,0.9902,0.0,-0.02,0.0,-0.02,,0.999,0.918,0.0,,0.71
+Detsky Sad - Walkie Talkie,stretch 1.01,1.01,1.0101,0.0,0.01,0.0,-0.01,,1.03,0.914,0.0,,0.98
+Detsky Sad - Walkie Talkie,stretch 1.1,1.1,1.1002,0.0,0.01,0.0,-0.05,,0.983,0.817,0.0,,0.79
+Detsky Sad - Walkie Talkie,stretch 1.5,1.5,1.5003,0.0,0.02,0.0,-0.09,,0.953,0.707,0.0,,0.61
+Detsky Sad - Walkie Talkie,pitch -6,1.0,1.0004,-6.0,-5.99,0.0,-0.16,,1.003,0.713,0.0,,0.69
+Detsky Sad - Walkie Talkie,pitch -1,1.0,1.0002,-1.0,-1.01,0.0,-0.01,,1.007,0.88,0.0,,0.71
+Detsky Sad - Walkie Talkie,pitch -0.25,1.0,1.0,-0.25,-0.24,0.0,-0.01,,1.016,0.915,0.0,,0.64
+Detsky Sad - Walkie Talkie,pitch 0.25,1.0,1.0002,0.25,0.25,0.0,-0.1,,1.014,0.89,0.0,,0.75
+Detsky Sad - Walkie Talkie,pitch 1,1.0,1.0001,1.0,1.02,0.0,-0.12,,1.005,0.85,0.0,,0.93
+Detsky Sad - Walkie Talkie,pitch 6,1.0,0.9999,6.0,6.03,0.0,-0.11,,1.001,0.781,0.0,,0.89
+Detsky Sad - Walkie Talkie,speed 0.67,0.67,0.6702,-6.933,-6.93,0.0,-0.02,,1.033,0.866,0.0,,1.04
+Detsky Sad - Walkie Talkie,speed 0.9,0.9,0.9002,-1.824,-1.82,0.0,0.06,,0.993,0.94,0.0,,0.93
+Detsky Sad - Walkie Talkie,speed 0.99,0.99,0.9902,-0.174,-0.17,0.0,0.01,,0.992,0.95,0.0,,0.62
+Detsky Sad - Walkie Talkie,speed 1.01,1.01,1.01,0.172,0.18,0.0,-0.03,,1.006,0.949,0.0,,0.6
+Detsky Sad - Walkie Talkie,speed 1.1,1.1,1.1001,1.65,1.65,0.0,-0.01,,1.011,0.934,0.0,,0.72
+Detsky Sad - Walkie Talkie,speed 1.5,1.5,1.4998,7.02,7.02,0.0,-0.05,,0.969,0.919,0.0,,0.67
+Detsky Sad - Walkie Talkie,stretch 0.8 + pitch -3,0.8,0.8003,-3.0,-3.0,0.0,-0.28,,1.028,0.757,0.0,,0.96
+Detsky Sad - Walkie Talkie,stretch 1.25 + pitch 3,1.25,1.2503,3.0,2.98,0.0,-0.29,,0.987,0.726,0.0,,0.85
+Detsky Sad - Walkie Talkie,gain_down,1.0,1.0,0.0,0.0,-6.0,-6.07,,1.0,0.965,0.0,,0.97
+Detsky Sad - Walkie Talkie,eq_bass,1.0,1.0,0.0,0.0,0.0,-0.04,0.08,1.006,0.965,0.0,,1.01
+Detsky Sad - Walkie Talkie,eq_treble,1.0,1.0,0.0,0.0,0.0,-0.13,0.2,1.001,0.965,0.0,,0.93
+Detsky Sad - Walkie Talkie,eq_mid,1.0,1.0,0.0,0.0,0.0,0.38,0.08,1.004,0.965,0.0,,0.96
+Detsky Sad - Walkie Talkie,compression,1.0,0.9999,0.0,-0.0,0.0,-6.27,,0.845,0.947,0.0,,0.98
+Detsky Sad - Walkie Talkie,reverb 0.7,1.0,1.001,0.0,0.0,0.0,2.59,,0.823,0.855,0.0492,,0.97
+Detsky Sad - Walkie Talkie,replaced part,1.0,0.9999,0.0,0.0,0.0,-0.07,,0.999,0.964,0.0075,1.0,
+Enda Reilly - Cur An Long Ag Seol,unedited,1.0,0.9999,0.0,-0.0,0.0,-0.04,,0.997,0.988,0.0,,0.66
+Enda Reilly - Cur An Long Ag Seol,mp3 128,1.0,0.9999,0.0,-0.0,0.0,-0.46,,1.0,0.994,0.0,,0.99
+Enda Reilly - Cur An Long Ag Seol,stretch 0.67,0.67,0.6701,0.0,-0.01,0.0,-0.08,,1.004,0.881,0.0,,0.85
+Enda Reilly - Cur An Long Ag Seol,stretch 0.9,0.9,0.8999,0.0,-0.01,0.0,-0.05,,1.006,0.921,0.0,,0.76
+Enda Reilly - Cur An Long Ag Seol,stretch 0.99,0.99,0.9898,0.0,-0.01,0.0,-0.0,,1.001,0.965,0.0,,0.91
+Enda Reilly - Cur An Long Ag Seol,stretch 1.01,1.01,1.01,0.0,-0.0,0.0,-0.01,,0.998,0.97,0.0,,0.65
+Enda Reilly - Cur An Long Ag Seol,stretch 1.1,1.1,1.0998,0.0,-0.01,0.0,-0.05,,1.004,0.912,0.0,,0.58
+Enda Reilly - Cur An Long Ag Seol,stretch 1.5,1.5,1.4994,0.0,-0.01,0.0,-0.11,,0.997,0.844,0.0,,0.57
+Enda Reilly - Cur An Long Ag Seol,pitch -6,1.0,1.0001,-6.0,-6.0,0.0,-0.12,,0.998,0.866,0.0,,0.92
+Enda Reilly - Cur An Long Ag Seol,pitch -1,1.0,0.9999,-1.0,-1.01,0.0,-0.01,,1.002,0.95,0.0,,0.58
+Enda Reilly - Cur An Long Ag Seol,pitch -0.25,1.0,1.0,-0.25,-0.25,0.0,-0.01,,1.0,0.963,0.0,,0.91
+Enda Reilly - Cur An Long Ag Seol,pitch 0.25,1.0,1.0002,0.25,0.24,0.0,-0.05,,0.997,0.948,0.0,,0.9
+Enda Reilly - Cur An Long Ag Seol,pitch 1,1.0,1.0,1.0,0.99,0.0,-0.09,,1.006,0.928,0.0,,0.93
+Enda Reilly - Cur An Long Ag Seol,pitch 6,1.0,0.9998,6.0,5.99,0.0,-0.09,,1.001,0.884,0.0,,0.77
+Enda Reilly - Cur An Long Ag Seol,speed 0.67,0.67,0.6701,-6.933,-6.94,0.0,0.03,,0.998,0.942,0.0,,0.81
+Enda Reilly - Cur An Long Ag Seol,speed 0.9,0.9,0.9,-1.824,-1.83,0.0,0.01,,1.008,0.976,0.0,,0.66
+Enda Reilly - Cur An Long Ag Seol,speed 0.99,0.99,0.9899,-0.174,-0.18,0.0,-0.01,,1.003,0.979,0.0,,0.75
+Enda Reilly - Cur An Long Ag Seol,speed 1.01,1.01,1.01,0.172,0.17,0.0,-0.02,,1.001,0.979,0.0,,0.69
+Enda Reilly - Cur An Long Ag Seol,speed 1.1,1.1,1.1,1.65,1.64,0.0,-0.02,,0.992,0.968,0.0,,0.89
+Enda Reilly - Cur An Long Ag Seol,speed 1.5,1.5,1.4999,7.02,7.01,0.0,-0.01,,0.996,0.962,0.0,,0.76
+Enda Reilly - Cur An Long Ag Seol,stretch 0.8 + pitch -3,0.8,0.8001,-3.0,-3.01,0.0,-0.12,,1.008,0.891,0.0,,0.69
+Enda Reilly - Cur An Long Ag Seol,stretch 1.25 + pitch 3,1.25,1.2499,3.0,2.98,0.0,-0.2,,1.015,0.865,0.0,,0.66
+Enda Reilly - Cur An Long Ag Seol,gain_down,1.0,0.9999,0.0,-0.0,-6.0,-6.04,,0.997,0.988,0.0,,0.5
+Enda Reilly - Cur An Long Ag Seol,eq_bass,1.0,0.9999,0.0,-0.0,0.0,-0.01,0.08,0.997,0.988,0.0,,0.56
+Enda Reilly - Cur An Long Ag Seol,eq_treble,1.0,0.9999,0.0,-0.0,0.0,-0.05,0.09,1.0,0.988,0.0,,0.56
+Enda Reilly - Cur An Long Ag Seol,eq_mid,1.0,0.9999,0.0,-0.0,0.0,0.36,0.17,1.003,0.988,0.0,,0.56
+Enda Reilly - Cur An Long Ag Seol,compression,1.0,1.0002,0.0,-0.01,0.0,-6.33,,0.791,0.966,0.0,,0.62
+Enda Reilly - Cur An Long Ag Seol,reverb 0.7,1.0,0.9999,0.0,-0.01,0.0,2.67,,0.919,0.9,0.0,,0.61
+Enda Reilly - Cur An Long Ag Seol,replaced part,1.0,1.0,0.0,0.0,0.0,-0.03,,0.993,0.986,0.0,0.938,
+Forkupines - Semantics,unedited,1.0,1.0001,0.0,0.0,0.0,-0.03,,0.998,0.97,0.0,,1.0
+Forkupines - Semantics,mp3 128,1.0,1.0002,0.0,0.0,0.0,-0.45,,1.003,0.986,0.0,,0.99
+Forkupines - Semantics,stretch 0.67,0.67,0.6698,0.0,0.0,0.0,-0.12,,1.002,0.806,0.0,,0.95
+Forkupines - Semantics,stretch 0.9,0.9,0.9,0.0,-0.0,0.0,-0.08,,0.994,0.836,0.0,,0.99
+Forkupines - Semantics,stretch 0.99,0.99,0.9901,0.0,-0.0,0.0,-0.01,,1.004,0.921,0.0,,0.77
+Forkupines - Semantics,stretch 1.01,1.01,1.0102,0.0,0.02,0.0,-0.02,,1.001,0.914,0.0,,0.64
+Forkupines - Semantics,stretch 1.1,1.1,1.1,0.0,0.01,0.0,-0.04,,0.989,0.829,0.0,,0.74
+Forkupines - Semantics,stretch 1.5,1.5,1.4999,0.0,0.02,0.0,-0.07,,0.995,0.749,0.0,,0.57
+Forkupines - Semantics,pitch -6,1.0,0.9999,-6.0,-5.99,0.0,-0.15,,1.003,0.768,0.0,,0.87
+Forkupines - Semantics,pitch -1,1.0,0.9996,-1.0,-1.0,0.0,-0.06,,1.006,0.874,0.0,,0.66
+Forkupines - Semantics,pitch -0.25,1.0,1.0001,-0.25,-0.23,0.0,-0.01,,1.008,0.91,0.0,,0.73
+Forkupines - Semantics,pitch 0.25,1.0,1.0,0.25,0.25,0.0,-0.07,,1.0,0.88,0.0,,0.72
+Forkupines - Semantics,pitch 1,1.0,1.0,1.0,0.99,0.0,-0.1,,0.999,0.845,0.0,,0.74
+Forkupines - Semantics,pitch 6,1.0,1.0001,6.0,6.01,0.0,-0.14,,0.999,0.801,0.0,,0.72
+Forkupines - Semantics,speed 0.67,0.67,0.6699,-6.933,-6.93,0.0,-0.06,,1.007,0.893,0.0,,0.79
+Forkupines - Semantics,speed 0.9,0.9,0.9,-1.824,-1.82,0.0,-0.0,,0.999,0.947,0.0,,0.95
+Forkupines - Semantics,speed 0.99,0.99,0.99,-0.174,-0.17,0.0,0.0,,0.997,0.954,0.0,,0.58
+Forkupines - Semantics,speed 1.01,1.01,1.01,0.172,0.18,0.0,-0.01,,1.001,0.955,0.0,,0.86
+Forkupines - Semantics,speed 1.1,1.1,1.1,1.65,1.65,0.0,-0.01,,1.0,0.941,0.0,,0.73
+Forkupines - Semantics,speed 1.5,1.5,1.4992,7.02,7.02,0.0,-0.04,,0.997,0.929,0.0,,0.77
+Forkupines - Semantics,stretch 0.8 + pitch -3,0.8,0.8,-3.0,-3.0,0.0,-0.23,,1.022,0.787,0.0,,0.65
+Forkupines - Semantics,stretch 1.25 + pitch 3,1.25,1.2493,3.0,3.02,0.0,-0.3,,0.995,0.728,0.0,,0.91
+Forkupines - Semantics,gain_down,1.0,1.0001,0.0,0.0,-6.0,-6.03,,0.998,0.97,0.0,,1.05
+Forkupines - Semantics,eq_bass,1.0,1.0001,0.0,0.01,0.0,0.01,0.09,0.998,0.97,0.0,,0.65
+Forkupines - Semantics,eq_treble,1.0,1.0001,0.0,0.0,0.0,-0.08,0.17,0.994,0.97,0.0,,0.62
+Forkupines - Semantics,eq_mid,1.0,1.0001,0.0,0.0,0.0,0.49,0.07,1.005,0.97,0.0,,0.62
+Forkupines - Semantics,compression,1.0,1.0001,0.0,0.0,0.0,-7.13,,0.812,0.949,0.0,,0.6
+Forkupines - Semantics,reverb 0.7,1.0,1.0005,0.0,0.0,0.0,2.52,,0.943,0.889,0.0,,0.59
+Forkupines - Semantics,replaced part,1.0,1.0005,0.0,-0.0,0.0,-0.03,,0.999,0.967,0.0008,0.99,
+Georgia Wonder - Siren,unedited,1.0,0.9999,0.0,0.0,0.0,-0.05,,0.999,0.976,0.0,,0.99
+Georgia Wonder - Siren,mp3 128,1.0,1.0,0.0,0.0,0.0,-0.47,,1.002,0.988,0.0,,0.62
+Georgia Wonder - Siren,stretch 0.67,0.67,0.67,0.0,0.0,0.0,-0.12,,1.022,0.831,0.0,,1.12
+Georgia Wonder - Siren,stretch 0.9,0.9,0.8999,0.0,0.0,0.0,-0.06,,1.014,0.861,0.0,,0.85
+Georgia Wonder - Siren,stretch 0.99,0.99,0.9901,0.0,-0.0,0.0,-0.01,,1.005,0.928,0.0,,0.66
+Georgia Wonder - Siren,stretch 1.01,1.01,1.01,0.0,0.01,0.0,-0.02,,1.005,0.922,0.0,,0.78
+Georgia Wonder - Siren,stretch 1.1,1.1,1.1001,0.0,0.0,0.0,-0.05,,0.989,0.834,0.0,,0.68
+Georgia Wonder - Siren,stretch 1.5,1.5,1.5002,0.0,0.0,0.0,-0.11,,0.972,0.758,0.0,,0.84
+Georgia Wonder - Siren,pitch -6,1.0,0.9998,-6.0,-6.0,0.0,-0.21,,0.995,0.786,0.0,,0.9
+Georgia Wonder - Siren,pitch -1,1.0,1.0001,-1.0,-1.0,0.0,-0.06,,0.989,0.907,0.0,,0.9
+Georgia Wonder - Siren,pitch -0.25,1.0,1.0001,-0.25,-0.24,0.0,0.01,,1.0,0.932,0.0,,0.78
+Georgia Wonder - Siren,pitch 0.25,1.0,0.9999,0.25,0.25,0.0,-0.13,,1.001,0.907,0.0,,0.61
+Georgia Wonder - Siren,pitch 1,1.0,0.9998,1.0,1.0,0.0,-0.1,,1.009,0.872,0.0,,0.67
+Georgia Wonder - Siren,pitch 6,1.0,0.9999,6.0,6.0,0.0,-0.1,,1.009,0.834,0.0,,0.67
+Georgia Wonder - Siren,speed 0.67,0.67,0.6699,-6.933,-6.93,0.0,-0.08,,1.025,0.908,0.0,,0.68
+Georgia Wonder - Siren,speed 0.9,0.9,0.8999,-1.824,-1.82,0.0,-0.0,,1.005,0.957,0.0,,0.77
+Georgia Wonder - Siren,speed 0.99,0.99,0.9899,-0.174,-0.17,0.0,0.0,,1.002,0.962,0.0,,0.92
+Georgia Wonder - Siren,speed 1.01,1.01,1.01,0.172,0.18,0.0,-0.04,,1.008,0.961,0.0,,0.93
+Georgia Wonder - Siren,speed 1.1,1.1,1.1,1.65,1.65,0.0,-0.06,,0.995,0.949,0.0,,0.9
+Georgia Wonder - Siren,speed 1.5,1.5,1.5,7.02,7.02,0.0,-0.06,,0.946,0.915,0.0,,0.8
+Georgia Wonder - Siren,stretch 0.8 + pitch -3,0.8,0.8003,-3.0,-3.0,0.0,-0.24,,1.011,0.81,0.0,,0.98
+Georgia Wonder - Siren,stretch 1.25 + pitch 3,1.25,1.25,3.0,3.0,0.0,-0.37,,0.98,0.754,0.0,,0.95
+Georgia Wonder - Siren,gain_down,1.0,0.9999,0.0,0.0,-6.0,-6.05,,0.999,0.976,0.0,,0.62
+Georgia Wonder - Siren,eq_bass,1.0,0.9999,0.0,0.0,0.0,0.0,0.06,1.0,0.976,0.0,,0.63
+Georgia Wonder - Siren,eq_treble,1.0,0.9999,0.0,0.0,0.0,-0.06,0.05,1.0,0.976,0.0,,0.61
+Georgia Wonder - Siren,eq_mid,1.0,0.9999,0.0,0.0,0.0,0.43,0.18,0.996,0.976,0.0,,0.57
+Georgia Wonder - Siren,compression,1.0,1.0,0.0,0.0,0.0,-6.33,,0.914,0.961,0.0,,0.59
+Georgia Wonder - Siren,reverb 0.7,1.0,1.0001,0.0,0.0,0.0,2.45,,0.867,0.905,0.0,,0.58
+Georgia Wonder - Siren,replaced part,1.0,1.0001,0.0,0.01,0.0,-0.04,,0.998,0.974,0.0,0.942,
+Girls Under Glass - We Feel Alright,unedited,1.0,1.0002,0.0,-0.0,0.0,-0.03,,1.001,0.97,0.0,,0.89
+Girls Under Glass - We Feel Alright,mp3 128,1.0,1.0001,0.0,-0.0,0.0,-0.46,,1.005,0.986,0.0,,0.67
+Girls Under Glass - We Feel Alright,stretch 0.67,0.67,0.6699,0.0,-0.0,0.0,-0.13,,1.019,0.789,0.0,,0.74
+Girls Under Glass - We Feel Alright,stretch 0.9,0.9,0.9003,0.0,-0.01,0.0,-0.09,,1.002,0.835,0.0,,0.73
+Girls Under Glass - We Feel Alright,stretch 0.99,0.99,0.9901,0.0,0.0,0.0,-0.01,,1.007,0.919,0.0,,0.7
+Girls Under Glass - We Feel Alright,stretch 1.01,1.01,1.0099,0.0,0.01,0.0,-0.03,,1.003,0.908,0.0,,0.84
+Girls Under Glass - We Feel Alright,stretch 1.1,1.1,1.0999,0.0,0.01,0.0,-0.07,,1.006,0.826,0.0,,0.62
+Girls Under Glass - We Feel Alright,stretch 1.5,1.5,1.5005,0.0,0.01,0.0,-0.13,,0.98,0.707,0.0,,0.61
+Girls Under Glass - We Feel Alright,pitch -6,1.0,1.0001,-6.0,-5.99,0.0,-0.07,,1.031,0.738,0.0,,0.77
+Girls Under Glass - We Feel Alright,pitch -1,1.0,0.9999,-1.0,-1.0,0.0,-0.03,,1.012,0.889,0.0,,0.84
+Girls Under Glass - We Feel Alright,pitch -0.25,1.0,1.0,-0.25,-0.24,0.0,-0.02,,1.004,0.922,0.0,,0.89
+Girls Under Glass - We Feel Alright,pitch 0.25,1.0,1.0002,0.25,0.25,0.0,-0.03,,1.007,0.898,0.0,,0.69
+Girls Under Glass - We Feel Alright,pitch 1,1.0,1.0001,1.0,1.01,0.0,-0.07,,1.01,0.863,0.0,,0.81
+Girls Under Glass - We Feel Alright,pitch 6,1.0,1.0001,6.0,6.0,0.0,-0.17,,1.019,0.79,0.0,,0.58
+Girls Under Glass - We Feel Alright,speed 0.67,0.67,0.67,-6.933,-6.93,0.0,-0.04,,1.006,0.888,0.0,,0.69
+Girls Under Glass - We Feel Alright,speed 0.9,0.9,0.9,-1.824,-1.82,0.0,-0.0,,0.993,0.95,0.0,,0.96
+Girls Under Glass - We Feel Alright,speed 0.99,0.99,0.9902,-0.174,-0.18,0.0,0.0,,1.006,0.955,0.0,,0.92
+Girls Under Glass - We Feel Alright,speed 1.01,1.01,1.0102,0.172,0.18,0.0,-0.02,,0.999,0.953,0.0,,0.75
+Girls Under Glass - We Feel Alright,speed 1.1,1.1,1.1002,1.65,1.64,0.0,-0.03,,0.994,0.942,0.0,,0.84
+Girls Under Glass - We Feel Alright,speed 1.5,1.5,1.5002,7.02,7.02,0.0,-0.04,,0.986,0.93,0.0,,0.68
+Girls Under Glass - We Feel Alright,stretch 0.8 + pitch -3,0.8,0.8003,-3.0,-3.01,0.0,-0.25,,1.019,0.793,0.0,,0.65
+Girls Under Glass - We Feel Alright,stretch 1.25 + pitch 3,1.25,1.2502,3.0,3.0,0.0,-0.32,,0.998,0.746,0.0,,0.91
+Girls Under Glass - We Feel Alright,gain_down,1.0,1.0002,0.0,-0.0,-6.0,-6.03,,1.001,0.97,0.0,,1.06
+Girls Under Glass - We Feel Alright,eq_bass,1.0,1.0002,0.0,0.0,0.0,-0.0,0.07,1.001,0.97,0.0,,0.94
+Girls Under Glass - We Feel Alright,eq_treble,1.0,1.0002,0.0,-0.0,0.0,-0.06,0.15,1.005,0.97,0.0,,0.93
+Girls Under Glass - We Feel Alright,eq_mid,1.0,1.0002,0.0,-0.0,0.0,0.42,0.12,1.006,0.97,0.0,,0.95
+Girls Under Glass - We Feel Alright,compression,1.0,1.0001,0.0,-0.0,0.0,-7.42,,0.857,0.959,0.0,,1.01
+Girls Under Glass - We Feel Alright,reverb 0.7,1.0,1.0004,0.0,-0.0,0.0,2.27,,0.969,0.901,0.0,,1.03
+Girls Under Glass - We Feel Alright,replaced part,1.0,1.0002,0.0,-0.0,0.0,-0.03,,1.004,0.968,0.0,0.966,
+Hollow Ground - Ill Fate,unedited,1.0,0.9998,0.0,0.01,0.0,-0.03,,1.001,0.965,0.0,,0.74
+Hollow Ground - Ill Fate,mp3 128,1.0,1.0002,0.0,0.01,0.0,-0.45,,1.0,0.984,0.0,,0.69
+Hollow Ground - Ill Fate,stretch 0.67,0.67,0.6698,0.0,0.03,0.0,-0.15,,1.016,0.755,0.0,,0.86
+Hollow Ground - Ill Fate,stretch 0.9,0.9,0.8998,0.0,0.02,0.0,-0.09,,1.015,0.79,0.0,,0.67
+Hollow Ground - Ill Fate,stretch 0.99,0.99,0.99,0.0,0.0,0.0,-0.02,,1.003,0.906,0.0,,0.93
+Hollow Ground - Ill Fate,stretch 1.01,1.01,1.0094,0.0,0.02,0.0,-0.02,,0.999,0.899,0.0,,0.92
+Hollow Ground - Ill Fate,stretch 1.1,1.1,1.1,0.0,0.0,0.0,-0.07,,0.994,0.777,0.0,,0.8
+Hollow Ground - Ill Fate,stretch 1.5,1.5,1.5012,0.0,0.01,0.0,-0.18,,0.995,0.653,0.0,,0.56
+Hollow Ground - Ill Fate,pitch -6,1.0,0.9999,-6.0,-5.99,0.0,-0.15,,0.996,0.716,0.0,,0.93
+Hollow Ground - Ill Fate,pitch -1,1.0,0.9998,-1.0,-0.99,0.0,-0.05,,0.999,0.845,0.0,,0.91
+Hollow Ground - Ill Fate,pitch -0.25,1.0,0.9999,-0.25,-0.24,0.0,-0.01,,1.011,0.91,0.0,,0.75
+Hollow Ground - Ill Fate,pitch 0.25,1.0,0.9993,0.25,0.25,0.0,-0.05,,1.005,0.857,0.0,,0.9
+Hollow Ground - Ill Fate,pitch 1,1.0,0.9995,1.0,1.01,0.0,-0.08,,1.001,0.799,0.0,,0.91
+Hollow Ground - Ill Fate,pitch 6,1.0,0.9995,6.0,6.03,0.0,-0.16,,1.001,0.74,0.0,,0.73
+Hollow Ground - Ill Fate,speed 0.67,0.67,0.6697,-6.933,-6.93,0.0,-0.09,,1.021,0.89,0.0,,0.91
+Hollow Ground - Ill Fate,speed 0.9,0.9,0.8999,-1.824,-1.82,0.0,0.02,,0.992,0.942,0.0,,0.94
+Hollow Ground - Ill Fate,speed 0.99,0.99,0.9898,-0.174,-0.17,0.0,-0.0,,1.005,0.946,0.0,,0.7
+Hollow Ground - Ill Fate,speed 1.01,1.01,1.0095,0.172,0.18,0.0,-0.01,,1.0,0.942,0.0,,0.66
+Hollow Ground - Ill Fate,speed 1.1,1.1,1.0996,1.65,1.65,0.0,-0.02,,0.982,0.931,0.0,,0.59
+Hollow Ground - Ill Fate,speed 1.5,1.5,1.4997,7.02,7.02,0.0,0.05,,0.989,0.94,0.0,,0.69
+Hollow Ground - Ill Fate,stretch 0.8 + pitch -3,0.8,0.8004,-3.0,-2.98,0.0,-0.28,,1.029,0.733,0.0,,0.62
+Hollow Ground - Ill Fate,stretch 1.25 + pitch 3,1.25,1.2491,3.0,3.05,0.0,-0.29,,0.98,0.673,0.0,,0.96
+Hollow Ground - Ill Fate,gain_down,1.0,0.9998,0.0,0.01,-6.0,-6.03,,1.001,0.965,0.0,,0.93
+Hollow Ground - Ill Fate,eq_bass,1.0,0.9998,0.0,0.01,0.0,-0.01,0.04,1.0,0.965,0.0,,0.91
+Hollow Ground - Ill Fate,eq_treble,1.0,0.9998,0.0,0.01,0.0,-0.05,0.18,1.003,0.965,0.0,,0.59
+Hollow Ground - Ill Fate,eq_mid,1.0,0.9998,0.0,0.01,0.0,0.49,0.08,1.0,0.965,0.0,,0.59
+Hollow Ground - Ill Fate,compression,1.0,0.9996,0.0,0.01,0.0,-7.44,,0.956,0.947,0.0,,0.61
+Hollow Ground - Ill Fate,reverb 0.7,1.0,1.0,0.0,0.02,0.0,2.33,,0.922,0.887,0.0,,0.6
+Hollow Ground - Ill Fate,replaced part,1.0,1.0005,0.0,0.04,0.0,-0.03,,0.99,0.964,0.0004,1.0,
+James Elder & Mark M Thompson - The English Actor,unedited,1.0,1.0001,0.0,-0.0,0.0,-0.03,,1.0,0.981,0.0,,0.6
+James Elder & Mark M Thompson - The English Actor,mp3 128,1.0,1.0,0.0,-0.0,0.0,-0.46,,1.0,0.991,0.0,,0.65
+James Elder & Mark M Thompson - The English Actor,stretch 0.67,0.67,0.6702,0.0,-0.01,0.0,-0.11,,1.008,0.863,0.0,,0.85
+James Elder & Mark M Thompson - The English Actor,stretch 0.9,0.9,0.9001,0.0,-0.0,0.0,-0.09,,1.006,0.891,0.0,,0.97
+James Elder & Mark M Thompson - The English Actor,stretch 0.99,0.99,0.9902,0.0,-0.01,0.0,-0.03,,0.998,0.941,0.0,,0.61
+James Elder & Mark M Thompson - The English Actor,stretch 1.01,1.01,1.0098,0.0,0.0,0.0,-0.01,,1.001,0.945,0.0,,0.92
+James Elder & Mark M Thompson - The English Actor,stretch 1.1,1.1,1.1002,0.0,-0.0,0.0,-0.06,,1.002,0.872,0.0,,0.91
+James Elder & Mark M Thompson - The English Actor,stretch 1.5,1.5,1.5002,0.0,-0.01,0.0,-0.06,,0.965,0.794,0.0,,0.56
+James Elder & Mark M Thompson - The English Actor,pitch -6,1.0,0.9998,-6.0,-6.0,0.0,-0.07,,1.017,0.835,0.0,,0.63
+James Elder & Mark M Thompson - The English Actor,pitch -1,1.0,0.9999,-1.0,-1.0,0.0,-0.01,,0.998,0.914,0.0,,0.6
+James Elder & Mark M Thompson - The English Actor,pitch -0.25,1.0,0.9999,-0.25,-0.25,0.0,-0.01,,0.999,0.939,0.0,,0.91
+James Elder & Mark M Thompson - The English Actor,pitch 0.25,1.0,0.9999,0.25,0.24,0.0,-0.07,,1.01,0.918,0.0,,0.78
+James Elder & Mark M Thompson - The English Actor,pitch 1,1.0,1.0002,1.0,0.99,0.0,-0.09,,1.006,0.906,0.0,,0.81
+James Elder & Mark M Thompson - The English Actor,pitch 6,1.0,1.0,6.0,6.0,0.0,-0.1,,0.995,0.871,0.0,,0.79
+James Elder & Mark M Thompson - The English Actor,speed 0.67,0.67,0.6699,-6.933,-6.94,0.0,0.03,,1.009,0.922,0.0,,0.88
+James Elder & Mark M Thompson - The English Actor,speed 0.9,0.9,0.9001,-1.824,-1.82,0.0,-0.01,,0.999,0.966,0.0,,0.65
+James Elder & Mark M Thompson - The English Actor,speed 0.99,0.99,0.9898,-0.174,-0.18,0.0,0.0,,1.002,0.971,0.0,,0.59
+James Elder & Mark M Thompson - The English Actor,speed 1.01,1.01,1.0102,0.172,0.17,0.0,-0.02,,1.0,0.97,0.0,,0.71
+James Elder & Mark M Thompson - The English Actor,speed 1.1,1.1,1.1,1.65,1.64,0.0,-0.02,,0.983,0.956,0.0,,0.55
+James Elder & Mark M Thompson - The English Actor,speed 1.5,1.5,1.5,7.02,7.02,0.0,-0.01,,0.963,0.936,0.0,,0.8
+James Elder & Mark M Thompson - The English Actor,stretch 0.8 + pitch -3,0.8,0.8001,-3.0,-3.0,0.0,-0.19,,1.016,0.863,0.0,,0.96
+James Elder & Mark M Thompson - The English Actor,stretch 1.25 + pitch 3,1.25,1.2494,3.0,2.99,0.0,-0.22,,0.981,0.827,0.0,,1.0
+James Elder & Mark M Thompson - The English Actor,gain_down,1.0,1.0001,0.0,-0.0,-6.0,-6.03,,1.0,0.981,0.0,,0.93
+James Elder & Mark M Thompson - The English Actor,eq_bass,1.0,0.9999,0.0,-0.0,0.0,0.02,0.06,1.0,0.982,0.0,,0.92
+James Elder & Mark M Thompson - The English Actor,eq_treble,1.0,1.0001,0.0,-0.0,0.0,-0.03,0.11,0.998,0.982,0.0,,0.96
+James Elder & Mark M Thompson - The English Actor,eq_mid,1.0,1.0001,0.0,-0.0,0.0,0.41,0.15,1.0,0.982,0.0,,1.03
+James Elder & Mark M Thompson - The English Actor,compression,1.0,1.0004,0.0,-0.0,0.0,-6.02,,0.798,0.965,0.0,,0.93
+James Elder & Mark M Thompson - The English Actor,reverb 0.7,1.0,1.0,0.0,-0.01,0.0,2.67,,0.936,0.904,0.0,,0.63
+James Elder & Mark M Thompson - The English Actor,replaced part,1.0,1.0004,0.0,0.0,0.0,-0.02,,0.987,0.978,0.0,0.928,
+Juliet's Rescue - Heartbeats,unedited,1.0,1.0002,0.0,-0.0,0.0,-0.03,,1.001,0.977,0.0,,1.05
+Juliet's Rescue - Heartbeats,mp3 128,1.0,1.0001,0.0,-0.0,0.0,-0.46,,1.002,0.989,0.0,,0.81
+Juliet's Rescue - Heartbeats,stretch 0.67,0.67,0.6701,0.0,0.0,0.0,-0.09,,1.018,0.812,0.0,,0.97
+Juliet's Rescue - Heartbeats,stretch 0.9,0.9,0.9,0.0,-0.0,0.0,-0.06,,1.018,0.854,0.0,,0.76
+Juliet's Rescue - Heartbeats,stretch 0.99,0.99,0.99,0.0,-0.01,0.0,-0.02,,1.001,0.927,0.0,,0.68
+Juliet's Rescue - Heartbeats,stretch 1.01,1.01,1.0099,0.0,0.0,0.0,-0.01,,1.001,0.938,0.0,,0.65
+Juliet's Rescue - Heartbeats,stretch 1.1,1.1,1.0999,0.0,0.0,0.0,-0.06,,0.999,0.846,0.0,,0.63
+Juliet's Rescue - Heartbeats,stretch 1.5,1.5,1.4987,0.0,-0.01,0.0,-0.19,,0.985,0.74,0.0,,0.81
+Juliet's Rescue - Heartbeats,pitch -6,1.0,1.0001,-6.0,-6.01,0.0,-0.19,,1.01,0.798,0.0,,0.9
+Juliet's Rescue - Heartbeats,pitch -1,1.0,0.9999,-1.0,-1.0,0.0,-0.01,,0.995,0.891,0.0,,0.87
+Juliet's Rescue - Heartbeats,pitch -0.25,1.0,1.0,-0.25,-0.25,0.0,-0.01,,1.002,0.92,0.0,,0.62
+Juliet's Rescue - Heartbeats,pitch 0.25,1.0,1.0001,0.25,0.24,0.0,-0.04,,1.003,0.901,0.0,,0.58
+Juliet's Rescue - Heartbeats,pitch 1,1.0,0.9999,1.0,1.0,0.0,-0.07,,1.006,0.874,0.0,,0.91
+Juliet's Rescue - Heartbeats,pitch 6,1.0,0.9998,6.0,6.0,0.0,-0.09,,0.995,0.82,0.0,,0.76
+Juliet's Rescue - Heartbeats,speed 0.67,0.67,0.67,-6.933,-6.94,0.0,0.01,,1.017,0.911,0.0,,0.75
+Juliet's Rescue - Heartbeats,speed 0.9,0.9,0.9002,-1.824,-1.82,0.0,-0.0,,1.001,0.959,0.0,,0.96
+Juliet's Rescue - Heartbeats,speed 0.99,0.99,0.99,-0.174,-0.18,0.0,-0.0,,1.001,0.967,0.0,,0.72
+Juliet's Rescue - Heartbeats,speed 1.01,1.01,1.0101,0.172,0.18,0.0,-0.02,,1.0,0.964,0.0,,0.91
+Juliet's Rescue - Heartbeats,speed 1.1,1.1,1.1,1.65,1.64,0.0,-0.02,,0.996,0.944,0.0,,0.62
+Juliet's Rescue - Heartbeats,speed 1.5,1.5,1.4998,7.02,7.02,0.0,-0.01,,0.957,0.929,0.0,,0.69
+Juliet's Rescue - Heartbeats,stretch 0.8 + pitch -3,0.8,0.7997,-3.0,-3.0,0.0,-0.29,,1.027,0.813,0.0,,1.08
+Juliet's Rescue - Heartbeats,stretch 1.25 + pitch 3,1.25,1.25,3.0,3.0,0.0,-0.29,,1.005,0.773,0.0,,0.88
+Juliet's Rescue - Heartbeats,gain_down,1.0,1.0002,0.0,-0.0,-6.0,-6.03,,1.001,0.977,0.0,,0.95
+Juliet's Rescue - Heartbeats,eq_bass,1.0,1.0002,0.0,-0.0,0.0,0.0,0.09,1.001,0.977,0.0,,0.94
+Juliet's Rescue - Heartbeats,eq_treble,1.0,1.0002,0.0,-0.0,0.0,-0.04,0.11,1.002,0.977,0.0,,1.0
+Juliet's Rescue - Heartbeats,eq_mid,1.0,1.0002,0.0,-0.0,0.0,0.33,0.23,1.0,0.977,0.0,,0.96
+Juliet's Rescue - Heartbeats,compression,1.0,1.0005,0.0,-0.0,0.0,-5.55,,0.923,0.961,0.0,,0.87
+Juliet's Rescue - Heartbeats,reverb 0.7,1.0,1.0004,0.0,-0.0,0.0,2.35,,0.949,0.92,0.0,,0.61
+Juliet's Rescue - Heartbeats,replaced part,1.0,1.0,0.0,0.01,0.0,-0.04,,1.003,0.975,0.0,0.976,
+Little Chicago's Finest - My Own,unedited,1.0,1.0,0.0,0.01,0.0,-0.06,,0.999,0.975,0.0,,0.86
+Little Chicago's Finest - My Own,mp3 128,1.0,0.9999,0.0,0.01,0.0,-0.47,,0.996,0.988,0.0,,0.62
+Little Chicago's Finest - My Own,stretch 0.67,0.67,0.6701,0.0,0.01,0.0,-0.18,,1.024,0.839,0.0,,1.13
+Little Chicago's Finest - My Own,stretch 0.9,0.9,0.9,0.0,0.01,0.0,-0.1,,1.011,0.887,0.0,,0.83
+Little Chicago's Finest - My Own,stretch 0.99,0.99,0.9901,0.0,0.01,0.0,-0.01,,0.999,0.951,0.0,,0.73
+Little Chicago's Finest - My Own,stretch 1.01,1.01,1.0103,0.0,0.01,0.0,-0.03,,0.992,0.935,0.0,,0.69
+Little Chicago's Finest - My Own,stretch 1.1,1.1,1.0998,0.0,0.02,0.0,-0.04,,1.006,0.873,0.0,,0.73
+Little Chicago's Finest - My Own,stretch 1.5,1.5,1.5005,0.0,0.01,0.0,-0.03,,1.014,0.771,0.0,,0.8
+Little Chicago's Finest - My Own,pitch -6,1.0,1.0,-6.0,-5.97,0.0,-0.14,,1.01,0.795,0.0,,0.91
+Little Chicago's Finest - My Own,pitch -1,1.0,1.0,-1.0,-0.99,0.0,0.02,,1.026,0.919,0.0,,0.61
+Little Chicago's Finest - My Own,pitch -0.25,1.0,1.0002,-0.25,-0.24,0.0,0.01,,1.0,0.946,0.0,,0.89
+Little Chicago's Finest - My Own,pitch 0.25,1.0,1.0001,0.25,0.26,0.0,-0.09,,0.99,0.929,0.0,,0.73
+Little Chicago's Finest - My Own,pitch 1,1.0,1.0,1.0,1.01,0.0,-0.22,,0.991,0.892,0.0,,0.62
+Little Chicago's Finest - My Own,pitch 6,1.0,1.0003,6.0,6.02,0.0,-0.11,,0.997,0.844,0.0,,0.8
+Little Chicago's Finest - My Own,speed 0.67,0.67,0.6699,-6.933,-6.93,0.0,-0.06,,1.031,0.91,0.0,,1.05
+Little Chicago's Finest - My Own,speed 0.9,0.9,0.9001,-1.824,-1.82,0.0,0.02,,0.999,0.954,0.0,,0.6
+Little Chicago's Finest - My Own,speed 0.99,0.99,0.9901,-0.174,-0.17,0.0,-0.02,,1.008,0.963,0.0,,0.66
+Little Chicago's Finest - My Own,speed 1.01,1.01,1.0102,0.172,0.18,0.0,-0.01,,1.004,0.958,0.0,,0.92
+Little Chicago's Finest - My Own,speed 1.1,1.1,1.1002,1.65,1.65,0.0,0.0,,0.975,0.951,0.0,,0.66
+Little Chicago's Finest - My Own,speed 1.5,1.5,1.5,7.02,7.03,0.0,-0.08,,0.98,0.931,0.0,,0.66
+Little Chicago's Finest - My Own,stretch 0.8 + pitch -3,0.8,0.8001,-3.0,-2.98,0.0,-0.25,,1.025,0.848,0.0,,1.07
+Little Chicago's Finest - My Own,stretch 1.25 + pitch 3,1.25,1.2505,3.0,3.02,0.0,-0.32,,0.984,0.81,0.0,,0.6
+Little Chicago's Finest - My Own,gain_down,1.0,1.0,0.0,0.01,-6.0,-6.06,,0.999,0.975,0.0,,0.63
+Little Chicago's Finest - My Own,eq_bass,1.0,1.0,0.0,0.01,0.0,-0.05,0.15,1.0,0.975,0.0,,0.61
+Little Chicago's Finest - My Own,eq_treble,1.0,1.0,0.0,0.01,0.0,-0.11,0.16,0.999,0.975,0.0,,0.61
+Little Chicago's Finest - My Own,eq_mid,1.0,1.0,0.0,0.01,0.0,0.44,0.15,1.002,0.975,0.0,,0.59
+Little Chicago's Finest - My Own,compression,1.0,1.0001,0.0,0.0,0.0,-2.96,,0.875,0.957,0.0,,0.59
+Little Chicago's Finest - My Own,reverb 0.7,1.0,1.0004,0.0,0.01,0.0,2.72,,0.826,0.844,0.0,,0.57
+Little Chicago's Finest - My Own,replaced part,1.0,0.9998,0.0,-0.0,0.0,-0.07,,0.984,0.971,0.0,0.976,
+Louis Cressy Band - Good Time,unedited,1.0,1.0,0.0,0.0,0.0,-0.02,,1.001,0.975,0.0,,0.95
+Louis Cressy Band - Good Time,mp3 128,1.0,1.0,0.0,0.0,0.0,-0.45,,1.003,0.988,0.0,,0.77
+Louis Cressy Band - Good Time,stretch 0.67,0.67,0.6699,0.0,0.01,0.0,-0.07,,1.017,0.828,0.0,,1.11
+Louis Cressy Band - Good Time,stretch 0.9,0.9,0.9001,0.0,0.01,0.0,-0.05,,1.002,0.873,0.0,,0.8
+Louis Cressy Band - Good Time,stretch 0.99,0.99,0.99,0.0,-0.0,0.0,-0.0,,1.0,0.941,0.0,,0.88
+Louis Cressy Band - Good Time,stretch 1.01,1.01,1.0101,0.0,0.01,0.0,-0.01,,1.007,0.938,0.0,,0.64
+Louis Cressy Band - Good Time,stretch 1.1,1.1,1.1001,0.0,-0.0,0.0,-0.04,,0.994,0.859,0.0,,0.61
+Louis Cressy Band - Good Time,stretch 1.5,1.5,1.4997,0.0,-0.01,0.0,-0.08,,0.991,0.761,0.0,,0.69
+Louis Cressy Band - Good Time,pitch -6,1.0,1.0002,-6.0,-6.0,0.0,-0.13,,1.004,0.796,0.0,,0.85
+Louis Cressy Band - Good Time,pitch -1,1.0,0.9999,-1.0,-1.0,0.0,-0.01,,0.996,0.913,0.0,,0.93
+Louis Cressy Band - Good Time,pitch -0.25,1.0,0.9999,-0.25,-0.24,0.0,-0.0,,1.002,0.94,0.0,,0.74
+Louis Cressy Band - Good Time,pitch 0.25,1.0,0.9999,0.25,0.25,0.0,-0.04,,1.003,0.918,0.0,,0.89
+Louis Cressy Band - Good Time,pitch 1,1.0,1.0,1.0,1.01,0.0,-0.06,,1.004,0.876,0.0,,0.94
+Louis Cressy Band - Good Time,pitch 6,1.0,0.9999,6.0,6.01,0.0,-0.09,,1.012,0.841,0.0,,0.8
+Louis Cressy Band - Good Time,speed 0.67,0.67,0.6702,-6.933,-6.94,0.0,0.03,,1.006,0.903,0.0,,1.0
+Louis Cressy Band - Good Time,speed 0.9,0.9,0.9,-1.824,-1.82,0.0,0.03,,0.992,0.951,0.0,,0.88
+Louis Cressy Band - Good Time,speed 0.99,0.99,0.99,-0.174,-0.18,0.0,0.01,,1.0,0.966,0.0,,0.67
+Louis Cressy Band - Good Time,speed 1.01,1.01,1.01,0.172,0.18,0.0,-0.01,,0.997,0.965,0.0,,0.78
+Louis Cressy Band - Good Time,speed 1.1,1.1,1.0999,1.65,1.65,0.0,-0.01,,0.991,0.947,0.0,,0.74
+Louis Cressy Band - Good Time,speed 1.5,1.5,1.5001,7.02,7.02,0.0,-0.01,,0.985,0.934,0.0,,0.56
+Louis Cressy Band - Good Time,stretch 0.8 + pitch -3,0.8,0.8,-3.0,-3.0,0.0,-0.18,,1.011,0.815,0.0,,0.79
+Louis Cressy Band - Good Time,stretch 1.25 + pitch 3,1.25,1.2498,3.0,3.0,0.0,-0.17,,0.997,0.789,0.0,,0.66
+Louis Cressy Band - Good Time,gain_down,1.0,1.0,0.0,0.0,-6.0,-6.02,,1.001,0.975,0.0,,0.63
+Louis Cressy Band - Good Time,eq_bass,1.0,1.0,0.0,0.0,0.0,0.0,0.05,0.999,0.975,0.0,,0.59
+Louis Cressy Band - Good Time,eq_treble,1.0,1.0,0.0,0.0,0.0,-0.06,0.13,1.002,0.975,0.0,,0.6
+Louis Cressy Band - Good Time,eq_mid,1.0,1.0,0.0,0.0,0.0,0.41,0.1,1.003,0.975,0.0,,0.6
+Louis Cressy Band - Good Time,compression,1.0,0.9999,0.0,0.0,0.0,-4.99,,0.866,0.96,0.0,,0.88
+Louis Cressy Band - Good Time,reverb 0.7,1.0,1.0001,0.0,-0.01,0.0,2.34,,0.941,0.901,0.0,,0.95
+Louis Cressy Band - Good Time,replaced part,1.0,0.9998,0.0,-0.01,0.0,-0.03,,1.028,0.972,0.0025,0.976,
+Lyndsey Ollard - Catching Up,unedited,1.0,1.0001,0.0,0.0,0.0,-0.02,,1.0,0.992,0.0,,0.93
+Lyndsey Ollard - Catching Up,mp3 128,1.0,1.0002,0.0,0.0,0.0,-0.46,,1.004,0.996,0.0,,0.98
+Lyndsey Ollard - Catching Up,stretch 0.67,0.67,0.6701,0.0,0.01,0.0,-0.11,,1.003,0.841,0.0,,0.8
+Lyndsey Ollard - Catching Up,stretch 0.9,0.9,0.9003,0.0,0.0,0.0,-0.06,,1.004,0.871,0.0,,0.73
+Lyndsey Ollard - Catching Up,stretch 0.99,0.99,0.9902,0.0,-0.0,0.0,-0.01,,1.007,0.957,0.0,,0.71
+Lyndsey Ollard - Catching Up,stretch 1.01,1.01,1.0103,0.0,0.0,0.0,-0.0,,1.003,0.961,0.0,,0.61
+Lyndsey Ollard - Catching Up,stretch 1.1,1.1,1.1005,0.0,0.0,0.0,-0.04,,1.002,0.865,0.0,,0.94
+Lyndsey Ollard - Catching Up,stretch 1.5,1.5,1.5002,0.0,-0.0,0.0,-0.15,,1.016,0.79,0.0,,0.77
+Lyndsey Ollard - Catching Up,pitch -6,1.0,1.0001,-6.0,-5.99,0.0,-0.05,,0.998,0.839,0.0,,0.83
+Lyndsey Ollard - Catching Up,pitch -1,1.0,1.0,-1.0,-1.0,0.0,-0.01,,1.005,0.917,0.0,,0.92
+Lyndsey Ollard - Catching Up,pitch -0.25,1.0,1.0004,-0.25,-0.24,0.0,0.0,,1.001,0.951,0.0,,0.91
+Lyndsey Ollard - Catching Up,pitch 0.25,1.0,1.0001,0.25,0.25,0.0,-0.05,,1.001,0.945,0.0,,0.67
+Lyndsey Ollard - Catching Up,pitch 1,1.0,1.0001,1.0,1.0,0.0,-0.09,,1.0,0.899,0.0,,0.59
+Lyndsey Ollard - Catching Up,pitch 6,1.0,1.0006,6.0,6.01,0.0,-0.09,,1.006,0.834,0.0,,0.77
+Lyndsey Ollard - Catching Up,speed 0.67,0.67,0.6701,-6.933,-6.93,0.0,0.01,,0.998,0.946,0.0,,1.01
+Lyndsey Ollard - Catching Up,speed 0.9,0.9,0.9001,-1.824,-1.82,0.0,0.02,,0.993,0.98,0.0,,0.67
+Lyndsey Ollard - Catching Up,speed 0.99,0.99,0.9903,-0.174,-0.17,0.0,-0.01,,1.005,0.986,0.0,,0.92
+Lyndsey Ollard - Catching Up,speed 1.01,1.01,1.0102,0.172,0.18,0.0,-0.01,,1.0,0.985,0.0,,0.57
+Lyndsey Ollard - Catching Up,speed 1.1,1.1,1.1001,1.65,1.65,0.0,-0.01,,1.01,0.973,0.0,,0.87
+Lyndsey Ollard - Catching Up,speed 1.5,1.5,1.5002,7.02,7.02,0.0,-0.06,,1.007,0.972,0.0,,0.67
+Lyndsey Ollard - Catching Up,stretch 0.8 + pitch -3,0.8,0.7997,-3.0,-3.0,0.0,-0.08,,1.005,0.829,0.0,,0.91
+Lyndsey Ollard - Catching Up,stretch 1.25 + pitch 3,1.25,1.2507,3.0,3.0,0.0,-0.26,,1.032,0.785,0.0,,0.68
+Lyndsey Ollard - Catching Up,gain_down,1.0,1.0001,0.0,0.0,-6.0,-6.02,,1.0,0.992,0.0,,0.6
+Lyndsey Ollard - Catching Up,eq_bass,1.0,1.0001,0.0,0.0,0.0,-0.0,0.12,0.999,0.992,0.0,,0.61
+Lyndsey Ollard - Catching Up,eq_treble,1.0,1.0001,0.0,0.0,0.0,-0.02,0.15,1.0,0.992,0.0,,0.6
+Lyndsey Ollard - Catching Up,eq_mid,1.0,1.0001,0.0,0.0,0.0,0.42,0.16,1.007,0.992,0.0,,0.57
+Lyndsey Ollard - Catching Up,compression,1.0,1.0002,0.0,0.0,0.0,-0.06,,0.9,0.989,0.0,,0.63
+Lyndsey Ollard - Catching Up,reverb 0.7,1.0,1.0002,0.0,0.0,0.0,2.37,,1.017,0.946,0.0,,0.57
+Lyndsey Ollard - Catching Up,replaced part,1.0,1.0002,0.0,0.0,0.0,-0.02,,1.003,0.989,0.0029,0.976,
+M.E.R.C. Music - Knockout,unedited,1.0,1.0,0.0,-0.0,0.0,-0.06,,1.0,0.974,0.0,,0.72
+M.E.R.C. Music - Knockout,mp3 128,1.0,0.9999,0.0,-0.0,0.0,-0.48,,1.003,0.987,0.0,,1.03
+M.E.R.C. Music - Knockout,stretch 0.67,0.67,0.6699,0.0,0.01,0.0,-0.18,,1.028,0.824,0.0,,0.77
+M.E.R.C. Music - Knockout,stretch 0.9,0.9,0.8999,0.0,-0.02,0.0,-0.1,,1.009,0.866,0.0,,0.88
+M.E.R.C. Music - Knockout,stretch 0.99,0.99,0.99,0.0,-0.01,0.0,-0.03,,0.999,0.931,0.0,,0.6
+M.E.R.C. Music - Knockout,stretch 1.01,1.01,1.0101,0.0,0.0,0.0,-0.01,,1.001,0.929,0.0,,0.65
+M.E.R.C. Music - Knockout,stretch 1.1,1.1,1.1,0.0,0.0,0.0,-0.05,,0.991,0.866,0.0,,0.86
+M.E.R.C. Music - Knockout,stretch 1.5,1.5,1.5001,0.0,0.02,0.0,0.04,,0.988,0.772,0.0,,0.68
+M.E.R.C. Music - Knockout,pitch -6,1.0,1.0004,-6.0,-6.01,0.0,-0.1,,1.022,0.77,0.0,,0.61
+M.E.R.C. Music - Knockout,pitch -1,1.0,1.0,-1.0,-1.0,0.0,0.0,,0.996,0.905,0.0,,0.91
+M.E.R.C. Music - Knockout,pitch -0.25,1.0,0.9999,-0.25,-0.24,0.0,-0.0,,1.002,0.939,0.0,,0.87
+M.E.R.C. Music - Knockout,pitch 0.25,1.0,1.0002,0.25,0.23,0.0,-0.15,,1.002,0.895,0.0,,0.58
+M.E.R.C. Music - Knockout,pitch 1,1.0,0.9999,1.0,0.99,0.0,-0.16,,1.004,0.869,0.0,,0.88
+M.E.R.C. Music - Knockout,pitch 6,1.0,1.0,6.0,6.0,0.0,-0.08,,1.0,0.828,0.0,,0.7
+M.E.R.C. Music - Knockout,speed 0.67,0.67,0.6701,-6.933,-6.94,0.0,-0.01,,1.027,0.894,0.0,,1.01
+M.E.R.C. Music - Knockout,speed 0.9,0.9,0.8999,-1.824,-1.82,0.0,-0.04,,1.011,0.948,0.0,,0.65
+M.E.R.C. Music - Knockout,speed 0.99,0.99,0.99,-0.174,-0.18,0.0,0.01,,0.997,0.958,0.0,,0.76
+M.E.R.C. Music - Knockout,speed 1.01,1.01,1.0101,0.172,0.17,0.0,-0.02,,1.004,0.96,0.0,,0.91
+M.E.R.C. Music - Knockout,speed 1.1,1.1,1.1001,1.65,1.64,0.0,-0.0,,0.996,0.948,0.0,,0.74
+M.E.R.C. Music - Knockout,speed 1.5,1.5,1.5001,7.02,7.01,0.0,0.13,,0.95,0.923,0.0,,0.56
+M.E.R.C. Music - Knockout,stretch 0.8 + pitch -3,0.8,0.7998,-3.0,-3.01,0.0,-0.28,,1.028,0.815,0.0,,0.8
+M.E.R.C. Music - Knockout,stretch 1.25 + pitch 3,1.25,1.2501,3.0,2.98,0.0,-0.22,,1.002,0.786,0.0,,0.82
+M.E.R.C. Music - Knockout,gain_down,1.0,1.0,0.0,-0.0,-6.0,-6.06,,1.0,0.974,0.0,,0.88
+M.E.R.C. Music - Knockout,eq_bass,1.0,1.0001,0.0,-0.0,0.0,-0.03,0.09,1.004,0.974,0.0,,0.88
+M.E.R.C. Music - Knockout,eq_treble,1.0,1.0,0.0,-0.0,0.0,-0.1,0.15,1.0,0.974,0.0,,0.87
+M.E.R.C. Music - Knockout,eq_mid,1.0,1.0,0.0,-0.0,0.0,0.4,0.14,1.006,0.974,0.0,,0.88
+M.E.R.C. Music - Knockout,compression,1.0,1.0,0.0,-0.01,0.0,-2.75,,0.832,0.955,0.0,,0.58
+M.E.R.C. Music - Knockout,reverb 0.7,1.0,1.0001,0.0,0.01,0.0,2.79,,0.814,0.823,0.0,,0.59
+M.E.R.C. Music - Knockout,replaced part,1.0,0.9998,0.0,0.01,0.0,-0.06,,1.011,0.97,0.0,0.98,
+Moosmusic - Big Dummy Shake,unedited,1.0,1.0001,0.0,0.01,0.0,-0.03,,1.002,0.977,0.0,,0.98
+Moosmusic - Big Dummy Shake,mp3 128,1.0,1.0,0.0,0.01,0.0,-0.47,,1.003,0.989,0.0,,0.76
+Moosmusic - Big Dummy Shake,stretch 0.67,0.67,0.6699,0.0,0.01,0.0,-0.13,,1.017,0.846,0.0,,0.91
+Moosmusic - Big Dummy Shake,stretch 0.9,0.9,0.9001,0.0,0.0,0.0,-0.07,,1.006,0.883,0.0,,1.05
+Moosmusic - Big Dummy Shake,stretch 0.99,0.99,0.99,0.0,-0.0,0.0,-0.01,,1.001,0.934,0.0,,0.6
+Moosmusic - Big Dummy Shake,stretch 1.01,1.01,1.0099,0.0,0.02,0.0,-0.02,,1.003,0.933,0.0,,0.64
+Moosmusic - Big Dummy Shake,stretch 1.1,1.1,1.0998,0.0,0.01,0.0,-0.04,,0.994,0.87,0.0,,0.62
+Moosmusic - Big Dummy Shake,stretch 1.5,1.5,1.5001,0.0,-0.0,0.0,-0.09,,0.989,0.781,0.0,,0.83
+Moosmusic - Big Dummy Shake,pitch -6,1.0,1.0,-6.0,-6.0,0.0,-0.02,,1.013,0.778,0.0,,0.91
+Moosmusic - Big Dummy Shake,pitch -1,1.0,1.0002,-1.0,-0.99,0.0,-0.02,,0.997,0.921,0.0,,0.72
+Moosmusic - Big Dummy Shake,pitch -0.25,1.0,1.0,-0.25,-0.24,0.0,-0.01,,1.005,0.938,0.0,,0.93
+Moosmusic - Big Dummy Shake,pitch 0.25,1.0,1.0001,0.25,0.24,0.0,-0.09,,1.006,0.894,0.0,,0.64
+Moosmusic - Big Dummy Shake,pitch 1,1.0,1.0,1.0,1.01,0.0,-0.1,,1.0,0.897,0.0,,0.62
+Moosmusic - Big Dummy Shake,pitch 6,1.0,0.9999,6.0,6.02,0.0,-0.11,,0.998,0.846,0.0,,0.61
+Moosmusic - Big Dummy Shake,speed 0.67,0.67,0.6699,-6.933,-6.93,0.0,-0.04,,1.014,0.91,0.0,,1.07
+Moosmusic - Big Dummy Shake,speed 0.9,0.9,0.9001,-1.824,-1.82,0.0,0.01,,1.002,0.957,0.0,,0.85
+Moosmusic - Big Dummy Shake,speed 0.99,0.99,0.9901,-0.174,-0.17,0.0,0.0,,1.002,0.967,0.0,,0.7
+Moosmusic - Big Dummy Shake,speed 1.01,1.01,1.0099,0.172,0.18,0.0,-0.01,,1.002,0.963,0.0,,0.61
+Moosmusic - Big Dummy Shake,speed 1.1,1.1,1.1001,1.65,1.65,0.0,0.0,,0.99,0.953,0.0,,0.76
+Moosmusic - Big Dummy Shake,speed 1.5,1.5,1.5,7.02,7.02,0.0,0.0,,0.969,0.939,0.0,,0.69
+Moosmusic - Big Dummy Shake,stretch 0.8 + pitch -3,0.8,0.8001,-3.0,-3.0,0.0,-0.17,,1.007,0.838,0.0,,0.67
+Moosmusic - Big Dummy Shake,stretch 1.25 + pitch 3,1.25,1.2499,3.0,3.01,0.0,-0.22,,1.0,0.805,0.0,,0.72
+Moosmusic - Big Dummy Shake,gain_down,1.0,1.0001,0.0,0.01,-6.0,-6.03,,1.002,0.977,0.0,,0.6
+Moosmusic - Big Dummy Shake,eq_bass,1.0,1.0,0.0,0.01,0.0,-0.0,0.05,1.001,0.977,0.0,,0.58
+Moosmusic - Big Dummy Shake,eq_treble,1.0,1.0001,0.0,0.01,0.0,-0.05,0.11,1.003,0.977,0.0,,0.6
+Moosmusic - Big Dummy Shake,eq_mid,1.0,1.0001,0.0,0.01,0.0,0.41,0.14,1.015,0.977,0.0,,0.59
+Moosmusic - Big Dummy Shake,compression,1.0,1.0001,0.0,0.0,0.0,-7.88,,0.87,0.964,0.0,,0.6
+Moosmusic - Big Dummy Shake,reverb 0.7,1.0,1.0001,0.0,-0.01,0.0,2.35,,0.897,0.895,0.0,,0.6
+Moosmusic - Big Dummy Shake,replaced part,1.0,1.0,0.0,-0.0,0.0,-0.03,,0.998,0.974,0.0025,0.986,
+Motor Tapes - Shore,unedited,1.0,0.9999,0.0,0.0,0.0,-0.02,,0.995,0.989,0.0,,0.71
+Motor Tapes - Shore,mp3 128,1.0,1.0,0.0,0.0,0.0,-0.45,,0.996,0.995,0.0,,0.79
+Motor Tapes - Shore,stretch 0.67,0.67,0.6696,0.0,0.01,0.0,-0.11,,1.016,0.906,0.0,,1.0
+Motor Tapes - Shore,stretch 0.9,0.9,0.9,0.0,0.01,0.0,-0.06,,1.0,0.93,0.0,,0.81
+Motor Tapes - Shore,stretch 0.99,0.99,0.99,0.0,0.0,0.0,-0.0,,1.002,0.969,0.0,,0.76
+Motor Tapes - Shore,stretch 1.01,1.01,1.01,0.0,0.0,0.0,0.0,,0.998,0.969,0.0,,0.72
+Motor Tapes - Shore,stretch 1.1,1.1,1.0995,0.0,0.0,0.0,-0.04,,1.009,0.92,0.0,,0.69
+Motor Tapes - Shore,stretch 1.5,1.5,1.4996,0.0,0.0,0.0,-0.1,,1.001,0.861,0.0,,0.62
+Motor Tapes - Shore,pitch -6,1.0,1.0001,-6.0,-6.0,0.0,-0.11,,1.005,0.883,0.0,,0.67
+Motor Tapes - Shore,pitch -1,1.0,0.9996,-1.0,-1.0,0.0,-0.02,,1.01,0.946,0.0,,0.66
+Motor Tapes - Shore,pitch -0.25,1.0,1.0001,-0.25,-0.24,0.0,0.0,,1.006,0.96,0.0,,0.62
+Motor Tapes - Shore,pitch 0.25,1.0,0.9999,0.25,0.25,0.0,-0.05,,1.001,0.948,0.0,,0.74
+Motor Tapes - Shore,pitch 1,1.0,0.9998,1.0,1.01,0.0,-0.07,,1.001,0.931,0.0,,0.91
+Motor Tapes - Shore,pitch 6,1.0,1.0001,6.0,6.01,0.0,-0.07,,1.012,0.906,0.0,,0.95
+Motor Tapes - Shore,speed 0.67,0.67,0.6699,-6.933,-6.93,0.0,-0.02,,1.012,0.939,0.0,,1.03
+Motor Tapes - Shore,speed 0.9,0.9,0.8999,-1.824,-1.82,0.0,-0.0,,1.001,0.977,0.0,,0.75
+Motor Tapes - Shore,speed 0.99,0.99,0.9899,-0.174,-0.17,0.0,0.0,,1.01,0.98,0.0,,0.78
+Motor Tapes - Shore,speed 1.01,1.01,1.0098,0.172,0.18,0.0,-0.01,,0.997,0.98,0.0,,0.92
+Motor Tapes - Shore,speed 1.1,1.1,1.0999,1.65,1.65,0.0,0.0,,0.997,0.969,0.0,,0.78
+Motor Tapes - Shore,speed 1.5,1.5,1.5,7.02,7.02,0.0,0.0,,0.987,0.965,0.0,,0.75
+Motor Tapes - Shore,stretch 0.8 + pitch -3,0.8,0.7999,-3.0,-2.99,0.0,-0.18,,1.022,0.908,0.0,,0.94
+Motor Tapes - Shore,stretch 1.25 + pitch 3,1.25,1.2497,3.0,3.0,0.0,-0.19,,0.992,0.886,0.0,,0.87
+Motor Tapes - Shore,gain_down,1.0,0.9999,0.0,0.0,-6.0,-6.02,,0.995,0.989,0.0,,0.89
+Motor Tapes - Shore,eq_bass,1.0,0.9999,0.0,0.0,0.0,0.01,0.07,0.99,0.989,0.0,,0.91
+Motor Tapes - Shore,eq_treble,1.0,0.9999,0.0,0.0,0.0,-0.03,0.15,0.994,0.989,0.0,,1.04
+Motor Tapes - Shore,eq_mid,1.0,0.9999,0.0,0.0,0.0,0.49,0.09,1.001,0.989,0.0,,0.86
+Motor Tapes - Shore,compression,1.0,1.0,0.0,0.0,0.0,-6.54,,0.89,0.981,0.0,,0.6
+Motor Tapes - Shore,reverb 0.7,1.0,0.9998,0.0,0.01,0.0,2.24,,1.004,0.951,0.0,,0.61
+Motor Tapes - Shore,replaced part,1.0,0.9998,0.0,-0.0,0.0,-0.02,,1.027,0.985,0.0,0.896,
+Mu - Too Bright,unedited,1.0,0.9999,0.0,0.0,0.0,-0.01,,1.002,0.988,0.0,,0.62
+Mu - Too Bright,mp3 128,1.0,1.0001,0.0,0.0,0.0,-0.45,,1.001,0.994,0.0,,0.76
+Mu - Too Bright,stretch 0.67,0.67,0.6699,0.0,0.01,0.0,-0.08,,1.002,0.84,0.0,,0.82
+Mu - Too Bright,stretch 0.9,0.9,0.9001,0.0,0.01,0.0,-0.04,,1.008,0.837,0.0,,0.98
+Mu - Too Bright,stretch 0.99,0.99,0.9901,0.0,0.0,0.0,-0.01,,1.0,0.957,0.0,,0.62
+Mu - Too Bright,stretch 1.01,1.01,1.0102,0.0,0.01,0.0,-0.01,,1.004,0.951,0.0,,0.64
+Mu - Too Bright,stretch 1.1,1.1,1.1002,0.0,0.01,0.0,-0.05,,1.006,0.824,0.0,,0.68
+Mu - Too Bright,stretch 1.5,1.5,1.5001,0.0,0.01,0.0,-0.13,,1.001,0.741,0.0,,0.56
+Mu - Too Bright,pitch -6,1.0,1.0002,-6.0,-6.0,0.0,-0.09,,1.003,0.82,0.0,,0.6
+Mu - Too Bright,pitch -1,1.0,1.0,-1.0,-1.0,0.0,-0.03,,1.001,0.887,0.0,,0.67
+Mu - Too Bright,pitch -0.25,1.0,1.0,-0.25,-0.24,0.0,-0.0,,1.0,0.946,0.0,,0.76
+Mu - Too Bright,pitch 0.25,1.0,0.9999,0.25,0.25,0.0,-0.02,,1.001,0.933,0.0,,0.78
+Mu - Too Bright,pitch 1,1.0,0.9998,1.0,1.01,0.0,-0.05,,0.996,0.88,0.0,,0.94
+Mu - Too Bright,pitch 6,1.0,1.0003,6.0,6.01,0.0,-0.12,,1.003,0.814,0.0,,0.59
+Mu - Too Bright,speed 0.67,0.67,0.6701,-6.933,-6.93,0.0,-0.03,,0.999,0.943,0.0,,0.94
+Mu - Too Bright,speed 0.9,0.9,0.8999,-1.824,-1.82,0.0,-0.0,,0.996,0.976,0.0,,0.69
+Mu - Too Bright,speed 0.99,0.99,0.9899,-0.174,-0.17,0.0,-0.0,,0.997,0.982,0.0,,0.58
+Mu - Too Bright,speed 1.01,1.01,1.01,0.172,0.18,0.0,-0.01,,1.001,0.978,0.0,,0.89
+Mu - Too Bright,speed 1.1,1.1,1.0999,1.65,1.65,0.0,-0.01,,0.996,0.968,0.0,,0.89
+Mu - Too Bright,speed 1.5,1.5,1.5,7.02,7.02,0.0,0.0,,1.01,0.968,0.0,,0.86
+Mu - Too Bright,stretch 0.8 + pitch -3,0.8,0.8,-3.0,-2.99,0.0,-0.18,,1.012,0.807,0.0,,0.81
+Mu - Too Bright,stretch 1.25 + pitch 3,1.25,1.2495,3.0,3.01,0.0,-0.23,,1.002,0.753,0.0,,0.85
+Mu - Too Bright,gain_down,1.0,0.9999,0.0,0.0,-6.0,-6.01,,1.002,0.988,0.0,,0.73
+Mu - Too Bright,eq_bass,1.0,0.9999,0.0,0.01,0.0,0.01,0.06,1.003,0.988,0.0,,0.62
+Mu - Too Bright,eq_treble,1.0,0.9999,0.0,0.0,0.0,-0.02,0.15,0.998,0.989,0.0,,0.59
+Mu - Too Bright,eq_mid,1.0,0.9999,0.0,0.0,0.0,0.43,0.17,1.002,0.988,0.0,,0.6
+Mu - Too Bright,compression,1.0,0.9999,0.0,0.0,0.0,-3.35,,0.729,0.971,0.0,,0.6
+Mu - Too Bright,reverb 0.7,1.0,1.0,0.0,-0.0,0.0,2.32,,0.99,0.93,0.0,,0.6
+Mu - Too Bright,replaced part,1.0,0.9999,0.0,0.0,0.0,-0.02,,1.005,0.985,0.0,0.966,
+Nerve 9 - Pray For The Rain,unedited,1.0,0.9999,0.0,0.0,0.0,-0.01,,1.001,0.985,0.0,,0.7
+Nerve 9 - Pray For The Rain,mp3 128,1.0,1.0,0.0,0.0,0.0,-0.45,,1.001,0.993,0.0,,0.95
+Nerve 9 - Pray For The Rain,stretch 0.67,0.67,0.6698,0.0,0.01,0.0,-0.1,,1.008,0.863,0.0,,0.86
+Nerve 9 - Pray For The Rain,stretch 0.9,0.9,0.9,0.0,0.0,0.0,-0.06,,1.0,0.887,0.0,,0.96
+Nerve 9 - Pray For The Rain,stretch 0.99,0.99,0.9899,0.0,0.0,0.0,-0.01,,1.001,0.962,0.0,,0.89
+Nerve 9 - Pray For The Rain,stretch 1.01,1.01,1.0098,0.0,0.0,0.0,-0.0,,0.998,0.961,0.0,,0.88
+Nerve 9 - Pray For The Rain,stretch 1.1,1.1,1.0998,0.0,0.0,0.0,-0.06,,1.005,0.876,0.0,,0.89
+Nerve 9 - Pray For The Rain,stretch 1.5,1.5,1.5,0.0,-0.0,0.0,-0.1,,1.014,0.803,0.0,,0.64
+Nerve 9 - Pray For The Rain,pitch -6,1.0,0.9998,-6.0,-6.0,0.0,-0.09,,1.012,0.838,0.0,,0.83
+Nerve 9 - Pray For The Rain,pitch -1,1.0,1.0002,-1.0,-1.0,0.0,-0.03,,1.0,0.922,0.0,,0.92
+Nerve 9 - Pray For The Rain,pitch -0.25,1.0,0.9999,-0.25,-0.24,0.0,-0.01,,0.998,0.953,0.0,,0.76
+Nerve 9 - Pray For The Rain,pitch 0.25,1.0,0.9996,0.25,0.25,0.0,-0.02,,1.004,0.944,0.0,,0.9
+Nerve 9 - Pray For The Rain,pitch 1,1.0,0.9998,1.0,1.0,0.0,-0.06,,1.005,0.897,0.0,,0.84
+Nerve 9 - Pray For The Rain,pitch 6,1.0,0.9997,6.0,6.01,0.0,-0.09,,1.012,0.877,0.0,,0.9
+Nerve 9 - Pray For The Rain,speed 0.67,0.67,0.67,-6.933,-6.93,0.0,-0.0,,0.983,0.93,0.0,,0.98
+Nerve 9 - Pray For The Rain,speed 0.9,0.9,0.9,-1.824,-1.82,0.0,-0.01,,0.993,0.971,0.0,,0.7
+Nerve 9 - Pray For The Rain,speed 0.99,0.99,0.9901,-0.174,-0.17,0.0,-0.0,,1.002,0.976,0.0,,0.73
+Nerve 9 - Pray For The Rain,speed 1.01,1.01,1.0098,0.172,0.18,0.0,-0.0,,0.999,0.976,0.0,,0.87
+Nerve 9 - Pray For The Rain,speed 1.1,1.1,1.1,1.65,1.65,0.0,0.0,,1.002,0.963,0.0,,0.86
+Nerve 9 - Pray For The Rain,speed 1.5,1.5,1.4999,7.02,7.02,0.0,-0.02,,1.016,0.957,0.0,,0.58
+Nerve 9 - Pray For The Rain,stretch 0.8 + pitch -3,0.8,0.8,-3.0,-2.99,0.0,-0.14,,1.012,0.852,0.0,,0.97
+Nerve 9 - Pray For The Rain,stretch 1.25 + pitch 3,1.25,1.2499,3.0,3.0,0.0,-0.25,,1.015,0.821,0.0,,0.82
+Nerve 9 - Pray For The Rain,gain_down,1.0,0.9999,0.0,0.0,-6.0,-6.01,,1.001,0.985,0.0,,1.0
+Nerve 9 - Pray For The Rain,eq_bass,1.0,0.9999,0.0,0.0,0.0,0.02,0.06,1.003,0.985,0.0,,1.05
+Nerve 9 - Pray For The Rain,eq_treble,1.0,0.9999,0.0,0.0,0.0,-0.03,0.1,1.001,0.985,0.0,,1.07
+Nerve 9 - Pray For The Rain,eq_mid,1.0,0.9999,0.0,0.0,0.0,0.4,0.2,0.999,0.985,0.0,,0.84
+Nerve 9 - Pray For The Rain,compression,1.0,0.9999,0.0,0.0,0.0,-8.12,,0.91,0.976,0.0,,0.6
+Nerve 9 - Pray For The Rain,reverb 0.7,1.0,1.0,0.0,0.01,0.0,2.19,,0.971,0.933,0.0,,0.64
+Nerve 9 - Pray For The Rain,replaced part,1.0,0.9999,0.0,0.01,0.0,-0.01,,1.02,0.983,0.0,0.928,
+PR - Happy Daze,unedited,1.0,0.9999,0.0,-0.0,0.0,-0.34,,1.006,0.952,0.0,,0.95
+PR - Happy Daze,mp3 128,1.0,1.0,0.0,-0.0,0.0,-0.63,,0.999,0.975,0.0,,0.66
+PR - Happy Daze,stretch 0.67,0.67,0.6699,0.0,0.01,0.0,-0.18,,1.036,0.739,0.0,,0.99
+PR - Happy Daze,stretch 0.9,0.9,0.8998,0.0,-0.01,0.0,-0.09,,1.032,0.789,0.0,,0.74
+PR - Happy Daze,stretch 0.99,0.99,0.99,0.0,-0.01,0.0,-0.05,,0.997,0.871,0.0,,0.59
+PR - Happy Daze,stretch 1.01,1.01,1.0099,0.0,-0.01,0.0,-0.04,,0.994,0.864,0.0,,0.65
+PR - Happy Daze,stretch 1.1,1.1,1.0997,0.0,0.02,0.0,-0.16,,1.01,0.774,0.0,,0.82
+PR - Happy Daze,stretch 1.5,1.5,1.5,0.0,-0.02,0.0,0.6,,0.916,0.662,0.0,,0.53
+PR - Happy Daze,pitch -6,1.0,1.0004,-6.0,-6.01,0.0,-0.55,,1.012,0.677,0.0,,0.59
+PR - Happy Daze,pitch -1,1.0,1.0001,-1.0,-1.0,0.0,-0.01,,1.005,0.847,0.0,,0.91
+PR - Happy Daze,pitch -0.25,1.0,0.9999,-0.25,-0.26,0.0,-0.06,,0.997,0.875,0.0,,0.78
+PR - Happy Daze,pitch 0.25,1.0,1.0001,0.25,0.25,0.0,-0.4,,1.011,0.83,0.0,,0.6
+PR - Happy Daze,pitch 1,1.0,0.9999,1.0,0.99,0.0,-0.69,,0.989,0.786,0.0,,0.85
+PR - Happy Daze,pitch 6,1.0,0.9999,6.0,6.0,0.0,-0.0,,0.995,0.752,0.0,,0.77
+PR - Happy Daze,speed 0.67,0.67,0.6701,-6.933,-6.94,0.0,-0.09,,1.056,0.849,0.0,,0.72
+PR - Happy Daze,speed 0.9,0.9,0.9,-1.824,-1.82,0.0,0.09,,1.011,0.911,0.0,,0.66
+PR - Happy Daze,speed 0.99,0.99,0.9901,-0.174,-0.18,0.0,0.01,,1.001,0.925,0.0,,0.76
+PR - Happy Daze,speed 1.01,1.01,1.01,0.172,0.18,0.0,-0.04,,0.995,0.925,0.0,,0.9
+PR - Happy Daze,speed 1.1,1.1,1.0999,1.65,1.63,0.0,-0.02,,0.976,0.91,0.0,,0.88
+PR - Happy Daze,speed 1.5,1.5,1.4996,7.02,7.02,0.0,-0.08,,0.897,0.839,0.0,,0.57
+PR - Happy Daze,stretch 0.8 + pitch -3,0.8,0.8001,-3.0,-3.0,0.0,-0.34,,1.04,0.734,0.0,,0.7
+PR - Happy Daze,stretch 1.25 + pitch 3,1.25,1.2499,3.0,2.97,0.0,-0.19,,0.922,0.684,0.0,,0.57
+PR - Happy Daze,gain_down,1.0,0.9999,0.0,-0.0,-6.0,-6.34,,1.006,0.952,0.0,,0.61
+PR - Happy Daze,eq_bass,1.0,0.9999,0.0,-0.0,0.0,-0.28,0.18,1.006,0.951,0.0,,0.59
+PR - Happy Daze,eq_treble,1.0,0.9999,0.0,-0.0,0.0,-0.35,0.14,1.006,0.952,0.0,,0.6
+PR - Happy Daze,eq_mid,1.0,1.0,0.0,-0.0,0.0,0.18,0.15,1.0,0.951,0.0,,0.61
+PR - Happy Daze,compression,1.0,1.0001,0.0,-0.0,0.0,-7.69,,0.915,0.924,0.0,,0.61
+PR - Happy Daze,reverb 0.7,1.0,1.0,0.0,0.01,0.0,6.07,,0.546,0.68,0.0,,0.58
+PR - Happy Daze,replaced part,1.0,1.0002,0.0,-0.0,0.0,-0.36,,1.003,0.948,0.0042,0.994,
+PR - Oh No,unedited,1.0,0.9999,0.0,-0.0,0.0,-0.35,,0.999,0.969,0.0,,0.69
+PR - Oh No,mp3 128,1.0,0.9995,0.0,-0.0,0.0,-0.62,,0.996,0.984,0.0,,0.95
+PR - Oh No,stretch 0.67,0.67,0.6695,0.0,-0.01,0.0,-0.11,,1.035,0.807,0.0,,0.8
+PR - Oh No,stretch 0.9,0.9,0.8995,0.0,-0.01,0.0,-0.09,,1.007,0.846,0.0,,0.79
+PR - Oh No,stretch 0.99,0.99,0.9895,0.0,-0.01,0.0,0.02,,0.995,0.901,0.0,,0.6
+PR - Oh No,stretch 1.01,1.01,1.0098,0.0,-0.01,0.0,0.03,,1.014,0.91,0.0,,0.8
+PR - Oh No,stretch 1.1,1.1,1.0998,0.0,-0.01,0.0,-0.0,,0.98,0.841,0.0,,0.67
+PR - Oh No,stretch 1.5,1.5,1.4985,0.0,-0.0,0.0,0.59,,0.895,0.738,0.0,,0.63
+PR - Oh No,pitch -6,1.0,0.9996,-6.0,-6.0,0.0,0.62,,0.984,0.77,0.0,,0.66
+PR - Oh No,pitch -1,1.0,0.9994,-1.0,-0.99,0.0,-0.11,,1.005,0.894,0.0,,0.73
+PR - Oh No,pitch -0.25,1.0,1.0,-0.25,-0.25,0.0,-0.1,,0.992,0.922,0.0,,0.68
+PR - Oh No,pitch 0.25,1.0,0.9998,0.25,0.22,0.0,-0.45,,1.002,0.876,0.0,,0.84
+PR - Oh No,pitch 1,1.0,0.9996,1.0,0.99,0.0,-0.5,,0.994,0.847,0.0,,0.94
+PR - Oh No,pitch 6,1.0,0.9991,6.0,5.99,0.0,-0.07,,0.971,0.796,0.0,,0.59
+PR - Oh No,speed 0.67,0.67,0.6695,-6.933,-6.95,0.0,0.02,,1.042,0.891,0.0,,1.03
+PR - Oh No,speed 0.9,0.9,0.8997,-1.824,-1.82,0.0,-0.02,,1.009,0.943,0.0,,0.7
+PR - Oh No,speed 0.99,0.99,0.9896,-0.174,-0.18,0.0,-0.01,,0.994,0.952,0.0,,0.8
+PR - Oh No,speed 1.01,1.01,1.0098,0.172,0.17,0.0,-0.01,,0.994,0.951,0.0,,0.64
+PR - Oh No,speed 1.1,1.1,1.0997,1.65,1.63,0.0,-0.08,,0.993,0.944,0.0,,0.66
+PR - Oh No,speed 1.5,1.5,1.5,7.02,7.01,0.0,-0.22,,0.89,0.933,0.0,,0.74
+PR - Oh No,stretch 0.8 + pitch -3,0.8,0.7993,-3.0,-3.01,0.0,-0.28,,1.032,0.771,0.0,,0.91
+PR - Oh No,stretch 1.25 + pitch 3,1.25,1.2486,3.0,2.98,0.0,-0.18,,0.939,0.747,0.0,,0.64
+PR - Oh No,gain_down,1.0,0.9999,0.0,-0.0,-6.0,-6.35,,0.999,0.969,0.0,,0.6
+PR - Oh No,eq_bass,1.0,0.9996,0.0,-0.0,0.0,-0.26,0.13,1.002,0.968,0.0,,0.59
+PR - Oh No,eq_treble,1.0,0.9999,0.0,-0.0,0.0,-0.35,0.09,1.0,0.969,0.0,,0.82
+PR - Oh No,eq_mid,1.0,0.9999,0.0,-0.0,0.0,0.06,0.16,1.002,0.969,0.0,,1.08
+PR - Oh No,compression,1.0,0.9998,0.0,-0.0,0.0,-5.27,,0.891,0.949,0.0,,0.68
+PR - Oh No,reverb 0.7,1.0,1.0,0.0,0.01,0.0,3.68,,0.659,0.822,0.0,,0.61
+PR - Oh No,replaced part,1.0,0.9995,0.0,-0.01,0.0,-0.35,,1.002,0.957,0.0,0.976,
+Punkdisco - Oral Hygiene,unedited,1.0,1.0,0.0,-0.0,0.0,-0.07,,0.999,0.981,0.0,,0.62
+Punkdisco - Oral Hygiene,mp3 128,1.0,1.0002,0.0,-0.0,0.0,-0.48,,0.999,0.99,0.0,,0.64
+Punkdisco - Oral Hygiene,stretch 0.67,0.67,0.6701,0.0,-0.03,0.0,-0.09,,0.997,0.847,0.0,,1.03
+Punkdisco - Oral Hygiene,stretch 0.9,0.9,0.8999,0.0,-0.01,0.0,-0.05,,0.993,0.901,0.0,,0.83
+Punkdisco - Oral Hygiene,stretch 0.99,0.99,0.9901,0.0,-0.04,0.0,-0.08,,1.012,0.922,0.0,,0.67
+Punkdisco - Oral Hygiene,stretch 1.01,1.01,1.0101,0.0,0.04,0.0,-0.12,,1.006,0.885,0.0,,0.82
+Punkdisco - Oral Hygiene,stretch 1.1,1.1,1.0998,0.0,0.0,0.0,-0.11,,1.015,0.867,0.0,,0.89
+Punkdisco - Oral Hygiene,stretch 1.5,1.5,1.5011,0.0,0.0,0.0,-0.14,,0.98,0.75,0.0,,0.64
+Punkdisco - Oral Hygiene,pitch -6,1.0,1.0001,-6.0,-6.0,0.0,-0.21,,1.007,0.824,0.0,,0.92
+Punkdisco - Oral Hygiene,pitch -1,1.0,0.9999,-1.0,-1.0,0.0,-0.05,,1.005,0.912,0.0,,0.9
+Punkdisco - Oral Hygiene,pitch -0.25,1.0,1.0,-0.25,-0.23,0.0,-0.04,,1.002,0.931,0.0,,0.62
+Punkdisco - Oral Hygiene,pitch 0.25,1.0,0.9999,0.25,0.21,0.0,-0.1,,0.999,0.917,0.0,,0.67
+Punkdisco - Oral Hygiene,pitch 1,1.0,1.0002,1.0,1.0,0.0,-0.13,,0.995,0.907,0.0,,0.61
+Punkdisco - Oral Hygiene,pitch 6,1.0,1.0006,6.0,6.01,0.0,-0.06,,0.972,0.863,0.0,,0.85
+Punkdisco - Oral Hygiene,speed 0.67,0.67,0.6698,-6.933,-6.94,0.0,0.04,,0.994,0.919,0.0,,0.78
+Punkdisco - Oral Hygiene,speed 0.9,0.9,0.9001,-1.824,-1.82,0.0,0.01,,0.998,0.965,0.0,,0.72
+Punkdisco - Oral Hygiene,speed 0.99,0.99,0.99,-0.174,-0.18,0.0,0.01,,1.003,0.974,0.0,,0.62
+Punkdisco - Oral Hygiene,speed 1.01,1.01,1.0101,0.172,0.17,0.0,-0.0,,1.001,0.975,0.0,,0.7
+Punkdisco - Oral Hygiene,speed 1.1,1.1,1.0998,1.65,1.64,0.0,-0.04,,1.002,0.957,0.0,,0.85
+Punkdisco - Oral Hygiene,speed 1.5,1.5,1.5001,7.02,7.01,0.0,-0.08,,0.955,0.948,0.0,,0.59
+Punkdisco - Oral Hygiene,stretch 0.8 + pitch -3,0.8,0.8002,-3.0,-3.02,0.0,-0.15,,0.995,0.863,0.0,,0.97
+Punkdisco - Oral Hygiene,stretch 1.25 + pitch 3,1.25,1.2508,3.0,2.99,0.0,-0.29,,0.983,0.78,0.0,,0.85
+Punkdisco - Oral Hygiene,gain_down,1.0,1.0,0.0,-0.0,-6.0,-6.07,,0.999,0.981,0.0,,1.05
+Punkdisco - Oral Hygiene,eq_bass,1.0,1.0,0.0,-0.0,0.0,-0.04,0.08,0.999,0.978,0.0,,1.05
+Punkdisco - Oral Hygiene,eq_treble,1.0,1.0,0.0,-0.0,0.0,-0.07,0.1,0.997,0.981,0.0,,1.04
+Punkdisco - Oral Hygiene,eq_mid,1.0,1.0001,0.0,-0.0,0.0,0.47,0.14,0.999,0.98,0.0,,0.85
+Punkdisco - Oral Hygiene,compression,1.0,1.0002,0.0,-0.01,0.0,-5.41,,0.605,0.954,0.0,,0.57
+Punkdisco - Oral Hygiene,reverb 0.7,1.0,1.0007,0.0,-0.01,0.0,2.54,,0.996,0.881,0.0,,0.61
+Punkdisco - Oral Hygiene,replaced part,1.0,1.0,0.0,-0.0,0.0,-0.06,,1.008,0.976,0.0017,0.992,
+Raft Monk - Tiring,unedited,1.0,0.9999,0.0,0.0,0.0,-0.01,,1.0,0.972,0.0,,1.05
+Raft Monk - Tiring,mp3 128,1.0,0.9999,0.0,0.0,0.0,-0.45,,1.0,0.987,0.0,,1.06
+Raft Monk - Tiring,stretch 0.67,0.67,0.6701,0.0,0.0,0.0,-0.14,,1.013,0.789,0.0,,1.13
+Raft Monk - Tiring,stretch 0.9,0.9,0.9,0.0,-0.0,0.0,-0.07,,1.007,0.837,0.0,,0.7
+Raft Monk - Tiring,stretch 0.99,0.99,0.99,0.0,-0.01,0.0,-0.02,,1.002,0.918,0.0,,0.76
+Raft Monk - Tiring,stretch 1.01,1.01,1.0101,0.0,0.01,0.0,-0.03,,1.009,0.929,0.0,,0.66
+Raft Monk - Tiring,stretch 1.1,1.1,1.1001,0.0,0.01,0.0,-0.08,,1.004,0.823,0.0,,0.69
+Raft Monk - Tiring,stretch 1.5,1.5,1.4983,0.0,0.0,0.0,-0.13,,1.004,0.693,0.0,,0.84
+Raft Monk - Tiring,pitch -6,1.0,0.9999,-6.0,-6.0,0.0,-0.12,,0.993,0.754,0.0,,0.74
+Raft Monk - Tiring,pitch -1,1.0,1.0001,-1.0,-1.0,0.0,-0.04,,1.006,0.885,0.0,,0.77
+Raft Monk - Tiring,pitch -0.25,1.0,1.0001,-0.25,-0.24,0.0,-0.02,,1.002,0.921,0.0,,0.76
+Raft Monk - Tiring,pitch 0.25,1.0,0.9999,0.25,0.24,0.0,-0.03,,1.005,0.903,0.0,,0.71
+Raft Monk - Tiring,pitch 1,1.0,0.9999,1.0,1.01,0.0,-0.06,,1.006,0.851,0.0,,0.72
+Raft Monk - Tiring,pitch 6,1.0,1.0001,6.0,6.01,0.0,-0.18,,1.015,0.787,0.0,,0.68
+Raft Monk - Tiring,speed 0.67,0.67,0.67,-6.933,-6.94,0.0,0.02,,0.993,0.906,0.0,,0.92
+Raft Monk - Tiring,speed 0.9,0.9,0.9001,-1.824,-1.82,0.0,-0.0,,0.991,0.953,0.0,,0.9
+Raft Monk - Tiring,speed 0.99,0.99,0.9898,-0.174,-0.17,0.0,-0.01,,1.002,0.957,0.0,,0.81
+Raft Monk - Tiring,speed 1.01,1.01,1.0097,0.172,0.18,0.0,-0.02,,1.003,0.955,0.0,,0.58
+Raft Monk - Tiring,speed 1.1,1.1,1.1,1.65,1.65,0.0,-0.04,,1.003,0.945,0.0,,0.87
+Raft Monk - Tiring,speed 1.5,1.5,1.4999,7.02,7.02,0.0,-0.02,,0.99,0.925,0.0,,0.75
+Raft Monk - Tiring,stretch 0.8 + pitch -3,0.8,0.7995,-3.0,-3.0,0.0,-0.27,,1.014,0.778,0.0,,0.63
+Raft Monk - Tiring,stretch 1.25 + pitch 3,1.25,1.2498,3.0,2.99,0.0,-0.35,,1.003,0.718,0.0,,0.65
+Raft Monk - Tiring,gain_down,1.0,0.9999,0.0,0.0,-6.0,-6.01,,1.0,0.972,0.0,,0.59
+Raft Monk - Tiring,eq_bass,1.0,0.9999,0.0,0.0,0.0,0.02,0.11,1.0,0.972,0.0,,0.61
+Raft Monk - Tiring,eq_treble,1.0,0.9999,0.0,0.0,0.0,-0.01,0.11,1.0,0.972,0.0,,0.59
+Raft Monk - Tiring,eq_mid,1.0,0.9999,0.0,0.0,0.0,0.39,0.11,0.998,0.972,0.0,,0.59
+Raft Monk - Tiring,compression,1.0,1.0,0.0,0.0,0.0,-7.86,,0.567,0.96,0.0,,0.61
+Raft Monk - Tiring,reverb 0.7,1.0,1.0001,0.0,-0.01,0.0,2.2,,0.965,0.911,0.0,,0.6
+Raft Monk - Tiring,replaced part,1.0,0.9999,0.0,0.01,0.0,-0.01,,1.002,0.97,0.0004,1.0,
+Sambasevam Shanmugam - Kaathaadi,unedited,1.0,1.0001,0.0,-0.0,0.0,-0.04,,0.999,0.988,0.0,,1.06
+Sambasevam Shanmugam - Kaathaadi,mp3 128,1.0,1.0,0.0,-0.0,0.0,-0.47,,0.998,0.993,0.0,,0.71
+Sambasevam Shanmugam - Kaathaadi,stretch 0.67,0.67,0.67,0.0,0.0,0.0,-0.06,,1.011,0.859,0.0,,0.84
+Sambasevam Shanmugam - Kaathaadi,stretch 0.9,0.9,0.9,0.0,0.0,0.0,-0.03,,1.007,0.9,0.0,,0.7
+Sambasevam Shanmugam - Kaathaadi,stretch 0.99,0.99,0.99,0.0,-0.0,0.0,-0.01,,1.001,0.965,0.0,,0.82
+Sambasevam Shanmugam - Kaathaadi,stretch 1.01,1.01,1.0101,0.0,-0.0,0.0,-0.01,,0.995,0.964,0.0,,0.9
+Sambasevam Shanmugam - Kaathaadi,stretch 1.1,1.1,1.1002,0.0,-0.0,0.0,-0.03,,1.011,0.895,0.0,,0.6
+Sambasevam Shanmugam - Kaathaadi,stretch 1.5,1.5,1.5008,0.0,-0.0,0.0,-0.03,,1.007,0.821,0.0,,0.9
+Sambasevam Shanmugam - Kaathaadi,pitch -6,1.0,1.0004,-6.0,-6.0,0.0,-0.0,,1.012,0.852,0.0,,0.74
+Sambasevam Shanmugam - Kaathaadi,pitch -1,1.0,1.0001,-1.0,-1.0,0.0,0.02,,1.005,0.935,0.0,,0.67
+Sambasevam Shanmugam - Kaathaadi,pitch -0.25,1.0,1.0,-0.25,-0.25,0.0,0.0,,0.996,0.958,0.0,,0.89
+Sambasevam Shanmugam - Kaathaadi,pitch 0.25,1.0,1.0001,0.25,0.24,0.0,-0.07,,1.006,0.946,0.0,,0.61
+Sambasevam Shanmugam - Kaathaadi,pitch 1,1.0,0.9999,1.0,1.0,0.0,-0.1,,1.007,0.919,0.0,,0.64
+Sambasevam Shanmugam - Kaathaadi,pitch 6,1.0,0.9999,6.0,6.0,0.0,-0.07,,0.996,0.866,0.0,,0.9
+Sambasevam Shanmugam - Kaathaadi,speed 0.67,0.67,0.67,-6.933,-6.94,0.0,0.05,,0.974,0.943,0.0,,0.75
+Sambasevam Shanmugam - Kaathaadi,speed 0.9,0.9,0.9,-1.824,-1.82,0.0,-0.0,,0.996,0.973,0.0,,0.68
+Sambasevam Shanmugam - Kaathaadi,speed 0.99,0.99,0.9902,-0.174,-0.18,0.0,0.01,,1.0,0.978,0.0,,0.64
+Sambasevam Shanmugam - Kaathaadi,speed 1.01,1.01,1.0101,0.172,0.17,0.0,-0.04,,1.003,0.979,0.0,,0.68
+Sambasevam Shanmugam - Kaathaadi,speed 1.1,1.1,1.1,1.65,1.65,0.0,0.0,,1.008,0.966,0.0,,0.88
+Sambasevam Shanmugam - Kaathaadi,speed 1.5,1.5,1.5002,7.02,7.02,0.0,-0.08,,1.003,0.966,0.0,,0.73
+Sambasevam Shanmugam - Kaathaadi,stretch 0.8 + pitch -3,0.8,0.7998,-3.0,-3.0,0.0,-0.11,,1.0,0.865,0.0,,0.97
+Sambasevam Shanmugam - Kaathaadi,stretch 1.25 + pitch 3,1.25,1.2502,3.0,3.0,0.0,-0.22,,0.99,0.827,0.0,,0.77
+Sambasevam Shanmugam - Kaathaadi,gain_down,1.0,1.0001,0.0,-0.0,-6.0,-6.04,,0.999,0.988,0.0,,0.67
+Sambasevam Shanmugam - Kaathaadi,eq_bass,1.0,1.0,0.0,-0.0,0.0,-0.01,0.04,1.002,0.988,0.0,,0.58
+Sambasevam Shanmugam - Kaathaadi,eq_treble,1.0,1.0001,0.0,-0.0,0.0,-0.07,0.13,1.002,0.988,0.0,,0.59
+Sambasevam Shanmugam - Kaathaadi,eq_mid,1.0,1.0001,0.0,-0.0,0.0,0.34,0.19,1.002,0.988,0.0,,0.61
+Sambasevam Shanmugam - Kaathaadi,compression,1.0,0.9999,0.0,-0.0,0.0,-6.43,,0.821,0.963,0.0,,0.61
+Sambasevam Shanmugam - Kaathaadi,reverb 0.7,1.0,1.0001,0.0,-0.0,0.0,2.41,,0.96,0.938,0.0,,0.61
+Sambasevam Shanmugam - Kaathaadi,replaced part,1.0,1.0001,0.0,0.0,0.0,-0.04,,0.999,0.983,0.0017,0.996,
+Secretariat - Borderline,unedited,1.0,1.0001,0.0,0.0,0.0,-0.01,,0.996,0.985,0.0,,0.95
+Secretariat - Borderline,mp3 128,1.0,1.0,0.0,0.0,0.0,-0.45,,1.001,0.993,0.0,,0.65
+Secretariat - Borderline,stretch 0.67,0.67,0.67,0.0,0.01,0.0,-0.09,,1.014,0.845,0.0,,1.0
+Secretariat - Borderline,stretch 0.9,0.9,0.8999,0.0,0.0,0.0,-0.05,,1.02,0.873,0.0,,0.97
+Secretariat - Borderline,stretch 0.99,0.99,0.9902,0.0,0.0,0.0,-0.0,,0.999,0.948,0.0,,0.81
+Secretariat - Borderline,stretch 1.01,1.01,1.0101,0.0,0.0,0.0,-0.0,,1.003,0.955,0.0,,0.79
+Secretariat - Borderline,stretch 1.1,1.1,1.1001,0.0,0.0,0.0,-0.05,,1.006,0.858,0.0,,0.86
+Secretariat - Borderline,stretch 1.5,1.5,1.5001,0.0,-0.0,0.0,-0.09,,1.001,0.783,0.0,,0.67
+Secretariat - Borderline,pitch -6,1.0,1.0001,-6.0,-6.01,0.0,-0.1,,1.015,0.837,0.0,,0.77
+Secretariat - Borderline,pitch -1,1.0,1.0002,-1.0,-1.0,0.0,-0.01,,0.996,0.923,0.0,,0.81
+Secretariat - Borderline,pitch -0.25,1.0,0.9999,-0.25,-0.25,0.0,-0.02,,1.002,0.949,0.0,,0.73
+Secretariat - Borderline,pitch 0.25,1.0,1.0001,0.25,0.24,0.0,-0.02,,1.002,0.932,0.0,,0.91
+Secretariat - Borderline,pitch 1,1.0,1.0,1.0,1.0,0.0,-0.05,,1.008,0.897,0.0,,0.65
+Secretariat - Borderline,pitch 6,1.0,1.0002,6.0,6.0,0.0,-0.1,,1.007,0.847,0.0,,0.66
+Secretariat - Borderline,speed 0.67,0.67,0.6701,-6.933,-6.94,0.0,0.03,,0.998,0.93,0.0,,0.99
+Secretariat - Borderline,speed 0.9,0.9,0.9,-1.824,-1.82,0.0,0.01,,0.998,0.971,0.0,,0.58
+Secretariat - Borderline,speed 0.99,0.99,0.9902,-0.174,-0.18,0.0,-0.0,,0.998,0.976,0.0,,0.6
+Secretariat - Borderline,speed 1.01,1.01,1.01,0.172,0.18,0.0,-0.01,,0.999,0.977,0.0,,0.56
+Secretariat - Borderline,speed 1.1,1.1,1.0999,1.65,1.65,0.0,-0.01,,0.999,0.963,0.0,,0.86
+Secretariat - Borderline,speed 1.5,1.5,1.5002,7.02,7.02,0.0,0.01,,1.01,0.966,0.0,,0.63
+Secretariat - Borderline,stretch 0.8 + pitch -3,0.8,0.8,-3.0,-3.0,0.0,-0.12,,1.027,0.838,0.0,,0.73
+Secretariat - Borderline,stretch 1.25 + pitch 3,1.25,1.25,3.0,3.0,0.0,-0.22,,1.038,0.779,0.0,,0.62
+Secretariat - Borderline,gain_down,1.0,1.0001,0.0,0.0,-6.0,-6.01,,0.996,0.985,0.0,,0.76
+Secretariat - Borderline,eq_bass,1.0,1.0,0.0,0.0,0.0,0.01,0.11,1.005,0.985,0.0,,0.75
+Secretariat - Borderline,eq_treble,1.0,1.0001,0.0,0.0,0.0,-0.02,0.14,0.996,0.985,0.0,,0.59
+Secretariat - Borderline,eq_mid,1.0,1.0,0.0,0.0,0.0,0.41,0.13,0.997,0.985,0.0,,0.6
+Secretariat - Borderline,compression,1.0,1.0,0.0,0.0,0.0,-8.1,,0.915,0.976,0.0,,0.61
+Secretariat - Borderline,reverb 0.7,1.0,1.0001,0.0,0.0,0.0,2.17,,1.043,0.937,0.0,,0.66
+Secretariat - Borderline,replaced part,1.0,0.9995,0.0,-0.0,0.0,-0.01,,1.01,0.984,0.0,0.966,
+Secretariat - Over The Top,unedited,1.0,1.0004,0.0,-0.0,0.0,-0.02,,1.001,0.987,0.0,,0.7
+Secretariat - Over The Top,mp3 128,1.0,1.0004,0.0,-0.0,0.0,-0.45,,1.003,0.993,0.0,,0.97
+Secretariat - Over The Top,stretch 0.67,0.67,0.6702,0.0,0.01,0.0,-0.11,,1.009,0.856,0.0,,0.75
+Secretariat - Over The Top,stretch 0.9,0.9,0.9002,0.0,-0.01,0.0,-0.07,,1.008,0.883,0.0,,0.65
+Secretariat - Over The Top,stretch 0.99,0.99,0.9902,0.0,-0.01,0.0,-0.03,,1.012,0.952,0.0,,0.6
+Secretariat - Over The Top,stretch 1.01,1.01,1.0103,0.0,0.01,0.0,-0.02,,0.999,0.953,0.0,,0.91
+Secretariat - Over The Top,stretch 1.1,1.1,1.1006,0.0,-0.0,0.0,-0.05,,1.0,0.865,0.0,,0.97
+Secretariat - Over The Top,stretch 1.5,1.5,1.5014,0.0,-0.03,0.0,-0.15,,0.989,0.794,0.0,,0.73
+Secretariat - Over The Top,pitch -6,1.0,1.0005,-6.0,-6.01,0.0,-0.18,,1.012,0.835,0.0,,0.9
+Secretariat - Over The Top,pitch -1,1.0,1.0004,-1.0,-1.0,0.0,-0.01,,1.007,0.923,0.0,,0.65
+Secretariat - Over The Top,pitch -0.25,1.0,1.0004,-0.25,-0.25,0.0,-0.02,,1.005,0.955,0.0,,0.94
+Secretariat - Over The Top,pitch 0.25,1.0,1.0001,0.25,0.24,0.0,-0.03,,1.005,0.942,0.0,,0.59
+Secretariat - Over The Top,pitch 1,1.0,1.0001,1.0,0.99,0.0,-0.06,,1.008,0.911,0.0,,0.82
+Secretariat - Over The Top,pitch 6,1.0,1.0003,6.0,6.0,0.0,-0.16,,1.009,0.842,0.0,,0.86
+Secretariat - Over The Top,speed 0.67,0.67,0.6701,-6.933,-6.94,0.0,0.0,,1.001,0.939,0.0,,0.88
+Secretariat - Over The Top,speed 0.9,0.9,0.9001,-1.824,-1.83,0.0,-0.0,,0.99,0.974,0.0,,0.93
+Secretariat - Over The Top,speed 0.99,0.99,0.9903,-0.174,-0.18,0.0,-0.0,,1.004,0.978,0.0,,0.83
+Secretariat - Over The Top,speed 1.01,1.01,1.0102,0.172,0.17,0.0,-0.01,,0.996,0.977,0.0,,0.62
+Secretariat - Over The Top,speed 1.1,1.1,1.1004,1.65,1.64,0.0,-0.02,,1.011,0.965,0.0,,0.85
+Secretariat - Over The Top,speed 1.5,1.5,1.5012,7.02,7.01,0.0,-0.02,,0.999,0.963,0.0,,0.58
+Secretariat - Over The Top,stretch 0.8 + pitch -3,0.8,0.8005,-3.0,-3.0,0.0,-0.21,,1.015,0.82,0.0,,0.74
+Secretariat - Over The Top,stretch 1.25 + pitch 3,1.25,1.251,3.0,2.99,0.0,-0.27,,1.018,0.778,0.0,,0.84
+Secretariat - Over The Top,gain_down,1.0,1.0004,0.0,-0.0,-6.0,-6.02,,1.001,0.987,0.0,,0.88
+Secretariat - Over The Top,eq_bass,1.0,1.0005,0.0,-0.0,0.0,0.0,0.19,1.001,0.987,0.0,,0.88
+Secretariat - Over The Top,eq_treble,1.0,1.0004,0.0,-0.0,0.0,-0.02,0.13,1.002,0.987,0.0,,0.97
+Secretariat - Over The Top,eq_mid,1.0,1.0005,0.0,-0.0,0.0,0.35,0.17,0.998,0.987,0.0,,0.58
+Secretariat - Over The Top,compression,1.0,1.0002,0.0,-0.0,0.0,-7.74,,0.898,0.959,0.0,,0.53
+Secretariat - Over The Top,reverb 0.7,1.0,1.0001,0.0,-0.01,0.0,2.52,,0.965,0.938,0.0,,0.59
+Secretariat - Over The Top,replaced part,1.0,1.0002,0.0,0.0,0.0,-0.02,,0.998,0.984,0.0,0.966,
+Side Effects Project - Sing With Me,unedited,1.0,1.0,0.0,-0.0,0.0,-0.08,,1.001,0.971,0.0,,1.06
+Side Effects Project - Sing With Me,mp3 128,1.0,1.0,0.0,-0.0,0.0,-0.49,,0.999,0.986,0.0,,0.92
+Side Effects Project - Sing With Me,stretch 0.67,0.67,0.6701,0.0,0.01,0.0,-0.15,,1.019,0.824,0.0,,0.88
+Side Effects Project - Sing With Me,stretch 0.9,0.9,0.9001,0.0,-0.0,0.0,-0.06,,1.001,0.863,0.0,,0.97
+Side Effects Project - Sing With Me,stretch 0.99,0.99,0.9901,0.0,-0.01,0.0,-0.03,,1.003,0.918,0.0,,0.59
+Side Effects Project - Sing With Me,stretch 1.01,1.01,1.0101,0.0,0.01,0.0,-0.01,,0.996,0.921,0.0,,0.7
+Side Effects Project - Sing With Me,stretch 1.1,1.1,1.1,0.0,0.02,0.0,-0.04,,1.003,0.855,0.0,,0.59
+Side Effects Project - Sing With Me,stretch 1.5,1.5,1.5002,0.0,0.02,0.0,-0.05,,0.975,0.762,0.0,,0.78
+Side Effects Project - Sing With Me,pitch -6,1.0,1.0004,-6.0,-5.97,0.0,-0.26,,1.026,0.763,0.0,,0.79
+Side Effects Project - Sing With Me,pitch -1,1.0,0.9999,-1.0,-0.99,0.0,-0.07,,1.008,0.901,0.0,,0.58
+Side Effects Project - Sing With Me,pitch -0.25,1.0,0.9998,-0.25,-0.24,0.0,-0.02,,1.001,0.935,0.0,,0.83
+Side Effects Project - Sing With Me,pitch 0.25,1.0,1.0002,0.25,0.23,0.0,-0.16,,0.996,0.889,0.0,,0.91
+Side Effects Project - Sing With Me,pitch 1,1.0,1.0001,1.0,1.0,0.0,-0.15,,1.0,0.855,0.0,,0.81
+Side Effects Project - Sing With Me,pitch 6,1.0,1.0002,6.0,6.02,0.0,-0.09,,0.993,0.84,0.0,,0.68
+Side Effects Project - Sing With Me,speed 0.67,0.67,0.6702,-6.933,-6.94,0.0,-0.02,,1.022,0.884,0.0,,0.66
+Side Effects Project - Sing With Me,speed 0.9,0.9,0.9,-1.824,-1.82,0.0,-0.01,,1.005,0.948,0.0,,0.72
+Side Effects Project - Sing With Me,speed 0.99,0.99,0.99,-0.174,-0.18,0.0,0.01,,1.001,0.954,0.0,,0.9
+Side Effects Project - Sing With Me,speed 1.01,1.01,1.01,0.172,0.18,0.0,-0.03,,1.003,0.953,0.0,,0.61
+Side Effects Project - Sing With Me,speed 1.1,1.1,1.1001,1.65,1.64,0.0,-0.01,,1.004,0.944,0.0,,0.61
+Side Effects Project - Sing With Me,speed 1.5,1.5,1.5001,7.02,7.01,0.0,0.01,,0.958,0.914,0.0,,0.79
+Side Effects Project - Sing With Me,stretch 0.8 + pitch -3,0.8,0.8002,-3.0,-2.99,0.0,-0.24,,1.01,0.812,0.0,,0.91
+Side Effects Project - Sing With Me,stretch 1.25 + pitch 3,1.25,1.2506,3.0,3.03,0.0,-0.23,,1.004,0.781,0.0,,0.8
+Side Effects Project - Sing With Me,gain_down,1.0,1.0,0.0,-0.0,-6.0,-6.08,,1.001,0.971,0.0,,0.6
+Side Effects Project - Sing With Me,eq_bass,1.0,1.0,0.0,0.0,0.0,-0.03,0.04,1.001,0.971,0.0,,0.59
+Side Effects Project - Sing With Me,eq_treble,1.0,1.0,0.0,-0.0,0.0,-0.13,0.14,1.0,0.971,0.0,,0.6
+Side Effects Project - Sing With Me,eq_mid,1.0,1.0,0.0,-0.0,0.0,0.36,0.12,1.006,0.97,0.0,,0.61
+Side Effects Project - Sing With Me,compression,1.0,1.0,0.0,-0.0,0.0,-4.84,,0.885,0.949,0.0,,0.65
+Side Effects Project - Sing With Me,reverb 0.7,1.0,0.9999,0.0,-0.01,0.0,2.94,,0.843,0.831,0.0,,0.56
+Side Effects Project - Sing With Me,replaced part,1.0,1.0,0.0,-0.01,0.0,-0.07,,1.004,0.969,0.0017,1.0,
+Signe Jakobsen - What Have You Done To Me,unedited,1.0,1.0001,0.0,-0.0,0.0,-0.03,,1.005,0.98,0.0,,1.05
+Signe Jakobsen - What Have You Done To Me,mp3 128,1.0,1.0,0.0,-0.0,0.0,-0.46,,1.008,0.991,0.0,,0.9
+Signe Jakobsen - What Have You Done To Me,stretch 0.67,0.67,0.6702,0.0,-0.01,0.0,-0.12,,1.02,0.85,0.0,,0.81
+Signe Jakobsen - What Have You Done To Me,stretch 0.9,0.9,0.9001,0.0,-0.0,0.0,-0.04,,1.01,0.884,0.0,,0.92
+Signe Jakobsen - What Have You Done To Me,stretch 0.99,0.99,0.99,0.0,-0.0,0.0,-0.0,,1.003,0.946,0.0,,0.72
+Signe Jakobsen - What Have You Done To Me,stretch 1.01,1.01,1.0101,0.0,0.0,0.0,-0.02,,1.001,0.938,0.0,,0.74
+Signe Jakobsen - What Have You Done To Me,stretch 1.1,1.1,1.1,0.0,-0.0,0.0,-0.05,,1.004,0.866,0.0,,0.62
+Signe Jakobsen - What Have You Done To Me,stretch 1.5,1.5,1.5001,0.0,0.01,0.0,-0.09,,0.982,0.795,0.0,,0.66
+Signe Jakobsen - What Have You Done To Me,pitch -6,1.0,1.0,-6.0,-6.01,0.0,-0.09,,1.008,0.828,0.0,,0.72
+Signe Jakobsen - What Have You Done To Me,pitch -1,1.0,1.0,-1.0,-1.01,0.0,-0.03,,1.004,0.912,0.0,,0.73
+Signe Jakobsen - What Have You Done To Me,pitch -0.25,1.0,1.0001,-0.25,-0.25,0.0,-0.01,,1.005,0.944,0.0,,0.88
+Signe Jakobsen - What Have You Done To Me,pitch 0.25,1.0,0.9999,0.25,0.24,0.0,-0.05,,1.004,0.922,0.0,,0.63
+Signe Jakobsen - What Have You Done To Me,pitch 1,1.0,1.0,1.0,0.99,0.0,-0.09,,0.999,0.89,0.0,,0.67
+Signe Jakobsen - What Have You Done To Me,pitch 6,1.0,1.0,6.0,5.99,0.0,-0.13,,0.992,0.869,0.0,,0.81
+Signe Jakobsen - What Have You Done To Me,speed 0.67,0.67,0.6701,-6.933,-6.94,0.0,0.02,,1.018,0.918,0.0,,1.0
+Signe Jakobsen - What Have You Done To Me,speed 0.9,0.9,0.9,-1.824,-1.82,0.0,-0.01,,1.003,0.964,0.0,,0.9
+Signe Jakobsen - What Have You Done To Me,speed 0.99,0.99,0.9899,-0.174,-0.18,0.0,-0.0,,1.0,0.967,0.0,,0.64
+Signe Jakobsen - What Have You Done To Me,speed 1.01,1.01,1.01,0.172,0.17,0.0,-0.03,,0.995,0.967,0.0,,0.57
+Signe Jakobsen - What Have You Done To Me,speed 1.1,1.1,1.1,1.65,1.65,0.0,-0.03,,0.987,0.957,0.0,,0.63
+Signe Jakobsen - What Have You Done To Me,speed 1.5,1.5,1.4999,7.02,7.02,0.0,-0.03,,0.983,0.943,0.0,,0.72
+Signe Jakobsen - What Have You Done To Me,stretch 0.8 + pitch -3,0.8,0.7999,-3.0,-3.01,0.0,-0.21,,1.026,0.845,0.0,,0.94
+Signe Jakobsen - What Have You Done To Me,stretch 1.25 + pitch 3,1.25,1.2497,3.0,2.99,0.0,-0.19,,0.995,0.797,0.0,,0.84
+Signe Jakobsen - What Have You Done To Me,gain_down,1.0,1.0001,0.0,-0.0,-6.0,-6.03,,1.005,0.98,0.0,,0.89
+Signe Jakobsen - What Have You Done To Me,eq_bass,1.0,0.9999,0.0,-0.0,0.0,-0.01,0.07,1.008,0.98,0.0,,0.87
+Signe Jakobsen - What Have You Done To Me,eq_treble,1.0,1.0001,0.0,-0.0,0.0,-0.04,0.1,1.003,0.98,0.0,,0.96
+Signe Jakobsen - What Have You Done To Me,eq_mid,1.0,1.0001,0.0,-0.0,0.0,0.4,0.1,1.011,0.98,0.0,,1.04
+Signe Jakobsen - What Have You Done To Me,compression,1.0,1.0001,0.0,-0.0,0.0,-6.58,,0.819,0.97,0.0,,0.6
+Signe Jakobsen - What Have You Done To Me,reverb 0.7,1.0,0.9998,0.0,-0.01,0.0,2.35,,0.913,0.907,0.0,,0.6
+Signe Jakobsen - What Have You Done To Me,replaced part,1.0,1.0002,0.0,-0.01,0.0,-0.04,,0.994,0.978,0.0,0.952,
+Skelpolu - Resurrection,unedited,1.0,0.9999,0.0,-0.0,0.0,-0.01,,1.001,0.986,0.0,,0.6
+Skelpolu - Resurrection,mp3 128,1.0,1.0,0.0,-0.0,0.0,-0.45,,1.007,0.993,0.0,,0.75
+Skelpolu - Resurrection,stretch 0.67,0.67,0.6701,0.0,-0.0,0.0,-0.14,,1.023,0.865,0.0,,0.69
+Skelpolu - Resurrection,stretch 0.9,0.9,0.9002,0.0,-0.0,0.0,-0.06,,0.997,0.9,0.0,,0.63
+Skelpolu - Resurrection,stretch 0.99,0.99,0.9901,0.0,-0.02,0.0,-0.07,,1.005,0.932,0.0,,0.83
+Skelpolu - Resurrection,stretch 1.01,1.01,1.0103,0.0,0.02,0.0,-0.06,,0.991,0.924,0.0,,0.72
+Skelpolu - Resurrection,stretch 1.1,1.1,1.1001,0.0,0.01,0.0,-0.07,,0.984,0.88,0.0,,0.71
+Skelpolu - Resurrection,stretch 1.5,1.5,1.5004,0.0,0.02,0.0,-0.09,,1.015,0.798,0.0,,0.72
+Skelpolu - Resurrection,pitch -6,1.0,1.0005,-6.0,-6.0,0.0,-0.15,,1.032,0.83,0.0,,0.82
+Skelpolu - Resurrection,pitch -1,1.0,1.0002,-1.0,-1.0,0.0,-0.02,,0.99,0.913,0.0,,0.72
+Skelpolu - Resurrection,pitch -0.25,1.0,1.0001,-0.25,-0.23,0.0,-0.04,,1.015,0.941,0.0,,0.91
+Skelpolu - Resurrection,pitch 0.25,1.0,1.0,0.25,0.23,0.0,-0.06,,1.018,0.917,0.0,,0.53
+Skelpolu - Resurrection,pitch 1,1.0,1.0001,1.0,1.0,0.0,-0.07,,1.009,0.908,0.0,,0.85
+Skelpolu - Resurrection,pitch 6,1.0,1.0004,6.0,6.0,0.0,-0.18,,1.012,0.854,0.0433,,0.59
+Skelpolu - Resurrection,speed 0.67,0.67,0.6701,-6.933,-6.94,0.0,0.02,,1.005,0.929,0.0,,1.01
+Skelpolu - Resurrection,speed 0.9,0.9,0.9001,-1.824,-1.82,0.0,-0.02,,0.991,0.971,0.0,,0.58
+Skelpolu - Resurrection,speed 0.99,0.99,0.9902,-0.174,-0.18,0.0,-0.01,,1.001,0.977,0.0,,0.86
+Skelpolu - Resurrection,speed 1.01,1.01,1.0101,0.172,0.17,0.0,-0.0,,1.004,0.977,0.0,,0.86
+Skelpolu - Resurrection,speed 1.1,1.1,1.1001,1.65,1.65,0.0,-0.03,,1.002,0.966,0.0,,0.68
+Skelpolu - Resurrection,speed 1.5,1.5,1.5006,7.02,7.02,0.0,-0.01,,0.979,0.97,0.0,,0.59
+Skelpolu - Resurrection,stretch 0.8 + pitch -3,0.8,0.8002,-3.0,-3.0,0.0,-0.24,,1.025,0.852,0.0,,0.66
+Skelpolu - Resurrection,stretch 1.25 + pitch 3,1.25,1.2504,3.0,3.0,0.0,-0.29,,0.982,0.782,0.0,,0.82
+Skelpolu - Resurrection,gain_down,1.0,0.9999,0.0,-0.0,-6.0,-6.01,,1.001,0.986,0.0,,0.88
+Skelpolu - Resurrection,eq_bass,1.0,0.9999,0.0,0.0,0.0,0.01,0.17,1.003,0.986,0.0,,0.92
+Skelpolu - Resurrection,eq_treble,1.0,0.9999,0.0,-0.0,0.0,-0.01,0.05,0.999,0.986,0.0,,0.99
+Skelpolu - Resurrection,eq_mid,1.0,0.9999,0.0,-0.0,0.0,0.42,0.12,1.005,0.986,0.0,,0.92
+Skelpolu - Resurrection,compression,1.0,0.9999,0.0,-0.0,0.0,-8.21,,0.98,0.974,0.0,,0.6
+Skelpolu - Resurrection,reverb 0.7,1.0,1.0,0.0,0.0,0.0,2.12,,1.005,0.931,0.0,,0.63
+Skelpolu - Resurrection,replaced part,1.0,0.9998,0.0,0.0,0.0,-0.01,,1.001,0.984,0.0012,0.992,
+Speak Softly - Broken Man,unedited,1.0,0.9999,0.0,-0.0,0.0,-0.02,,1.0,0.99,0.0,,0.89
+Speak Softly - Broken Man,mp3 128,1.0,1.0,0.0,-0.0,0.0,-0.45,,1.0,0.995,0.0,,0.92
+Speak Softly - Broken Man,stretch 0.67,0.67,0.67,0.0,-0.0,0.0,-0.06,,0.992,0.842,0.0,,0.72
+Speak Softly - Broken Man,stretch 0.9,0.9,0.8999,0.0,-0.01,0.0,-0.06,,0.995,0.893,0.0,,0.68
+Speak Softly - Broken Man,stretch 0.99,0.99,0.9897,0.0,-0.0,0.0,-0.01,,1.0,0.963,0.0,,0.88
+Speak Softly - Broken Man,stretch 1.01,1.01,1.0097,0.0,0.0,0.0,-0.0,,1.001,0.967,0.0,,0.61
+Speak Softly - Broken Man,stretch 1.1,1.1,1.1001,0.0,0.01,0.0,-0.04,,1.002,0.88,0.0,,0.87
+Speak Softly - Broken Man,stretch 1.5,1.5,1.4998,0.0,-0.0,0.0,-0.1,,0.998,0.782,0.0,,0.8
+Speak Softly - Broken Man,pitch -6,1.0,1.0,-6.0,-6.0,0.0,-0.04,,1.0,0.845,0.0,,0.74
+Speak Softly - Broken Man,pitch -1,1.0,1.0001,-1.0,-1.0,0.0,-0.04,,0.999,0.931,0.0,,0.61
+Speak Softly - Broken Man,pitch -0.25,1.0,1.0,-0.25,-0.24,0.0,0.01,,0.998,0.96,0.0,,0.86
+Speak Softly - Broken Man,pitch 0.25,1.0,0.9996,0.25,0.24,0.0,-0.16,,1.001,0.948,0.0,,0.64
+Speak Softly - Broken Man,pitch 1,1.0,0.9999,1.0,1.0,0.0,-0.08,,0.995,0.922,0.0,,0.8
+Speak Softly - Broken Man,pitch 6,1.0,0.9999,6.0,6.0,0.0,-0.1,,0.998,0.846,0.0,,0.86
+Speak Softly - Broken Man,speed 0.67,0.67,0.6698,-6.933,-6.94,0.0,0.08,,0.995,0.948,0.0,,1.01
+Speak Softly - Broken Man,speed 0.9,0.9,0.8998,-1.824,-1.82,0.0,0.06,,1.0,0.978,0.0,,0.63
+Speak Softly - Broken Man,speed 0.99,0.99,0.9898,-0.174,-0.18,0.0,0.01,,1.001,0.983,0.0,,0.6
+Speak Softly - Broken Man,speed 1.01,1.01,1.0098,0.172,0.17,0.0,-0.05,,1.0,0.982,0.0,,0.68
+Speak Softly - Broken Man,speed 1.1,1.1,1.0998,1.65,1.65,0.0,0.0,,0.997,0.971,0.0,,0.86
+Speak Softly - Broken Man,speed 1.5,1.5,1.4997,7.02,7.02,0.0,-0.08,,0.99,0.969,0.0,,0.52
+Speak Softly - Broken Man,stretch 0.8 + pitch -3,0.8,0.8002,-3.0,-3.0,0.0,-0.09,,0.998,0.85,0.0,,0.68
+Speak Softly - Broken Man,stretch 1.25 + pitch 3,1.25,1.2499,3.0,3.01,0.0,-0.28,,1.003,0.816,0.0,,0.56
+Speak Softly - Broken Man,gain_down,1.0,0.9999,0.0,-0.0,-6.0,-6.02,,1.0,0.99,0.0,,0.61
+Speak Softly - Broken Man,eq_bass,1.0,1.0,0.0,0.0,0.0,0.0,0.09,1.003,0.987,0.0,,0.59
+Speak Softly - Broken Man,eq_treble,1.0,0.9999,0.0,-0.0,0.0,-0.03,0.08,1.001,0.99,0.0,,0.66
+Speak Softly - Broken Man,eq_mid,1.0,0.9998,0.0,-0.0,0.0,0.37,0.2,1.001,0.989,0.0,,0.58
+Speak Softly - Broken Man,compression,1.0,1.0,0.0,-0.0,0.0,-3.93,,0.761,0.969,0.0,,0.55
+Speak Softly - Broken Man,reverb 0.7,1.0,0.9998,0.0,-0.0,0.0,2.48,,0.979,0.946,0.0,,0.6
+Speak Softly - Broken Man,replaced part,1.0,0.9995,0.0,0.0,0.0,-0.02,,1.001,0.99,0.0004,0.996,
+Speak Softly - Like Horses,unedited,1.0,1.0001,0.0,0.0,0.0,-0.07,,0.998,0.981,0.0,,0.6
+Speak Softly - Like Horses,mp3 128,1.0,1.0,0.0,0.0,0.0,-0.48,,1.0,0.991,0.0,,0.75
+Speak Softly - Like Horses,stretch 0.67,0.67,0.6702,0.0,0.01,0.0,-0.1,,1.006,0.856,0.0,,0.68
+Speak Softly - Like Horses,stretch 0.9,0.9,0.9,0.0,0.0,0.0,-0.05,,1.023,0.893,0.0,,0.95
+Speak Softly - Like Horses,stretch 0.99,0.99,0.9902,0.0,-0.0,0.0,-0.01,,1.0,0.947,0.0,,0.64
+Speak Softly - Like Horses,stretch 1.01,1.01,1.0099,0.0,0.01,0.0,-0.0,,0.991,0.939,0.0,,0.91
+Speak Softly - Like Horses,stretch 1.1,1.1,1.0998,0.0,0.01,0.0,-0.03,,0.994,0.881,0.0,,0.67
+Speak Softly - Like Horses,stretch 1.5,1.5,1.4995,0.0,0.01,0.0,-0.13,,0.999,0.805,0.0,,0.87
+Speak Softly - Like Horses,pitch -6,1.0,0.9998,-6.0,-6.0,0.0,-0.17,,1.01,0.844,0.0,,0.76
+Speak Softly - Like Horses,pitch -1,1.0,0.9998,-1.0,-1.0,0.0,-0.09,,1.008,0.923,0.0,,0.89
+Speak Softly - Like Horses,pitch -0.25,1.0,1.0001,-0.25,-0.24,0.0,0.02,,1.0,0.944,0.0,,0.58
+Speak Softly - Like Horses,pitch 0.25,1.0,1.0001,0.25,0.25,0.0,-0.18,,0.991,0.927,0.0,,0.9
+Speak Softly - Like Horses,pitch 1,1.0,1.0,1.0,1.0,0.0,-0.26,,1.002,0.902,0.0,,0.75
+Speak Softly - Like Horses,pitch 6,1.0,1.0002,6.0,6.0,0.0,-0.11,,0.989,0.861,0.0,,0.93
+Speak Softly - Like Horses,speed 0.67,0.67,0.6701,-6.933,-6.94,0.0,0.14,,1.014,0.928,0.0,,0.75
+Speak Softly - Like Horses,speed 0.9,0.9,0.9,-1.824,-1.82,0.0,-0.01,,1.0,0.967,0.0,,0.89
+Speak Softly - Like Horses,speed 0.99,0.99,0.9902,-0.174,-0.17,0.0,0.01,,1.005,0.97,0.0,,0.88
+Speak Softly - Like Horses,speed 1.01,1.01,1.01,0.172,0.18,0.0,-0.04,,1.0,0.969,0.0,,0.63
+Speak Softly - Like Horses,speed 1.1,1.1,1.0999,1.65,1.65,0.0,0.01,,1.002,0.959,0.0,,0.87
+Speak Softly - Like Horses,speed 1.5,1.5,1.4999,7.02,7.02,0.0,-0.18,,0.968,0.954,0.0,,0.79
+Speak Softly - Like Horses,stretch 0.8 + pitch -3,0.8,0.7999,-3.0,-3.0,0.0,-0.24,,1.023,0.858,0.0,,0.99
+Speak Softly - Like Horses,stretch 1.25 + pitch 3,1.25,1.2496,3.0,3.0,0.0,-0.33,,0.972,0.81,0.0,,0.95
+Speak Softly - Like Horses,gain_down,1.0,1.0001,0.0,0.0,-6.0,-6.07,,0.998,0.981,0.0,,0.97
+Speak Softly - Like Horses,eq_bass,1.0,1.0,0.0,0.0,0.0,-0.02,0.08,0.993,0.981,0.0,,0.84
+Speak Softly - Like Horses,eq_treble,1.0,1.0001,0.0,0.0,0.0,-0.08,0.1,0.999,0.981,0.0,,0.59
+Speak Softly - Like Horses,eq_mid,1.0,1.0001,0.0,0.0,0.0,0.45,0.2,1.0,0.981,0.0,,0.77
+Speak Softly - Like Horses,compression,1.0,1.0001,0.0,0.0,0.0,-7.04,,0.778,0.967,0.0,,0.58
+Speak Softly - Like Horses,reverb 0.7,1.0,1.0,0.0,0.0,0.0,2.5,,0.907,0.922,0.0,,0.59
+Speak Softly - Like Horses,replaced part,1.0,1.0001,0.0,0.01,0.0,-0.06,,1.012,0.98,0.0,0.97,
+The Doppler Shift - Atrophy,unedited,1.0,1.0001,0.0,0.0,0.0,-0.06,,1.0,0.983,0.0,,0.88
+The Doppler Shift - Atrophy,mp3 128,1.0,1.0001,0.0,0.0,0.0,-0.47,,1.006,0.992,0.0,,0.91
+The Doppler Shift - Atrophy,stretch 0.67,0.67,0.6698,0.0,0.0,0.0,-0.11,,1.026,0.844,0.0,,0.85
+The Doppler Shift - Atrophy,stretch 0.9,0.9,0.9001,0.0,-0.0,0.0,-0.09,,1.004,0.886,0.0,,0.71
+The Doppler Shift - Atrophy,stretch 0.99,0.99,0.9899,0.0,-0.0,0.0,-0.01,,1.004,0.939,0.0,,0.67
+The Doppler Shift - Atrophy,stretch 1.01,1.01,1.0101,0.0,0.0,0.0,-0.01,,0.996,0.952,0.0,,0.58
+The Doppler Shift - Atrophy,stretch 1.1,1.1,1.1001,0.0,0.01,0.0,-0.06,,0.999,0.874,0.0,,0.71
+The Doppler Shift - Atrophy,stretch 1.5,1.5,1.5007,0.0,0.0,0.0,-0.18,,0.97,0.772,0.0,,0.77
+The Doppler Shift - Atrophy,pitch -6,1.0,1.0002,-6.0,-6.0,0.0,-0.18,,1.014,0.818,0.0,,0.78
+The Doppler Shift - Atrophy,pitch -1,1.0,1.0,-1.0,-1.0,0.0,-0.03,,1.012,0.914,0.0,,0.8
+The Doppler Shift - Atrophy,pitch -0.25,1.0,1.0001,-0.25,-0.24,0.0,-0.02,,0.997,0.937,0.0,,0.66
+The Doppler Shift - Atrophy,pitch 0.25,1.0,1.0,0.25,0.24,0.0,-0.09,,0.999,0.924,0.0,,0.68
+The Doppler Shift - Atrophy,pitch 1,1.0,0.9999,1.0,1.0,0.0,-0.14,,1.006,0.899,0.0,,0.6
+The Doppler Shift - Atrophy,pitch 6,1.0,0.9996,6.0,6.0,0.0,-0.13,,0.997,0.834,0.0,,0.65
+The Doppler Shift - Atrophy,speed 0.67,0.67,0.67,-6.933,-6.94,0.0,0.1,,1.011,0.917,0.0,,0.68
+The Doppler Shift - Atrophy,speed 0.9,0.9,0.9,-1.824,-1.82,0.0,0.01,,1.002,0.967,0.0,,0.91
+The Doppler Shift - Atrophy,speed 0.99,0.99,0.9901,-0.174,-0.18,0.0,-0.0,,1.001,0.969,0.0,,0.64
+The Doppler Shift - Atrophy,speed 1.01,1.01,1.01,0.172,0.18,0.0,-0.01,,0.995,0.97,0.0,,0.7
+The Doppler Shift - Atrophy,speed 1.1,1.1,1.0999,1.65,1.65,0.0,-0.02,,0.996,0.959,0.0,,0.83
+The Doppler Shift - Atrophy,speed 1.5,1.5,1.5002,7.02,7.02,0.0,-0.04,,0.964,0.952,0.0,,0.57
+The Doppler Shift - Atrophy,stretch 0.8 + pitch -3,0.8,0.8001,-3.0,-3.0,0.0,-0.26,,1.026,0.832,0.0,,0.96
+The Doppler Shift - Atrophy,stretch 1.25 + pitch 3,1.25,1.2499,3.0,3.0,0.0,-0.38,,0.995,0.792,0.0,,0.92
+The Doppler Shift - Atrophy,gain_down,1.0,1.0001,0.0,0.0,-6.0,-6.06,,1.0,0.983,0.0,,0.97
+The Doppler Shift - Atrophy,eq_bass,1.0,1.0001,0.0,0.0,0.0,-0.02,0.15,0.995,0.983,0.0,,1.01
+The Doppler Shift - Atrophy,eq_treble,1.0,1.0001,0.0,0.0,0.0,-0.06,0.13,1.0,0.983,0.0,,1.01
+The Doppler Shift - Atrophy,eq_mid,1.0,1.0001,0.0,0.0,0.0,0.5,0.11,0.995,0.983,0.0,,0.92
+The Doppler Shift - Atrophy,compression,1.0,1.0,0.0,0.0,0.0,-6.85,,0.825,0.959,0.0,,0.62
+The Doppler Shift - Atrophy,reverb 0.7,1.0,1.0,0.0,-0.0,0.0,2.46,,0.915,0.919,0.0,,0.57
+The Doppler Shift - Atrophy,replaced part,1.0,0.9999,0.0,-0.01,0.0,-0.06,,0.997,0.982,0.0033,0.986,
+The Easton Ellises (Baumi) - SDRNR,unedited,1.0,1.0001,0.0,-0.0,0.0,-0.05,,0.998,0.978,0.0,,0.98
+The Easton Ellises (Baumi) - SDRNR,mp3 128,1.0,1.0001,0.0,-0.0,0.0,-0.47,,0.999,0.989,0.0,,0.86
+The Easton Ellises (Baumi) - SDRNR,stretch 0.67,0.67,0.6705,0.0,-0.01,0.0,-0.12,,1.019,0.831,0.0,,0.92
+The Easton Ellises (Baumi) - SDRNR,stretch 0.9,0.9,0.9001,0.0,-0.01,0.0,-0.08,,1.008,0.87,0.0,,0.95
+The Easton Ellises (Baumi) - SDRNR,stretch 0.99,0.99,0.99,0.0,-0.0,0.0,-0.02,,0.992,0.932,0.0,,0.95
+The Easton Ellises (Baumi) - SDRNR,stretch 1.01,1.01,1.0103,0.0,0.0,0.0,-0.02,,1.0,0.935,0.0,,0.96
+The Easton Ellises (Baumi) - SDRNR,stretch 1.1,1.1,1.1001,0.0,0.01,0.0,-0.12,,1.012,0.845,0.0,,0.64
+The Easton Ellises (Baumi) - SDRNR,stretch 1.5,1.5,1.4992,0.0,-0.0,0.0,-0.16,,0.972,0.748,0.0,,0.81
+The Easton Ellises (Baumi) - SDRNR,pitch -6,1.0,1.0004,-6.0,-6.0,0.0,-0.17,,1.026,0.813,0.0,,0.74
+The Easton Ellises (Baumi) - SDRNR,pitch -1,1.0,1.0002,-1.0,-1.0,0.0,-0.03,,1.005,0.898,0.0,,0.63
+The Easton Ellises (Baumi) - SDRNR,pitch -0.25,1.0,1.0004,-0.25,-0.25,0.0,-0.01,,1.0,0.933,0.0,,0.65
+The Easton Ellises (Baumi) - SDRNR,pitch 0.25,1.0,1.0001,0.25,0.24,0.0,-0.06,,0.999,0.909,0.0,,0.89
+The Easton Ellises (Baumi) - SDRNR,pitch 1,1.0,1.0002,1.0,1.0,0.0,-0.23,,0.996,0.876,0.0,,0.86
+The Easton Ellises (Baumi) - SDRNR,pitch 6,1.0,1.0002,6.0,6.0,0.0,-0.12,,1.001,0.845,0.0,,0.73
+The Easton Ellises (Baumi) - SDRNR,speed 0.67,0.67,0.67,-6.933,-6.94,0.0,0.01,,1.027,0.916,0.0,,1.14
+The Easton Ellises (Baumi) - SDRNR,speed 0.9,0.9,0.9002,-1.824,-1.82,0.0,0.01,,1.002,0.955,0.0,,0.86
+The Easton Ellises (Baumi) - SDRNR,speed 0.99,0.99,0.9901,-0.174,-0.18,0.0,-0.01,,0.998,0.964,0.0,,0.9
+The Easton Ellises (Baumi) - SDRNR,speed 1.01,1.01,1.0104,0.172,0.17,0.0,-0.02,,0.994,0.962,0.0,,0.66
+The Easton Ellises (Baumi) - SDRNR,speed 1.1,1.1,1.1004,1.65,1.64,0.0,-0.03,,0.98,0.95,0.0,,0.86
+The Easton Ellises (Baumi) - SDRNR,speed 1.5,1.5,1.501,7.02,7.02,0.0,0.03,,0.934,0.938,0.0,,0.8
+The Easton Ellises (Baumi) - SDRNR,stretch 0.8 + pitch -3,0.8,0.7998,-3.0,-3.01,0.0,-0.26,,1.014,0.823,0.0,,0.94
+The Easton Ellises (Baumi) - SDRNR,stretch 1.25 + pitch 3,1.25,1.2505,3.0,2.99,0.0,-0.37,,0.97,0.775,0.0,,0.56
+The Easton Ellises (Baumi) - SDRNR,gain_down,1.0,1.0001,0.0,-0.0,-6.0,-6.05,,0.998,0.978,0.0,,0.53
+The Easton Ellises (Baumi) - SDRNR,eq_bass,1.0,1.0001,0.0,-0.0,0.0,-0.02,0.15,0.997,0.978,0.0,,0.59
+The Easton Ellises (Baumi) - SDRNR,eq_treble,1.0,1.0001,0.0,-0.0,0.0,-0.06,0.09,0.997,0.978,0.0,,0.61
+The Easton Ellises (Baumi) - SDRNR,eq_mid,1.0,1.0001,0.0,-0.0,0.0,0.4,0.16,1.003,0.978,0.0,,0.65
+The Easton Ellises (Baumi) - SDRNR,compression,1.0,1.0001,0.0,-0.0,0.0,-6.72,,0.927,0.964,0.0,,0.9
+The Easton Ellises (Baumi) - SDRNR,reverb 0.7,1.0,1.0005,0.0,0.0,0.0,2.71,,0.871,0.893,0.0,,0.86
+The Easton Ellises (Baumi) - SDRNR,replaced part,1.0,1.0002,0.0,0.0,0.0,-0.05,,1.001,0.976,0.0,0.956,
+The Easton Ellises - Falcon 69,unedited,1.0,1.0,0.0,-0.0,0.0,-0.03,,0.997,0.982,0.0,,1.01
+The Easton Ellises - Falcon 69,mp3 128,1.0,1.0001,0.0,-0.0,0.0,-0.46,,1.001,0.991,0.0,,0.88
+The Easton Ellises - Falcon 69,stretch 0.67,0.67,0.6703,0.0,0.0,0.0,-0.1,,1.016,0.862,0.0,,0.71
+The Easton Ellises - Falcon 69,stretch 0.9,0.9,0.9001,0.0,-0.0,0.0,-0.06,,0.997,0.894,0.0,,0.7
+The Easton Ellises - Falcon 69,stretch 0.99,0.99,0.99,0.0,-0.0,0.0,-0.0,,1.005,0.944,0.0,,0.81
+The Easton Ellises - Falcon 69,stretch 1.01,1.01,1.0099,0.0,0.0,0.0,-0.01,,0.99,0.944,0.0,,0.94
+The Easton Ellises - Falcon 69,stretch 1.1,1.1,1.0997,0.0,-0.0,0.0,-0.02,,1.009,0.879,0.0,,0.96
+The Easton Ellises - Falcon 69,stretch 1.5,1.5,1.5003,0.0,0.0,0.0,-0.16,,1.014,0.772,0.0,,0.82
+The Easton Ellises - Falcon 69,pitch -6,1.0,1.0002,-6.0,-6.0,0.0,-0.13,,0.993,0.824,0.0,,0.69
+The Easton Ellises - Falcon 69,pitch -1,1.0,0.9999,-1.0,-1.0,0.0,-0.0,,0.996,0.924,0.0,,0.82
+The Easton Ellises - Falcon 69,pitch -0.25,1.0,1.0001,-0.25,-0.25,0.0,-0.01,,0.999,0.942,0.0,,0.73
+The Easton Ellises - Falcon 69,pitch 0.25,1.0,1.0001,0.25,0.25,0.0,-0.08,,1.007,0.923,0.0,,0.63
+The Easton Ellises - Falcon 69,pitch 1,1.0,1.0,1.0,1.0,0.0,-0.07,,1.003,0.905,0.0,,0.63
+The Easton Ellises - Falcon 69,pitch 6,1.0,1.0004,6.0,6.01,0.0,-0.12,,1.012,0.859,0.0,,0.7
+The Easton Ellises - Falcon 69,speed 0.67,0.67,0.6702,-6.933,-6.94,0.0,0.03,,1.009,0.913,0.0,,1.03
+The Easton Ellises - Falcon 69,speed 0.9,0.9,0.9,-1.824,-1.82,0.0,-0.0,,1.005,0.967,0.0,,0.66
+The Easton Ellises - Falcon 69,speed 0.99,0.99,0.99,-0.174,-0.18,0.0,-0.0,,0.999,0.97,0.0,,0.63
+The Easton Ellises - Falcon 69,speed 1.01,1.01,1.0101,0.172,0.18,0.0,-0.02,,0.993,0.969,0.0,,0.67
+The Easton Ellises - Falcon 69,speed 1.1,1.1,1.0998,1.65,1.65,0.0,-0.02,,0.961,0.954,0.0,,0.64
+The Easton Ellises - Falcon 69,speed 1.5,1.5,1.5,7.02,7.02,0.0,-0.03,,1.0,0.95,0.0,,0.68
+The Easton Ellises - Falcon 69,stretch 0.8 + pitch -3,0.8,0.8002,-3.0,-3.0,0.0,-0.15,,1.009,0.857,0.0,,0.72
+The Easton Ellises - Falcon 69,stretch 1.25 + pitch 3,1.25,1.2504,3.0,3.0,0.0,-0.3,,1.004,0.824,0.0,,0.71
+The Easton Ellises - Falcon 69,gain_down,1.0,1.0,0.0,-0.0,-6.0,-6.03,,0.997,0.982,0.0,,0.58
+The Easton Ellises - Falcon 69,eq_bass,1.0,1.0,0.0,-0.0,0.0,0.01,0.09,1.002,0.982,0.0,,0.56
+The Easton Ellises - Falcon 69,eq_treble,1.0,1.0,0.0,-0.0,0.0,-0.03,0.1,0.997,0.982,0.0,,0.6
+The Easton Ellises - Falcon 69,eq_mid,1.0,1.0,0.0,-0.0,0.0,0.39,0.16,0.995,0.982,0.0,,0.6
+The Easton Ellises - Falcon 69,compression,1.0,1.0,0.0,-0.0,0.0,-8.04,,0.956,0.969,0.0,,0.58
+The Easton Ellises - Falcon 69,reverb 0.7,1.0,1.0001,0.0,0.0,0.0,2.25,,0.913,0.918,0.0,,0.6
+The Easton Ellises - Falcon 69,replaced part,1.0,0.9996,0.0,0.02,0.0,-0.02,,1.0,0.98,0.0025,0.986,
+The Long Wait - Dark Horses,unedited,1.0,1.0001,0.0,-0.0,0.0,-0.04,,1.002,0.981,0.0,,0.91
+The Long Wait - Dark Horses,mp3 128,1.0,1.0,0.0,-0.0,0.0,-0.46,,1.003,0.991,0.0,,0.69
+The Long Wait - Dark Horses,stretch 0.67,0.67,0.6701,0.0,0.0,0.0,-0.1,,1.018,0.86,0.0,,0.96
+The Long Wait - Dark Horses,stretch 0.9,0.9,0.9,0.0,0.0,0.0,-0.07,,0.994,0.894,0.0,,0.74
+The Long Wait - Dark Horses,stretch 0.99,0.99,0.9901,0.0,-0.01,0.0,-0.04,,1.009,0.941,0.0,,0.69
+The Long Wait - Dark Horses,stretch 1.01,1.01,1.0102,0.0,0.01,0.0,-0.02,,1.007,0.938,0.0,,0.87
+The Long Wait - Dark Horses,stretch 1.1,1.1,1.0999,0.0,0.0,0.0,-0.07,,0.999,0.879,0.0,,0.62
+The Long Wait - Dark Horses,stretch 1.5,1.5,1.5,0.0,0.01,0.0,-0.11,,1.004,0.794,0.0,,0.57
+The Long Wait - Dark Horses,pitch -6,1.0,1.0,-6.0,-6.0,0.0,-0.13,,1.013,0.839,0.0,,0.71
+The Long Wait - Dark Horses,pitch -1,1.0,1.0001,-1.0,-1.0,0.0,-0.01,,1.001,0.929,0.0,,0.72
+The Long Wait - Dark Horses,pitch -0.25,1.0,1.0,-0.25,-0.24,0.0,-0.0,,1.004,0.947,0.0,,0.58
+The Long Wait - Dark Horses,pitch 0.25,1.0,1.0002,0.25,0.24,0.0,-0.07,,1.012,0.922,0.0,,0.86
+The Long Wait - Dark Horses,pitch 1,1.0,1.0001,1.0,1.0,0.0,-0.09,,1.007,0.912,0.0,,0.79
+The Long Wait - Dark Horses,pitch 6,1.0,1.0,6.0,6.0,0.0,-0.13,,1.014,0.863,0.0,,0.87
+The Long Wait - Dark Horses,speed 0.67,0.67,0.67,-6.933,-6.94,0.0,0.03,,1.004,0.922,0.0,,0.9
+The Long Wait - Dark Horses,speed 0.9,0.9,0.9001,-1.824,-1.82,0.0,0.02,,0.999,0.965,0.0,,0.84
+The Long Wait - Dark Horses,speed 0.99,0.99,0.99,-0.174,-0.18,0.0,-0.01,,1.004,0.97,0.0,,0.66
+The Long Wait - Dark Horses,speed 1.01,1.01,1.01,0.172,0.17,0.0,-0.02,,1.003,0.969,0.0,,0.78
+The Long Wait - Dark Horses,speed 1.1,1.1,1.1,1.65,1.65,0.0,-0.02,,0.999,0.96,0.0,,0.61
+The Long Wait - Dark Horses,speed 1.5,1.5,1.4999,7.02,7.02,0.0,-0.03,,1.002,0.95,0.0,,0.78
+The Long Wait - Dark Horses,stretch 0.8 + pitch -3,0.8,0.7999,-3.0,-3.0,0.0,-0.26,,1.017,0.849,0.0,,0.81
+The Long Wait - Dark Horses,stretch 1.25 + pitch 3,1.25,1.2497,3.0,3.0,0.0,-0.23,,1.001,0.82,0.0,,0.79
+The Long Wait - Dark Horses,gain_down,1.0,1.0001,0.0,-0.0,-6.0,-6.04,,1.002,0.981,0.0,,0.75
+The Long Wait - Dark Horses,eq_bass,1.0,1.0001,0.0,-0.0,0.0,0.0,0.05,1.002,0.981,0.0,,0.61
+The Long Wait - Dark Horses,eq_treble,1.0,1.0001,0.0,-0.0,0.0,-0.05,0.09,1.004,0.981,0.0,,0.57
+The Long Wait - Dark Horses,eq_mid,1.0,1.0001,0.0,-0.0,0.0,0.32,0.15,1.0,0.981,0.0,,0.6
+The Long Wait - Dark Horses,compression,1.0,1.0001,0.0,-0.0,0.0,-4.01,,0.876,0.96,0.0,,0.58
+The Long Wait - Dark Horses,reverb 0.7,1.0,1.0001,0.0,-0.01,0.0,2.49,,0.951,0.908,0.0,,0.58
+The Long Wait - Dark Horses,replaced part,1.0,1.0002,0.0,0.0,0.0,-0.04,,1.027,0.98,0.0,0.952,
+The Mountaineering Club - Mallory,unedited,1.0,0.9999,0.0,0.0,0.0,-0.03,,0.999,0.99,0.0,,0.75
+The Mountaineering Club - Mallory,mp3 128,1.0,1.0,0.0,0.0,0.0,-0.46,,0.999,0.995,0.0,,0.87
+The Mountaineering Club - Mallory,stretch 0.67,0.67,0.6698,0.0,0.01,0.0,-0.06,,1.004,0.883,0.0,,0.71
+The Mountaineering Club - Mallory,stretch 0.9,0.9,0.8999,0.0,-0.0,0.0,-0.06,,1.002,0.895,0.0,,0.76
+The Mountaineering Club - Mallory,stretch 0.99,0.99,0.9899,0.0,-0.0,0.0,-0.0,,1.004,0.959,0.0,,0.74
+The Mountaineering Club - Mallory,stretch 1.01,1.01,1.0099,0.0,0.0,0.0,-0.01,,0.995,0.961,0.0,,0.78
+The Mountaineering Club - Mallory,stretch 1.1,1.1,1.0998,0.0,0.01,0.0,-0.04,,0.999,0.898,0.0,,0.7
+The Mountaineering Club - Mallory,stretch 1.5,1.5,1.4992,0.0,-0.0,0.0,-0.06,,0.994,0.841,0.0,,0.81
+The Mountaineering Club - Mallory,pitch -6,1.0,0.9995,-6.0,-6.0,0.0,0.13,,0.992,0.879,0.0,,0.68
+The Mountaineering Club - Mallory,pitch -1,1.0,0.9995,-1.0,-1.0,0.0,-0.03,,1.004,0.926,0.0,,0.63
+The Mountaineering Club - Mallory,pitch -0.25,1.0,1.0,-0.25,-0.24,0.0,0.01,,1.005,0.949,0.0,,0.62
+The Mountaineering Club - Mallory,pitch 0.25,1.0,0.9999,0.25,0.24,0.0,-0.12,,1.005,0.941,0.0,,0.77
+The Mountaineering Club - Mallory,pitch 1,1.0,0.9998,1.0,1.0,0.0,-0.1,,0.997,0.916,0.0,,0.72
+The Mountaineering Club - Mallory,pitch 6,1.0,1.0002,6.0,6.01,0.0,-0.09,,0.998,0.878,0.0,,0.7
+The Mountaineering Club - Mallory,speed 0.67,0.67,0.6699,-6.933,-6.93,0.0,0.12,,0.987,0.948,0.0,,0.94
+The Mountaineering Club - Mallory,speed 0.9,0.9,0.9001,-1.824,-1.82,0.0,0.07,,1.007,0.979,0.0,,0.68
+The Mountaineering Club - Mallory,speed 0.99,0.99,0.9899,-0.174,-0.18,0.0,0.01,,0.998,0.982,0.0,,0.84
+The Mountaineering Club - Mallory,speed 1.01,1.01,1.0099,0.172,0.18,0.0,-0.05,,1.009,0.982,0.0,,0.84
+The Mountaineering Club - Mallory,speed 1.1,1.1,1.1,1.65,1.65,0.0,0.01,,0.999,0.968,0.0,,0.72
+The Mountaineering Club - Mallory,speed 1.5,1.5,1.4999,7.02,7.02,0.0,-0.06,,1.016,0.957,0.0,,0.83
+The Mountaineering Club - Mallory,stretch 0.8 + pitch -3,0.8,0.7999,-3.0,-3.0,0.0,-0.14,,1.013,0.893,0.0,,0.79
+The Mountaineering Club - Mallory,stretch 1.25 + pitch 3,1.25,1.2493,3.0,3.0,0.0,-0.25,,1.009,0.865,0.0,,0.89
+The Mountaineering Club - Mallory,gain_down,1.0,0.9999,0.0,0.0,-6.0,-6.03,,0.999,0.99,0.0,,0.75
+The Mountaineering Club - Mallory,eq_bass,1.0,0.9999,0.0,0.0,0.0,-0.02,0.02,0.999,0.991,0.0,,0.59
+The Mountaineering Club - Mallory,eq_treble,1.0,0.9999,0.0,0.0,0.0,-0.05,0.18,0.999,0.991,0.0,,0.59
+The Mountaineering Club - Mallory,eq_mid,1.0,0.9999,0.0,0.0,0.0,0.44,0.23,1.0,0.99,0.0,,0.6
+The Mountaineering Club - Mallory,compression,1.0,1.0,0.0,0.0,0.0,-0.13,,0.924,0.988,0.0,,0.57
+The Mountaineering Club - Mallory,reverb 0.7,1.0,1.0,0.0,-0.0,0.0,2.28,,0.987,0.951,0.0,,0.58
+The Mountaineering Club - Mallory,replaced part,1.0,0.9999,0.0,0.0,0.0,-0.03,,1.003,0.991,0.0004,0.978,
+The Sunshine Garcia Band - For I Am The Moon,unedited,1.0,1.0001,0.0,-0.0,0.0,-0.05,,0.996,0.987,0.0,,1.0
+The Sunshine Garcia Band - For I Am The Moon,mp3 128,1.0,1.0,0.0,-0.0,0.0,-0.47,,0.996,0.993,0.0,,0.96
+The Sunshine Garcia Band - For I Am The Moon,stretch 0.67,0.67,0.67,0.0,0.0,0.0,-0.09,,1.011,0.879,0.0,,1.04
+The Sunshine Garcia Band - For I Am The Moon,stretch 0.9,0.9,0.8999,0.0,0.0,0.0,-0.04,,1.003,0.92,0.0,,0.8
+The Sunshine Garcia Band - For I Am The Moon,stretch 0.99,0.99,0.9899,0.0,-0.01,0.0,-0.02,,1.006,0.955,0.0,,0.73
+The Sunshine Garcia Band - For I Am The Moon,stretch 1.01,1.01,1.0099,0.0,0.01,0.0,-0.02,,0.998,0.949,0.0,,0.65
+The Sunshine Garcia Band - For I Am The Moon,stretch 1.1,1.1,1.0998,0.0,0.02,0.0,-0.04,,1.009,0.894,0.0,,0.65
+The Sunshine Garcia Band - For I Am The Moon,stretch 1.5,1.5,1.4993,0.0,0.01,0.0,-0.1,,0.977,0.804,0.0,,0.74
+The Sunshine Garcia Band - For I Am The Moon,pitch -6,1.0,0.9998,-6.0,-5.99,0.0,-0.01,,1.017,0.86,0.0,,0.83
+The Sunshine Garcia Band - For I Am The Moon,pitch -1,1.0,0.9999,-1.0,-1.0,0.0,0.01,,1.004,0.945,0.0,,0.61
+The Sunshine Garcia Band - For I Am The Moon,pitch -0.25,1.0,0.9999,-0.25,-0.24,0.0,-0.0,,1.0,0.955,0.0,,0.67
+The Sunshine Garcia Band - For I Am The Moon,pitch 0.25,1.0,0.9998,0.25,0.23,0.0,-0.08,,1.007,0.944,0.0,,0.88
+The Sunshine Garcia Band - For I Am The Moon,pitch 1,1.0,0.9999,1.0,1.0,0.0,-0.14,,1.003,0.937,0.0,,0.82
+The Sunshine Garcia Band - For I Am The Moon,pitch 6,1.0,0.9996,6.0,6.0,0.0,-0.08,,1.003,0.885,0.0,,0.83
+The Sunshine Garcia Band - For I Am The Moon,speed 0.67,0.67,0.67,-6.933,-6.94,0.0,0.11,,1.013,0.935,0.0,,0.94
+The Sunshine Garcia Band - For I Am The Moon,speed 0.9,0.9,0.8999,-1.824,-1.82,0.0,0.01,,1.011,0.973,0.0,,0.71
+The Sunshine Garcia Band - For I Am The Moon,speed 0.99,0.99,0.9899,-0.174,-0.18,0.0,0.0,,1.002,0.977,0.0,,0.69
+The Sunshine Garcia Band - For I Am The Moon,speed 1.01,1.01,1.01,0.172,0.17,0.0,-0.02,,0.999,0.978,0.0,,0.77
+The Sunshine Garcia Band - For I Am The Moon,speed 1.1,1.1,1.0999,1.65,1.65,0.0,-0.01,,0.996,0.968,0.0,,0.84
+The Sunshine Garcia Band - For I Am The Moon,speed 1.5,1.5,1.4999,7.02,7.02,0.0,-0.09,,0.973,0.963,0.0,,0.65
+The Sunshine Garcia Band - For I Am The Moon,stretch 0.8 + pitch -3,0.8,0.7998,-3.0,-3.0,0.0,-0.23,,1.034,0.884,0.0,,0.96
+The Sunshine Garcia Band - For I Am The Moon,stretch 1.25 + pitch 3,1.25,1.2496,3.0,3.0,0.0,-0.34,,0.989,0.826,0.0,,0.83
+The Sunshine Garcia Band - For I Am The Moon,gain_down,1.0,1.0001,0.0,-0.0,-6.0,-6.05,,0.996,0.987,0.0,,0.88
+The Sunshine Garcia Band - For I Am The Moon,eq_bass,1.0,1.0,0.0,-0.0,0.0,-0.03,0.14,1.0,0.986,0.0,,0.87
+The Sunshine Garcia Band - For I Am The Moon,eq_treble,1.0,1.0001,0.0,-0.0,0.0,-0.05,0.05,0.996,0.987,0.0,,0.85
+The Sunshine Garcia Band - For I Am The Moon,eq_mid,1.0,1.0001,0.0,-0.0,0.0,0.31,0.28,1.0,0.987,0.0,,0.57
+The Sunshine Garcia Band - For I Am The Moon,compression,1.0,0.9999,0.0,-0.0,0.0,-5.35,,0.917,0.965,0.0,,0.53
+The Sunshine Garcia Band - For I Am The Moon,reverb 0.7,1.0,0.9998,0.0,0.0,0.0,2.77,,0.883,0.92,0.0,,0.55
+The Sunshine Garcia Band - For I Am The Moon,replaced part,1.0,1.0001,0.0,0.01,0.0,-0.06,,1.004,0.985,0.0,0.984,
+Timboz - Pony,unedited,1.0,0.9995,0.0,0.0,0.0,-0.02,,1.0,0.963,0.0,,0.98
+Timboz - Pony,mp3 128,1.0,0.9995,0.0,0.0,0.0,-0.45,,1.001,0.983,0.0,,0.77
+Timboz - Pony,stretch 0.67,0.67,0.6697,0.0,0.0,0.0,-0.16,,1.008,0.696,0.0363,,1.01
+Timboz - Pony,stretch 0.9,0.9,0.8997,0.0,0.01,0.0,-0.08,,1.009,0.752,0.0,,0.76
+Timboz - Pony,stretch 0.99,0.99,0.9898,0.0,-0.02,0.0,-0.04,,1.006,0.886,0.0,,0.89
+Timboz - Pony,stretch 1.01,1.01,1.0098,0.0,0.02,0.0,-0.03,,1.003,0.883,0.0,,0.73
+Timboz - Pony,stretch 1.1,1.1,1.0998,0.0,-0.0,0.0,-0.09,,1.005,0.728,0.0,,0.87
+Timboz - Pony,stretch 1.5,1.5,1.4996,0.0,-0.03,0.0,-0.15,,1.005,0.631,0.1788,,0.61
+Timboz - Pony,pitch -6,1.0,0.9996,-6.0,-6.0,0.0,-0.21,,1.016,0.674,0.0,,0.6
+Timboz - Pony,pitch -1,1.0,0.9995,-1.0,-1.01,0.0,-0.02,,1.013,0.83,0.0,,0.6
+Timboz - Pony,pitch -0.25,1.0,0.9993,-0.25,-0.24,0.0,-0.02,,1.004,0.904,0.0,,0.63
+Timboz - Pony,pitch 0.25,1.0,0.9998,0.25,0.24,0.0,-0.03,,1.001,0.859,0.0,,0.62
+Timboz - Pony,pitch 1,1.0,0.9992,1.0,1.02,0.0,-0.07,,1.008,0.783,0.0,,0.68
+Timboz - Pony,pitch 6,1.0,0.9998,6.0,6.03,0.0,-0.2,,1.015,0.686,0.0,,0.83
+Timboz - Pony,speed 0.67,0.67,0.6699,-6.933,-6.93,0.0,-0.03,,1.013,0.88,0.0,,0.99
+Timboz - Pony,speed 0.9,0.9,0.9,-1.824,-1.82,0.0,0.0,,0.998,0.936,0.0,,0.66
+Timboz - Pony,speed 0.99,0.99,0.9898,-0.174,-0.17,0.0,0.0,,1.007,0.947,0.0,,0.8
+Timboz - Pony,speed 1.01,1.01,1.0097,0.172,0.18,0.0,-0.01,,0.998,0.925,0.0,,0.79
+Timboz - Pony,speed 1.1,1.1,1.0999,1.65,1.65,0.0,-0.03,,1.014,0.909,0.0,,0.68
+Timboz - Pony,speed 1.5,1.5,1.4991,7.02,7.02,0.0,-0.0,,0.991,0.891,0.0,,0.58
+Timboz - Pony,stretch 0.8 + pitch -3,0.8,0.7996,-3.0,-2.99,0.0,-0.31,,1.015,0.69,0.0,,0.95
+Timboz - Pony,stretch 1.25 + pitch 3,1.25,1.2491,3.0,2.99,0.0,-0.36,,1.017,0.61,0.1464,,0.84
+Timboz - Pony,gain_down,1.0,0.9995,0.0,0.0,-6.0,-6.02,,1.0,0.963,0.0,,0.91
+Timboz - Pony,eq_bass,1.0,0.9995,0.0,0.0,0.0,-0.01,0.06,0.998,0.962,0.0,,0.89
+Timboz - Pony,eq_treble,1.0,0.9995,0.0,0.0,0.0,-0.03,0.14,1.004,0.963,0.0,,0.86
+Timboz - Pony,eq_mid,1.0,0.9995,0.0,0.0,0.0,0.41,0.1,1.007,0.963,0.0,,0.84
+Timboz - Pony,compression,1.0,0.9998,0.0,0.0,0.0,-5.99,,0.998,0.945,0.0,,0.81
+Timboz - Pony,reverb 0.7,1.0,0.9992,0.0,0.0,0.0,2.29,,0.962,0.885,0.0,,0.69
+Timboz - Pony,replaced part,1.0,0.9995,0.0,-0.0,0.0,-0.02,,0.999,0.961,0.0025,0.992,
+Tom McKenzie - Directions,unedited,1.0,0.9999,0.0,-0.0,0.0,-0.08,,1.002,0.984,0.0,,0.69
+Tom McKenzie - Directions,mp3 128,1.0,1.0,0.0,-0.0,0.0,-0.49,,0.999,0.992,0.0,,0.7
+Tom McKenzie - Directions,stretch 0.67,0.67,0.6698,0.0,-0.0,0.0,-0.07,,1.021,0.871,0.0,,0.77
+Tom McKenzie - Directions,stretch 0.9,0.9,0.8998,0.0,-0.0,0.0,-0.07,,1.015,0.906,0.0,,0.73
+Tom McKenzie - Directions,stretch 0.99,0.99,0.9901,0.0,-0.01,0.0,-0.01,,0.995,0.959,0.0,,0.61
+Tom McKenzie - Directions,stretch 1.01,1.01,1.01,0.0,0.0,0.0,-0.02,,0.995,0.953,0.0,,0.69
+Tom McKenzie - Directions,stretch 1.1,1.1,1.0999,0.0,0.0,0.0,-0.06,,0.996,0.889,0.0,,0.75
+Tom McKenzie - Directions,stretch 1.5,1.5,1.4997,0.0,0.0,0.0,-0.06,,0.973,0.82,0.0,,0.66
+Tom McKenzie - Directions,pitch -6,1.0,0.9995,-6.0,-6.0,0.0,0.11,,1.022,0.846,0.0,,0.86
+Tom McKenzie - Directions,pitch -1,1.0,0.9999,-1.0,-1.0,0.0,0.01,,1.01,0.929,0.0,,0.6
+Tom McKenzie - Directions,pitch -0.25,1.0,0.9998,-0.25,-0.25,0.0,-0.0,,0.994,0.955,0.0,,0.59
+Tom McKenzie - Directions,pitch 0.25,1.0,0.9998,0.25,0.24,0.0,-0.17,,1.016,0.936,0.0,,0.86
+Tom McKenzie - Directions,pitch 1,1.0,1.0,1.0,0.99,0.0,-0.24,,1.013,0.895,0.0,,0.61
+Tom McKenzie - Directions,pitch 6,1.0,0.9999,6.0,6.0,0.0,-0.03,,1.01,0.863,0.0,,0.96
+Tom McKenzie - Directions,speed 0.67,0.67,0.67,-6.933,-6.94,0.0,0.1,,1.013,0.923,0.0,,1.05
+Tom McKenzie - Directions,speed 0.9,0.9,0.8999,-1.824,-1.82,0.0,0.07,,1.008,0.963,0.0,,0.95
+Tom McKenzie - Directions,speed 0.99,0.99,0.99,-0.174,-0.18,0.0,-0.03,,0.999,0.977,0.0,,0.66
+Tom McKenzie - Directions,speed 1.01,1.01,1.01,0.172,0.17,0.0,-0.03,,1.006,0.975,0.0,,0.93
+Tom McKenzie - Directions,speed 1.1,1.1,1.0999,1.65,1.64,0.0,-0.03,,0.996,0.952,0.0,,0.54
+Tom McKenzie - Directions,speed 1.5,1.5,1.5001,7.02,7.01,0.0,-0.07,,0.977,0.944,0.0,,0.59
+Tom McKenzie - Directions,stretch 0.8 + pitch -3,0.8,0.8,-3.0,-3.0,0.0,-0.24,,1.04,0.858,0.0,,1.01
+Tom McKenzie - Directions,stretch 1.25 + pitch 3,1.25,1.25,3.0,3.0,0.0,-0.29,,0.999,0.823,0.0,,0.84
+Tom McKenzie - Directions,gain_down,1.0,0.9999,0.0,-0.0,-6.0,-6.08,,1.002,0.984,0.0,,0.91
+Tom McKenzie - Directions,eq_bass,1.0,1.0,0.0,-0.0,0.0,-0.03,0.07,1.005,0.984,0.0,,0.87
+Tom McKenzie - Directions,eq_treble,1.0,0.9999,0.0,-0.0,0.0,-0.1,0.09,1.006,0.984,0.0,,0.57
+Tom McKenzie - Directions,eq_mid,1.0,1.0,0.0,-0.0,0.0,0.36,0.13,1.006,0.983,0.0,,0.53
+Tom McKenzie - Directions,compression,1.0,1.0,0.0,-0.0,0.0,-5.0,,0.917,0.956,0.0,,0.53
+Tom McKenzie - Directions,reverb 0.7,1.0,1.0,0.0,0.0,0.0,2.7,,0.899,0.884,0.0,,0.55
+Tom McKenzie - Directions,replaced part,1.0,1.0004,0.0,-0.02,0.0,-0.07,,1.009,0.982,0.0,0.994,
+Triviul feat. The Fiend - Widow,unedited,1.0,0.9999,0.0,0.0,0.0,-0.01,,1.001,0.98,0.0,,0.71
+Triviul feat. The Fiend - Widow,mp3 128,1.0,1.0,0.0,0.0,0.0,-0.45,,1.004,0.991,0.0,,0.92
+Triviul feat. The Fiend - Widow,stretch 0.67,0.67,0.6701,0.0,0.0,0.0,-0.09,,1.022,0.858,0.0,,0.72
+Triviul feat. The Fiend - Widow,stretch 0.9,0.9,0.9,0.0,-0.0,0.0,-0.08,,1.019,0.88,0.0,,0.86
+Triviul feat. The Fiend - Widow,stretch 0.99,0.99,0.99,0.0,-0.01,0.0,-0.03,,1.01,0.931,0.0,,0.69
+Triviul feat. The Fiend - Widow,stretch 1.01,1.01,1.01,0.0,0.01,0.0,-0.0,,1.003,0.937,0.0,,0.9
+Triviul feat. The Fiend - Widow,stretch 1.1,1.1,1.0998,0.0,0.01,0.0,-0.05,,1.0,0.854,0.0,,0.58
+Triviul feat. The Fiend - Widow,stretch 1.5,1.5,1.4999,0.0,-0.0,0.0,-0.11,,0.987,0.789,0.0,,0.8
+Triviul feat. The Fiend - Widow,pitch -6,1.0,0.9995,-6.0,-6.0,0.0,-0.18,,1.007,0.806,0.0,,0.88
+Triviul feat. The Fiend - Widow,pitch -1,1.0,1.0001,-1.0,-1.0,0.0,-0.04,,1.0,0.895,0.0,,0.78
+Triviul feat. The Fiend - Widow,pitch -0.25,1.0,1.0,-0.25,-0.23,0.0,-0.02,,1.011,0.937,0.0,,0.65
+Triviul feat. The Fiend - Widow,pitch 0.25,1.0,1.0001,0.25,0.23,0.0,-0.06,,1.009,0.906,0.0,,0.91
+Triviul feat. The Fiend - Widow,pitch 1,1.0,1.0,1.0,1.0,0.0,-0.09,,1.002,0.887,0.0,,0.8
+Triviul feat. The Fiend - Widow,pitch 6,1.0,1.0001,6.0,6.0,0.0,-0.15,,1.0,0.846,0.0,,0.76
+Triviul feat. The Fiend - Widow,speed 0.67,0.67,0.67,-6.933,-6.94,0.0,0.01,,1.012,0.912,0.0,,0.93
+Triviul feat. The Fiend - Widow,speed 0.9,0.9,0.8999,-1.824,-1.82,0.0,-0.02,,0.996,0.961,0.0,,0.66
+Triviul feat. The Fiend - Widow,speed 0.99,0.99,0.9901,-0.174,-0.18,0.0,-0.01,,1.001,0.968,0.0,,0.62
+Triviul feat. The Fiend - Widow,speed 1.01,1.01,1.01,0.172,0.18,0.0,0.01,,0.999,0.969,0.0,,0.86
+Triviul feat. The Fiend - Widow,speed 1.1,1.1,1.1001,1.65,1.64,0.0,-0.03,,0.994,0.96,0.0,,0.88
+Triviul feat. The Fiend - Widow,speed 1.5,1.5,1.5002,7.02,7.01,0.0,-0.04,,0.992,0.944,0.0,,0.54
+Triviul feat. The Fiend - Widow,stretch 0.8 + pitch -3,0.8,0.7999,-3.0,-3.0,0.0,-0.22,,1.012,0.83,0.0,,0.97
+Triviul feat. The Fiend - Widow,stretch 1.25 + pitch 3,1.25,1.2494,3.0,3.0,0.0,-0.25,,1.008,0.775,0.0,,0.65
+Triviul feat. The Fiend - Widow,gain_down,1.0,0.9999,0.0,0.0,-6.0,-6.01,,1.001,0.98,0.0,,0.58
+Triviul feat. The Fiend - Widow,eq_bass,1.0,0.9999,0.0,0.0,0.0,0.01,0.1,1.002,0.98,0.0,,0.58
+Triviul feat. The Fiend - Widow,eq_treble,1.0,0.9999,0.0,0.0,0.0,-0.03,0.1,1.001,0.981,0.0,,0.55
+Triviul feat. The Fiend - Widow,eq_mid,1.0,0.9999,0.0,0.0,0.0,0.41,0.17,1.001,0.981,0.0,,0.52
+Triviul feat. The Fiend - Widow,compression,1.0,1.0,0.0,0.0,0.0,-7.06,,0.922,0.974,0.0,,0.54
+Triviul feat. The Fiend - Widow,reverb 0.7,1.0,0.9999,0.0,-0.01,0.0,2.59,,0.95,0.922,0.0,,0.55
+Triviul feat. The Fiend - Widow,replaced part,1.0,1.0,0.0,0.01,0.0,-0.01,,1.002,0.978,0.0,0.984,
+We Fell From The Sky - Not You,unedited,1.0,1.0001,0.0,-0.0,0.0,-0.02,,0.995,0.966,0.0,,0.61
+We Fell From The Sky - Not You,mp3 128,1.0,1.0,0.0,-0.0,0.0,-0.45,,1.002,0.984,0.0,,0.65
+We Fell From The Sky - Not You,stretch 0.67,0.67,0.6701,0.0,-0.0,0.0,-0.13,,1.01,0.787,0.0,,0.72
+We Fell From The Sky - Not You,stretch 0.9,0.9,0.8999,0.0,-0.0,0.0,-0.08,,0.996,0.822,0.0,,0.93
+We Fell From The Sky - Not You,stretch 0.99,0.99,0.9899,0.0,-0.01,0.0,-0.0,,1.005,0.909,0.0,,0.83
+We Fell From The Sky - Not You,stretch 1.01,1.01,1.01,0.0,0.0,0.0,-0.01,,1.005,0.916,0.0,,0.73
+We Fell From The Sky - Not You,stretch 1.1,1.1,1.1001,0.0,0.0,0.0,-0.06,,0.999,0.803,0.0,,0.86
+We Fell From The Sky - Not You,stretch 1.5,1.5,1.4999,0.0,-0.01,0.0,-0.14,,1.034,0.722,0.0,,0.56
+We Fell From The Sky - Not You,pitch -6,1.0,1.0,-6.0,-6.0,0.0,-0.15,,1.013,0.74,0.0,,0.87
+We Fell From The Sky - Not You,pitch -1,1.0,1.0,-1.0,-1.0,0.0,-0.03,,1.009,0.863,0.0,,0.69
+We Fell From The Sky - Not You,pitch -0.25,1.0,0.9999,-0.25,-0.25,0.0,-0.01,,1.005,0.916,0.0,,0.96
+We Fell From The Sky - Not You,pitch 0.25,1.0,1.0001,0.25,0.24,0.0,-0.04,,0.998,0.882,0.0,,0.93
+We Fell From The Sky - Not You,pitch 1,1.0,1.0,1.0,1.0,0.0,-0.09,,1.008,0.828,0.0,,0.92
+We Fell From The Sky - Not You,pitch 6,1.0,1.0,6.0,6.0,0.0,-0.17,,1.004,0.786,0.0,,0.73
+We Fell From The Sky - Not You,speed 0.67,0.67,0.67,-6.933,-6.94,0.0,0.01,,0.99,0.893,0.0,,0.76
+We Fell From The Sky - Not You,speed 0.9,0.9,0.9,-1.824,-1.82,0.0,-0.0,,0.985,0.943,0.0,,0.77
+We Fell From The Sky - Not You,speed 0.99,0.99,0.99,-0.174,-0.18,0.0,-0.0,,0.992,0.954,0.0,,0.67
+We Fell From The Sky - Not You,speed 1.01,1.01,1.01,0.172,0.17,0.0,-0.01,,1.001,0.951,0.0,,0.95
+We Fell From The Sky - Not You,speed 1.1,1.1,1.0999,1.65,1.64,0.0,-0.03,,0.989,0.935,0.0,,0.89
+We Fell From The Sky - Not You,speed 1.5,1.5,1.4998,7.02,7.01,0.0,0.01,,1.003,0.913,0.0,,0.73
+We Fell From The Sky - Not You,stretch 0.8 + pitch -3,0.8,0.7999,-3.0,-3.0,0.0,-0.22,,0.996,0.768,0.0,,0.68
+We Fell From The Sky - Not You,stretch 1.25 + pitch 3,1.25,1.2496,3.0,3.0,0.0,-0.28,,1.019,0.729,0.0,,0.79
+We Fell From The Sky - Not You,gain_down,1.0,1.0001,0.0,-0.0,-6.0,-6.02,,0.995,0.966,0.0,,0.81
+We Fell From The Sky - Not You,eq_bass,1.0,1.0001,0.0,-0.0,0.0,0.01,0.08,1.002,0.966,0.0,,0.8
+We Fell From The Sky - Not You,eq_treble,1.0,1.0001,0.0,-0.0,0.0,-0.05,0.21,0.995,0.966,0.0,,0.74
+We Fell From The Sky - Not You,eq_mid,1.0,1.0001,0.0,-0.0,0.0,0.41,0.14,0.998,0.966,0.0,,0.47
+We Fell From The Sky - Not You,compression,1.0,1.0,0.0,-0.0,0.0,-5.08,,0.875,0.945,0.0,,0.44
+We Fell From The Sky - Not You,reverb 0.7,1.0,1.0004,0.0,-0.0,0.0,2.32,,0.965,0.888,0.0,,0.46
+We Fell From The Sky - Not You,replaced part,1.0,1.0006,0.0,-0.0,0.0,-0.02,,1.002,0.963,0.0,0.998,
+Zeno - Signs,unedited,1.0,0.9999,0.0,-0.01,0.0,-0.02,,1.002,0.976,0.0,,0.62
+Zeno - Signs,mp3 128,1.0,1.0,0.0,-0.01,0.0,-0.45,,1.003,0.989,0.0,,0.66
+Zeno - Signs,stretch 0.67,0.67,0.6697,0.0,-0.01,0.0,-0.12,,1.013,0.827,0.0,,0.76
+Zeno - Signs,stretch 0.9,0.9,0.9,0.0,-0.01,0.0,-0.07,,1.013,0.871,0.0,,0.61
+Zeno - Signs,stretch 0.99,0.99,0.99,0.0,-0.01,0.0,-0.01,,1.003,0.929,0.0,,0.82
+Zeno - Signs,stretch 1.01,1.01,1.01,0.0,-0.01,0.0,-0.0,,1.002,0.936,0.0,,0.84
+Zeno - Signs,stretch 1.1,1.1,1.0998,0.0,-0.01,0.0,-0.07,,1.021,0.857,0.0,,0.84
+Zeno - Signs,stretch 1.5,1.5,1.4998,0.0,-0.01,0.0,-0.11,,0.995,0.777,0.0,,0.77
+Zeno - Signs,pitch -6,1.0,1.0005,-6.0,-6.0,0.0,-0.02,,1.019,0.801,0.0,,0.74
+Zeno - Signs,pitch -1,1.0,1.0002,-1.0,-1.01,0.0,-0.0,,1.0,0.912,0.0,,0.76
+Zeno - Signs,pitch -0.25,1.0,1.0,-0.25,-0.25,0.0,-0.0,,1.001,0.939,0.0,,0.81
+Zeno - Signs,pitch 0.25,1.0,1.0,0.25,0.24,0.0,-0.04,,1.003,0.909,0.0,,0.68
+Zeno - Signs,pitch 1,1.0,1.0,1.0,0.99,0.0,-0.08,,1.002,0.883,0.0,,0.59
+Zeno - Signs,pitch 6,1.0,0.9999,6.0,5.99,0.0,-0.13,,1.002,0.833,0.0,,0.9
+Zeno - Signs,speed 0.67,0.67,0.6701,-6.933,-6.94,0.0,0.03,,1.009,0.907,0.0,,0.91
+Zeno - Signs,speed 0.9,0.9,0.9002,-1.824,-1.83,0.0,-0.01,,1.007,0.957,0.0,,0.78
+Zeno - Signs,speed 0.99,0.99,0.9899,-0.174,-0.18,0.0,0.01,,0.999,0.963,0.0,,0.69
+Zeno - Signs,speed 1.01,1.01,1.01,0.172,0.17,0.0,-0.02,,1.005,0.963,0.0,,0.95
+Zeno - Signs,speed 1.1,1.1,1.1001,1.65,1.64,0.0,0.01,,0.999,0.952,0.0,,0.89
+Zeno - Signs,speed 1.5,1.5,1.5,7.02,7.01,0.0,-0.02,,0.977,0.945,0.0,,0.83
+Zeno - Signs,stretch 0.8 + pitch -3,0.8,0.8,-3.0,-3.01,0.0,-0.2,,1.029,0.826,0.0,,0.93
+Zeno - Signs,stretch 1.25 + pitch 3,1.25,1.2503,3.0,2.98,0.0,-0.26,,1.011,0.787,0.0,,0.62
+Zeno - Signs,gain_down,1.0,0.9999,0.0,-0.01,-6.0,-6.02,,1.002,0.976,0.0,,0.57
+Zeno - Signs,eq_bass,1.0,0.9999,0.0,-0.01,0.0,0.0,0.05,1.002,0.976,0.0,,0.57
+Zeno - Signs,eq_treble,1.0,0.9999,0.0,-0.01,0.0,-0.05,0.13,1.001,0.976,0.0,,0.79
+Zeno - Signs,eq_mid,1.0,0.9999,0.0,-0.01,0.0,0.43,0.18,1.006,0.976,0.0,,0.48
+Zeno - Signs,compression,1.0,1.0001,0.0,-0.01,0.0,-7.02,,0.73,0.966,0.0,,0.47
+Zeno - Signs,reverb 0.7,1.0,1.0001,0.0,-0.0,0.0,2.26,,0.941,0.911,0.0,,0.43
+Zeno - Signs,replaced part,1.0,0.9999,0.0,-0.02,0.0,-0.02,,1.005,0.973,0.0021,0.974,

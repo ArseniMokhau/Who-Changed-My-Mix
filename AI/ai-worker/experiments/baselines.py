@@ -69,7 +69,7 @@ def pool_features(name: str, features: Callable[[np.ndarray], np.ndarray]) -> tu
     pool = Pool(POOLS, name)
     if not cache.exists():
         with ProcessPoolExecutor(JOBS) as ex:
-            np.save(cache, np.stack(list(ex.map(_clip, ((c, features) for c in pool.clips.numpy()), chunksize=64))))
+            np.save(cache, np.stack(list(ex.map(_clip, ((c, features) for c in pool.clips), chunksize=64))))
     return np.load(cache), pool.y.numpy()
 
 

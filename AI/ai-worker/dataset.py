@@ -82,10 +82,10 @@ def targets(kinds: Sequence[str]) -> list[float]:
 
 
 class Pool:
-    """Prepared 4 s clips (int16) with their answers. Kept in memory, so an epoch takes seconds."""
+    """Prepared 4 s clips (int16) with their answers. Read from disk when needed: the file is larger than free memory."""
 
     def __init__(self, folder: Path, name: str) -> None:
-        self.clips = torch.from_numpy(np.load(folder / f"{name}.npy"))
+        self.clips = np.load(folder / f"{name}.npy", mmap_mode="r")
         with (folder / f"{name}.csv").open(encoding="utf-8") as f:
             self.kinds = [[s["kind"] for s in json.loads(row["steps"])] for row in csv.DictReader(f)]
         self.y = torch.tensor([targets(k) for k in self.kinds])
@@ -96,7 +96,7 @@ class Pool:
         n, spare = len(self.clips), self.clips.shape[1] - segment_len
         order = torch.randperm(n, generator=rng) if rng else torch.arange(n)
         for ids in order.split(size):
-            x = self.clips[ids].to(device).float() / 32767
+            x = torch.from_numpy(self.clips[ids.numpy()]).to(device).float() / 32767
             starts = torch.randint(0, spare + 1, (len(ids),), generator=rng) if rng else torch.full((len(ids),), spare // 2)
             x = x.gather(1, starts.to(device)[:, None] + torch.arange(segment_len, device=device))
             if rng:
