@@ -141,7 +141,7 @@ function Result({ verification }: { verification: Verification }) {
       )}
 
       <p className="rounded-xl bg-surface-muted p-4 text-sm text-muted">
-        The model recognises only time-stretching and pitch-shifting. A clean result does not rule out other edits.
+        The model recognises only time-stretching, pitch-shifting, plain speed changes and added reverb. A clean result does not rule out other edits.
       </p>
 
       {verification.blockchain.proof && <Proof proof={verification.blockchain.proof} />}

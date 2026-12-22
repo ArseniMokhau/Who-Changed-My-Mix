@@ -18,6 +18,8 @@ const OUTCOMES: AiOutcome[] = [
   { kind: 'clean' },
   { kind: 'modified', label: 'time_stretch' },
   { kind: 'modified', label: 'pitch_shift' },
+  { kind: 'modified', label: 'resample' },
+  { kind: 'modified', label: 'reverb' },
 ];
 
 const MATCH_PHRASE: Record<string, string> = {
@@ -36,6 +38,8 @@ const AI_PHRASE: Record<string, string> = {
   clean: 'No speed or pitch changes found.',
   time_stretch: 'it was probably sped up or slowed down.',
   pitch_shift: 'its pitch was probably shifted.',
+  resample: 'it was probably played faster or slower, pitch included.',
+  reverb: 'reverb was probably added.',
 };
 
 const key = (o: AiOutcome) => (o.kind === 'modified' ? o.label : o.kind);

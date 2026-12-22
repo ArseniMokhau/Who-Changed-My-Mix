@@ -1,17 +1,17 @@
 import type { AiLabel, AiSegment } from '@/api/types';
 import { formatScore, formatSeconds, LABEL_NAME, THRESHOLD } from '@/lib/format';
-import { segmentVerdict } from '@/lib/segments';
-
-const CLASSES: AiLabel[] = ['original', 'time_stretch', 'pitch_shift'];
+import { EDIT_LABELS, segmentVerdict } from '@/lib/segments';
 
 const BAR_CLASS: Record<AiLabel, string> = {
   original: 'bg-bar-original',
   time_stretch: 'bg-bar-stretch',
   pitch_shift: 'bg-bar-pitch',
+  resample: 'bg-bar-resample',
+  reverb: 'bg-bar-reverb',
 };
 
 /** A letter under each bar, so the class is readable without colour. */
-const LETTER: Record<AiLabel, string> = { original: 'O', time_stretch: 'T', pitch_shift: 'P' };
+const LETTER: Record<AiLabel, string> = { original: 'O', time_stretch: 'T', pitch_shift: 'P', resample: 'S', reverb: 'R' };
 
 /** One bar per analysed 3-second segment: colour and letter show the class, height the model's confidence. */
 export function SegmentChart({ segments, score }: { segments: AiSegment[] | null; score: number | null }) {
@@ -26,6 +26,8 @@ export function SegmentChart({ segments, score }: { segments: AiSegment[] | null
   // Label roughly five bars on the time axis, plus the end of the last segment.
   const every = Math.max(1, Math.ceil(segments.length / 5));
   const last = segments[segments.length - 1];
+  // Only the classes this model version knows.
+  const classes: AiLabel[] = ['original', ...EDIT_LABELS.filter((edit) => edit in segments[0].probs)];
 
   return (
     <figure className="space-y-2">
@@ -85,7 +87,7 @@ export function SegmentChart({ segments, score }: { segments: AiSegment[] | null
       </div>
 
       <ul className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-xs text-muted">
-        {CLASSES.map((label) => (
+        {classes.map((label) => (
           <li key={label} className="flex items-center gap-1.5">
             <span aria-hidden="true" className={`inline-block h-3 w-3 rounded-sm ${BAR_CLASS[label]}`} />
             {LETTER[label]} = {LABEL_NAME[label]}

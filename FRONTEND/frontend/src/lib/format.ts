@@ -84,6 +84,8 @@ export const LABEL_NAME: Record<AiLabel, string> = {
   original: 'Original',
   time_stretch: 'Time-stretch',
   pitch_shift: 'Pitch-shift',
+  resample: 'Speed change',
+  reverb: 'Reverb',
 };
 
 /** The badge on a recent check: what a reader needs to know at a glance. */

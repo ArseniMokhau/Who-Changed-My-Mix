@@ -1,7 +1,7 @@
-import type { Verification } from '@/api/types';
+import type { EditLabel, Verification } from '@/api/types';
 import { formatScore, matchView, THRESHOLD } from './format';
 import { aiOutcome, type IconName, type Tone } from './headline';
-import { segmentVerdict } from './segments';
+import { otherEdits, segmentVerdict } from './segments';
 
 export interface Step {
   kicker: string;
@@ -76,8 +76,8 @@ export function resultSteps(v: Verification, now: Date): Step[] {
         outcome.kind === 'modified'
           ? {
               kicker: 'Verdict',
-              title: outcome.label === 'pitch_shift' ? 'Likely pitch-shifted' : 'Likely time-stretched',
-              detail: scoreText ?? `Score ${score}, above the ${line} line.`,
+              title: LIKELY[outcome.label],
+              detail: `${scoreText ?? `Score ${score}, above the ${line} line.`}${alsoHeard(v, outcome.label)}`,
               tone: 'modified',
               icon: 'alert',
             }
@@ -101,10 +101,24 @@ const REGISTRY_CLAUSE: Record<string, string> = {
   null: 'The file was not checked against the registry',
 };
 
-const EDIT_VERB: Record<'time_stretch' | 'pitch_shift', string> = {
+const EDIT_VERB: Record<EditLabel, string> = {
   time_stretch: 'time-stretching',
   pitch_shift: 'pitch-shifting',
+  resample: 'a plain speed change',
+  reverb: 'added reverb',
 };
+
+const LIKELY: Record<EditLabel, string> = {
+  time_stretch: 'Likely time-stretched',
+  pitch_shift: 'Likely pitch-shifted',
+  resample: 'Likely a speed change',
+  reverb: 'Likely added reverb',
+};
+
+function alsoHeard(v: Verification, main: EditLabel): string {
+  const others = otherEdits(v.ai.segments ?? [], main);
+  return others.length > 0 ? ` Also heard: ${others.map((edit) => EDIT_VERB[edit]).join(', ')}.` : '';
+}
 
 const segmentsText = (n: number) => `${n} segment${n === 1 ? '' : 's'}`;
 

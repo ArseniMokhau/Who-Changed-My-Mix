@@ -48,6 +48,15 @@ describe('resultSteps', () => {
     expect(steps[3]).toMatchObject({ tone: 'modified', detail: 'Score 0.82, above the 0.50 line.' });
   });
 
+  it('names a second edit in the verdict', () => {
+    const both = { ...SEGMENT, probs: { original: 0.1, time_stretch: 0.9, pitch_shift: 0.8, resample: 0.1, reverb: 0 } };
+    const steps = resultSteps(
+      verification({ ai: { status: 'COMPLETED', score: 0.9, isManipulated: true, label: 'time_stretch', segments: [both] } }),
+      NOW,
+    );
+    expect(steps[3].detail).toBe('Score 0.90, above the 0.50 line. Also heard: pitch-shifting.');
+  });
+
   it('shows the model as listening and the verdict as waiting while pending', () => {
     const steps = resultSteps(verification({}), NOW);
     expect(steps[2]).toMatchObject({ title: 'Listening…', icon: 'clock' });
