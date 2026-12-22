@@ -1,78 +1,108 @@
-"""Usage:  python train.py --data path/to/music_folder --epochs 15"""
+"""Usage:  python train.py --pools path/to/pools --seed 0 --out weights/v2/seed0.pt"""
 import argparse
 import csv
+import os
 from pathlib import Path
 
+import numpy as np
 import torch
 import torch.nn as nn
-from torch.utils.data import DataLoader
 
-from dataset import ManipulationDataset, list_audio, split_files
-from model import CLASSES, MixAuditorModel
+from dataset import Pool
+from model import EDITS, SR, MixAuditorModel, waveform_to_features
+
+MAX_FALSE_ALARMS = 0.01  # share of unedited validation segments that may be flagged
 
 
-def run_epoch(model, loader, device, opt=None):
+def choose_thresholds(probs: np.ndarray, max_false_alarms: float = MAX_FALSE_ALARMS) -> np.ndarray:
+    """One threshold per edit. `probs` are the answers for unedited segments: (segments, edits).
+
+    Every edit gets the same share of false alarms, as large as possible while
+    at most `max_false_alarms` of the segments are flagged by any edit."""
+    ranked = np.sort(probs, axis=0)[::-1]
+    best = ranked[0]
+    for allowed in range(1, len(probs)):
+        thresholds = ranked[allowed]
+        if (probs > thresholds).any(axis=1).mean() > max_false_alarms:
+            break
+        best = thresholds
+    return np.clip(best, 1e-6, 1 - 1e-6)
+
+
+def run_epoch(model, batches, n_mels, opt=None):
     train = opt is not None
     model.train(train)
-    loss_fn = nn.CrossEntropyLoss()
+    loss_fn = nn.BCEWithLogitsLoss()
     total, correct, loss_sum = 0, 0, 0.0
     with torch.set_grad_enabled(train):
-        for x, y in loader:
-            x, y = x.to(device), y.to(device)
-            logits = model(x)
-            loss = loss_fn(logits, y)
+        for x, y in batches:
+            features = waveform_to_features(x, n_mels)
+            with torch.autocast(x.device.type, dtype=torch.bfloat16):  # twice as fast on the GPU
+                logits = model(features)
+            loss = loss_fn(logits.float(), y)
             if train:
                 opt.zero_grad()
                 loss.backward()
                 opt.step()
             total += len(y)
-            correct += (logits.argmax(1) == y).sum().item()
+            correct += ((logits > 0) == (y > 0.5)).all(dim=1).sum().item()  # every answer right
             loss_sum += loss.item() * len(y)
     return loss_sum / total, correct / total
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", required=True)
-    ap.add_argument("--epochs", type=int, default=15)
-    ap.add_argument("--batch", type=int, default=32)
-    ap.add_argument("--samples-per-file", type=int, default=20)
-    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--pools", required=True, type=Path)
+    ap.add_argument("--train-pool", default="train")
+    ap.add_argument("--epochs", type=int, default=20)
+    ap.add_argument("--batch", type=int, default=128)
+    ap.add_argument("--n-mels", type=int, default=128)
+    ap.add_argument("--segment-sec", type=float, default=3.0)
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--out", default="weights/mixauditor.pt")
+    ap.add_argument("--out", required=True, type=Path)
     a = ap.parse_args()
+
+    # the same seed gives the same model, also on a GPU
+    os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
+    torch.use_deterministic_algorithms(True)
+    torch.backends.cudnn.benchmark = False
     torch.manual_seed(a.seed)
-
+    rng = torch.Generator().manual_seed(a.seed)
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    files = list_audio(a.data)
-    print(f"{len(files)} audio files found, device={device}")
-    train_f, val_f = split_files(files)
+    segment_len = int(SR * a.segment_sec)
+    train, val = Pool(a.pools, a.train_pool), Pool(a.pools, "val")
+    print(f"{len(train.y)} training and {len(val.y)} validation clips, device={device}", flush=True)
 
-    train_dl = DataLoader(ManipulationDataset(train_f, a.samples_per_file, True),
-                          batch_size=a.batch, shuffle=True, num_workers=a.workers, drop_last=True)
-    val_dl = DataLoader(ManipulationDataset(val_f, 10, False),
-                        batch_size=a.batch, num_workers=a.workers)
-
-    model = MixAuditorModel().to(device)
+    model = MixAuditorModel(len(EDITS)).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, a.epochs)
 
-    best = 0.0
-    log = Path(a.out).with_suffix(".csv")
-    log.parent.mkdir(parents=True, exist_ok=True)
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    log = a.out.with_suffix(".csv")
     with log.open("w", newline="") as f:
         csv.writer(f).writerow(["epoch", "train_loss", "train_acc", "val_loss", "val_acc"])
+    best, best_state = float("inf"), None
     for ep in range(1, a.epochs + 1):
-        tl, ta = run_epoch(model, train_dl, device, opt)
-        vl, va = run_epoch(model, val_dl, device)
+        tl, ta = run_epoch(model, train.batches(a.batch, segment_len, device, rng), a.n_mels, opt)
+        vl, va = run_epoch(model, val.batches(a.batch, segment_len, device), a.n_mels)
         sched.step()
-        print(f"epoch {ep:02d} | train loss {tl:.3f} acc {ta:.3f} | val loss {vl:.3f} acc {va:.3f}")
+        print(f"epoch {ep:02d} | train loss {tl:.3f} acc {ta:.3f} | val loss {vl:.3f} acc {va:.3f}", flush=True)
         with log.open("a", newline="") as f:
             csv.writer(f).writerow([ep, tl, ta, vl, va])
-        if va > best:
-            best = va
-            torch.save({"state_dict": model.state_dict(), "classes": CLASSES}, a.out)
-            print(f"  saved best model (val acc {va:.3f})")
+        if vl < best:
+            best = vl
+            best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+
+    model.load_state_dict(best_state)
+    model.eval()
+    with torch.no_grad():
+        clean = torch.cat([torch.sigmoid(model(waveform_to_features(x, a.n_mels))).cpu()
+                           for x, _ in Pool(a.pools, "calibration").batches(a.batch, segment_len, device)])
+    thresholds = choose_thresholds(clean.double().numpy())
+    torch.save({"state_dict": best_state, "classes": ["original", *EDITS], "multi_label": True,
+                "thresholds": thresholds.tolist(), "n_mels": a.n_mels, "segment_sec": a.segment_sec,
+                "seed": a.seed, "train_pool": a.train_pool, "epochs": a.epochs, "val_loss": best}, a.out)
+    print("thresholds " + ", ".join(f"{e} {t:.3f}" for e, t in zip(EDITS, thresholds, strict=True)))
 
 
 if __name__ == "__main__":
