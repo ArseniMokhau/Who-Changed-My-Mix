@@ -12,4 +12,4 @@ RESULTS = WORKER / "experiments" / "results"
 PREDICTIONS = RESULTS / "predictions"
 WEIGHTS = WORKER / "weights"
 V1_WEIGHTS = WEIGHTS / "v1" / "mixauditor.pt"
-JOBS = max(1, (os.cpu_count() or 2) * 5 // 8)  # leaves a few cores free
+JOBS = int(os.environ.get("MIXAUDITOR_JOBS") or max(1, (os.cpu_count() or 2) * 5 // 8))  # fewer if memory is short

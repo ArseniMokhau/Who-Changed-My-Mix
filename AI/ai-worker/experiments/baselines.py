@@ -48,19 +48,24 @@ def rule_features(y: np.ndarray) -> np.ndarray:
     return np.array([-sharpness, tuning], dtype=np.float32)  # higher = more suspicious
 
 
+def _segment(clip: np.ndarray, features: Callable[[np.ndarray], np.ndarray]) -> np.ndarray:
+    """`clip` is int16: some features react to the rounding, so training and test audio get the same one."""
+    return features(clip.astype(np.float32) / 32767)
+
+
 def _test_file(args: tuple[str, Callable[[np.ndarray], np.ndarray]]) -> np.ndarray:
     import soundfile as sf
 
     file, features = args
     y, _ = sf.read(TESTSETS / file, dtype="float32")
-    y = np.pad(y, (0, max(0, SEGMENT_LEN - len(y))))
-    return np.stack([features(y[s:s + SEGMENT_LEN]) for s in segment_starts(len(y), SEGMENT_LEN)])
+    y = (np.clip(np.pad(y, (0, max(0, SEGMENT_LEN - len(y)))), -1, 1) * 32767).astype(np.int16)
+    return np.stack([_segment(y[s:s + SEGMENT_LEN], features) for s in segment_starts(len(y), SEGMENT_LEN)])
 
 
 def _clip(args: tuple[np.ndarray, Callable[[np.ndarray], np.ndarray]]) -> np.ndarray:
     clip, features = args
     middle = (len(clip) - SEGMENT_LEN) // 2
-    return features(clip[middle:middle + SEGMENT_LEN].astype(np.float32) / 32767)
+    return _segment(clip[middle:middle + SEGMENT_LEN], features)
 
 
 def pool_features(name: str, features: Callable[[np.ndarray], np.ndarray]) -> tuple[np.ndarray, np.ndarray]:
