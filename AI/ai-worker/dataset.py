@@ -47,7 +47,8 @@ class ManipulationDataset(Dataset):
 
     def __getitem__(self, idx):
         path, dur = self.items[idx // self.n]
-        rng = random.Random(None if self.train else idx)  # fixed val set
+        # training draws come from torch's seeded generator; the validation set is fixed
+        rng = random.Random(int(torch.randint(0, 2**62, (1,))) if self.train else idx)
         label = rng.randrange(3)
         offset = rng.uniform(0, dur - LOAD_SEC)
         y, _ = librosa.load(path, sr=SR, mono=True, offset=offset, duration=LOAD_SEC)
@@ -63,6 +64,7 @@ class ManipulationDataset(Dataset):
         y = y[start:start + SEGMENT_LEN]
         if self.train:
             y = y * rng.uniform(0.6, 1.0)
-            y = y + np.random.randn(len(y)) * rng.uniform(0, 0.003)
+            noise = np.random.default_rng(rng.getrandbits(32)).standard_normal(len(y))
+            y = y + noise * rng.uniform(0, 0.003)
         y = torch.from_numpy(y.astype(np.float32))
         return waveform_to_features(y).squeeze(0), label

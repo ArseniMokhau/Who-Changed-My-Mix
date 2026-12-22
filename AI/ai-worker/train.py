@@ -1,5 +1,6 @@
 """Usage:  python train.py --data path/to/music_folder --epochs 15"""
 import argparse
+import csv
 from pathlib import Path
 
 import torch
@@ -37,8 +38,10 @@ def main():
     ap.add_argument("--batch", type=int, default=32)
     ap.add_argument("--samples-per-file", type=int, default=20)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default="weights/mixauditor.pt")
     a = ap.parse_args()
+    torch.manual_seed(a.seed)
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     files = list_audio(a.data)
@@ -55,12 +58,17 @@ def main():
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, a.epochs)
 
     best = 0.0
-    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    log = Path(a.out).with_suffix(".csv")
+    log.parent.mkdir(parents=True, exist_ok=True)
+    with log.open("w", newline="") as f:
+        csv.writer(f).writerow(["epoch", "train_loss", "train_acc", "val_loss", "val_acc"])
     for ep in range(1, a.epochs + 1):
         tl, ta = run_epoch(model, train_dl, device, opt)
         vl, va = run_epoch(model, val_dl, device)
         sched.step()
         print(f"epoch {ep:02d} | train loss {tl:.3f} acc {ta:.3f} | val loss {vl:.3f} acc {va:.3f}")
+        with log.open("a", newline="") as f:
+            csv.writer(f).writerow([ep, tl, ta, vl, va])
         if va > best:
             best = va
             torch.save({"state_dict": model.state_dict(), "classes": CLASSES}, a.out)
