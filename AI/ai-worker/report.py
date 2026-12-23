@@ -73,13 +73,18 @@ def scopes(changes: list[Found]) -> dict[str, float]:
 
 
 def report(original: np.ndarray, suspect: np.ndarray, with_stems: bool = True) -> dict:
+    return report_from(original, suspect, tables(original, with_stems), tables(suspect, with_stems))
+
+
+def report_from(original: np.ndarray, suspect: np.ndarray, before: dict[str, np.ndarray], after: dict[str, np.ndarray]) -> dict:
+    """The report, when the levels of both versions are already known."""
     small = [librosa.resample(y, orig_sr=measures.SR, target_sr=COMPARE_SR) for y in (original, suspect)]
     comparison, alignment = compare_aligned(*small)
-    found = analyse(tables(original, with_stems), tables(suspect, with_stems), comparison, alignment)
+    found = analyse(before, after, comparison, alignment)
     changes = classify(found.comparison, found.mix, found.stems)
     return {
         "schema": SCHEMA,
-        "method": "stems" if with_stems else "mix_only",
+        "method": "stems" if len(before) > 1 else "mix_only",
         "changes": [asdict(c) for c in changes],
         "scopes": scopes(changes),
         "regions": {"different": [{"start": a, "end": b} for a, b in comparison.different],
