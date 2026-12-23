@@ -216,6 +216,8 @@ Model (`model.py`, wersja v3) słucha 3-sekundowych fragmentów i dla każdej zm
 
 `report.py` idzie dalej i nazywa to, co zrobiono między dwiema wersjami: `python report.py original.wav suspect.wav`. Dzieli oba pliki na perkusję, bas, wokal i resztę, porównuje każdą część i zwraca JSON z każdą zmianą (rodzaj, ścieżka, wielkość, pewność), miejscami, które się różnią, i wszystkimi pomiarami. Z `--no-stems` działa dużo szybciej, ale nie wskaże ścieżki. Przy pierwszym użyciu pobiera model do separacji (Hybrid Demucs, 320 MB). `python find_stem.py mix.wav drums.wav` sprawdza, czy ścieżka naprawdę jest w miksie. Metody i wyniki: [EXPERIMENTS.md, rozdział 15](AI/ai-worker/EXPERIMENTS.md#15-naming-the-changes-between-two-versions) (po angielsku).
 
+`describe.py` zamienia taki raport na zdania: `python report.py a.wav b.wav > report.json`, potem `python describe.py report.json`. Układa je mały model językowy na własnym komputerze, a skrypt porównuje każde zdanie z raportem. Zdanie, które nie przejdzie kontroli, zostaje zastąpione stałym. Potrzebna jest [Ollama](https://ollama.com) i jednorazowo `ollama pull qwen3.5:4b` (3,3 GB). Bez Ollamy albo z `--no-llm` cały tekst składa się ze stałych zdań. Metody i wyniki: [rozdział 16](AI/ai-worker/EXPERIMENTS.md#16-a-text-from-a-language-model-checked-against-the-report) (po angielsku).
+
 Razem z wynikiem worker wysyła każdy przeanalizowany fragment (`index`, `startSec`, `endSec` i prawdopodobieństwo każdej klasy) oraz `modelVersion` (nazwę pliku wag i czas jego zapisu). Logika podsumowania jest w `analysis_result.py`.
 
 Gdy analiza się nie powiedzie (brak wag, plik, którego nie da się zdekodować), worker i tak to zgłasza, a przesłany plik kończy ze stanem `failed` i przyczyną, zamiast czekać w nieskończoność.
@@ -301,6 +303,9 @@ Przy pracy lokalnej wszystkie ustawienia są opcjonalne.
 | `REDIS_HOST`, `REDIS_PORT` | API, worker AI | `localhost`, `6379` | Połączenie z Redis. |
 | `API_URL` | worker AI | `http://localhost:3000` | Adres, na który worker wysyła wyniki. |
 | `MODEL_VERSION` | worker AI | `v3` | Używany model: `v1`, `v2` albo `v3`. |
+| `LLM_URL` | worker AI | `http://127.0.0.1:11434` | Adres Ollamy. Tylko dla `describe.py`. |
+| `LLM_MODEL` | worker AI | `qwen3.5:4b` | Model językowy, który opisuje raport. |
+| `LLM_TIMEOUT_SEC` | worker AI | `120` | Najdłuższe oczekiwanie na odpowiedź. Pierwsza ładuje też model. |
 | `BLOCKCHAIN_RPC_URL` | API | `http://127.0.0.1:8545` | Węzeł łańcucha. |
 | `BLOCKCHAIN_DEPLOYMENT_FILE` | API | `../../BLOCKCHAIN/deployments/localhost.json` | Plik wdrożenia, względem `API/main-api`. Wczytywany ponownie po zmianie. |
 | `BLOCKCHAIN_PRIVATE_KEY` | API | konto testowe Hardhat #0, tylko chain 31337 | Portfel rejestrujący. Wymagany w każdym innym łańcuchu. |
@@ -328,7 +333,7 @@ Przy pracy lokalnej wszystkie ustawienia są opcjonalne.
 |---|---|---|
 | Blockchain | `cd BLOCKCHAIN` · `npm test` · `npm run typecheck` | 17 testów kontraktu |
 | API | `cd API/main-api` · `npx jest` · `npm run build` | 91 testów jednostkowych. Testy standardowej kopii wymagają FFmpeg. |
-| Worker AI | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `pip install -r requirements-train.txt` · `python -m pytest` · `python -m ruff check --line-length 125 analysis_result.py settings.py webhook.py detector.py edits.py dataset.py make_pool.py compare.py alignment.py loudness.py measures.py stems.py classify.py report.py find_stem.py experiments tests` | 128 testów (payload webhooka, podsumowanie fragmentów, ustawienia, detektor, generator edycji, zbiory testowe, progi, porównywanie, głośność, nazywanie zmian, historie wersji, ranking eksperymentów). Testy zmian wymagają FFmpeg i SoX. |
+| Worker AI | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `pip install -r requirements-train.txt` · `python -m pytest` · `python -m ruff check --line-length 125 analysis_result.py settings.py webhook.py detector.py edits.py dataset.py make_pool.py compare.py alignment.py loudness.py measures.py stems.py classify.py report.py find_stem.py facts.py describe.py check_text.py language_model.py experiments tests` | 165 testów (payload webhooka, podsumowanie fragmentów, ustawienia, detektor, generator edycji, zbiory testowe, progi, porównywanie, głośność, nazywanie zmian, sprawdzane teksty, historie wersji, ranking eksperymentów). Testy zmian wymagają FFmpeg i SoX. |
 | Frontend | `cd FRONTEND/frontend` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build` | 102 testy (nagłówek wyniku, wykres fragmentów, kroki wyniku, lista kroków rejestracji, formatowanie, portfel, kontrola przed podpisem) |
 
 Testy frontendu uruchamiaj z PowerShella lub cmd. W Git Bash mała litera dysku w ścieżce sprawia, że Vitest wczytuje się dwa razy i testy się nie uruchamiają.
@@ -340,6 +345,7 @@ Testy frontendu uruchamiaj z PowerShella lub cmd. W Git Bash mała litera dysku 
 - **Łańcuch rozpoznaje tylko identyczne kopie.** Odcisk to SHA-256 bajtów pliku, więc ponowne zakodowanie albo przycięcie daje inny skrót. Rozpoznawanie zmienionych wersji to zadanie AI.
 - **AI nie wykrywa wielu zmian.** Szuka tylko zmian prędkości i wysokości dźwięku. W końcowym teście na 100 nowych utworach oznaczyła 76% plików zmienionych w librosa, 38% w pedalboard i 33% w ffmpeg. Z plików zmienionych w dwóch narzędziach, na których się nie uczyła, oznaczyła 30% (SoX) i 18% (Audacity). Wykryła około jednej czwartej zwykłych zmian prędkości. Wyniki bardzo różnią się między utworami. Dlatego „no signs found” nie dowodzi, że plik jest oryginałem.
 - **Nazywanie zmian sprawdzono tylko na sztucznych wersjach.** Na 20 utworach `report.py` znalazł każde cięcie, podmieniony fragment, zmianę tempa i wysokości, a dla 84% par podał dokładną listę zmian. Korekcję lub pogłos na jednej ścieżce znajduje tylko w około połowie przypadków. Prawdziwych sesji studyjnych i zmian stereo nie testowano.
+- **Tekst jest tylko tak dobry jak raport.** `describe.py` porównuje zdania z raportem, a nie z dźwiękiem. Sam model językowy poprawnie opisał 96% faktów. Tekst jest po angielsku.
 - **Fałszywe alarmy są rzadkie, ale się zdarzają.** W końcowym teście błędnie oznaczony został około 1% niezmienionych plików, prawie zawsze te same jeden lub dwa utwory, a w silnym echu dwóch kościołów 0–2%. We wcześniejszym teście na dworcu było to 5%. Prawdziwych nagrań koncertowych nie testowaliśmy.
 - **Podpis dowodzi konta, a nie osoby.** Podpisać może każdy, kto ma klucz portfela. Nazwa autora to tylko tekst. Portfele, które same są kontraktami, nie są obsługiwane.
 - **Kto pierwszy, ten lepszy.** Plik można zarejestrować raz, w jednym utworze; robi to osoba, która podpisze go pierwsza.

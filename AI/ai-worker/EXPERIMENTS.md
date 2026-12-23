@@ -19,6 +19,7 @@ As of 23 December 2026. The worker uses **v3**. All methods have answered the un
 | How fast is it? | 0.4 s for a whole song on a laptop CPU, comparing two files 2.6 s ([section 7](#7-error-analysis-and-speed)) |
 | Can the change be measured if the original is available? | Yes: tempo within 0.04 % and pitch within 0.01 semitones on average ([section 6](#6-comparing-two-versions-of-a-recording)) |
 | Can the kind of change be named? | On synthetic histories of 20 songs: every cut, replaced part, tempo and pitch change, and for 83.6 % of the pairs exactly the right list of changes. Weak for EQ and reverb on one stem ([section 15](#15-naming-the-changes-between-two-versions)) |
+| Can a language model describe the changes without inventing any? | Mostly: a small local model said 96.0 % of the facts correctly. The rest is replaced by fixed sentences ([section 16](#16-a-text-from-a-language-model-checked-against-the-report)) |
 
 Sections 2 to 4, 8 and 12 are about v1 and v2 on the 50 development songs.
 
@@ -39,6 +40,7 @@ Sections 2 to 4, 8 and 12 are about v1 and v2 on the 50 development songs.
 13. [v3 and the versions after it](#13-v3-and-the-versions-after-it)
 14. [Final test](#14-final-test)
 15. [Naming the changes between two versions](#15-naming-the-changes-between-two-versions)
+16. [A text from a language model, checked against the report](#16-a-text-from-a-language-model-checked-against-the-report)
 
 ## 1. Data and method
 
@@ -913,4 +915,121 @@ python -m experiments.compare_histories path/to/musdb18 measure
 python -m experiments.compare_histories path/to/musdb18 fit
 python -m experiments.compare_histories path/to/musdb18 score
 python -m experiments.stem_checks path/to/musdb18
+```
+
+## 16. A text from a language model, checked against the report
+
+Section 15 gives JSON. This section turns it into a few sentences and makes sure that they say nothing the JSON does not say.
+
+### Method
+
+1. `facts.py` turns the report into single facts. Each has an id, its place in the JSON, its numbers and a fixed sentence.
+2. `describe.py` gives the facts, and nothing else, to a local language model (Ollama). It has to answer with exactly one sentence per fact; Ollama enforces this form while the model writes. So no change can be forgotten or added as a sentence of its own.
+3. `check_text.py` checks every sentence against its fact: numbers, units, direction, stem, type of change, nothing left out, and no doubt, opinion, reason or denial.
+4. A sentence that fails is replaced by the fixed one. The program, not the model, adds "probably" when the confidence is below 90 %.
+
+The final text therefore always covers every change, and every sentence passed the check or is a fixed one. `written_by` and `rejected` in the output show what happened. The fixed sentences alone (`--no-llm`) are the simple method to compare with: always right with respect to the report, free and instant.
+
+**The check compares the text with the report, not with the sound.** If the report is wrong, the text is wrong too (section 15: 83.6 % of the reports list exactly the right changes). One example, BKS – Bulldozer v6: the text says "increased by 6.9 dB", exactly as in the report, but the true change was 3.4 dB together with compression.
+
+### How it was developed
+
+The prompt was written on the tuning songs with `gemma3:4b`. In the first form the model could write any number of sentences, and only 50 % of them passed. The chains of the check songs came next (127 reports, commit 801bcea). Reading all texts by hand showed gaps in the check: 18 of the 226 sentences that passed were wrong ("the loudness went up by -28.5 LUFS", "extending the duration"), and 16 were less sure than the report. Both were fixed, and the doubt was taken away from the model. So these chains are no longer a clean test. The clean test uses the 13 branches of the same 20 songs that have a change, which had not been looked at (commit 25e85ef).
+
+### Clean test
+
+229 reports with 347 facts, one answer each, temperature 0. The range is a 95 % range from resampling the songs.
+
+| | qwen3.5:4b | gemma3:4b |
+|---|---|---|
+| facts said correctly | 96.0 % | 92.8 % |
+| reports without any rejected sentence | 93.9 % (92.3–95.7) | 89.1 % (86.9–91.4) |
+| wrong sentences that passed the check, found by reading | 9 of 333 | 1 of 322 |
+
+- All 14 rejected sentences of Qwen were "compressed by 3.0 dB". The prompt had "(3.0 dB)" as an example, and the model used it where a fact has no number.
+- Gemma mostly wrote numbers as words ("six point four seconds"), which the check does not accept.
+- The sentences that got through all said where a replaced part came from ("a different part of the song"). The report does not know that.
+
+The reading was done by the AI assistant that also wrote the check, not by a second person.
+
+### After the last corrections
+
+The example was removed from the prompt and the gap closed (commit a38d5ea). The same branches again, so this is not a clean test any more:
+
+| | qwen3.5:4b | gemma3:4b |
+|---|---|---|
+| branches: facts said correctly | 100.0 % | 89.0 % |
+| branches: reports without any rejected sentence | 100.0 % (100.0–100.0) | 83.4 % (80.4–86.3) |
+| tuning songs: facts said correctly | 100.0 % | 96.2 % |
+
+Gemma got worse without the example, because it writes even more numbers as words. Qwen is the default, so the example stays out.
+
+### Stability
+
+40 of the branches, five answers each. *Same facts*: share of pairs of answers in which the same facts were said correctly.
+
+| | qwen3.5:4b | gemma3:4b |
+|---|---|---|
+| temperature 0: five times the same text | 82.5 % | 77.5 % |
+| temperature 0: same facts | 100.0 % | 100.0 % |
+| temperature 0.8: five times the same text | 0.0 % | 22.5 % |
+| temperature 0.8: same facts | 96.0 % | 93.0 % |
+| temperature 0.8: facts said correctly | 98.5 % | 92.5 % |
+
+The texts at temperature 0 are not always the same because the server answered two questions at a time, which changes the rounding inside. The program uses temperature 0. Because of step 4, the final text names the same changes every time.
+
+### Mistakes put in on purpose
+
+Correct sentences of both models with one mistake each:
+
+| Mistake | Sentences | Found |
+|---|---|---|
+| wrong type of change | 289 | 100.0 % |
+| invented change added | 656 | 100.0 % |
+| opinion added | 656 | 100.0 % |
+| doubt added | 464 | 100.0 % |
+| number a little wrong | 524 | 99.2 % |
+| number ten times too large | 524 | 100.0 % |
+| wrong unit | 257 | 100.0 % |
+| wrong direction | 264 | 100.0 % |
+| belongs to another fact | 458 | 100.0 % |
+| wrong stem | 86 | 100.0 % |
+| added to the stem, not the stem | 2 | 100.0 % |
+| all | 4180 | 99.9 % |
+
+The four that were not found are of one kind: "the loudness fell from -29.4 to -29.4 LUFS". These are mistakes we thought of, so the number is higher than it would be for unknown ones. The reading above is the fairer test.
+
+### Cost
+
+One report at a time on the laptop graphics card (RTX 4060, 8 GB), model already loaded, 20 reports:
+
+| | qwen3.5:4b | gemma3:4b | fixed sentences |
+|---|---|---|---|
+| median time | 0.9 s | 0.8 s | none |
+| slowest | 1.2 s | 1.0 s | – |
+| median tokens in / out | 224 / 45 | 220 / 41 | – |
+
+Loading the model took between one and two minutes the first time. Qwen uses about 3.3 GB of graphics memory. There is no price per report, only electricity. **A paid API was not tested**, because we have no key for one. The token counts allow an estimate.
+
+### What the language model is worth
+
+It words facts it is given, and `qwen3.5:4b` does this well. It does not find anything: the fixed sentences say the same. Whether people prefer its wording was not tested; that belongs to the small user study of P7.
+
+### Limits
+
+- English only, both text and check.
+- The check knows a list of words. A wrong claim in words that are not on the list gets through.
+- One sentence per fact reads like a list. This is the price for being able to check every sentence.
+- Synthetic histories, as in section 15.
+
+Files: `text_clean_test.csv`, `text_clean_test_sentences.csv`, `text_summary.csv`, `text_sentences.csv` (every sentence and what was wrong with it), `text_stability.csv`, `text_mistakes.csv`, `text_speed_*.csv`. To repeat, with Ollama running and `OLLAMA_NUM_PARALLEL=2`:
+
+```bash
+ollama pull qwen3.5:4b
+python -m experiments.compare_texts reports
+python -m experiments.compare_texts write branches qwen3.5:4b http://127.0.0.1:11434   # also: tune, check
+python -m experiments.compare_texts stability qwen3.5:4b http://127.0.0.1:11434
+python -m experiments.compare_texts speed qwen3.5:4b http://127.0.0.1:11434
+python -m experiments.compare_texts mistakes
+python -m experiments.compare_texts score
 ```

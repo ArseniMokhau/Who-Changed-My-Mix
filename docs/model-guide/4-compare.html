@@ -60,3 +60,35 @@ return float(1 / (1 + np.exp(-np.clip(total, -30, 30))))</code></pre>
 <h3>Is this stem in that mix?</h3>
 <pre><code>python find_stem.py mix.wav drums.wav vocals.wav</code></pre>
 <p>If somebody has the single tracks, we can ask directly. The program slides the stem along the mix. If it is inside, everything matches at one exact position, like a key in a lock. In our test it found 99.5% of the stems that were inside and never one that was not. After a tempo or pitch change the key no longer fits, and then "not found" means nothing.</p>
+
+<h2>From numbers to sentences</h2>
+<p>The last step turns the report into a short text. A <b>language model</b> does the writing. It is a program that has read a lot of text and continues a text word by word. Ours is small and runs on your own computer with a free program called Ollama, so no song data leaves it.</p>
+<pre><code>python report.py original.wav suspect.wav > report.json
+python describe.py report.json</code></pre>
+<div class="flow">
+<div><b>1. Facts</b><code>facts.py</code> cuts the report into single facts.</div><span>→</span>
+<div><b>2. Write</b>The language model writes one sentence for each.</div><span>→</span>
+<div><b>3. Check</b><code>check_text.py</code> compares them.</div><span>→</span>
+<div><b>4. Replace</b>A bad sentence makes way for a fixed one.</div>
+</div>
+<h3>What the model gets</h3>
+<pre><code>{ "C1": { "what": "volume", "on": "the vocals", "amount": "3.3 dB louder" } }</code></pre>
+<p>It does not get the sound, and it does not decide anything. It may answer: "The volume of the vocals was increased by 3.3 dB."</p>
+<h3>What the check asks</h3>
+<table>
+<tr><th style="width:36%">Question</th><th>Caught</th></tr>
+<tr><td>Is every number in the fact?</td><td>"The vocals were made <b>9</b> dB louder."</td></tr>
+<tr><td>Is the direction right?</td><td>"The vocals were made 3.3 dB <b>quieter</b>."</td></tr>
+<tr><td>Is it the right stem and change?</td><td>"The <b>drums</b> were made 3.3 dB louder."</td></tr>
+<tr><td>Is something missing?</td><td>"The vocals were made louder." By how much?</td></tr>
+<tr><td>Is something added?</td><td>"… louder <b>to make them clearer</b>." Nobody knows why it was done.</td></tr>
+</table>
+<h3>How good is it?</h3>
+<table>
+<tr><th>229 reports that were not used before</th><th class="n">Qwen 3.5</th><th class="n">Gemma 3</th></tr>
+<tr><td>Facts said correctly</td><td class="n">96.0%</td><td class="n">92.8%</td></tr>
+<tr><td>Wrong sentences the check let through</td><td class="n">9 of 333</td><td class="n">1 of 322</td></tr>
+<tr><td>Time for one report</td><td class="n">0.9 s</td><td class="n">0.8 s</td></tr>
+</table>
+<p>We use Qwen. The kind of sentence that got through is now caught too.</p>
+<div class="warn"><b>Know the limits.</b> The check compares the text with the report, not with the sound. When the report is wrong, the text is wrong as well. The fixed sentences say the same things as the language model. It only makes them sound more natural.</div>

@@ -85,7 +85,19 @@ python find_stem.py mix.wav drums.wav      # is this stem really in the mix?</co
 </table>
 <div class="warn"><b>Not connected yet.</b> Today these are programs for the command line. The API and the dashboard will use them in a later step. The worker may not open the file storage itself, so the API will have to hand over both files.</div>
 
-<h2>Change 7: This guide</h2>
+<h2>Change 7: A language model that is not trusted</h2>
+<p><b>The problem.</b> The JSON report is made for programs. People need sentences.</p>
+<p><b>What we did.</b> A small language model on the same computer words the report, and a script checks every sentence. How this works is in the model guide.</p>
+<table>
+<tr><th style="width:30%">Decision</th><th>Why</th></tr>
+<tr><td>The model runs locally, with Ollama</td><td>No costs per report, no key, and nothing about an unreleased song goes to another company. We already had good experience with Ollama from another project.</td></tr>
+<tr><td>It only words facts</td><td>What was changed is measured. A language model must not decide it.</td></tr>
+<tr><td>Fixed sentences as a safety net</td><td>If Ollama is off or a sentence is wrong, there is still a complete text.</td></tr>
+<tr><td>Every sentence keeps its source</td><td>The dashboard can later show the measurement behind a sentence.</td></tr>
+</table>
+<div class="warn"><b>Not connected yet.</b> Like the comparison, this is a program for the command line. Our rules forbid the running worker to call other services. When the dashboard shows the text, either the API asks the language model or we change that rule.</div>
+
+<h2>Change 8: This guide</h2>
 <p><b>The problem.</b> <code>docs/blockchain.pdf</code> describes the first contract only, and the reasons behind later decisions were spread over commit messages.</p>
 <p><b>What we did.</b> This guide covers the whole system. Each later change gets its own section here, or in the model guide if it is about sound. Both PDFs are built by one script:</p>
 <pre><code>python docs/build_guide.py model-guide system-guide</code></pre>

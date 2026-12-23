@@ -258,6 +258,19 @@ const found = exact.length &gt; 0
 <h3>What did not help</h3>
 <p>We also tried <b>embeddings</b>. A large trained network (CLAP) describes 10 seconds of music with 512 numbers. We hoped it would notice changes that our measures miss. With it, 86.4% of the practice pairs were right, and without it 86.8%. So we left it out. Such networks learn what music is about, "sad piano", and not whether it became 2 dB louder.</p>
 
+<h2>Change 18: The report in words</h2>
+<p><b>The problem.</b> The report is a long list of numbers. Few people want to read JSON. Language models write nicely, but they also invent things. In a tool that should prove something, that is not acceptable.</p>
+<p><b>The idea.</b> Let the model write, but never trust it. It works like a writer with a strict editor: the editor compares every sentence with the notes and crosses out what is not in them.</p>
+<p><b>What went wrong on the way.</b> We learned the most from the mistakes:</p>
+<table>
+<tr><th style="width:42%">What the model wrote</th><th>What we changed</th></tr>
+<tr><td>"This change was louder."</td><td>It broke one fact into many vague sentences. Now it must write exactly one sentence per fact.</td></tr>
+<tr><td>"The loudness went up <i>by</i> -28.5 LUFS."</td><td>The number is in the report, but it is the old level. Our editor missed this at first. We only found it by reading.</td></tr>
+<tr><td>"probably" in almost every sentence</td><td>The model does not decide this any more. The program adds the word when the report is unsure.</td></tr>
+<tr><td>"The mix was compressed by 3.0 dB."</td><td>Our own fault: "3.0 dB" was an example in our instructions. A small model copies examples. We removed it.</td></tr>
+</table>
+<div class="idea"><b>What we take from it.</b> A number can be right and the sentence still wrong. So read the texts yourself, not only the score.</div>
+
 <h2>Where the model stands in the app</h2>
 <p>The app uses <b>v3</b>. The pictures in this section were made with v2, but the weak points are the same.</p>
 <figure><img src="strength.png" alt="Share of files flagged against the size of the edit"><figcaption>How many files are flagged (up) for small and large edits (sideways). Orange is v2, grey is v1. The coloured band shows the best and the worst of the three models. The dashed line marks 90%.</figcaption></figure>

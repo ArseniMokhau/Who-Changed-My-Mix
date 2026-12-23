@@ -336,4 +336,18 @@ Branch `feat/version-comparison`, built on `feat/version-registry`, not merged. 
 - **Result on the check songs:** all 160 cuts, replaced parts, tempo and pitch changes found, none invented. For 83.6 % of the pairs the list of changes is exactly right, against 75.7 % without separation and 12.3 % with one threshold per type. EQ and reverb on a single stem are found in about half of the cases.
 - **Tried and not used:** CLAP embeddings (no gain).
 - **New package (experiments only):** transformers, for the embeddings. The separation model comes with torchaudio and is downloaded on first use (320 MB).
-- **Open:** the API and the dashboard do not use the report yet (P6), nor does a language model explain it (P3). Real studio versions were not tested.
+- **Open:** the API and the dashboard do not use the report yet (P6), nor does a language model explain it (Milestone 12). Real studio versions were not tested.
+
+---
+
+## Milestone 12: the report in words (23 December 2026)
+
+Branch `feat/version-comparison`, not merged. It is P3 of the project plan. Results: section 16 of [EXPERIMENTS.md](../AI/ai-worker/EXPERIMENTS.md).
+
+- **New in the worker:** the report as single facts (`facts.py`), the text (`describe.py`), the check of every sentence (`check_text.py`) and the connection to Ollama (`language_model.py`).
+- **Who does what:** the language model only words the facts. The program decides what is said, adds "probably" and replaces every sentence that fails the check.
+- **Result on the clean test (229 reports):** `qwen3.5:4b` said 96.0 % of the facts correctly, `gemma3:4b` 92.8 %. Reading all accepted sentences showed 10 wrong ones among 655; that gap is closed now.
+- **Cost:** about 1 s per report on a laptop graphics card, no price per report. A paid API was not tested.
+- **Reused** from an earlier project: the notes on Ollama (settings, asking without thinking mode, no examples in the prompt, the most important rule last).
+- **New program, optional:** Ollama with a 3.3 GB model. No new Python package.
+- **Open:** the API and the dashboard do not show the text yet (P6). The worker service itself may not call other services, so this needs a decision there.
