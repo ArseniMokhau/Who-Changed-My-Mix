@@ -102,6 +102,7 @@ env/
 *.pth
 *.ckpt
 *.onnx
+AI/ai-worker/weights/
 
 # =========================
 # Training Data & Audio Sets

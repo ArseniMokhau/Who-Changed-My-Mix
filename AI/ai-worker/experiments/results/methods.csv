@@ -1,0 +1,57 @@
+method,seeds,set,metric,mean,std,low,high
+CNN v1,1,indist,flagged,1.0,0.0,1.0,1.0
+CNN v1,1,indist,right_edits,1.0,0.0,1.0,1.0
+CNN v1,1,tools,flagged,0.1137,0.0,0.1137,0.1137
+CNN v1,1,tools,right_edits,0.0575,0.0,0.0575,0.0575
+CNN v1,1,tools: librosa,flagged,0.4375,0.0,0.4375,0.4375
+CNN v1,1,tools: librosa,right_edits,0.2225,0.0,0.2225,0.2225
+CNN v1,1,tools: pedalboard,flagged,0.015,0.0,0.015,0.015
+CNN v1,1,tools: pedalboard,right_edits,0.0075,0.0,0.0075,0.0075
+CNN v1,1,tools: ffmpeg,flagged,0.0025,0.0,0.0025,0.0025
+CNN v1,1,tools: ffmpeg,right_edits,0.0,0.0,0.0,0.0
+CNN v1,1,tools: sox,flagged,0.0,0.0,0.0,0.0
+CNN v1,1,tools: sox,right_edits,0.0,0.0,0.0,0.0
+CNN v1,1,strength,flagged,0.2203,0.0,0.2203,0.2203
+CNN v1,1,strength,right_edits,0.1057,0.0,0.1057,0.1057
+CNN v1,1,combined,flagged,0.4925,0.0,0.4925,0.4925
+CNN v1,1,combined,right_edits,0.0,0.0,0.0,0.0
+CNN v1,1,combined: librosa,flagged,0.98,0.0,0.98,0.98
+CNN v1,1,combined: librosa,right_edits,0.0,0.0,0.0,0.0
+CNN v1,1,combined: sox,flagged,0.005,0.0,0.005,0.005
+CNN v1,1,combined: sox,right_edits,0.0,0.0,0.0,0.0
+CNN v1,1,resample,flagged,0.004,0.0,0.004,0.004
+CNN v1,1,resample,right_edits,0.0,0.0,0.0,0.0
+CNN v1,1,mixing,flagged,0.0,0.0,0.0,0.0
+CNN v1,1,mixing,right_edits,1.0,0.0,1.0,1.0
+CNN v1,1,rooms,flagged,0.175,0.0,0.175,0.175
+CNN v1,1,rooms,right_edits,0.296,0.0,0.296,0.296
+CNN v1,1,originals,flagged,0.0,0.0,0.0,0.0
+CNN v1,1,originals,right_edits,1.0,0.0,1.0,1.0
+CNN v2,3,indist,flagged,0.3208,0.0323,0.2775,0.355
+CNN v2,3,indist,right_edits,0.1658,0.0348,0.125,0.21
+CNN v2,3,tools,flagged,0.4696,0.0098,0.4569,0.4806
+CNN v2,3,tools,right_edits,0.1921,0.0081,0.1838,0.2031
+CNN v2,3,tools: librosa,flagged,0.9075,0.0054,0.9,0.9125
+CNN v2,3,tools: librosa,right_edits,0.3333,0.0096,0.32,0.3425
+CNN v2,3,tools: pedalboard,flagged,0.7192,0.0237,0.7,0.7525
+CNN v2,3,tools: pedalboard,right_edits,0.2875,0.0235,0.255,0.31
+CNN v2,3,tools: ffmpeg,flagged,0.1958,0.0183,0.17,0.21
+CNN v2,3,tools: ffmpeg,right_edits,0.1167,0.0094,0.11,0.13
+CNN v2,3,tools: sox,flagged,0.0558,0.0042,0.05,0.06
+CNN v2,3,tools: sox,right_edits,0.0308,0.0012,0.03,0.0325
+CNN v2,3,strength,flagged,0.475,0.0099,0.4647,0.4883
+CNN v2,3,strength,right_edits,0.2272,0.0087,0.2157,0.2367
+CNN v2,3,combined,flagged,0.6125,0.0102,0.6,0.625
+CNN v2,3,combined,right_edits,0.3558,0.0131,0.3375,0.3675
+CNN v2,3,combined: librosa,flagged,0.995,0.0,0.995,0.995
+CNN v2,3,combined: librosa,right_edits,0.7033,0.0236,0.67,0.72
+CNN v2,3,combined: sox,flagged,0.23,0.0204,0.205,0.255
+CNN v2,3,combined: sox,right_edits,0.0083,0.0047,0.005,0.015
+CNN v2,3,resample,flagged,0.0307,0.0212,0.004,0.056
+CNN v2,3,resample,right_edits,0.0253,0.0175,0.002,0.044
+CNN v2,3,mixing,flagged,0.0029,0.0023,0.0,0.0057
+CNN v2,3,mixing,right_edits,0.9971,0.0023,0.9943,1.0
+CNN v2,3,rooms,flagged,0.6287,0.0242,0.595,0.651
+CNN v2,3,rooms,right_edits,0.364,0.0286,0.324,0.389
+CNN v2,3,originals,flagged,0.0,0.0,0.0,0.0
+CNN v2,3,originals,right_edits,1.0,0.0,1.0,1.0

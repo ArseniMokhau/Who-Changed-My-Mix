@@ -22,4 +22,9 @@ describe('segmentVerdict', () => {
   it('picks the more likely edit for an edited segment', () => {
     expect(segmentVerdict(seg(0.1, 0.8, 0.1))).toEqual({ label: 'time_stretch', confidence: 0.9 });
   });
+
+  it('knows the classes of model v2', () => {
+    const segment = { ...seg(0.05, 0.1, 0.2), probs: { original: 0.05, time_stretch: 0.1, pitch_shift: 0.2, resample: 0.95 } };
+    expect(segmentVerdict(segment)).toEqual({ label: 'resample', confidence: 0.95 });
+  });
 });

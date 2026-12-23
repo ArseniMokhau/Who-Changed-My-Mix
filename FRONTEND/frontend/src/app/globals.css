@@ -33,6 +33,7 @@
   --bar-original: #6f8ee3;
   --bar-stretch: #d9661f;
   --bar-pitch: #7a2e0b;
+  --bar-resample: #a87400;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -64,6 +65,7 @@
     --bar-original: #7d97d9;
     --bar-stretch: #e07a34;
     --bar-pitch: #f6c39c;
+    --bar-resample: #e8b93f;
   }
 }
 
@@ -93,6 +95,7 @@
   --color-bar-original: var(--bar-original);
   --color-bar-stretch: var(--bar-stretch);
   --color-bar-pitch: var(--bar-pitch);
+  --color-bar-resample: var(--bar-resample);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }

@@ -1,0 +1,91 @@
+<section class="cover">
+<h1>How our audio model works</h1>
+<p>A guide to the AI part of <i>Who changed my mix?</i> for someone who has never built a model. It explains the ideas first, then the code file by file, then every change we made and what it did.</p>
+<div class="toc"><!--TOC--></div>
+</section>
+
+<h2>What the model has to do</h2>
+<p>Someone gives us a song file. We want to know whether it was edited: sped up, slowed down, or moved to another pitch. We only have that one file. We do not have the original next to it.</p>
+<p>That sounds impossible, but most editing tools leave small traces. When a program makes a song slower without lowering the voice, it has to invent sound that was never recorded. Drum hits become a little blurred, and voices get a slight metallic colour. People often miss these traces. A model can learn to notice them.</p>
+<table>
+<tr><th>Edit</th><th>What happens</th><th>Everyday example</th></tr>
+<tr><td><code>time_stretch</code></td><td>The song gets faster or slower, the notes stay the same</td><td>Watching a video at 1.25× speed</td></tr>
+<tr><td><code>pitch_shift</code></td><td>The notes get higher or lower, the speed stays the same</td><td>Karaoke in a lower key</td></tr>
+<tr><td><code>resample</code></td><td>Speed and notes change together</td><td>A record played too fast</td></tr>
+</table>
+
+<h3>What "learning" means here</h3>
+<p>Nobody writes a rule such as "blurred drums mean the song was stretched". Instead we show the computer thousands of short clips together with the right answer. It guesses, we measure how wrong the guess was, and it adjusts itself a little. After many rounds the guesses get good. This is called <b>training</b>, and the thing that does the guessing is the <b>model</b>.</p>
+<p>A model is a long calculation with many adjustable numbers in it, called <b>weights</b>. Our first model had about 295,000 of them, the current one has about 591,000. Training means finding good values for those numbers. The result is saved as a file, <code>mixauditor-v2.pt</code>.</p>
+
+<h3>Words you will meet</h3>
+<table>
+<tr><th style="width:28%">Word</th><th>Meaning</th></tr>
+<tr><td>Clip, segment</td><td>A short piece of audio. The model looks at 3 seconds at a time.</td></tr>
+<tr><td>Label</td><td>The right answer for a clip, for example "time_stretch".</td></tr>
+<tr><td>Epoch</td><td>One round in which the model sees every training clip once.</td></tr>
+<tr><td>Loss</td><td>A number for how wrong the model is. Training tries to make it small.</td></tr>
+<tr><td>Threshold</td><td>The line above which we say "edited".</td></tr>
+<tr><td>False alarm</td><td>An untouched song that we wrongly call edited.</td></tr>
+<tr><td>Seed</td><td>A start number for the random generator. The same seed gives the same "random" choices again.</td></tr>
+</table>
+
+<h2>From sound to picture</h2>
+<p>A sound file is a long list of numbers: the position of the loudspeaker, 22,050 times per second. A 3-second segment is 66,150 numbers. It is hard to see anything useful in such a list, so we first turn it into a picture called a <b>Mel spectrogram</b>.</p>
+<ul>
+<li>From left to right is time.</li>
+<li>From bottom to top is pitch, low notes at the bottom.</li>
+<li>Brightness is loudness.</li>
+</ul>
+<figure><img src="spectrograms.png" alt="Four spectrograms of the same melody"><figcaption>The same short computer-made melody four times. Stretching spreads it out sideways. A pitch shift moves it up. A speed change does both. Look at the start of each note: after stretching it is less sharp. That blur is one of the traces the model can use.</figcaption></figure>
+<p>"Mel" means that the rows are spaced the way we hear. Our ears notice the step from 100 to 200 Hz much more than the step from 5,000 to 5,100 Hz, so low notes get more rows.</p>
+
+<h3>The code: <code>model.py</code>, first half</h3>
+<p>We start with the first version of the model, v1, because it is the simplest. Change 4 later in this guide shows what v2 does differently.</p>
+<pre><code>def waveform_to_features(wave, n_mels=128):
+    mel, to_db = _transforms(n_mels, wave.device)
+    x = to_db(mel(wave).unsqueeze(1))
+    mean = x.mean(dim=(1, 2, 3), keepdim=True)
+    std = x.std(dim=(1, 2, 3), keepdim=True) + 1e-6
+    return (x - mean) / std</code></pre>
+<ul>
+<li><code>mel(wave)</code> makes the picture: 128 rows of pitch and 130 columns of time.</li>
+<li><code>to_db</code> changes loudness to decibels. Without it, quiet sounds would be invisible next to loud ones.</li>
+<li>The last lines subtract the average and divide by the spread. A quiet recording and a loud one then look alike. We do not want the model to learn "loud means edited".</li>
+</ul>
+
+<h2>The network that looks at the picture</h2>
+<p>Our model is a <b>convolutional neural network</b>, or CNN. This is the same kind of network that recognises cats in photos, because we turned the sound into a picture.</p>
+<p>Imagine a small window of 3×3 pixels that slides over the whole picture. At each place it asks one simple question, such as "is there a vertical edge here?". The first layer asks 16 such questions. The next layer looks at the answers of the first one, so it can ask harder questions, and so on.</p>
+<div class="flow">
+<div><b>Picture</b>128 × 130 pixels, 1 value each</div><span>→</span>
+<div><b>Block 1</b>16 questions, then half the size</div><span>→</span>
+<div><b>Block 2</b>32 questions, half the size</div><span>→</span>
+<div><b>Block 3</b>64 questions, half the size</div><span>→</span>
+<div><b>Block 4</b>128 questions, half the size</div><span>→</span>
+<div><b>Average</b>one number per question</div><span>→</span>
+<div><b>Answers</b>one number per edit</div>
+</div>
+<h3>The code: <code>model.py</code>, second half</h3>
+<pre><code>def _block(cin, cout):
+    return nn.Sequential(
+        nn.Conv2d(cin, cout, 3, padding=1),   # the sliding 3x3 windows
+        nn.BatchNorm2d(cout),                 # keeps the numbers in a healthy range
+        nn.ReLU(inplace=True),                # keeps "yes" answers, drops the negative ones
+        nn.Conv2d(cout, cout, 3, padding=1),  # a second look
+        nn.BatchNorm2d(cout),
+        nn.ReLU(inplace=True),
+        nn.MaxPool2d(2),                      # keeps the strongest of every 2x2 pixels
+    )</code></pre>
+<p>After four blocks, <code>AdaptiveAvgPool2d(1)</code> takes the average of each of the 128 results over the whole picture. It does not matter <i>where</i> in the 3 seconds a trace was found. <code>Dropout(0.3)</code> switches off 30% of these numbers at random during training, so the model cannot rely on a single clue. <code>Linear</code> mixes what is left into one answer per edit.</p>
+
+<h3>The network of v2</h3>
+<p>v2 gets a bigger and finer picture (257 rows and 517 columns, in two versions). To keep training fast, its first layer moves in steps of two pixels, which halves the picture right away. Then come four blocks as above.</p>
+<pre><code>self.features = nn.Sequential(
+    nn.Conv2d(2, 24, 5, stride=2, padding=2),   # a first look that halves the picture
+    nn.BatchNorm2d(24), nn.ReLU(inplace=True),
+    _block(24, 32), _block(32, 64), _block(64, 128), _block(128, 128))
+self.head = nn.Sequential(nn.Dropout(0.3), nn.Linear(128, n_edits))</code></pre>
+
+<h3>Turning the output into a probability</h3>
+<p>The network gives plain numbers, called logits. They can be anything from very negative to very positive. A <b>sigmoid</b> squeezes each one into the range 0 to 1, and we read that as "how sure am I that this edit is there?".</p>

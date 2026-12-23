@@ -73,10 +73,10 @@ describe('matchView', () => {
 });
 
 describe('checkBadge / checkDetail', () => {
-  it('marks an edited file as Modified with the edit and score', () => {
+  it('marks an edited file as Modified with the score', () => {
     const v = verification({ ai: { status: 'COMPLETED', score: 0.82, isManipulated: true, label: 'time_stretch' } });
     expect(checkBadge(v, NOW)).toEqual({ label: 'Modified', tone: 'modified', icon: 'alert' });
-    expect(checkDetail(v, NOW)).toBe('Not registered · time-stretch 0.82');
+    expect(checkDetail(v, NOW)).toBe('Not registered · speed or pitch 0.82');
   });
 
   it('marks a registered, unedited file as Original', () => {
@@ -88,9 +88,9 @@ describe('checkBadge / checkDetail', () => {
     expect(checkDetail(v, NOW)).toBe('Registered original · AI 0.07');
   });
 
-  it('marks an unregistered, unedited file as No edits', () => {
+  it('marks an unregistered, unflagged file as No signs', () => {
     const v = verification({ ai: { status: 'COMPLETED', score: 0.1, isManipulated: false } });
-    expect(checkBadge(v, NOW)).toEqual({ label: 'No edits', tone: 'neutral', icon: 'info' });
+    expect(checkBadge(v, NOW)).toEqual({ label: 'No signs', tone: 'neutral', icon: 'info' });
   });
 
   it('marks a running analysis as Checking', () => {

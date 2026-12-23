@@ -97,7 +97,7 @@ The **dashboard** shows the chain status, totals, both forms and the latest resu
 - **Python 3.14** for the AI worker.
 - **Docker Desktop**: enough on its own to run the whole project. Node.js and Python are only needed to run or develop the parts in consoles.
 - **FFmpeg** on your `PATH`, only for training: `prepare_musdb.py` uses it to convert MUSDB18. The worker itself decodes audio with `soundfile`, so uploads must be in a format it reads, such as WAV, FLAC or MP3.
-- **Trained model weights** at `AI/ai-worker/weights/mixauditor.pt`. Weight files are not in Git; train them (see [AI worker](#ai-worker)) or get the file from a teammate. Without them every analysis ends as `failed` with the reason.
+- **Trained model weights** at `AI/ai-worker/weights/v2/mixauditor-v2.pt` (and `weights/v1/mixauditor.pt` for the old model). Weight files are not in Git; train them (see [AI worker](#ai-worker)) or get the file from a teammate. Without them every analysis ends as `failed` with the reason.
 
 ---
 
@@ -195,7 +195,9 @@ TypeORM creates and updates the tables itself (`synchronize: true`, development 
 
 `AI/ai-worker/` is a FastAPI app that reads jobs from the Redis queue `bull:audio-analysis`, analyses the file and posts the result to `POST /audio/webhook/ai-result`.
 
-The model (`model.py`) classifies 3-second segments into `original`, `time_stretch` and `pitch_shift`. The manipulation score of a file is 1 minus the average probability of `original` over up to 20 segments; above 0.5 the file counts as edited, and its `label` is the more likely of the two edits.
+The model (`model.py`, version v2) listens to 3-second segments and gives one yes/no answer per edit: `time_stretch`, `pitch_shift` and `resample` (a plain speed change, pitch included). Reverb, EQ, compression and MP3 are added to its training clips at random, so that it learns to ignore them. Each answer is averaged over up to 20 segments; above 0.5 the edit counts as found, so one file can have several. The `label` is the most likely edit and the score its average probability. The model often confuses the three edits, so the dashboard says "speed or pitch probably changed" and names the type only as the closest match. The older v1 (one class per segment, only time-stretching and pitch-shifting) is still available with `MODEL_VERSION=v1`. Results, methods and limits are in [EXPERIMENTS.md](AI/ai-worker/EXPERIMENTS.md); [docs/model-guide.pdf](docs/model-guide.pdf) explains the model and its code to beginners.
+
+`compare.py` compares a suspect file with its original and estimates the tempo, pitch, volume, EQ and dynamics changes and the parts that differ: `python compare.py original.wav suspect.wav`. It is not connected to the dashboard, because the registry stores only hashes, not audio.
 
 With the result the worker sends every analysed segment (`index`, `startSec`, `endSec` and the probability of each class) and the `modelVersion` (weights file name and when it was written). The summary logic is in `analysis_result.py`.
 
@@ -205,10 +207,15 @@ Training the model:
 
 ```bash
 cd AI/ai-worker
-python prepare_musdb.py path/to/musdb18 data/music      # convert MUSDB18 mixtures to WAV (needs FFmpeg)
-python train.py --data data/music --epochs 15           # writes weights/mixauditor.pt
-python make_examples.py data/music examples             # optional: example edited clips to try
+pip install -r requirements-train.txt
+python prepare_musdb.py path/to/musdb18 path/to/sources        # decode MUSDB18 to 44.1 kHz WAV (needs FFmpeg)
+python make_pool.py path/to/sources path/to/pools              # make the edited training clips
+python train.py --pools path/to/pools --seed 0 --out weights/v2/seed0.pt
+cp weights/v2/seed0.pt weights/v2/mixauditor-v2.pt             # the file the worker loads
+python make_examples.py path/to/sources/test examples          # optional: example edited clips to try
 ```
+
+The training data is MUSDB18, used for educational purposes only: Z. Rafii, A. Liutkus, F.-R. Stöter, S. I. Mimilakis, R. Bittner, *The MUSDB18 corpus for music separation*, 2017, [doi:10.5281/zenodo.1117372](https://doi.org/10.5281/zenodo.1117372). Neither the audio nor the weights are in Git.
 
 ### Frontend
 
@@ -216,7 +223,7 @@ python make_examples.py data/music examples             # optional: example edit
 
 - **Header:** links to *Recent checks* and *Registry*, and the chain status ("Chain online · block N").
 - **Hero:** a toggle between *Verify a file* (a drag-and-drop zone for WAV, FLAC or MP3) and *Register an original* (file, title, optional artist).
-- **Result card:** one plain sentence that answers both questions (for example "Not a registered original, and it was probably sped up or slowed down."), four step tiles (hashed the file → registry → model → verdict with the score against the 0.50 line), a chart with one bar per 3-second segment, the note that the model only recognises time-stretching and pitch-shifting, explanations for chain problems, AI failures and the 2-minute timeout, and an expandable on-chain proof.
+- **Result card:** one plain sentence that answers both questions (for example "Not a registered original, and its speed or pitch was probably changed."), four step tiles (hashed the file → registry → model → verdict with the score against the 0.50 line), a chart with one bar per 3-second segment, the note on which edits the model recognises, explanations for chain problems, AI failures and the 2-minute timeout, and an expandable on-chain proof.
 - **Totals:** originals on chain, on their way to chain, files checked, looked modified.
 - **Recent checks:** clicking one opens it in the result card.
 - **Your latest registration:** the registration made in this browser as a stepper (Saved → Submitted → Confirming n of N → Confirmed), or a compact list when several are on their way.
@@ -263,6 +270,7 @@ All settings are optional for local use.
 | `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | API | `localhost`, `5432`, `admin`, `password`, `whocangedmymix` | PostgreSQL connection. |
 | `REDIS_HOST`, `REDIS_PORT` | API, AI worker | `localhost`, `6379` | Redis connection. |
 | `API_URL` | AI worker | `http://localhost:3000` | Where the worker posts its results. |
+| `MODEL_VERSION` | AI worker | `v2` | Which model to use: `v1` or `v2`. |
 | `BLOCKCHAIN_RPC_URL` | API | `http://127.0.0.1:8545` | Chain node. |
 | `BLOCKCHAIN_DEPLOYMENT_FILE` | API | `../../BLOCKCHAIN/deployments/localhost.json` | Deployment file, relative to `API/main-api`. Reloaded when it changes. |
 | `BLOCKCHAIN_PRIVATE_KEY` | API | Hardhat test account #0, chain 31337 only | Registrar wallet. Required on any other chain. |
@@ -284,9 +292,9 @@ All settings are optional for local use.
 | Part | Commands | What runs |
 |---|---|---|
 | Blockchain | `cd BLOCKCHAIN` · `npm test` · `npm run typecheck` | 7 contract tests |
-| API | `cd API/main-api` · `npx jest` · `npm run build` | 58 unit tests |
-| AI worker | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `python -m pytest` · `python -m ruff check analysis_result.py settings.py webhook.py tests` | 11 tests (webhook payload, segment summary, settings) |
-| Frontend | `cd FRONTEND/frontend` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build` | 79 tests (headline, segment chart, result steps, stepper, formatting) |
+| API | `cd API/main-api` · `npx jest` · `npm run build` | 59 unit tests |
+| AI worker | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `pip install -r requirements-train.txt` · `python -m pytest` · `python -m ruff check --line-length 125 analysis_result.py settings.py webhook.py detector.py edits.py dataset.py make_pool.py compare.py experiments tests` | 54 tests (webhook payload, segment summary, settings, detector, edit generator, test sets, thresholds, comparison). The edit tests need FFmpeg and SoX. |
+| Frontend | `cd FRONTEND/frontend` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build` | 87 tests (headline, segment chart, result steps, stepper, formatting) |
 
 Run the frontend tests from PowerShell or cmd. From Git Bash the lower-case drive letter in the path makes Vitest load itself twice and fail.
 
@@ -295,7 +303,8 @@ Run the frontend tests from PowerShell or cmd. From Git Bash the lower-case driv
 ## Known limitations
 
 - **Exact copies only on the chain.** The fingerprint is the SHA-256 of the file bytes, so re-encoding or trimming gives a different hash. Recognising edited versions is the AI's job.
-- **The AI covers two edits.** The model knows time-stretching and pitch-shifting only.
+- **The AI misses many edits.** It listens only for speed and pitch changes. In our tests it flagged 91% of files edited with librosa, 72% with pedalboard, 20% with ffmpeg and 6% with SoX, a tool it was not trained on. It misses almost all plain speed changes (3% found). So "no signs found" does not prove that a file is original.
+- **Strong echo confuses the AI.** Unedited songs and songs with a normal mix were not flagged by mistake (0 of 150 and 0 of 250 files). Played in an auditorium or a gym, 2–3% were, but in a train station with a very strong echo 53%. Real live recordings were not tested.
 - **The local chain forgets.** It lives in memory. After a restart, songs registered earlier show up as `CHAIN_MISMATCH` until they are registered again.
 - **Shared test account.** The deployer and the registrar are both Hardhat test account #0, whose key is public. Use a separate key for anything real.
 - **Docker is for local use.** The images run development settings (`synchronize: true`, the public Hardhat test key, the chain in memory) and are not meant for deployment.
@@ -313,6 +322,8 @@ Run the frontend tests from PowerShell or cmd. From Git Bash the lower-case driv
 - [docs/design-b-verdict-first.png](docs/design-b-verdict-first.png): the design the dashboard follows.
 - [docs/CHANGES.md](docs/CHANGES.md): every change made between 20 and 29 November 2026, with the reasons, tests and open items.
 - [BLOCKCHAIN/README.md](BLOCKCHAIN/README.md): the contract and running the local chain.
+- [docs/model-guide.pdf](docs/model-guide.pdf): how the audio model works, its code and every change to it, for beginners.
+- [AI/ai-worker/EXPERIMENTS.md](AI/ai-worker/EXPERIMENTS.md): all model experiments with data, methods, results and limits.
 - [CLAUDE.md](CLAUDE.md): rules for code, the API, tests and commits.
 
 ---

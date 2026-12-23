@@ -1,0 +1,11 @@
+group,flagged_segment_threshold,flagged_file_threshold
+tools,0.377,0.593
+tools: librosa,0.783,0.959
+tools: pedalboard,0.561,0.851
+tools: ffmpeg,0.122,0.354
+tools: sox,0.040,0.208
+resample,0.045,0.346
+combined,0.559,0.742
+mixing,0.119,0.272
+originals,0.016,0.116
+unedited,0.013,0.113

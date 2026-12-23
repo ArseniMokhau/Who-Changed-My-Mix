@@ -1,4 +1,4 @@
-import type { Verification } from '@/api/types';
+import type { EditLabel, Verification } from '@/api/types';
 import { formatScore, matchView, THRESHOLD } from './format';
 import { aiOutcome, type IconName, type Tone } from './headline';
 import { segmentVerdict } from './segments';
@@ -48,7 +48,7 @@ export function resultSteps(v: Verification, now: Date): Step[] {
   let verdict: Step;
   switch (outcome.kind) {
     case 'pending':
-      model = { kicker: 'Step 3', title: 'Listening…', detail: 'Turning 3-second segments into Mel spectrograms and classifying them.', tone: 'neutral', icon: 'clock' };
+      model = { kicker: 'Step 3', title: 'Listening…', detail: 'Turning 3-second segments into spectrograms and classifying them.', tone: 'neutral', icon: 'clock' };
       verdict = { kicker: 'Verdict', title: 'Waiting for the model', detail: 'The verdict appears when the analysis is done.', tone: 'neutral', icon: 'clock' };
       break;
     case 'stalled':
@@ -66,8 +66,8 @@ export function resultSteps(v: Verification, now: Date): Step[] {
         title: 'Model listened',
         detail:
           segments > 0
-            ? `${segments} segments × 3 s turned into Mel spectrograms and classified.`
-            : 'The audio was turned into Mel spectrograms and classified.',
+            ? `${segments} segments × 3 s turned into spectrograms and classified.`
+            : 'The audio was turned into spectrograms and classified.',
         tone: 'neutral',
         icon: 'check',
       };
@@ -76,17 +76,17 @@ export function resultSteps(v: Verification, now: Date): Step[] {
         outcome.kind === 'modified'
           ? {
               kicker: 'Verdict',
-              title: outcome.label === 'pitch_shift' ? 'Likely pitch-shifted' : 'Likely time-stretched',
-              detail: scoreText ?? `Score ${score}, above the ${line} line.`,
+              title: 'Speed or pitch probably changed',
+              detail: `${scoreText ?? `Score ${score}, above the ${line} line.`} Closest match: ${EDIT_NAME[outcome.label]}, but the exact type is uncertain.`,
               tone: 'modified',
               icon: 'alert',
             }
           : {
               kicker: 'Verdict',
-              title: 'No speed or pitch changes',
+              title: 'No signs of speed or pitch changes',
               detail: scoreText ?? `Score ${score}, below the ${line} line.`,
-              tone: 'original',
-              icon: 'check',
+              tone: 'neutral',
+              icon: 'info',
             };
     }
   }
@@ -101,9 +101,11 @@ const REGISTRY_CLAUSE: Record<string, string> = {
   null: 'The file was not checked against the registry',
 };
 
-const EDIT_VERB: Record<'time_stretch' | 'pitch_shift', string> = {
+/** The model often confuses these three, so the panel names one only as the closest match. */
+const EDIT_NAME: Record<EditLabel, string> = {
   time_stretch: 'time-stretching',
   pitch_shift: 'pitch-shifting',
+  resample: 'a plain speed change',
 };
 
 const segmentsText = (n: number) => `${n} segment${n === 1 ? '' : 's'}`;
@@ -127,13 +129,13 @@ export function summary(v: Verification, now: Date): string {
       return `${registry}; the AI analysis failed.`;
     case 'clean':
       return segments.length > 0
-        ? `${registry}, and the model found no speed or pitch changes in ${segmentsText(segments.length)}.`
-        : `${registry}, and the model found no speed or pitch changes.`;
+        ? `${registry}, and the model found no signs of speed or pitch changes in ${segmentsText(segments.length)}.`
+        : `${registry}, and the model found no signs of speed or pitch changes.`;
     case 'modified': {
-      const heard = segments.filter((s) => segmentVerdict(s).label === outcome.label).length;
+      const heard = segments.filter((s) => segmentVerdict(s).label !== 'original').length;
       return segments.length > 0
-        ? `${registry}, and the model heard ${EDIT_VERB[outcome.label]} in ${heard} of ${segmentsText(segments.length)}.`
-        : `${registry}, and the model heard ${EDIT_VERB[outcome.label]}.`;
+        ? `${registry}, and the model heard signs of a speed or pitch change in ${heard} of ${segmentsText(segments.length)}.`
+        : `${registry}, and the model heard signs of a speed or pitch change.`;
     }
   }
 }

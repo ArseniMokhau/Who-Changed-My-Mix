@@ -84,6 +84,7 @@ export const LABEL_NAME: Record<AiLabel, string> = {
   original: 'Original',
   time_stretch: 'Time-stretch',
   pitch_shift: 'Pitch-shift',
+  resample: 'Speed change',
 };
 
 /** The badge on a recent check: what a reader needs to know at a glance. */
@@ -101,7 +102,7 @@ export function checkBadge(v: Verification, now: Date): Badge {
     case 'clean':
       return v.blockchain.match === 'REGISTERED'
         ? { label: 'Original', tone: 'original', icon: 'check' }
-        : { label: 'No edits', tone: 'neutral', icon: 'info' };
+        : { label: 'No signs', tone: 'neutral', icon: 'info' };
   }
 }
 
@@ -114,7 +115,7 @@ export function checkDetail(v: Verification, now: Date): string {
     pending: 'AI still listening',
     stalled: 'no AI answer yet',
     clean: `AI${score}`,
-    modified: outcome.kind === 'modified' ? `${LABEL_NAME[outcome.label].toLowerCase()}${score}` : '',
+    modified: `speed or pitch${score}`,
   }[outcome.kind];
   return `${MATCH_SHORT[String(v.blockchain.match)]} · ${ai}`;
 }

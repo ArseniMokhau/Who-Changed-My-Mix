@@ -1,18 +1,16 @@
-import type { AiResult, BlockchainMatch } from '@/api/types';
+import type { AiResult, BlockchainMatch, EditLabel } from '@/api/types';
 
 /** Blue = original/registered, orange = modified, red = errors only, grey = everything else. */
 export type Tone = 'original' | 'modified' | 'error' | 'neutral';
 
 export type IconName = 'check' | 'alert' | 'error' | 'clock' | 'info';
 
-export type ManipulationLabel = 'time_stretch' | 'pitch_shift';
-
 export type AiOutcome =
   | { kind: 'pending' }
   | { kind: 'stalled' }
   | { kind: 'failed' }
   | { kind: 'clean' }
-  | { kind: 'modified'; label: ManipulationLabel };
+  | { kind: 'modified'; label: EditLabel };
 
 /** After this long without an AI result, stop waiting and suggest checking the worker. */
 export const AI_STALL_MS = 2 * 60 * 1000;
@@ -22,7 +20,7 @@ export function aiOutcome(ai: AiResult, createdAt: string, now: Date): AiOutcome
   if (ai.status === 'COMPLETED') {
     if (!ai.isManipulated) return { kind: 'clean' };
     // Older results have no label; time-stretch is the model's first manipulation class.
-    return { kind: 'modified', label: ai.label === 'pitch_shift' ? 'pitch_shift' : 'time_stretch' };
+    return { kind: 'modified', label: ai.label && ai.label !== 'original' ? ai.label : 'time_stretch' };
   }
   const waitedMs = now.getTime() - new Date(createdAt).getTime();
   return waitedMs < AI_STALL_MS ? { kind: 'pending' } : { kind: 'stalled' };
@@ -37,11 +35,6 @@ const MATCH_PHRASE: Record<string, string> = {
   null: 'Not checked against the registry',
 };
 
-const EDIT_PHRASE: Record<ManipulationLabel, string> = {
-  time_stretch: 'it was probably sped up or slowed down.',
-  pitch_shift: 'its pitch was probably shifted.',
-};
-
 const ICON: Record<Tone, IconName> = {
   original: 'check',
   modified: 'alert',
@@ -52,9 +45,9 @@ const ICON: Record<Tone, IconName> = {
 function sentence(matchPhrase: string, match: BlockchainMatch | null, outcome: AiOutcome): string {
   switch (outcome.kind) {
     case 'clean':
-      return `${matchPhrase}. No speed or pitch changes found.`;
+      return `${matchPhrase}. No signs of speed or pitch changes found.`;
     case 'modified':
-      return `${matchPhrase}, ${match === 'REGISTERED' ? 'but' : 'and'} ${EDIT_PHRASE[outcome.label]}`;
+      return `${matchPhrase}, ${match === 'REGISTERED' ? 'but' : 'and'} its speed or pitch was probably changed.`;
     case 'pending':
       return `${matchPhrase}; the model is still listening.`;
     case 'stalled':

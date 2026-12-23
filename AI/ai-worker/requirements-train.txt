@@ -1,0 +1,4 @@
+# Extra packages for training and experiments. The worker does not need them.
+pedalboard==0.9.26     # Rubber Band edits, EQ, compression, reverb
+scikit-learn==1.9.1    # SVM and random forest baselines
+matplotlib==3.11.2     # figures for the article

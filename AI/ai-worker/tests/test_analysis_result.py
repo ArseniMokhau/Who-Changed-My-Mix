@@ -47,6 +47,15 @@ def test_label_is_original_when_not_manipulated() -> None:
     assert result["label"] == "original"
 
 
+def test_a_multi_label_file_can_have_two_edits() -> None:
+    # The model says yes to both edits; `original` is as unlikely as the strongest edit is likely.
+    result = summarise_segments([[0.1, 0.7, 0.9], [0.2, 0.6, 0.8]], [0, 300], SR, SEGMENT_LEN, CLASSES, 0.5, True)
+
+    assert result["edits"] == ["pitch_shift", "time_stretch"]
+    assert result["label"] == "pitch_shift"
+    assert result["manipulation_score"] == pytest.approx(0.85)
+
+
 def test_model_version_is_file_name_and_modification_time(tmp_path: Path) -> None:
     weights = tmp_path / "mixauditor.pt"
     weights.write_bytes(b"weights")

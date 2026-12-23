@@ -42,10 +42,10 @@ describe('resultSteps', () => {
       'Hashed the file',
       'Not in the registry',
       'Model listened',
-      'Likely time-stretched',
+      'Speed or pitch probably changed',
     ]);
-    expect(steps[2].detail).toBe('2 segments × 3 s turned into Mel spectrograms and classified.');
-    expect(steps[3]).toMatchObject({ tone: 'modified', detail: 'Score 0.82, above the 0.50 line.' });
+    expect(steps[2].detail).toBe('2 segments × 3 s turned into spectrograms and classified.');
+    expect(steps[3]).toMatchObject({ tone: 'modified', detail: 'Score 0.82, above the 0.50 line. Closest match: time-stretching, but the exact type is uncertain.' });
   });
 
   it('shows the model as listening and the verdict as waiting while pending', () => {
@@ -59,11 +59,11 @@ describe('resultSteps', () => {
     expect(steps[2]).toMatchObject({ title: 'Analysis failed', detail: 'Format not recognised.', tone: 'error' });
   });
 
-  it('reports a clean verdict below the threshold in blue', () => {
+  it('does not call a file original just because nothing was found', () => {
     const steps = resultSteps(verification({ ai: { status: 'COMPLETED', score: 0.07, isManipulated: false } }), NOW);
     expect(steps[3]).toMatchObject({
-      title: 'No speed or pitch changes',
-      tone: 'original',
+      title: 'No signs of speed or pitch changes',
+      tone: 'neutral',
       detail: 'Score 0.07, below the 0.50 line.',
     });
   });
@@ -71,14 +71,15 @@ describe('resultSteps', () => {
 
 describe('summary', () => {
   const stretch = { index: 0, startSec: 0, endSec: 3, probs: { original: 0.1, time_stretch: 0.8, pitch_shift: 0.1 } };
+  const pitch = { ...stretch, probs: { original: 0.1, time_stretch: 0.1, pitch_shift: 0.8 } };
   const clean = { index: 1, startSec: 3, endSec: 6, probs: { original: 0.9, time_stretch: 0.05, pitch_shift: 0.05 } };
 
-  it('counts the segments where the model heard the edit', () => {
+  it('counts the segments with any edit', () => {
     const v = verification({
-      ai: { status: 'COMPLETED', score: 0.6, isManipulated: true, label: 'time_stretch', segments: [stretch, stretch, clean] },
+      ai: { status: 'COMPLETED', score: 0.6, isManipulated: true, label: 'time_stretch', segments: [stretch, pitch, clean] },
     });
     expect(summary(v, NOW)).toBe(
-      'The exact bytes are not in the registry, and the model heard time-stretching in 2 of 3 segments.',
+      'The exact bytes are not in the registry, and the model heard signs of a speed or pitch change in 2 of 3 segments.',
     );
   });
 
@@ -86,7 +87,7 @@ describe('summary', () => {
     const v = verification({ match: 'REGISTERED', ai: { status: 'COMPLETED', score: 0.05, isManipulated: false, segments: [clean] } });
     v.blockchain.matchedSong = { id: 's-1', title: 'Glass Harbour', artist: 'Mira Kos' };
     expect(summary(v, NOW)).toBe(
-      'These exact bytes are registered as “Glass Harbour” by Mira Kos, and the model found no speed or pitch changes in 1 segment.',
+      'These exact bytes are registered as “Glass Harbour” by Mira Kos, and the model found no signs of speed or pitch changes in 1 segment.',
     );
   });
 

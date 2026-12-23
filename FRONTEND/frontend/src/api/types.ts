@@ -35,13 +35,16 @@ export type BlockchainMatch =
 
 export type AiStatus = 'PENDING' | 'COMPLETED' | 'FAILED';
 
-export type AiLabel = 'original' | 'time_stretch' | 'pitch_shift';
+export type EditLabel = 'time_stretch' | 'pitch_shift' | 'resample';
+
+export type AiLabel = 'original' | EditLabel;
 
 export interface AiSegment {
   index: number;
   startSec: number;
   endSec: number;
-  probs: Record<AiLabel, number>;
+  /** Model v1 only knows time_stretch and pitch_shift. */
+  probs: { original: number } & Partial<Record<EditLabel, number>>;
 }
 
 export interface AiResult {

@@ -1,0 +1,27 @@
+@page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+* { box-sizing: border-box; }
+body { font: 10.5pt/1.5 "Segoe UI", system-ui, sans-serif; color: #16181d; margin: 0; }
+h1 { font-size: 26pt; line-height: 1.15; margin: 0 0 6mm; }
+h2 { font-size: 17pt; margin: 0 0 4mm; padding-bottom: 2mm; border-bottom: 2px solid #d9661f; break-before: page; }
+h3 { font-size: 12.5pt; margin: 6mm 0 2mm; break-after: avoid; }
+p, ul, ol, table, pre, figure { margin: 0 0 3.2mm; }
+li { margin-bottom: 1mm; }
+code { font: 9pt/1.4 Consolas, monospace; background: #f3f4f6; padding: 0 3px; border-radius: 3px; }
+pre { background: #f3f4f6; border: 1px solid #e1e4e9; border-radius: 5px; padding: 3mm 4mm; white-space: pre-wrap; break-inside: avoid; }
+pre code { background: none; padding: 0; font-size: 8.6pt; }
+table { border-collapse: collapse; width: 100%; font-size: 9.3pt; break-inside: avoid; }
+th, td { text-align: left; vertical-align: top; padding: 1.6mm 2.2mm; border-bottom: 1px solid #e1e4e9; }
+th { background: #f3f4f6; font-weight: 600; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+figure { break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; }
+figcaption { font-size: 9pt; color: #545a66; margin-top: 1mm; text-align: left; }
+.idea { background: #e9effd; border-radius: 5px; padding: 3mm 4mm; margin: 0 0 3.5mm; break-inside: avoid; }
+.warn { background: #fdf0e6; border-radius: 5px; padding: 3mm 4mm; margin: 0 0 3.5mm; break-inside: avoid; }
+.idea b:first-child { color: #2447b0; } .warn b:first-child { color: #9c3f0a; }
+.cover { padding-top: 45mm; } .cover p { font-size: 12pt; color: #545a66; max-width: 130mm; }
+.toc { margin-top: 14mm; } .toc li { margin-bottom: 1.2mm; } a { color: #2447b0; text-decoration: none; }
+.flow { display: flex; gap: 2mm; align-items: stretch; margin: 0 0 4mm; break-inside: avoid; }
+.flow div { flex: 1; background: #f3f4f6; border: 1px solid #e1e4e9; border-radius: 5px; padding: 2.5mm; font-size: 8.8pt; line-height: 1.35; }
+.flow b { display: block; font-size: 9.6pt; margin-bottom: 0.8mm; }
+.flow span { align-self: center; color: #8a909c; }

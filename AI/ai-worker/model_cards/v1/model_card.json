@@ -1,0 +1,104 @@
+{
+  "model": "v1",
+  "weights": "mixauditor.pt",
+  "sha256": "cb4b05cf73af6683459f8087b82d4d00c9b5c9768721c9754922d87d8c24f0c5",
+  "classes": [
+    "original",
+    "time_stretch",
+    "pitch_shift"
+  ],
+  "output": "one class per 3 s segment (softmax)",
+  "threshold": 0.5,
+  "threshold_rule": "never tuned",
+  "training_data": {
+    "source": "MUSDB18, for educational use only (DSD100, MedleyDB CC BY-NC-SA and others). https://doi.org/10.5281/zenodo.1117372",
+    "songs": 85,
+    "validation_songs": 15,
+    "note": "Split by song only. The settings are the defaults of train.py; the run itself was not logged."
+  },
+  "edits": {
+    "tools": [
+      "librosa"
+    ],
+    "stretch_rate": [
+      0.75,
+      1.3
+    ],
+    "pitch_semitones": [
+      -4,
+      4
+    ]
+  },
+  "results": {
+    "indist": {
+      "flagged": 1.0,
+      "right_edits": 1.0,
+      "segments_flagged": 0.9945
+    },
+    "tools": {
+      "flagged": 0.1137,
+      "right_edits": 0.0575,
+      "segments_flagged": 0.1313
+    },
+    "tools: librosa": {
+      "flagged": 0.4375,
+      "right_edits": 0.2225,
+      "segments_flagged": 0.4322
+    },
+    "tools: pedalboard": {
+      "flagged": 0.015,
+      "right_edits": 0.0075,
+      "segments_flagged": 0.0495
+    },
+    "tools: ffmpeg": {
+      "flagged": 0.0025,
+      "right_edits": 0.0,
+      "segments_flagged": 0.0212
+    },
+    "tools: sox": {
+      "flagged": 0.0,
+      "right_edits": 0.0,
+      "segments_flagged": 0.0221
+    },
+    "strength": {
+      "flagged": 0.2203,
+      "right_edits": 0.1057,
+      "segments_flagged": 0.2259
+    },
+    "combined": {
+      "flagged": 0.4925,
+      "right_edits": 0.0,
+      "segments_flagged": 0.4869
+    },
+    "combined: librosa": {
+      "flagged": 0.98,
+      "right_edits": 0.0,
+      "segments_flagged": 0.9503
+    },
+    "combined: sox": {
+      "flagged": 0.005,
+      "right_edits": 0.0,
+      "segments_flagged": 0.0235
+    },
+    "resample": {
+      "flagged": 0.004,
+      "right_edits": 0.0,
+      "segments_flagged": 0.0314
+    },
+    "mixing": {
+      "flagged": 0.0,
+      "right_edits": 1.0,
+      "segments_flagged": 0.0274
+    },
+    "rooms": {
+      "flagged": 0.175,
+      "right_edits": 0.296,
+      "segments_flagged": 0.2156
+    },
+    "originals": {
+      "flagged": 0.0,
+      "right_edits": 1.0,
+      "segments_flagged": 0.0207
+    }
+  }
+}
