@@ -1,0 +1,107 @@
+"""Compares two versions of a song and writes everything it finds as JSON.
+
+Usage:  python report.py original.wav suspect.wav [--no-stems]
+
+compare.py lines both files up, stems.py splits them, measures.py measures every stem, classify.py names the
+changes. With --no-stems nothing is separated: much faster on a CPU, but a changed stem cannot be named."""
+
+import argparse
+import json
+from dataclasses import asdict, dataclass
+
+import librosa
+import numpy as np
+
+import measures
+from alignment import Alignment
+from classify import Found, StemChange, classify, share_db
+from compare import SR as COMPARE_SR
+from compare import Comparison, compare_aligned
+from loudness import crest_factor, loudness, loudness_range
+from measures import Change, energy, levels, match, measure, usable
+
+SCHEMA = "wcmm-report-1"
+
+
+@dataclass(frozen=True)
+class Analysis:
+    comparison: Comparison
+    mix: Change
+    stems: dict[str, StemChange]
+
+
+def load(path: str) -> np.ndarray:
+    return librosa.load(path, sr=measures.SR, mono=True)[0]
+
+
+def tables(y: np.ndarray, with_stems: bool = True) -> dict[str, np.ndarray]:
+    """The levels of the mix and of its stems."""
+    parts = {"mix": levels(y)}
+    if with_stems:
+        from stems import separate  # loads a large model, so only when it is needed
+
+        parts |= {name: levels(stem) for name, stem in separate(y).items()}
+    return parts
+
+
+def analyse(original: dict[str, np.ndarray], suspect: dict[str, np.ndarray], comparison: Comparison,
+            alignment: Alignment) -> Analysis:
+    positions = usable(alignment.positions(len(suspect["mix"])), comparison.different, [c.at for c in comparison.cuts])
+    pairs = {name: match(original[name], suspect[name], positions, comparison.pitch_semitones) for name in original}
+    before, after = (energy(table) for table in pairs["mix"])
+    stems = {name: StemChange(share_db(energy(a), before), share_db(energy(b), after), measure(a, b))
+             for name, (a, b) in pairs.items() if name != "mix"}
+    return Analysis(comparison, measure(*pairs["mix"]), stems)
+
+
+def _loudness(y: np.ndarray) -> dict[str, float]:
+    return {"lufs": round(loudness(y, measures.SR), 1), "range_lu": round(loudness_range(y, measures.SR), 1),
+            "crest_db": round(crest_factor(y), 1)}
+
+
+def _numbers(change: Change) -> dict[str, float]:
+    return {"level_db": round(change.level_db, 1), "gain_db": round(change.gain_db, 1), "eq_db": round(change.eq_db, 2),
+            "squeeze": round(change.squeeze, 3), "fill_db": round(change.fill_db, 2)}
+
+
+def scopes(changes: list[Found]) -> dict[str, float]:
+    """Edit, mix or master, each as sure as its surest change."""
+    out: dict[str, float] = {}
+    for change in changes:
+        out[change.scope] = max(out.get(change.scope, 0.0), change.confidence)
+    return out
+
+
+def report(original: np.ndarray, suspect: np.ndarray, with_stems: bool = True) -> dict:
+    small = [librosa.resample(y, orig_sr=measures.SR, target_sr=COMPARE_SR) for y in (original, suspect)]
+    comparison, alignment = compare_aligned(*small)
+    found = analyse(tables(original, with_stems), tables(suspect, with_stems), comparison, alignment)
+    changes = classify(found.comparison, found.mix, found.stems)
+    return {
+        "schema": SCHEMA,
+        "method": "stems" if with_stems else "mix_only",
+        "changes": [asdict(c) for c in changes],
+        "scopes": scopes(changes),
+        "regions": {"different": [{"start": a, "end": b} for a, b in comparison.different],
+                    "cuts": [asdict(c) for c in comparison.cuts]},
+        "metrics": {
+            "tempo_ratio": comparison.tempo_ratio, "pitch_semitones": comparison.pitch_semitones,
+            "similarity": comparison.similarity, "eq_db": comparison.eq_db, "dynamics_ratio": comparison.dynamics_ratio,
+            "loudness": {"original": _loudness(original), "suspect": _loudness(suspect)},
+            "mix": _numbers(found.mix),
+            "stems": {name: {"share_before_db": round(s.before_db, 1), "share_after_db": round(s.after_db, 1),
+                             **_numbers(s.change)} for name, s in found.stems.items()}},
+    }
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("original")
+    ap.add_argument("suspect")
+    ap.add_argument("--no-stems", action="store_true")
+    a = ap.parse_args()
+    print(json.dumps(report(load(a.original), load(a.suspect), not a.no_stems), indent=2))
+
+
+if __name__ == "__main__":
+    main()
