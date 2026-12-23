@@ -1,5 +1,5 @@
 import { Entity, Column, PrimaryGeneratedColumn, CreateDateColumn, UpdateDateColumn } from 'typeorm';
-import type { BlockchainMatch } from '../songs/registration-rules';
+import type { BlockchainMatch } from '../blockchain/registration-rules';
 import type { AiLabel, AiSegment } from './ai-result';
 
 @Entity('audio_metadata')
