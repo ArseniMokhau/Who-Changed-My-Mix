@@ -293,12 +293,17 @@ Branch `feat/model-v2`, not merged. It follows `MODEL_IMPROVEMENTS.md`; P0 and P
 
 ## Milestone 9: model v3 and six experiments (23 December 2026)
 
-Branch `feat/model-v3`, built on `feat/model-v2`, not merged. **The worker still uses v2.** Results: section 13 of [EXPERIMENTS.md](../AI/ai-worker/EXPERIMENTS.md); every version with its code: [experiments/history](../AI/ai-worker/experiments/history/README.md).
+Branch `feat/model-v3`, built on `feat/model-v2`, not merged. **The worker uses v3.** Results: sections 13 and 14 of [EXPERIMENTS.md](../AI/ai-worker/EXPERIMENTS.md); every version with its code: [experiments/history](../AI/ai-worker/experiments/history/README.md).
 
-- **Final test set:** 12,100 files from 100 songs of another collection (RWC), with other echoes. Listed with checksums in `final.csv`. No model has been run on it.
+- **Final test set:** 12,100 files from 100 songs of another collection (RWC), with other echoes. Listed with checksums in `final.csv`. Every method has answered it once; it is now used up.
 - **Audacity:** 650 development files exported from the real program, never used in training.
 - **Training clips:** a second WSOLA tool, five resamplers and strong echoes that must be ignored.
 - **Bench:** `experiments/lab.py` trains one version with one seed, `ranking.py` compares them on validation songs, `development.py` on the development files.
 - **Result:** v3 finds far more edits from unknown tools than v2 (SoX 31.1 against 5.6 %, Audacity 17.8 against 0.8 %) and has fewer false alarms in strong echo, but finds fewer pedalboard edits (50.3 against 71.9 %). v4 to v7 are not better than v3.
 - **New packages (training only):** audiotsm, python-stretch, pylibrb, audiostretchy.
-- **Open:** choose the version, add it to the worker with a model card, open the final test set once.
+- **Worker:** `MODEL_VERSION` chooses v1, v2 or v3 (default). Weights belong in `weights/v3/`, details in `model_cards/v3/`.
+- **Final test:** on tools no model trained on, v3 has a rank score of 0.864 and v2 of 0.611 (95 % range of the difference 0.217 to 0.292). v3 flags 23.6 % of these edits and 0.7 % of the unedited originals. With librosa and pedalboard it finds fewer edits than v2.
+- **v3 without audiotsm:** about three fifths of the gain on SoX and Audacity remain, so the rest comes from a similar training tool.
+- **Rules, SVM and random forest** were fitted again on v3's clips. They hardly find anything from held-out tools.
+- **Errors and speed:** nearly all errors are missed edits, and they depend strongly on the song. A whole song takes 0.4 s on a laptop CPU.
+- **Open:** a figure comparing the methods.

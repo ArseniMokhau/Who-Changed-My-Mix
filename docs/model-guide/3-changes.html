@@ -170,12 +170,51 @@ torch.manual_seed(a.seed)                  # same seed, same "random" numbers</c
 <p>v4 is a tiny bit ahead, but not on the development files. When two models are about equal, the simpler one is the better choice, so we recommend v3.</p>
 <div class="idea"><b>We first picked the wrong winner, twice.</b> Counting alarms made v5 look worse, but it was only more careful. Then we allowed every model 1% false alarms, and v5 looked best. But that 1% was decided by one or two songs. The score above needs no limit. We also drew the songs again 500 times to see whether a lead survives with other songs.</div>
 
+<h2>Change 11: Did v3 only learn a twin?</h2>
+<p><b>The question.</b> v3 got much better with SoX, a program it never heard. But one of its new practice programs, <b>audiotsm</b>, works in a similar way: both cut the sound into short pieces and overlap them. Maybe v3 did not learn anything general. Maybe it only met SoX's twin.</p>
+<p><b>What we did.</b> We trained v3 again, three times, with everything the same but without audiotsm. Taking out one part to see what it was worth is called an <b>ablation</b>.</p>
+<table>
+<tr><th>Development files flagged</th><th class="n">v2</th><th class="n">v3 without audiotsm</th><th class="n">v3</th></tr>
+<tr><td>SoX</td><td class="n">5.6%</td><td class="n">14.0%</td><td class="n"><b>31.1%</b></td></tr>
+<tr><td>Audacity, tempo or pitch</td><td class="n">0.8%</td><td class="n">5.3%</td><td class="n"><b>17.8%</b></td></tr>
+<tr><td>pedalboard</td><td class="n"><b>71.9%</b></td><td class="n">70.2%</td><td class="n">50.3%</td></tr>
+</table>
+<p><b>The answer: both.</b> Without the twin, v3 is still better than v2 with strangers, so part of the progress is real. But the biggest part of the extra files comes from having practised with something similar. For a program that works in a completely new way, expect numbers closer to the middle column.</p>
+
+<h2>Change 12: The simple methods get a fair chance</h2>
+<p><b>Why.</b> A neural network is complicated. If a simple method did the same job, we should use that. So we let three simple methods practise on the same clips as v3:</p>
+<ul>
+<li><b>Fixed rules:</b> is the song out of tune, and are the drum hits blurred?</li>
+<li><b>SVM</b> (support vector machine): describes each clip with a list of numbers and looks for the best border between edited and unedited.</li>
+<li><b>Random forest:</b> 400 small decision trees that vote.</li>
+</ul>
+<p><b>Did they work?</b> Barely. With programs they never heard, their score was 0.51 to 0.54, and 0.5 is a coin toss. They only noticed something with librosa. Finished songs differ from each other far more than an edit changes them.</p>
+
+<h2>Change 13: The final exam</h2>
+<p>We wrote down the rules first: which numbers count, and what would make us say "v3 is better". Then each method got its one try on the 12,100 files that nobody had looked at.</p>
+<table>
+<tr><th>Edits by programs nobody practised with (SoX and Audacity)</th><th class="n">v1</th><th class="n">v2</th><th class="n">v3</th></tr>
+<tr><td>Score (0.5 is a coin toss)</td><td class="n">0.509</td><td class="n">0.611</td><td class="n"><b>0.864</b></td></tr>
+<tr><td>Edited files flagged</td><td class="n">3.6%</td><td class="n">3.1%</td><td class="n"><b>23.6%</b></td></tr>
+<tr><td>Unedited songs flagged (false alarms)</td><td class="n">4.0%</td><td class="n">1.7%</td><td class="n"><b>0.7%</b></td></tr>
+</table>
+<p><b>v3 passed.</b> We drew the 100 songs again 1,000 times, and v3 was ahead of v2 by at least 0.21 almost every time. The numbers are also close to those of the development songs, so we had not fooled ourselves.</p>
+<p><b>But it is no lie detector.</b> It still misses three of four edits by strange programs. With librosa and pedalboard it finds fewer edits than v2 (76% against 92%, and 38% against 54%).</p>
+<h3>What it gets wrong</h3>
+<ul>
+<li>Nearly all mistakes are edits it missed. False alarms are rare.</li>
+<li>It depends on the song. For some songs v3 finds none of these edits, for one it finds 98%. That song is also one of the two it accuses when nothing was changed. So for a few songs v3 is simply suspicious.</li>
+<li>It is fast: less than half a second for a whole song on a laptop, without a graphics card.</li>
+</ul>
+<div class="warn"><b>A trap in our own numbers.</b> For songs played in a church, v1 scored a brilliant 0.97. But it had flagged almost every church recording, edited or not. It heard the church, not the edit. Compared with unedited songs from the <i>same</i> church, it scored 0.57 to 0.60. Always ask what a score is compared with.</div>
+
 <h2>Where the model stands in the app</h2>
+<p>The app uses <b>v3</b>. The pictures in this section were made with v2, but the weak points are the same.</p>
 <figure><img src="strength.png" alt="Share of files flagged against the size of the edit"><figcaption>How many files are flagged (up) for small and large edits (sideways). Orange is v2, grey is v1. The coloured band shows the best and the worst of the three models. The dashed line marks 90%.</figcaption></figure>
-<p>This section is about v2, the model the app uses today. With librosa, v2 hears a song that is only 3% slower or a quarter of a semitone higher in at least 90% of the files. With SoX (bottom row) it hears almost nothing.</p>
+<p>With librosa, v2 hears a song that is only 3% slower or a quarter of a semitone higher in at least 90% of the files. With SoX (bottom row) it hears almost nothing.</p>
 <figure><img src="confusion_v2.png" style="max-width: 105mm" alt="Table of true edits against the answers of v2"><figcaption>Each row is what we really did, each column what v2 answered. A perfect model would have 100% on the diagonal.</figcaption></figure>
 <p>The table shows the two weak points. About half of the edits are missed (first column), and most pitch shifts it finds are called time-stretches. That is why the website now says "speed or pitch probably changed" and names the exact type only as the closest match.</p>
 <figure><img src="training_v2.png" alt="Loss and accuracy per epoch"><figcaption>Training of the three models. The validation curve jumps at first, because the learning rate is high, and calms down when it falls.</figcaption></figure>
 <div class="warn"><b>How to read an answer.</b> "Probably changed" is a good reason to look closer. "No signs found" does not mean that the song is original.</div>
 <h3>From the model to the website</h3>
-<p><code>ai_engine.py</code> loads <code>weights/v2/mixauditor-v2.pt</code> and analyses each uploaded file. The setting <code>MODEL_VERSION=v1</code> brings the old model back. Of our three models we use the one with the lowest <b>validation</b> loss (seed 2). Picking the one with the best test result would again be cheating.</p>
+<p><code>ai_engine.py</code> loads <code>weights/v3/mixauditor-v3.pt</code> and analyses each uploaded file. The setting <code>MODEL_VERSION=v1</code> or <code>v2</code> brings an older model back. Of our three models we use the one with the lowest <b>validation</b> loss (seed 0). Picking the one with the best test result would again be cheating.</p>

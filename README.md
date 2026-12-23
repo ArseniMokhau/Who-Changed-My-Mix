@@ -97,7 +97,7 @@ Każdy przesłany plik przechodzi jednocześnie dwie ścieżki.
 - **Python 3.14** dla workera AI.
 - **Docker Desktop**: wystarczy sam, żeby uruchomić cały projekt. Node.js i Python są potrzebne tylko do uruchamiania lub rozwijania części w konsolach.
 - **FFmpeg** w `PATH`, tylko do treningu: `prepare_musdb.py` używa go do konwersji MUSDB18. Sam worker dekoduje dźwięk biblioteką `soundfile`, więc przesyłane pliki muszą być w obsługiwanym przez nią formacie, np. WAV, FLAC lub MP3.
-- **Wytrenowane wagi modelu** w `AI/ai-worker/weights/v2/mixauditor-v2.pt` (oraz `weights/v1/mixauditor.pt` dla starego modelu). Plików wag nie ma w Git; trzeba je wytrenować (zob. [Worker AI](#worker-ai)) albo dostać od kogoś z zespołu. Bez nich każda analiza kończy się stanem `failed` z podaną przyczyną.
+- **Wytrenowane wagi modelu** w `AI/ai-worker/weights/v3/mixauditor-v3.pt` (oraz `weights/v2/mixauditor-v2.pt` lub `weights/v1/mixauditor.pt` dla starszych modeli). Plików wag nie ma w Git; trzeba je wytrenować (zob. [Worker AI](#worker-ai)) albo dostać od kogoś z zespołu. Bez nich każda analiza kończy się stanem `failed` z podaną przyczyną.
 
 ---
 
@@ -195,7 +195,7 @@ TypeORM sam tworzy i aktualizuje tabele (`synchronize: true`, tylko w trybie dew
 
 `AI/ai-worker/` to aplikacja FastAPI, która pobiera zadania z kolejki Redis `bull:audio-analysis`, analizuje plik i wysyła wynik na `POST /audio/webhook/ai-result`.
 
-Model (`model.py`, wersja v2) słucha 3-sekundowych fragmentów i dla każdej zmiany daje osobną odpowiedź tak/nie: `time_stretch`, `pitch_shift` i `resample` (zwykła zmiana prędkości, razem z wysokością dźwięku). Pogłos, korekcja (EQ), kompresja i MP3 są losowo dodawane do fragmentów treningowych, żeby model nauczył się je ignorować. Każda odpowiedź jest uśredniana z maksymalnie 20 fragmentów; powyżej 0,5 zmiana uznawana jest za wykrytą, więc jeden plik może mieć ich kilka. `label` to najbardziej prawdopodobna zmiana, a wskaźnik to jej średnie prawdopodobieństwo. Model często myli te trzy zmiany, dlatego panel pisze „speed or pitch probably changed”, a rodzaj zmiany podaje tylko jako najbliższe dopasowanie. Starszy model v1 (jedna klasa na fragment, tylko time-stretching i pitch-shifting) jest nadal dostępny przez `MODEL_VERSION=v1`. Wyniki, metody i ograniczenia są w [EXPERIMENTS.md](AI/ai-worker/EXPERIMENTS.md) (po angielsku), a [docs/model-guide.pdf](docs/model-guide.pdf) wyjaśnia model i jego kod osobom początkującym (po angielsku).
+Model (`model.py`, wersja v3) słucha 3-sekundowych fragmentów i dla każdej zmiany daje osobną odpowiedź tak/nie: `time_stretch`, `pitch_shift` i `resample` (zwykła zmiana prędkości, razem z wysokością dźwięku). Każdy fragment widzi jako dwa spektrogramy i obraz przygotowany pod wysokość dźwięku. Pogłos, silne echo, korekcja (EQ), kompresja i MP3 są losowo dodawane do fragmentów treningowych, żeby model nauczył się je ignorować. Każda odpowiedź jest uśredniana z maksymalnie 20 fragmentów; powyżej 0,5 zmiana uznawana jest za wykrytą, więc jeden plik może mieć ich kilka. `label` to najbardziej prawdopodobna zmiana, a wskaźnik to jej średnie prawdopodobieństwo. Model często myli te trzy zmiany, dlatego panel pisze „speed or pitch probably changed”, a rodzaj zmiany podaje tylko jako najbliższe dopasowanie. Starsze modele v2 (bez obrazu wysokości dźwięku) i v1 (jedna klasa na fragment, tylko time-stretching i pitch-shifting) są nadal dostępne przez `MODEL_VERSION=v2` lub `v1`. Wyniki, metody i ograniczenia są w [EXPERIMENTS.md](AI/ai-worker/EXPERIMENTS.md) (po angielsku), a [docs/model-guide.pdf](docs/model-guide.pdf) wyjaśnia model i jego kod osobom początkującym (po angielsku).
 
 `compare.py` porównuje podejrzany plik z oryginałem i szacuje zmianę tempa, wysokości dźwięku, głośności, korekcji (EQ) i dynamiki oraz wskazuje fragmenty, które się różnią: `python compare.py original.wav suspect.wav`. Nie jest podłączony do panelu, bo rejestr przechowuje tylko skróty plików, a nie dźwięk.
 
@@ -208,11 +208,15 @@ Trening modelu:
 ```bash
 cd AI/ai-worker
 pip install -r requirements-train.txt
-python prepare_musdb.py ścieżka/do/musdb18 ścieżka/do/sources  # dekoduje MUSDB18 do WAV 44,1 kHz (wymaga FFmpeg)
-python make_pool.py ścieżka/do/sources ścieżka/do/pools        # przygotowuje zmienione fragmenty do treningu
-python train.py --pools ścieżka/do/pools --seed 0 --out weights/v2/seed0.pt
-cp weights/v2/seed0.pt weights/v2/mixauditor-v2.pt                # plik, który wczytuje worker
-python make_examples.py ścieżka/do/sources/test examples       # opcjonalnie: przykładowe zmienione fragmenty do testów
+# najpierw ustaw MIXAUDITOR_DATA na ścieżka/do/data
+python prepare_musdb.py ścieżka/do/musdb18 ścieżka/do/data/sources   # dekoduje MUSDB18 do WAV 44,1 kHz (wymaga FFmpeg)
+python make_pool.py ścieżka/do/data/sources ścieżka/do/data/pools-v3 --echoes ścieżka/do/echoes   # przygotowuje zmienione fragmenty do treningu
+python -m experiments.unseen_clips unseen                      # fragmenty walidacyjne z narzędzia, którego nie ma w treningu
+python -m experiments.unseen_clips whole                       # fragmenty walidacyjne przesunięte o całe półtony
+python -m experiments.lab v3 --seed 0                          # trening
+python -m experiments.lab v3 --seed 0 --export
+cp weights/v3/worker_seed0.pt weights/v3/mixauditor-v3.pt      # plik, który wczytuje worker
+python make_examples.py ścieżka/do/data/sources/test examples  # opcjonalnie: przykładowe zmienione fragmenty do testów
 ```
 
 Dane treningowe to MUSDB18, używany wyłącznie w celach edukacyjnych: Z. Rafii, A. Liutkus, F.-R. Stöter, S. I. Mimilakis, R. Bittner, *The MUSDB18 corpus for music separation*, 2017, [doi:10.5281/zenodo.1117372](https://doi.org/10.5281/zenodo.1117372). W Git nie ma ani nagrań, ani wag.
@@ -270,7 +274,7 @@ Przy pracy lokalnej wszystkie ustawienia są opcjonalne.
 | `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | API | `localhost`, `5432`, `admin`, `password`, `whocangedmymix` | Połączenie z PostgreSQL. |
 | `REDIS_HOST`, `REDIS_PORT` | API, worker AI | `localhost`, `6379` | Połączenie z Redis. |
 | `API_URL` | worker AI | `http://localhost:3000` | Adres, na który worker wysyła wyniki. |
-| `MODEL_VERSION` | worker AI | `v2` | Używany model: `v1` albo `v2`. |
+| `MODEL_VERSION` | worker AI | `v3` | Używany model: `v1`, `v2` albo `v3`. |
 | `BLOCKCHAIN_RPC_URL` | API | `http://127.0.0.1:8545` | Węzeł łańcucha. |
 | `BLOCKCHAIN_DEPLOYMENT_FILE` | API | `../../BLOCKCHAIN/deployments/localhost.json` | Plik wdrożenia, względem `API/main-api`. Wczytywany ponownie po zmianie. |
 | `BLOCKCHAIN_PRIVATE_KEY` | API | konto testowe Hardhat #0, tylko chain 31337 | Portfel rejestrujący. Wymagany w każdym innym łańcuchu. |
@@ -293,7 +297,7 @@ Przy pracy lokalnej wszystkie ustawienia są opcjonalne.
 |---|---|---|
 | Blockchain | `cd BLOCKCHAIN` · `npm test` · `npm run typecheck` | 7 testów kontraktu |
 | API | `cd API/main-api` · `npx jest` · `npm run build` | 59 testów jednostkowych |
-| Worker AI | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `pip install -r requirements-train.txt` · `python -m pytest` · `python -m ruff check --line-length 125 analysis_result.py settings.py webhook.py detector.py edits.py dataset.py make_pool.py compare.py experiments tests` | 89 testów (treść webhooka, podsumowanie fragmentów, ustawienia, detektor, generator zmian, zbiory testowe, progi, porównywanie plików, ranking eksperymentów). Testy zmian wymagają FFmpeg i SoX. |
+| Worker AI | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `pip install -r requirements-train.txt` · `python -m pytest` · `python -m ruff check --line-length 125 analysis_result.py settings.py webhook.py detector.py edits.py dataset.py make_pool.py compare.py experiments tests` | 93 testy (treść webhooka, podsumowanie fragmentów, ustawienia, detektor, generator zmian, zbiory testowe, progi, porównywanie plików, ranking eksperymentów). Testy zmian wymagają FFmpeg i SoX. |
 | Frontend | `cd FRONTEND/frontend` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build` | 87 testów (nagłówek wyniku, wykres fragmentów, kroki wyniku, lista kroków rejestracji, formatowanie) |
 
 Testy frontendu uruchamiaj z PowerShella lub cmd. W Git Bash mała litera dysku w ścieżce sprawia, że Vitest wczytuje się dwa razy i testy się nie uruchamiają.
@@ -303,8 +307,8 @@ Testy frontendu uruchamiaj z PowerShella lub cmd. W Git Bash mała litera dysku 
 ## Znane ograniczenia
 
 - **Łańcuch rozpoznaje tylko identyczne kopie.** Odcisk to SHA-256 bajtów pliku, więc ponowne zakodowanie albo przycięcie daje inny skrót. Rozpoznawanie zmienionych wersji to zadanie AI.
-- **AI nie wykrywa wielu zmian.** Szuka tylko zmian prędkości i wysokości dźwięku. W naszych testach oznaczyła 91% plików zmienionych w librosa, 72% w pedalboard, 20% w ffmpeg i 6% w SoX, czyli narzędziu, na którym się nie uczyła. Prawie nie wykrywa zwykłej zmiany prędkości (3%). Dlatego „no signs found” nie dowodzi, że plik jest oryginałem.
-- **Silne echo myli AI.** Niezmienione utwory i utwory po zwykłym miksie nie były błędnie oznaczane (0 z 150 i 0 z 250 plików). Po odtworzeniu w auli lub sali gimnastycznej błędnie oznaczonych było 2–3%, ale na dworcu z bardzo silnym echem 53%. Prawdziwych nagrań koncertowych nie testowaliśmy.
+- **AI nie wykrywa wielu zmian.** Szuka tylko zmian prędkości i wysokości dźwięku. W końcowym teście na 100 nowych utworach oznaczyła 76% plików zmienionych w librosa, 38% w pedalboard i 33% w ffmpeg. Z plików zmienionych w dwóch narzędziach, na których się nie uczyła, oznaczyła 30% (SoX) i 18% (Audacity). Wykryła około jednej czwartej zwykłych zmian prędkości. Wyniki bardzo różnią się między utworami. Dlatego „no signs found” nie dowodzi, że plik jest oryginałem.
+- **Fałszywe alarmy są rzadkie, ale się zdarzają.** W końcowym teście błędnie oznaczony został około 1% niezmienionych plików, prawie zawsze te same jeden lub dwa utwory, a w silnym echu dwóch kościołów 0–2%. We wcześniejszym teście na dworcu było to 5%. Prawdziwych nagrań koncertowych nie testowaliśmy.
 - **Lokalny łańcuch zapomina.** Istnieje tylko w pamięci. Po restarcie wcześniej zarejestrowane utwory mają stan `CHAIN_MISMATCH`, dopóki nie zostaną zarejestrowane ponownie.
 - **Wspólne konto testowe.** Wdrażający i rejestrujący to to samo konto testowe Hardhat #0, którego klucz jest publiczny. Do czegokolwiek prawdziwego potrzebny jest osobny klucz.
 - **Docker służy do pracy lokalnej.** Obrazy działają z ustawieniami deweloperskimi (`synchronize: true`, publiczny klucz testowy Hardhat, łańcuch w pamięci) i nie nadają się do wdrożenia.

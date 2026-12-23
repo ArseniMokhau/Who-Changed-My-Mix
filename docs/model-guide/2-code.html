@@ -78,7 +78,7 @@ class Step:
 <p>When someone uploads a file, the worker runs these files in order:</p>
 <table>
 <tr><th style="width:27%">File</th><th>Job</th></tr>
-<tr><td><code>settings.py</code></td><td>Reads which model to use. <code>MODEL_VERSION=v1</code> brings the old one back.</td></tr>
+<tr><td><code>settings.py</code></td><td>Reads which model to use. <code>MODEL_VERSION=v1</code> or <code>v2</code> brings an older one back.</td></tr>
 <tr><td><code>ai_engine.py</code></td><td>Loads the song and runs everything below.</td></tr>
 <tr><td><code>detector.py</code></td><td>Cuts up to 20 segments, spread evenly over the song, and asks the model about each one.</td></tr>
 <tr><td><code>analysis_result.py</code></td><td>Turns 20 answers into one verdict for the whole song.</td></tr>

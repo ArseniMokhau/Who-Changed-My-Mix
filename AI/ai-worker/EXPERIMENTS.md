@@ -4,18 +4,22 @@ What was tested, how, and what came out, for the research article. Every number 
 
 ## Summary
 
-As of 23 December 2026. P1 is finished; the comparison of methods (P2) and the error analysis and speed (P4) are still missing. The table is about v2, the model the worker uses. **v3 is trained and compared in [section 13](#13-v3-and-the-versions-after-it)**, but not yet used by the worker and not yet run on the final test set.
+As of 23 December 2026. The worker uses **v3**. All methods have answered the untouched [final test set](#14-final-test) once: 12,100 files from 100 songs of another collection. *Held-out tools* are SoX and Audacity, which no model trained on.
 
-| Question | Result |
+| Question | Result on the final set |
 |---|---|
-| Does v2 find more edits than v1? | Yes: 47.0 % of the files edited with four tools, v1 11.4 % |
-| Does it accuse unedited songs? | 0 of 150 unedited or MP3 files, with every seed |
-| Does it work for a tool it never heard? | No: 5.6 % of SoX edits |
-| Does it find plain speed changes? | No: 3.1 % |
-| Does it name the edit correctly? | Rarely: 19.2 % of the files edited with four tools |
-| Smallest change found in at least 90 % of files (librosa) | 3 % slower, 10 % faster, 0.25 semitones up; shifts down not reliably |
-| Does room echo disturb it? | Little in an auditorium (2.0 % false alarms) and a gym (3.3 %), badly in a train station (53.3 %) |
-| Can the change be measured if the original is available? | Yes: tempo within 0.04 % and pitch within 0.01 semitones on average |
+| Does v3 generalise better than v2? | Yes: rank score 0.864 against 0.611 on held-out tools (difference 0.253, 95 % range 0.217 to 0.292; 0.5 is guessing) |
+| How many edits by held-out tools does it flag? | 23.6 % (v2 3.1 %, v1 3.6 %). It still misses three of four |
+| Does it accuse unedited songs? | 0.7 % of the originals (v2 1.7 %, v1 4.0 %), 0 to 2 % in strong echo |
+| Where is it worse than v2? | librosa 75.7 % (v2 92.0 %), pedalboard 37.7 % (v2 54.0 %) |
+| Does it find plain speed changes? | Some: 22.8 % with SoX, 27.3 % with Audacity |
+| Does it name the edit correctly? | Rarely: 12.3 % of the edits by held-out tools |
+| Do methods without deep learning work? | Hardly: rank score 0.51 to 0.54 on held-out tools |
+| Is the gain only due to a similar training tool? | No, but partly: about three fifths of it remain without that tool ([section 13](#13-v3-and-the-versions-after-it)) |
+| How fast is it? | 0.4 s for a whole song on a laptop CPU, comparing two files 2.6 s ([section 7](#7-error-analysis-and-speed)) |
+| Can the change be measured if the original is available? | Yes: tempo within 0.04 % and pitch within 0.01 semitones on average ([section 6](#6-comparing-two-versions-of-a-recording)) |
+
+Sections 2 to 4, 8 and 12 are about v1 and v2 on the 50 development songs.
 
 ## Contents
 
@@ -181,7 +185,27 @@ Larger downward pitch shifts are harder for v2, not easier. Shifting down remove
 
 ## 5. Comparison of methods
 
-**Open (P2).** The fixed rules, the SVM and the random forest were tested on 22 December with the training clips of the first v2. The clips have changed since then, so these methods have to be run again on the new ones before they are compared with v2. The old files `rules.csv`, `svm.csv` and `forest.csv` are kept until then and must not be compared with the numbers above. The CNN variants have not been trained yet.
+Three methods without deep learning, fitted on v3's 29,556 training clips, with the same calibration clips and the same threshold rule as v3:
+
+- **Rules:** how far the tuning is from A440, and how smeared the drum hits are. Only for tempo and pitch.
+- **SVM** and **random forest:** mean and spread over time of MFCCs and spectral features of a 3 s segment, one classifier per edit.
+
+Rank score, 0.5 is guessing (`final_summary.csv`, `development.csv`):
+
+| Files | Rules | SVM | Random forest | v1 | v2 | v3 |
+|---|---|---|---|---|---|---|
+| Final set, held-out tools | 0.509 | 0.526 | 0.537 | 0.509 | 0.611 | **0.864** |
+| Final set, librosa | 0.735 | 0.787 | 0.747 | 0.905 | **0.995** | 0.984 |
+| Final set, pedalboard | 0.571 | 0.690 | 0.614 | 0.586 | **0.949** | 0.944 |
+| Final set, ffmpeg | 0.507 | 0.547 | 0.545 | 0.507 | 0.756 | **0.904** |
+| Final set, SoX speed change | 0.492 | 0.550 | 0.594 | 0.489 | 0.797 | **0.862** |
+| Development, librosa | 0.687 | 0.740 | 0.754 | 0.918 | **0.997** | 0.991 |
+| Development, SoX | 0.480 | 0.518 | 0.523 | 0.481 | 0.688 | **0.891** |
+
+- The simple methods hear something with librosa and with two edits at once (0.85 to 0.91), and almost nothing elsewhere. With the shared threshold rule they flag almost none of the edited files (final set: at most 1.3 % outside rooms, except the forest's 13.0 % for two librosa edits).
+- They get averages over a whole segment. The traces of an edit are short and small, which may be why a network that sees the full picture does better. That was not tested separately.
+- The first runs of these methods, on the clips of the first v2, were replaced by these.
+- The CNN variants of the old plan are covered by the versions in [experiments/history](experiments/history/README.md).
 
 ## 6. Comparing two versions of a recording
 
@@ -230,13 +254,34 @@ Test: 50 songs × 28 conditions plus 50 songs in which 5 s were replaced with an
 
 ## 7. Error analysis and speed
 
-**Open (P4).** Neither has been run yet.
+### Errors of v3
+
+`python -m experiments.errors v3_seed0`, on the development files, without changes below 5 % speed or 1 semitone.
+
+- 3,055 clear mistakes: 3,038 missed edits and 17 false alarms. v3 is wrong by staying silent.
+- The ten worst mistakes, one per song, are nine speed changes of ×0.67 or ×1.5 and one 5 % tempo change, all made with SoX and all missed (`results/errors_v3_seed0.csv`).
+- **It depends strongly on the song.** On the development files 11 clear edits are missed for the easiest song and 95 for the hardest. On the final set v3 finds between 0 and 98 % of a song's edits by held-out tools, half of the songs lie between 6 and 35 %, and 14 songs are above 50 % (`results/final_songs.csv`; v2 finds none at all in 87 of 100 songs). It finds twice as many in the mixed genres (31.8 %) as in pop (15.5 %).
+- **Part of this is suspicion, not detection.** `RWC_G061` and `RWC_G021`, two of the songs with the most edits found (98 and 88 %), are also the only two songs that v3 accuses when they are unedited.
+- It rarely tells a pitch shift from a tempo change: of the single pitch shifts in the final set about half are flagged, but only 13 to 18 % are called a pitch shift and nothing else.
+
+### Speed
+
+`python -m experiments.speed weights/v3/mixauditor-v3.pt`, ten whole songs (median 4:13), Intel Core i5-13500H, without the graphics card (`results/speed.csv`):
+
+| Step | Median | Longest |
+|---|---|---|
+| Load the WAV file | 0.12 s | 0.22 s |
+| v3, 20 segments | 0.30 s | 0.34 s |
+| Detector in total | 0.42 s | 0.52 s |
+| Compare with the original | 2.58 s | 3.56 s |
+
+The detector takes about the same time for every song, because it never hears more than 20 segments. Uploading and MP3 decoding are not included.
 
 ## 8. Negative results and mistakes found on the way
 
 - **v1's 100 % was an artefact of the test.** With the same tool and sample rate as in training it is perfect, with SoX it finds nothing (section 2). Even the resampler matters: for the same librosa stretches of 50 songs, v1 named the edit correctly for 97–98 % of segments after ffmpeg's resampler and for 1–2 % after librosa's, which the worker uses.
-- **Fixed rules do not work** (run with the first v2's clips, to be repeated in P2). Tuning distance and onset sharpness flag edited files no more often than unedited ones. Finished songs differ from each other far more than an edit changes them.
-- **MFCC and spectral features do not work** with an SVM or a random forest (same clips, to be repeated in P2). They describe tone colour, and the traces of an edit are small time–frequency details.
+- **Fixed rules do not work** (first run with the first v2's clips, repeated with v3's, section 5). Tuning distance and onset sharpness flag edited files no more often than unedited ones. Finished songs differ from each other far more than an edit changes them.
+- **MFCC and spectral features do not work** with an SVM or a random forest (the same two runs). They describe tone colour, and the traces of an edit are small time–frequency details.
 - **Plain speed changes stay very hard.** No design in the search below found more than 15 % of them on the validation songs at 1 % false alarms, although the ranking was better than chance (AUC 0.75–0.85 with the tone colour left in). Without the tone colour the results were mixed: AUC 0.48–0.50 with the linear spectrogram, 0.71–0.73 with Mel. The unusual overall tone of a song is therefore one hint, but probably not the only one, and all hints are weak.
 - **The first v2 was too weak.** v1's network with the new data found 27 % of edited validation segments at 1 % false alarms after 20 epochs, and it was memorising its 81 songs. The design search (first v2's clips and answers, validation songs only, one seed each, so small differences mean little):
 
@@ -269,15 +314,16 @@ Test: 50 songs × 28 conditions plus 50 songs in which 5 s were replaced with an
 
 ## 9. Limitations
 
-- Only 81 songs for training and 50 for testing, all from one dataset, mostly Western pop and rock.
+- Only 81 songs for training, all from one dataset, mostly Western pop and rock. The final set adds 100 songs from a Japanese research collection, but no commercial releases.
 - The MUSDB18 originals are already AAC-compressed, so "original" means "decoded once from AAC".
 - Files are mono, 30 s long, and edited as a whole. Stereo processing, edits of single stems and real edits found online were not tested.
-- One held-out tool. SoX and ffmpeg's `atempo` both work by overlapping short pieces of sound, so SoX is new to the model as a program but not as a kind of algorithm.
+- Two held-out tools. SoX works by overlapping short pieces of sound, like ffmpeg's `atempo` and audiotsm, so it is new to the model as a program but not as a kind of algorithm. Section 13 measures how much that matters.
+- Results depend strongly on the song (section 7).
 - The `mixing` test uses pedalboard, which also made the random EQ, compression and reverb in training. It shows that v2 ignores such mixing, not that it ignores every plugin.
 - With 15 validation songs, the 1 % false alarm limit is only roughly known for new songs.
 - A finished mix already contains EQ, compression and reverb. From one file nobody can tell whether they were added later, so v2 does not report them.
 - The test songs were looked at more than once while v2 was developed (section 8). Design choices were made on validation songs, but two changes were suggested by test results, so the test numbers may be slightly optimistic.
-- Rooms with a long, strong echo cause false alarms. Real live recordings were not tested.
+- Rooms with a long, strong echo cause false alarms in v2, rarely in v3. Real live recordings were not tested.
 
 ## 10. Reproducing everything
 
@@ -310,7 +356,23 @@ for v in v3 v4_phase v5_engines v6_phase_engines; do for s in 0 1 2; do
   python -m experiments.lab $v --seed $s && python -m experiments.lab $v --seed $s --test
 done; done
 python -m experiments.ranking
-python -m experiments.development v2 v3 v4_phase v5_engines v6_phase_engines
+python -m experiments.history.v3_without_audiotsm.build_clips   # then lab, seeds 0 to 2, as above
+for m in rules svm forest; do python -m experiments.baselines $m; done
+python -m experiments.development rules svm forest v1 v2 v3 v3_without_audiotsm v4_phase v5_engines v6_phase_engines
+for s in 0 1 2; do python -m experiments.lab v3 --seed $s --export; done
+cp weights/v3/worker_seed0.pt weights/v3/mixauditor-v3.pt
+
+# section 14: once per method
+python -m experiments.evaluate v1 weights/v1/mixauditor.pt --final
+for s in 0 1 2; do
+  python -m experiments.evaluate v2_seed$s weights/v2/seed$s.pt --final
+  python -m experiments.evaluate v3_seed$s weights/v3/worker_seed$s.pt --final
+done
+for m in rules svm forest; do python -m experiments.baselines $m --final; done
+python -m experiments.final
+python -m experiments.errors v3_seed0
+python -m experiments.speed weights/v3/mixauditor-v3.pt
+python -m experiments.model_cards
 ```
 
 One training run took about 10 minutes and one evaluation about 2. The same seed gives the same model on this machine: two runs of the first v2 gave identical logs. The final v2 was not run twice. The first v2 can be rebuilt from commit `712fd2b` plus the network in `model.py`; its weights are kept outside Git.
@@ -323,12 +385,13 @@ One training run took about 10 minutes and one evaluation about 2. The same seed
 | v1 against v2, three seeds | done (section 2) |
 | Generalisation to a held-out tool | done (section 3) |
 | Limits per edit type, speed-ups, combined edits | done (sections 2 and 4) |
-| Comparison of methods and CNN variants | **missing**, P2 |
+| Comparison of methods and CNN variants | done (sections 5, 13 and 14) |
 | Comparison of two versions | done (section 6), not reviewed yet |
-| Error analysis and speed | **missing**, P4 |
+| Final test on untouched songs | done (section 14) |
+| Error analysis and speed | done (section 7) |
 | Figures: strength, confusion matrix, training curve | done |
-| Figure: comparison of methods | **missing**, P2 |
-| Negative results | done (section 8), P2 may add some |
+| Figure: comparison of methods | **missing**, the numbers are in section 14 |
+| Negative results | done (sections 8 and 13) |
 | Reproducibility, model cards | done |
 | MUSDB18-HQ | not on this machine, so the compressed version was used |
 
@@ -593,7 +656,7 @@ v3 is clearly better than v2. No later version is better than v3 by an amount th
 
 ### Development test files
 
-`python -m experiments.development`, means of three seeds. These songs were seen during the work on v2; the untouched final set has not been used. SoX and Audacity are never used in training.
+`python -m experiments.development`, means of three seeds. These songs were seen during the work on v2; the untouched final set is in section 14. SoX and Audacity are never used in training.
 
 **Files flagged, with each model's own thresholds** (for unedited files these are false alarms):
 
@@ -654,7 +717,29 @@ v3 is clearly better than v2. No later version is better than v3 by an amount th
 - **Unchanged:** plain speed changes are almost never found (6.3 %), and pitch shifts are still mostly called tempo changes: 7.2 % of single pitch shifts are named correctly.
 - **One song causes most false alarms.** "The Easton Ellises – Falcon 69" is called a speed change by v3 to v6 with every seed. Because it appears in 14 unedited files, the 2.7 % false alarms on originals are 1 to 2 songs of 50 for v3 (v2: 2 to 3 songs). It was not removed. Whether the published recording itself was sped up is not known.
 - With 50 songs a false alarm rate of 1 % cannot be measured. The final set has 100 songs, which is better but still coarse.
-- SoX works by overlapping short pieces of sound, as audiotsm does. Part of the gain on SoX may come from the similar method.
+- SoX works by overlapping short pieces of sound, as audiotsm does. How much of the gain comes from that is tested next.
+
+### Is it only the similar tool? v3 without audiotsm
+
+`v3_without_audiotsm` is v3 with the same songs, excerpts, echoes, resamplers, network and training, but its edits come only from v2's three tools (29,556 clips, three seeds). ffmpeg's `atempo` also overlaps short pieces and stays, because v2 had it too.
+
+| Development files | Rank score: v2 | without audiotsm | v3 | Flagged: v2 | without audiotsm | v3 |
+|---|---|---|---|---|---|---|
+| tools, sox | 0.688 | 0.815 | 0.891 | 5.6 % | 14.0 % | 31.1 % |
+| Audacity, tempo or pitch | 0.557 | 0.717 | 0.839 | 0.8 % | 5.3 % | 17.8 % |
+| two edits, sox | 0.837 | 0.918 | 0.979 | 23.0 % | 39.0 % | 74.7 % |
+| tools, ffmpeg | 0.781 | 0.845 | 0.912 | 19.6 % | 22.0 % | 33.3 % |
+| tools, pedalboard | 0.978 | 0.972 | 0.958 | 71.9 % | 70.2 % | 50.3 % |
+| tools, librosa | 0.997 | 0.989 | 0.991 | 90.8 % | 91.7 % | 85.8 % |
+| Audacity, speed change | 0.793 | 0.888 | 0.884 | 5.2 % | 11.3 % | 6.3 % |
+| SoX, speed change | 0.711 | 0.819 | 0.818 | 3.1 % | 8.8 % | 6.3 % |
+| unedited, station | – | – | – | 53.3 % | 20.0 % | 5.3 % |
+
+- **Both are true.** Of the gain in rank score over v2, 62 % on SoX and 57 % on Audacity remain without audiotsm. That part comes from the pitch picture, the resamplers, the echoes and the training. The rest needs a training tool that works in a similar way.
+- **In flagged files the similar tool matters more:** without it only a third of the extra SoX files and a quarter of the extra Audacity files are found.
+- The gain on plain speed changes does not depend on audiotsm.
+- audiotsm is also what costs v3 its pedalboard edits (70.2 % without it, 50.3 % with it).
+- So "v3 generalises to unknown tools" holds only in part. For a tool with a completely new method, expect results nearer to the middle column.
 
 ## 14. Final test
 
@@ -672,3 +757,52 @@ Written and committed on 23 December 2026, before any method answered a file of 
 - **Main question.** Does v3 generalise better than v2? Yes, if the 95 % range of the difference in measure 1 lies above zero, with the 100 songs drawn again 1,000 times.
 - **Everything else is secondary:** single tools, speed changes, two edits, rooms, right edits. It is reported whatever it is.
 - Each method answers once. For v2 and v3 the numbers are means over three seeds.
+
+### Results
+
+Run on 23 December 2026, each method once. Everything is in `results/final_summary.csv`, with ranges for each number; the answers are in `results/final/`.
+
+**Primary measures**, 95 % ranges in brackets:
+
+| Method | 1. Rank score, held-out tools | 2. Edits by held-out tools flagged | 3. Unedited originals flagged |
+|---|---|---|---|
+| Rules | 0.509 [0.505, 0.517] | 0.1 % | 0.0 % |
+| SVM | 0.526 [0.503, 0.551] | 0.0 % | 0.0 % |
+| Random forest | 0.537 [0.522, 0.552] | 0.1 % | 0.0 % |
+| v1 | 0.509 [0.497, 0.521] | 3.6 % [0.6, 7.6] | 4.0 % [1.0, 8.0] |
+| v2 | 0.611 [0.575, 0.648] | 3.1 % [0.7, 6.3] | 1.7 % [0.0, 4.0] |
+| **v3** | **0.864 [0.833, 0.895]** | **23.6 % [19.1, 28.7]** | **0.7 % [0.0, 1.7]** |
+
+**Main question: yes.** v3 ranks 0.253 higher than v2 [0.217, 0.292], and the range lies far above zero.
+
+**Secondary measures:**
+
+| Files | Flagged: v1 | v2 | v3 | Rank score: v2 | v3 |
+|---|---|---|---|---|---|
+| tools, librosa | 34.6 % | 92.0 % | 75.7 % | 0.995 | 0.984 |
+| tools, pedalboard | 4.5 % | 54.0 % | 37.7 % | 0.949 | 0.944 |
+| tools, ffmpeg | 4.0 % | 15.0 % | 32.9 % | 0.756 | 0.904 |
+| tools, sox | 3.9 % | 3.8 % | 29.6 % | 0.663 | 0.889 |
+| Audacity, tempo or pitch | 3.4 % | 2.3 % | 17.7 % | 0.560 | 0.839 |
+| Audacity, speed change | 4.3 % | 18.4 % | 27.3 % | 0.867 | 0.926 |
+| SoX, speed change | 4.2 % | 12.3 % | 22.8 % | 0.797 | 0.862 |
+| two edits, librosa | 95.0 % | 98.7 % | 94.7 % | 0.999 | 0.996 |
+| two edits, sox | 4.5 % | 12.7 % | 73.7 % | 0.823 | 0.982 |
+| edited, York Minster | 75.7 % | 42.7 % | 56.7 % | 0.867 | 0.927 |
+| edited, Ely Cathedral | 99.5 % | 40.7 % | 53.2 % | 0.858 | 0.946 |
+| unedited, MP3 and export | 4.0 % | 2.0 % | 1.0 % | – | – |
+| unedited, mixing | 4.0 % | 1.6 % | 0.7 % | – | – |
+| unedited, York Minster, near and far | 86.0 % | 1.5 % | 1.0 % | – | – |
+| unedited, Ely Cathedral | 100.0 % | 1.3 % | 0.0 % | – | – |
+
+For edited files in a room the rank score compares with unedited files in the same room (`rank_same_room`). **This was added after the results were seen.** The measure fixed beforehand compares with files that were not in a room, and there v1 scores 0.967 and 0.983 although it only hears the echo: it flags 72 to 100 % of the unedited room recordings too. In the same room v1 scores 0.572 and 0.602.
+
+- **The development results held.** On the development files v3 flagged 31.1 % of the SoX edits and 17.8 % of the tempo and pitch edits in Audacity; on new songs with new echoes it is 29.6 and 17.7 %.
+- **Plain speed changes** are found more often than on the development files (6.3 % there). The songs differ, so this is not progress of the model.
+- **Worse than v2 on the tools v2 knew:** librosa -16 points, pedalboard -16 points, both ranges clearly below zero. The rank scores differ little (0.011 and 0.005), so most of it is the stricter threshold.
+- **False alarms** come from one or two of the 100 songs per seed (v2: two or three). With 100 songs a rate below about 1 % cannot be measured well.
+- **Still weak:** three of four edits by held-out tools are missed. "No signs found" says little about a file.
+- The held-out tools were also used in the development files, so SoX and Audacity as programs were not new to the people making the choices. The songs and echoes were.
+
+The final set is now used up. A later model needs a new one.
+
