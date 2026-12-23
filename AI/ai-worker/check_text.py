@@ -114,6 +114,8 @@ def problems(sentence: Sentence, facts: list[Fact]) -> list[str]:
     out += [f"'{w}' adds a doubt" for w in _has(HEDGE, text)]
     if fact.type in ("stem_added", "stem_removed"):
         out += [f"'{w}' is not the stem itself" for w in _has(PART_OF_STEM, text)]
+    if fact.type == "part_replaced" and _has(r"(?:different|other|another) (?:\w+ )?(?:part|section|element)\w* of|musical|from another", text):
+        out.append("says where the new part comes from")
     out += [f"'{w}' is an opinion or a guess" for w in _has(OPINION, text)]
     out += [f"'{w}' denies something" for w in _has(DENIAL, text)]
     return out + _missing(text, fact)

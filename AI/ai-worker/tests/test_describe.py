@@ -84,6 +84,7 @@ def test_false_or_unsupported_sentences_fail(text: str, why: str) -> None:
 @pytest.mark.parametrize(("source", "text", "why"), [
     ("M1", "The loudness of the mix went up by -16.2 LUFS.", "level"),
     ("C7.1", "A part was replaced, extending the duration from 8.0 seconds to 13.0 seconds.", "extending"),
+    ("C7.1", "The section from 8.0 s to 13.0 s was replaced with a different part of the song.", "where the new part comes from"),
     ("C4", "Something was added to the vocals.", "the stem itself"),
     ("C10", "The whole mix was probably made 4.0 dB louder.", "doubt"),
 ])

@@ -17,15 +17,16 @@ from language_model import Answer, LanguageModelError, UnusableAnswerError, ask,
 
 SCHEMA = "wcmm-text-1"
 NOTHING = "No changes were found. This does not prove that the two files are the same."
+# No examples in the rules: a small model repeats them. An example "3.0 dB" came back as an invented amount.
 RULES = """You put facts about two versions of a song into words, for a musician.
 
 You get a list of facts. For every fact write one short, complete sentence in the past tense that can be
 understood on its own.
 
 - Say everything the fact says: what was changed, on what, how much, and where.
-- Copy numbers in digits and units exactly (3.0 dB). Do not calculate.
+- Copy numbers and units exactly, in digits. Do not calculate. If a fact has no number, write none.
 - Add nothing: no reasons, no opinions, no effects, nothing about what stayed the same."""
-# small models weigh the end of a prompt most, so the rules they forget are repeated there
+# Small models weigh the end of a prompt most, so the rules they forget are repeated there
 REMINDER = "Write one sentence for each fact. Name what was changed and how, and repeat its numbers in digits."
 Ask = Callable[[list[dict[str, str]], dict], Answer]
 
