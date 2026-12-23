@@ -208,6 +208,24 @@ torch.manual_seed(a.seed)                  # same seed, same "random" numbers</c
 </ul>
 <div class="warn"><b>A trap in our own numbers.</b> For songs played in a church, v1 scored a brilliant 0.97. But it had flagged almost every church recording, edited or not. It heard the church, not the edit. Compared with unedited songs from the <i>same</i> church, it scored 0.57 to 0.60. Always ask what a score is compared with.</div>
 
+<h2>Change 14: The app remembers versions</h2>
+<p><b>The problem.</b> The final exam showed that guessing from a single file only works sometimes. But in a real project an earlier version nearly always exists. If the app knows it, nobody has to guess: the two files can be compared.</p>
+<p><b>What we did.</b> The app can now store the family tree of a song. The drums and the bass are the parents of the mix, and the mix is the parent of the master. No model is involved here.</p>
+<h3>Two fingerprints for each file</h3>
+<p>A <b>hash</b> is a fingerprint of data. If a single bit changes, the fingerprint is completely different. We take two:</p>
+<ul>
+<li><b>Of the file</b>, exactly as it is on the disk.</li>
+<li><b>Of the sound</b>, after every file was turned into the same format.</li>
+</ul>
+<p>If only the first one changed, somebody edited the title or the cover picture, but not the music.</p>
+<pre><code>const exact = await this.versions.findSigned({ fileHash });          // the very same file?
+const found = exact.length &gt; 0
+    ? exact
+    : await this.versions.findSigned({ audioHash: copy.sha256 });    // or at least the same sound?</code></pre>
+<h3>Who made it?</h3>
+<p>The author signs each version with a <b>wallet</b>, a small program in the browser that keeps a secret key. Anybody can check the signature, but only the owner of the key can make it. The fingerprints, the parents and the author go to the blockchain, where nobody can change them afterwards. The music itself is stored elsewhere.</p>
+<div class="warn"><b>What a signature does not say.</b> It proves which key signed, not which person. And it does not prove that the person really played the drums.</div>
+
 <h2>Where the model stands in the app</h2>
 <p>The app uses <b>v3</b>. The pictures in this section were made with v2, but the weak points are the same.</p>
 <figure><img src="strength.png" alt="Share of files flagged against the size of the edit"><figcaption>How many files are flagged (up) for small and large edits (sideways). Orange is v2, grey is v1. The coloured band shows the best and the worst of the three models. The dashed line marks 90%.</figcaption></figure>

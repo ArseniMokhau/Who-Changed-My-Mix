@@ -39,6 +39,13 @@ Każdy przesłany plik przechodzi jednocześnie dwie ścieżki.
 1. **Ścieżka blockchain (szybka).** API liczy skrót SHA-256 pliku i szuka go wśród zarejestrowanych oryginałów. Tabela `songs` w PostgreSQL jest szybkim indeksem łańcucha; gdy według niej utwór jest zarejestrowany, API potwierdza to bezpłatnym odczytem ze smart kontraktu `AudioRegistry`. Wynik wraca razem z odpowiedzią na przesłanie pliku.
 2. **Ścieżka AI (wolna).** API wstawia zadanie do kolejki Redis. Worker w Pythonie zamienia dźwięk na spektrogram Mel, przepuszcza go przez sieć CNN i odsyła wynik do API przez webhook, także wtedy, gdy analiza się nie powiedzie.
 
+**Wersje** zapisują historię utworu: jego ślady (stems), szkice, miksy i mastery.
+
+1. API zapisuje plik i jego standardową kopię (WAV, 44,1 kHz, 24 bity) w magazynie poza łańcuchem, razem z plikiem JSON opisującym wersję: typ, autor, czas, co się zmieniło, źródło i wersje nadrzędne.
+2. Portfel autora w przeglądarce podpisuje skrót pliku, skróty wersji nadrzędnych i skrót opisu. Przeglądarka najpierw sama liczy skróty, więc nikt nie podpisze przez pomyłkę czegoś innego. Podpis jest bezpłatny.
+3. Backend wysyła podpisane wersje do kontraktu i płaci za transakcję. Kontrakt sprawdza podpis, więc backend nie może wymyślić autora.
+4. Kontrola integralności mówi, którą zarejestrowaną wersją jest plik, kto i kiedy ją podpisał, jakie ma miejsce w historii i czy zapisane pliki są nienaruszone. Jeśli w pliku zmieniły się tylko tagi, zgłasza ten sam dźwięk w innym pliku.
+
 **Rejestracja oryginału** zapisuje jego skrót w łańcuchu. Zapis w łańcuchu trwa kilka bloków, więc API nigdy na niego nie czeka: utwór zapisuje się jako `PENDING`, a zadanie w tle co kilka sekund wysyła wszystkie oczekujące utwory w jednej transakcji `registerBatch` i oznacza je jako `CONFIRMED`, gdy nad nią pojawi się wystarczająco dużo bloków.
 
 **Panel (dashboard)** pokazuje stan łańcucha, podsumowania, oba formularze i najnowsze wyniki, a sam się odświeża, dopóki coś jest w toku.
@@ -47,11 +54,13 @@ Każdy przesłany plik przechodzi jednocześnie dwie ścieżki.
  Przeglądarka (panel :3001)
         │ HTTP
         ▼
- NestJS API (:3000) ──── PostgreSQL (songs, audio_metadata)
+ NestJS API (:3000) ──── PostgreSQL (songs, audio_metadata, tracks, versions)
    │        │   ▲
    │        │   └── webhook z wynikiem AI
    │        ▼
    │     kolejka Redis ──► worker AI w Pythonie (:8000)
+   │
+   ├── S3 ──► SeaweedFS (:8333) z plikami wersji
    │
    └── JSON-RPC ──► węzeł Hardhat (:8545) z kontraktem AudioRegistry
 ```
@@ -64,6 +73,7 @@ Każdy przesłany plik przechodzi jednocześnie dwie ścieżki.
 - **Backend API:** NestJS 11, TypeScript, TypeORM, Bull, ethers 6, Jest
 - **Worker AI:** Python 3.14, FastAPI, PyTorch, torchaudio, librosa, pytest, ruff
 - **Baza danych i kolejka:** PostgreSQL 15, Redis 7
+- **Magazyn poza łańcuchem:** SeaweedFS (zgodny z S3), FFmpeg do standardowych kopii
 - **Blockchain:** Solidity 0.8.28, Hardhat 3, mocha i chai
 - **Infrastruktura:** Docker Compose
 
@@ -74,8 +84,8 @@ Każdy przesłany plik przechodzi jednocześnie dwie ścieżki.
 ```text
 /
 ├── API/
-│   ├── docker-compose.yml   # PostgreSQL, Redis, lokalny łańcuch i zadanie wdrażające kontrakt
-│   └── main-api/            # NestJS API: pliki, utwory, weryfikacje, blockchain, webhooki
+│   ├── docker-compose.yml   # PostgreSQL, Redis, magazyn plików, lokalny łańcuch i zadanie wdrażające kontrakt
+│   └── main-api/            # NestJS API: pliki, utwory, wersje, weryfikacje, blockchain, webhooki
 ├── AI/
 │   └── ai-worker/           # Worker FastAPI: odbiór z kolejki, model, skrypty treningowe
 ├── BLOCKCHAIN/              # Projekt Hardhat: kontrakt AudioRegistry, testy, skrypt wdrożenia
@@ -96,7 +106,8 @@ Każdy przesłany plik przechodzi jednocześnie dwie ścieżki.
 - **Node.js 22.13 lub nowszy** (projekt rozwijany na Node 24). Hardhat 3 nie uruchomi się na starszej wersji.
 - **Python 3.14** dla workera AI.
 - **Docker Desktop**: wystarczy sam, żeby uruchomić cały projekt. Node.js i Python są potrzebne tylko do uruchamiania lub rozwijania części w konsolach.
-- **FFmpeg** w `PATH`, tylko do treningu: `prepare_musdb.py` używa go do konwersji MUSDB18. Sam worker dekoduje dźwięk biblioteką `soundfile`, więc przesyłane pliki muszą być w obsługiwanym przez nią formacie, np. WAV, FLAC lub MP3.
+- **FFmpeg** w `PATH`, dla API (standardowe kopie wersji, inne miejsce podaje `FFMPEG_PATH`) i do treningu (`prepare_musdb.py`). Obraz Dockera z API ma własny. Sam worker dekoduje dźwięk biblioteką `soundfile`, więc przesyłane pliki muszą być w obsługiwanym przez nią formacie, np. WAV, FLAC lub MP3.
+- **Portfel w przeglądarce**, np. MetaMask, tylko do podpisywania wersji.
 - **Wytrenowane wagi modelu** w `AI/ai-worker/weights/v3/mixauditor-v3.pt` (oraz `weights/v2/mixauditor-v2.pt` lub `weights/v1/mixauditor.pt` dla starszych modeli). Plików wag nie ma w Git; trzeba je wytrenować (zob. [Worker AI](#worker-ai)) albo dostać od kogoś z zespołu. Bez nich każda analiza kończy się stanem `failed` z podaną przyczyną.
 
 ---
@@ -109,7 +120,7 @@ Każdy przesłany plik przechodzi jednocześnie dwie ścieżki.
 docker compose up -d --build
 ```
 
-Uruchom je w katalogu głównym repozytorium. Buduje i uruchamia PostgreSQL, Redis, lokalny łańcuch (i wdraża kontrakt), API, workera AI i panel. Pierwsze budowanie trwa kilka minut, głównie przez PyTorch.
+Uruchom je w katalogu głównym repozytorium. Buduje i uruchamia PostgreSQL, Redis, magazyn plików, lokalny łańcuch (i wdraża kontrakt), API, workera AI i panel. Pierwsze budowanie trwa kilka minut, głównie przez PyTorch.
 
 - Panel: http://localhost:3001
 - API: http://localhost:3000
@@ -124,9 +135,9 @@ Główny `docker-compose.yml` dołącza `API/docker-compose.yml`, więc używaj 
 Każdy blok uruchom w osobnym terminalu, z katalogu głównego repozytorium.
 
 ```bash
-# 1. PostgreSQL, Redis, lokalny łańcuch i wdrożenie kontraktu
+# 1. PostgreSQL, Redis, magazyn plików, lokalny łańcuch i wdrożenie kontraktu
 cd API
-docker compose up -d postgres redis blockchain blockchain-deploy
+docker compose up -d postgres redis storage blockchain blockchain-deploy
 ```
 
 ```bash
@@ -167,7 +178,7 @@ npm run register:folder -- "ścieżka/do/folderu" "Opcjonalny wykonawca"
 
 ### Blockchain
 
-`BLOCKCHAIN/` to projekt Hardhat 3 z jednym kontraktem, `AudioRegistry`. Dla każdego skrótu SHA-256 zapisuje, kiedy i z którego konta został zarejestrowany. Rejestrować może tylko portfel backendu (tzw. *registrar*); odczyt jest bezpłatny dla każdego. `registerBatch` pomija skróty już zarejestrowane, więc partię można bezpiecznie wysłać ponownie po przekroczeniu czasu.
+`BLOCKCHAIN/` to projekt Hardhat 3 z jednym kontraktem, `AudioRegistry`. Dla wersji (`registerVersions`) zapisuje skrót pliku, wersje nadrzędne, skrót opisu, autora i czas, po sprawdzeniu podpisu autora. Dla każdego skrótu SHA-256 zapisuje, kiedy i z którego konta został zarejestrowany. Rejestrować może tylko portfel backendu (tzw. *registrar*); odczyt jest bezpłatny dla każdego. `registerBatch` pomija skróty już zarejestrowane, więc partię można bezpiecznie wysłać ponownie po przekroczeniu czasu.
 
 Lokalny łańcuch celowo tworzy **jeden blok co 12 sekund**, jak Ethereum, żeby projekt z powolnymi zapisami był sprawdzany na co dzień. `BLOCK_TIME=0` włącza natychmiastowe kopanie bloków.
 
@@ -186,6 +197,8 @@ Krok wdrożenia zapisuje `BLOCKCHAIN/deployments/localhost.json` (adres, chain i
 `API/main-api/` to aplikacja NestJS na porcie 3000 (zmiana przez `PORT`).
 
 - moduł `songs`: rejestracja oryginałów, zadanie w tle przenoszące je do łańcucha i lista utworów.
+- moduł `versions`: utwory i ich wersje, sprawdzanie podpisu, zadanie w tle dla wersji i kontrola integralności.
+- moduł `storage`: jedyny kod, który łączy się z magazynem plików.
 - moduł `audio`: przesyłanie plików, weryfikacje, kolejka dla workera AI i webhook z jego wynikami.
 - moduł `blockchain`: jedyny kod rozmawiający z łańcuchem, przez ethers.
 
@@ -225,7 +238,8 @@ Dane treningowe to MUSDB18, używany wyłącznie w celach edukacyjnych: Z. Rafii
 
 `FRONTEND/frontend/` to panel w Next.js na porcie 3001, zbudowany według projektu B, „Verdict First” ([docs/design-b-verdict-first.png](docs/design-b-verdict-first.png)):
 
-- **Nagłówek:** odnośniki do *Recent checks* i *Registry* oraz stan łańcucha („Chain online · block N”).
+- **Strona Versions** (`/versions`): wybór utworu, dodanie wersji i podpis portfelem, lista wersji z ich autorami i wersjami nadrzędnymi.
+- **Nagłówek:** odnośniki do *Recent checks*, *Registry* i *Versions* oraz stan łańcucha („Chain online · block N”).
 - **Sekcja główna:** przełącznik między *Verify a file* (pole do przeciągnięcia pliku WAV, FLAC lub MP3) a *Register an original* (plik, tytuł, opcjonalnie wykonawca).
 - **Karta wyniku:** jedno proste zdanie odpowiadające na oba pytania (np. „Not a registered original, and its speed or pitch was probably changed.”), cztery kafelki kroków (skrót pliku → rejestr → model → werdykt z wynikiem względem progu 0,50), wykres z jednym słupkiem na każdy 3-sekundowy fragment, informacja, jakie zmiany rozpoznaje model, wyjaśnienia problemów z łańcuchem, błędów AI i limitu 2 minut oraz rozwijany dowód z łańcucha (on-chain proof).
 - **Podsumowania:** oryginały w łańcuchu, utwory w drodze do łańcucha, sprawdzone pliki, pliki wyglądające na zmienione.
@@ -246,6 +260,12 @@ Kolor nigdy nie występuje sam: każdy stan ma też ikonę i tekst. Niebieski oz
 | `POST /api/verifications` (multipart: `file`) | Sprawdza plik w łańcuchu i zleca analizę AI. 201 z `Location`. |
 | `GET /api/verifications` | Najnowsze weryfikacje (`?limit`, domyślnie 20, maks. 100) z licznikami `total` i `manipulated`. |
 | `GET /api/verifications/:id` | Jedna weryfikacja: `blockchain.match`, dopasowany utwór, `updatedAt` oraz `ai` ze `status` (`PENDING`, `COMPLETED` albo `FAILED` z `error`), `score`, `isManipulated`, `label`, `segments` i `modelVersion`. Dla pliku `REGISTERED` także `blockchain.proof`: `blockNumber`, `confirmations`, `txHash`, `registrar`, `registeredAt`. Dopóki AI pracuje, odpowiedź ma nagłówek `Retry-After: 2`. |
+| `POST /api/tracks` (JSON: `title`, opcjonalnie `artist`), `GET /api/tracks` | Tworzy utwór (201 z `Location`), zwraca najnowsze (`?limit`, domyślnie 50, maks. 200). |
+| `GET /api/tracks/:id` | Utwór z całą historią: każda wersja ma `generation`, `parentIds`, `childIds` i `isLatest`. |
+| `POST /api/tracks/:id/versions` (multipart: `file`, `artifactType`, `changeType`, `authorName`, `authorAddress`, opcjonalnie `source`, `description`, powtarzane `parentIds`) | Przesyła wersję. 201 z `Location`, stan `AWAITING_SIGNATURE` i `signatureRequest` dla portfela (EIP-712). |
+| `PUT /api/versions/:id/signature` (JSON: `signature`) | Przyjmuje tylko podpis autora. Potem wersja przechodzi `PENDING` → `SUBMITTED` → `CONFIRMED`, jak utwór. Ponowne wysłanie dla wersji `FAILED` zaczyna od nowa. |
+| `GET /api/versions/:id`, `GET /api/versions/:id/metadata` | Jedna wersja oraz jej opis bajt po bajcie: jego SHA-256 to `metadataHash`. |
+| `POST /api/integrity-checks` (multipart: `file`) | Którą zarejestrowaną wersją jest ten plik? `match` to `EXACT_FILE`, `SAME_AUDIO` albo `NONE`; każde dopasowanie ma wersję, utwór, miejsce w historii, `chain` (wartości poniżej) i stan zapisanych plików. Nic nie jest zapisywane, więc odpowiedź to 200. |
 | `GET /api/blockchain` | Czy łańcuch odpowiada, bieżący blok i czy kontrakt jest wdrożony. Zawsze 200. |
 | `POST /audio/verify`, `GET /audio/status/:id` | Starsze ścieżki weryfikacji, działają tak samo jak `/api/verifications`. |
 | `POST /audio/webhook/ai-result` | Używany przez workera AI: `completed` z `score`, `isManipulated`, `label`, `segments` (maks. 20) i `modelVersion` albo `failed` z `error`. Treść jest sprawdzana; odpowiedź 400 wymienia każdy problem. |
@@ -260,7 +280,9 @@ Wartości `blockchain.match`:
 | `CHAIN_MISMATCH` | Według bazy plik jest zarejestrowany, ale łańcuch go nie zna (zwykle łańcuch został wyczyszczony). |
 | `CHAIN_UNAVAILABLE` | Nie udało się połączyć z łańcuchem, żeby to potwierdzić. |
 
-Błędy są w formacie JSON z polami `statusCode` i `message`. Niepoprawne dane dają 400, nieznany identyfikator 404.
+Błędy są w formacie JSON z polami `statusCode` i `message`. Niepoprawne dane dają 400, nieznany identyfikator 404, a 503 oznacza brak magazynu plików, FFmpeg albo kontraktu.
+
+`artifactType` to `stem`, `mix`, `master` albo `draft`. `changeType` to `initial` dla wersji bez wersji nadrzędnych, a w innych przypadkach `edit`, `mix`, `master`, `metadata` (tylko tagi, API sprawdza, czy dźwięk jest ten sam) albo `other`.
 
 ---
 
@@ -284,10 +306,15 @@ Przy pracy lokalnej wszystkie ustawienia są opcjonalne.
 | `BLOCKCHAIN_SUBMIT_TIMEOUT_MS` | API | `120000` | Transakcja niewykopana w tym czasie jest wysyłana ponownie. |
 | `BLOCKCHAIN_MAX_ATTEMPTS` | API | `3` | Liczba prób, po której utwór ma stan `FAILED`. |
 | `BLOCKCHAIN_READ_TIMEOUT_MS` | API | `3000` | Limit czasu odczytów z łańcucha. |
+| `STORAGE_ENDPOINT`, `STORAGE_REGION`, `STORAGE_BUCKET` | API | `http://127.0.0.1:8333`, `us-east-1`, `versions` | Magazyn zgodny z S3. Kontener (bucket) powstaje w razie potrzeby. |
+| `STORAGE_ACCESS_KEY`, `STORAGE_SECRET_KEY` | API, magazyn | `wcmm`, `wcmm-local-secret` | Dane logowania do magazynu, tylko do użytku lokalnego. |
+| `STORAGE_TIMEOUT_MS` | API | `10000` | Limit czasu dla magazynu. |
+| `FFMPEG_PATH`, `FFMPEG_TIMEOUT_MS` | API | `ffmpeg`, `60000` | Program do standardowych kopii i jego limit czasu. |
 | `BLOCK_TIME` | łańcuch | `12` | Sekundy między blokami. `0` oznacza natychmiastowe kopanie. |
 | `RPC_URL` | skrypt wdrożenia | `http://127.0.0.1:8545` | Węzeł, z którym łączy się skrypt wdrożenia. |
 | `REGISTRAR_ADDRESS` | skrypt wdrożenia | wdrażający (konto #0) | Konto, które może rejestrować skróty. |
 | `NEXT_PUBLIC_API_URL` | panel | `http://localhost:3000` | Adres API. Ustalany w czasie budowania. |
+| `NEXT_PUBLIC_CHAIN_RPC_URL` | panel | `http://localhost:8545` | Adres łańcucha podawany portfelowi, który go nie zna. Ustalany w czasie budowania. |
 
 ---
 
@@ -295,10 +322,10 @@ Przy pracy lokalnej wszystkie ustawienia są opcjonalne.
 
 | Część | Polecenia | Co jest uruchamiane |
 |---|---|---|
-| Blockchain | `cd BLOCKCHAIN` · `npm test` · `npm run typecheck` | 7 testów kontraktu |
-| API | `cd API/main-api` · `npx jest` · `npm run build` | 59 testów jednostkowych |
+| Blockchain | `cd BLOCKCHAIN` · `npm test` · `npm run typecheck` | 17 testów kontraktu |
+| API | `cd API/main-api` · `npx jest` · `npm run build` | 91 testów jednostkowych. Testy standardowej kopii wymagają FFmpeg. |
 | Worker AI | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `pip install -r requirements-train.txt` · `python -m pytest` · `python -m ruff check --line-length 125 analysis_result.py settings.py webhook.py detector.py edits.py dataset.py make_pool.py compare.py experiments tests` | 93 testy (treść webhooka, podsumowanie fragmentów, ustawienia, detektor, generator zmian, zbiory testowe, progi, porównywanie plików, ranking eksperymentów). Testy zmian wymagają FFmpeg i SoX. |
-| Frontend | `cd FRONTEND/frontend` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build` | 87 testów (nagłówek wyniku, wykres fragmentów, kroki wyniku, lista kroków rejestracji, formatowanie) |
+| Frontend | `cd FRONTEND/frontend` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build` | 102 testy (nagłówek wyniku, wykres fragmentów, kroki wyniku, lista kroków rejestracji, formatowanie, portfel, kontrola przed podpisem) |
 
 Testy frontendu uruchamiaj z PowerShella lub cmd. W Git Bash mała litera dysku w ścieżce sprawia, że Vitest wczytuje się dwa razy i testy się nie uruchamiają.
 
@@ -309,10 +336,14 @@ Testy frontendu uruchamiaj z PowerShella lub cmd. W Git Bash mała litera dysku 
 - **Łańcuch rozpoznaje tylko identyczne kopie.** Odcisk to SHA-256 bajtów pliku, więc ponowne zakodowanie albo przycięcie daje inny skrót. Rozpoznawanie zmienionych wersji to zadanie AI.
 - **AI nie wykrywa wielu zmian.** Szuka tylko zmian prędkości i wysokości dźwięku. W końcowym teście na 100 nowych utworach oznaczyła 76% plików zmienionych w librosa, 38% w pedalboard i 33% w ffmpeg. Z plików zmienionych w dwóch narzędziach, na których się nie uczyła, oznaczyła 30% (SoX) i 18% (Audacity). Wykryła około jednej czwartej zwykłych zmian prędkości. Wyniki bardzo różnią się między utworami. Dlatego „no signs found” nie dowodzi, że plik jest oryginałem.
 - **Fałszywe alarmy są rzadkie, ale się zdarzają.** W końcowym teście błędnie oznaczony został około 1% niezmienionych plików, prawie zawsze te same jeden lub dwa utwory, a w silnym echu dwóch kościołów 0–2%. We wcześniejszym teście na dworcu było to 5%. Prawdziwych nagrań koncertowych nie testowaliśmy.
-- **Lokalny łańcuch zapomina.** Istnieje tylko w pamięci. Po restarcie wcześniej zarejestrowane utwory mają stan `CHAIN_MISMATCH`, dopóki nie zostaną zarejestrowane ponownie.
+- **Podpis dowodzi konta, a nie osoby.** Podpisać może każdy, kto ma klucz portfela. Nazwa autora to tylko tekst. Portfele, które same są kontraktami, nie są obsługiwane.
+- **Kto pierwszy, ten lepszy.** Plik można zarejestrować raz, w jednym utworze; robi to osoba, która podpisze go pierwsza.
+- **Ten sam dźwięk jest rozpoznawany tylko bit po bicie.** Dekodowanie MP3 i zmiana częstotliwości próbkowania mogą się różnić między wersjami FFmpeg; opis podaje użytą wersję. Inny FFmpeg może nie rozpoznać tego samego dźwięku, ale nie wymyśli zgodności.
+- **Brak kont użytkowników.** Każdy, kto ma dostęp do API, może dodawać utwory i niepodpisane wersje, a te nie są usuwane.
+- **Lokalny łańcuch zapomina.** Istnieje tylko w pamięci. Po restarcie wcześniej zarejestrowane utwory i wersje mają stan `CHAIN_MISMATCH`, dopóki nie zostaną zarejestrowane ponownie.
 - **Wspólne konto testowe.** Wdrażający i rejestrujący to to samo konto testowe Hardhat #0, którego klucz jest publiczny. Do czegokolwiek prawdziwego potrzebny jest osobny klucz.
 - **Docker służy do pracy lokalnej.** Obrazy działają z ustawieniami deweloperskimi (`synchronize: true`, publiczny klucz testowy Hardhat, łańcuch w pamięci) i nie nadają się do wdrożenia.
-- **Format błędów.** Błędy używają domyślnego JSON-a NestJS, a nie ProblemDetails; to jest zaplanowane razem z backendem w C#.
+- **Format błędów.** Błędy używają domyślnego JSON-a NestJS, a nie ProblemDetails.
 - **Istniejące bazy danych.** Kolumna `audio_metadata.createdAt` ma teraz typ `timestamptz`. Przy następnym starcie TypeORM utworzy ją od nowa i wyzeruje dawne czasy przesłania; aby je zachować, najpierw uruchom:
   ```sql
   ALTER TABLE audio_metadata ALTER COLUMN "createdAt" TYPE timestamptz USING "createdAt" AT TIME ZONE 'UTC';

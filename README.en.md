@@ -39,6 +39,13 @@ Every upload goes down two paths at once.
 1. **Blockchain path (fast).** The API computes the SHA-256 hash of the file and looks it up among the registered originals. The `songs` table in PostgreSQL is a fast index of the chain; when it says a song is registered, the API double-checks with a free read from the `AudioRegistry` smart contract. The answer comes back with the upload response.
 2. **AI path (slow).** The API puts a job on a Redis queue. A Python worker turns the audio into a Mel spectrogram, runs it through a CNN and posts the result back to the API through a webhook, also when the analysis fails.
 
+**Versions** record the history of a track: its stems, drafts, mixes and masters.
+
+1. The API stores the file and a standard copy (WAV, 44.1 kHz, 24 bit) in off-chain storage, together with a JSON file that describes the version: type, author, time, what changed, source and parents.
+2. The author's browser wallet signs the hash of the file, the hashes of the parents and the hash of the description. The browser first computes the hashes itself, so nobody signs something else by accident. Signing is free.
+3. The backend sends signed versions to the contract and pays for the transaction. The contract checks the signature, so the backend cannot invent an author.
+4. An integrity check tells which registered version a file is, who signed it, when, where it stands in the history, and whether the stored files are still intact. If only the tags of a file changed, it reports the same sound in another file.
+
 **Registering an original** writes its hash to the chain. A chain write takes blocks to settle, so the API never waits for it: the song is saved as `PENDING`, and a background job sends all waiting songs in one `registerBatch` transaction every few seconds and marks them `CONFIRMED` once enough blocks are on top.
 
 The **dashboard** shows the chain status, totals, both forms and the latest results, and refreshes itself while something is still in progress.
@@ -47,11 +54,13 @@ The **dashboard** shows the chain status, totals, both forms and the latest resu
  Browser (dashboard :3001)
         │ HTTP
         ▼
- NestJS API (:3000) ──── PostgreSQL (songs, audio_metadata)
+ NestJS API (:3000) ──── PostgreSQL (songs, audio_metadata, tracks, versions)
    │        │   ▲
    │        │   └── webhook with the AI result
    │        ▼
    │     Redis queue ──► Python AI worker (:8000)
+   │
+   ├── S3 ──► SeaweedFS (:8333) with the files of the versions
    │
    └── JSON-RPC ──► Hardhat node (:8545) with the AudioRegistry contract
 ```
@@ -64,6 +73,7 @@ The **dashboard** shows the chain status, totals, both forms and the latest resu
 - **Backend API:** NestJS 11, TypeScript, TypeORM, Bull, ethers 6, Jest
 - **AI worker:** Python 3.14, FastAPI, PyTorch, torchaudio, librosa, pytest, ruff
 - **Database and queue:** PostgreSQL 15, Redis 7
+- **Off-chain storage:** SeaweedFS (S3-compatible), FFmpeg for the standard copies
 - **Blockchain:** Solidity 0.8.28, Hardhat 3, mocha and chai
 - **Infrastructure:** Docker Compose
 
@@ -74,8 +84,8 @@ The **dashboard** shows the chain status, totals, both forms and the latest resu
 ```text
 /
 ├── API/
-│   ├── docker-compose.yml   # PostgreSQL, Redis, local chain and its deploy job
-│   └── main-api/            # NestJS API: uploads, songs, verifications, blockchain, webhooks
+│   ├── docker-compose.yml   # PostgreSQL, Redis, file storage, local chain and its deploy job
+│   └── main-api/            # NestJS API: uploads, songs, versions, verifications, blockchain, webhooks
 ├── AI/
 │   └── ai-worker/           # FastAPI worker: queue consumer, model, training scripts
 ├── BLOCKCHAIN/              # Hardhat project: AudioRegistry contract, tests, deploy script
@@ -96,7 +106,8 @@ The **dashboard** shows the chain status, totals, both forms and the latest resu
 - **Node.js 22.13 or newer** (developed with Node 24). Hardhat 3 refuses to start on older versions.
 - **Python 3.14** for the AI worker.
 - **Docker Desktop**: enough on its own to run the whole project. Node.js and Python are only needed to run or develop the parts in consoles.
-- **FFmpeg** on your `PATH`, only for training: `prepare_musdb.py` uses it to convert MUSDB18. The worker itself decodes audio with `soundfile`, so uploads must be in a format it reads, such as WAV, FLAC or MP3.
+- **FFmpeg** on your `PATH`, for the API (standard copies of versions, `FFMPEG_PATH` for another place) and for training (`prepare_musdb.py`). The Docker image of the API has its own. The worker itself decodes audio with `soundfile`, so uploads must be in a format it reads, such as WAV, FLAC or MP3.
+- **A browser wallet** such as MetaMask, only to sign versions.
 - **Trained model weights** at `AI/ai-worker/weights/v3/mixauditor-v3.pt` (and `weights/v2/mixauditor-v2.pt` or `weights/v1/mixauditor.pt` for the older models). Weight files are not in Git; train them (see [AI worker](#ai-worker)) or get the file from a teammate. Without them every analysis ends as `failed` with the reason.
 
 ---
@@ -109,7 +120,7 @@ The **dashboard** shows the chain status, totals, both forms and the latest resu
 docker compose up -d --build
 ```
 
-Run it in the repository root. It builds and starts PostgreSQL, Redis, the local chain (and deploys the contract), the API, the AI worker and the dashboard. The first build takes several minutes, mostly for PyTorch.
+Run it in the repository root. It builds and starts PostgreSQL, Redis, the file storage, the local chain (and deploys the contract), the API, the AI worker and the dashboard. The first build takes several minutes, mostly for PyTorch.
 
 - Dashboard: http://localhost:3001
 - API: http://localhost:3000
@@ -124,9 +135,9 @@ The root `docker-compose.yml` includes `API/docker-compose.yml`, so use one or t
 Run each block in its own terminal, from the repository root.
 
 ```bash
-# 1. PostgreSQL, Redis, the local chain and the contract deployment
+# 1. PostgreSQL, Redis, the file storage, the local chain and the contract deployment
 cd API
-docker compose up -d postgres redis blockchain blockchain-deploy
+docker compose up -d postgres redis storage blockchain blockchain-deploy
 ```
 
 ```bash
@@ -167,7 +178,7 @@ npm run register:folder -- "path/to/folder" "Optional Artist"
 
 ### Blockchain
 
-`BLOCKCHAIN/` is a Hardhat 3 project with one contract, `AudioRegistry`. It stores, for each SHA-256 hash, when it was registered and by which account. Only the backend's wallet (the *registrar*) can register; anyone can read for free. `registerBatch` skips hashes that are already registered, so a batch can be sent again safely after a timeout.
+`BLOCKCHAIN/` is a Hardhat 3 project with one contract, `AudioRegistry`. For versions (`registerVersions`) it stores the file hash, the parents, the hash of the description, the author and the time, after checking the author's signature. For songs it stores, for each SHA-256 hash, when it was registered and by which account. Only the backend's wallet (the *registrar*) can register; anyone can read for free. `registerBatch` skips hashes that are already registered, so a batch can be sent again safely after a timeout.
 
 The local chain mines **one block every 12 seconds** on purpose, like Ethereum, so the slow-write design is exercised every day. `BLOCK_TIME=0` mines instantly.
 
@@ -186,6 +197,8 @@ The deploy step writes `BLOCKCHAIN/deployments/localhost.json` (address, chain i
 `API/main-api/` is a NestJS application on port 3000 (`PORT` to change it).
 
 - `songs` module: registering originals, the background batcher that moves them onto the chain, and the song list.
+- `versions` module: tracks and their versions, the signature check, the background batcher for versions and the integrity check.
+- `storage` module: the only code that talks to the file storage.
 - `audio` module: uploads, verifications, the queue for the AI worker and the webhook for its results.
 - `blockchain` module: the only code that talks to the chain, through ethers.
 
@@ -225,7 +238,8 @@ The training data is MUSDB18, used for educational purposes only: Z. Rafii, A. L
 
 `FRONTEND/frontend/` is a Next.js dashboard on port 3001, built after design B, "Verdict First" ([docs/design-b-verdict-first.png](docs/design-b-verdict-first.png)):
 
-- **Header:** links to *Recent checks* and *Registry*, and the chain status ("Chain online · block N").
+- **Versions page** (`/versions`): choose a track, add a version and sign it with a wallet, and see the versions with their authors and parents.
+- **Header:** links to *Recent checks*, *Registry* and *Versions*, and the chain status ("Chain online · block N").
 - **Hero:** a toggle between *Verify a file* (a drag-and-drop zone for WAV, FLAC or MP3) and *Register an original* (file, title, optional artist).
 - **Result card:** one plain sentence that answers both questions (for example "Not a registered original, and its speed or pitch was probably changed."), four step tiles (hashed the file → registry → model → verdict with the score against the 0.50 line), a chart with one bar per 3-second segment, the note on which edits the model recognises, explanations for chain problems, AI failures and the 2-minute timeout, and an expandable on-chain proof.
 - **Totals:** originals on chain, on their way to chain, files checked, looked modified.
@@ -246,6 +260,12 @@ Colour never stands alone: every state also has an icon and text. Blue means ori
 | `POST /api/verifications` (multipart: `file`) | Checks a file against the chain and queues the AI analysis. 201 with `Location`. |
 | `GET /api/verifications` | Newest verifications (`?limit`, default 20, max 100) with `total` and `manipulated` counts. |
 | `GET /api/verifications/:id` | One verification: `blockchain.match`, the matched song, `updatedAt`, and `ai` with `status` (`PENDING`, `COMPLETED`, or `FAILED` with `error`), `score`, `isManipulated`, `label`, `segments` and `modelVersion`. For a `REGISTERED` file also `blockchain.proof`: `blockNumber`, `confirmations`, `txHash`, `registrar`, `registeredAt`. While the AI is pending the response has `Retry-After: 2`. |
+| `POST /api/tracks` (JSON: `title`, optional `artist`), `GET /api/tracks` | Creates a track (201 with `Location`), lists the newest (`?limit`, default 50, max 200). |
+| `GET /api/tracks/:id` | A track with its whole history: every version with `generation`, `parentIds`, `childIds` and `isLatest`. |
+| `POST /api/tracks/:id/versions` (multipart: `file`, `artifactType`, `changeType`, `authorName`, `authorAddress`, optional `source`, `description`, repeated `parentIds`) | Uploads a version. 201 with `Location`, status `AWAITING_SIGNATURE` and a `signatureRequest` for the wallet (EIP-712). |
+| `PUT /api/versions/:id/signature` (JSON: `signature`) | Accepts only the author's signature. Then the version goes `PENDING` → `SUBMITTED` → `CONFIRMED`, like a song. Sending it again for a `FAILED` version starts over. |
+| `GET /api/versions/:id`, `GET /api/versions/:id/metadata` | One version, and its description byte for byte: the SHA-256 is the `metadataHash`. |
+| `POST /api/integrity-checks` (multipart: `file`) | Which registered version is this? `match` is `EXACT_FILE`, `SAME_AUDIO` or `NONE`; each match has the version, track, place in the history, `chain` (values below) and the state of the stored files. Nothing is saved, so the answer is 200. |
 | `GET /api/blockchain` | Whether the chain answers, the current block and whether the contract is deployed. Always 200. |
 | `POST /audio/verify`, `GET /audio/status/:id` | Older verify routes, same flow as `/api/verifications`. |
 | `POST /audio/webhook/ai-result` | Used by the AI worker: `completed` with `score`, `isManipulated`, `label`, `segments` (at most 20) and `modelVersion`, or `failed` with `error`. The body is validated; a 400 lists every problem. |
@@ -260,7 +280,9 @@ Values of `blockchain.match`:
 | `CHAIN_MISMATCH` | The database says the file is registered, but the chain does not know it (usually the chain was wiped). |
 | `CHAIN_UNAVAILABLE` | The chain could not be reached to confirm it. |
 
-Errors are JSON with `statusCode` and `message`. Invalid input gives 400, an unknown id 404.
+Errors are JSON with `statusCode` and `message`. Invalid input gives 400, an unknown id 404, and 503 means that the file storage, FFmpeg or the contract is missing.
+
+`artifactType` is `stem`, `mix`, `master` or `draft`. `changeType` is `initial` for a version without parents, otherwise `edit`, `mix`, `master`, `metadata` (tags only, the API checks that the sound is the same) or `other`.
 
 ---
 
@@ -284,10 +306,15 @@ All settings are optional for local use.
 | `BLOCKCHAIN_SUBMIT_TIMEOUT_MS` | API | `120000` | A transaction not mined in this time is sent again. |
 | `BLOCKCHAIN_MAX_ATTEMPTS` | API | `3` | Attempts before a song is `FAILED`. |
 | `BLOCKCHAIN_READ_TIMEOUT_MS` | API | `3000` | Timeout for chain reads. |
+| `STORAGE_ENDPOINT`, `STORAGE_REGION`, `STORAGE_BUCKET` | API | `http://127.0.0.1:8333`, `us-east-1`, `versions` | S3-compatible storage. The bucket is created when needed. |
+| `STORAGE_ACCESS_KEY`, `STORAGE_SECRET_KEY` | API, storage | `wcmm`, `wcmm-local-secret` | Storage login, for local use only. |
+| `STORAGE_TIMEOUT_MS` | API | `10000` | Timeout for the storage. |
+| `FFMPEG_PATH`, `FFMPEG_TIMEOUT_MS` | API | `ffmpeg`, `60000` | Program for the standard copies, and its timeout. |
 | `BLOCK_TIME` | chain | `12` | Seconds between blocks. `0` mines instantly. |
 | `RPC_URL` | deploy script | `http://127.0.0.1:8545` | Node the deploy script connects to. |
 | `REGISTRAR_ADDRESS` | deploy script | deployer (account #0) | Account allowed to register hashes. |
 | `NEXT_PUBLIC_API_URL` | dashboard | `http://localhost:3000` | API address. Fixed at build time. |
+| `NEXT_PUBLIC_CHAIN_RPC_URL` | dashboard | `http://localhost:8545` | Chain address given to a wallet that does not know the chain. Fixed at build time. |
 
 ---
 
@@ -295,10 +322,10 @@ All settings are optional for local use.
 
 | Part | Commands | What runs |
 |---|---|---|
-| Blockchain | `cd BLOCKCHAIN` · `npm test` · `npm run typecheck` | 7 contract tests |
-| API | `cd API/main-api` · `npx jest` · `npm run build` | 59 unit tests |
+| Blockchain | `cd BLOCKCHAIN` · `npm test` · `npm run typecheck` | 17 contract tests |
+| API | `cd API/main-api` · `npx jest` · `npm run build` | 91 unit tests. The standard copy tests need FFmpeg. |
 | AI worker | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `pip install -r requirements-train.txt` · `python -m pytest` · `python -m ruff check --line-length 125 analysis_result.py settings.py webhook.py detector.py edits.py dataset.py make_pool.py compare.py experiments tests` | 93 tests (webhook payload, segment summary, settings, detector, edit generator, test sets, thresholds, comparison, ranking of experiments). The edit tests need FFmpeg and SoX. |
-| Frontend | `cd FRONTEND/frontend` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build` | 87 tests (headline, segment chart, result steps, stepper, formatting) |
+| Frontend | `cd FRONTEND/frontend` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build` | 102 tests (headline, segment chart, result steps, stepper, formatting, wallet, checks before signing) |
 
 Run the frontend tests from PowerShell or cmd. From Git Bash the lower-case drive letter in the path makes Vitest load itself twice and fail.
 
@@ -309,10 +336,14 @@ Run the frontend tests from PowerShell or cmd. From Git Bash the lower-case driv
 - **Exact copies only on the chain.** The fingerprint is the SHA-256 of the file bytes, so re-encoding or trimming gives a different hash. Recognising edited versions is the AI's job.
 - **The AI misses many edits.** It listens only for speed and pitch changes. In our final test on 100 new songs it flagged 76% of files edited with librosa, 38% with pedalboard and 33% with ffmpeg. Of the files edited with two tools it was not trained on, it flagged 30% (SoX) and 18% (Audacity). It found about a quarter of the plain speed changes. The results differ a lot from song to song. So "no signs found" does not prove that a file is original.
 - **False alarms are rare but happen.** In the final test about 1% of the unedited files were flagged by mistake, nearly always the same one or two songs, and 0–2% in the strong echo of two churches. In an earlier test in a train station it was 5%. Real live recordings were not tested.
-- **The local chain forgets.** It lives in memory. After a restart, songs registered earlier show up as `CHAIN_MISMATCH` until they are registered again.
+- **A signature proves an account, not a person.** Whoever has the wallet's key can sign. The author's name is only text. Wallets that are contracts themselves are not supported.
+- **First come, first served.** A file can be registered once, in one track, by whoever signs it first.
+- **The same sound is recognised only bit by bit.** Decoding MP3 or changing the sample rate can differ between FFmpeg versions; the description names the version used. A different FFmpeg can miss the same sound, but not invent it.
+- **No accounts.** Anyone who can reach the API can add tracks and upload proposals, and these are not cleaned up.
+- **The local chain forgets.** It lives in memory. After a restart, songs and versions registered earlier show up as `CHAIN_MISMATCH` until they are registered again.
 - **Shared test account.** The deployer and the registrar are both Hardhat test account #0, whose key is public. Use a separate key for anything real.
 - **Docker is for local use.** The images run development settings (`synchronize: true`, the public Hardhat test key, the chain in memory) and are not meant for deployment.
-- **Error format.** Errors use NestJS's default JSON, not ProblemDetails; that is planned with the C# backend.
+- **Error format.** Errors use NestJS's default JSON, not ProblemDetails.
 - **Existing databases.** `audio_metadata.createdAt` became `timestamptz`. TypeORM re-creates the column on the next start and resets old upload times; to keep them, first run:
   ```sql
   ALTER TABLE audio_metadata ALTER COLUMN "createdAt" TYPE timestamptz USING "createdAt" AT TIME ZONE 'UTC';
