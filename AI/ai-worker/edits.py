@@ -61,11 +61,11 @@ def _find_sox() -> str:
     raise FileNotFoundError("SoX was not found. Install it or set SOX_PATH.")
 
 
-def _pipe(command: list[str], y: np.ndarray) -> np.ndarray:
-    done = subprocess.run(command, check=False, input=(y * HEADROOM).astype(np.float32).tobytes(), capture_output=True)
+def _pipe(command: list[str], y: np.ndarray, headroom: float = HEADROOM) -> np.ndarray:
+    done = subprocess.run(command, check=False, input=(y * headroom).astype(np.float32).tobytes(), capture_output=True)
     if done.returncode != 0:
         raise RuntimeError(done.stderr.decode(errors="replace"))
-    return np.frombuffer(done.stdout, dtype=np.float32) / HEADROOM
+    return np.frombuffer(done.stdout, dtype=np.float32) / headroom
 
 
 def _ffmpeg(y: np.ndarray, sr: int, audio_filter: str, out_sr: int | None = None) -> np.ndarray:
@@ -74,9 +74,9 @@ def _ffmpeg(y: np.ndarray, sr: int, audio_filter: str, out_sr: int | None = None
                   "-af", audio_filter, *raw, str(out_sr or sr), "-"], y)
 
 
-def _sox(y: np.ndarray, sr: int, *effect: str) -> np.ndarray:
+def sox(y: np.ndarray, sr: int, *effect: str, headroom: float = HEADROOM) -> np.ndarray:
     raw = ["-t", "raw", "-r", str(sr), "-e", "floating-point", "-b", "32", "-c", "1"]
-    return _pipe([_find_sox(), "-V1", *raw, "-", *raw, "-", *effect], y)
+    return _pipe([_find_sox(), "-V1", *raw, "-", *raw, "-", *effect], y, headroom)
 
 
 def _wsola(y: np.ndarray, rate: float, tool: str) -> np.ndarray:
@@ -116,7 +116,7 @@ def time_stretch(y: np.ndarray, sr: int, rate: float, tool: str) -> np.ndarray:
     if tool in EXTRA_TOOLS:
         return EXTRA_TOOLS[tool](y, rate, 0.0)
     if tool == "sox":
-        return _sox(y, sr, "tempo", "-m", str(rate))
+        return sox(y, sr, "tempo", "-m", str(rate))
     raise ValueError(f"Unknown tool {tool!r}.")
 
 
@@ -131,7 +131,7 @@ def pitch_shift(y: np.ndarray, sr: int, steps: float, tool: str) -> np.ndarray:
         played = round(sr * 2 ** (steps / 12))
         return _ffmpeg(y, sr, f"asetrate={played},aresample={sr},atempo={sr / played}")
     if tool == "sox":
-        return _sox(y, sr, "pitch", str(100 * steps))
+        return sox(y, sr, "pitch", str(100 * steps))
     if tool in EXTRA_TOOLS:
         return EXTRA_TOOLS[tool](y, 1.0, steps)
     if tool in WSOLA:
@@ -144,7 +144,7 @@ def change_speed(y: np.ndarray, sr: int, factor: float, tool: str) -> np.ndarray
     """Plays `factor` times faster with the pitch moving along, like a turntable."""
     played = round(sr * factor)
     if tool == "sox":
-        return _sox(y, sr, "speed", str(factor), "rate", "-h", str(sr))
+        return sox(y, sr, "speed", str(factor), "rate", "-h", str(sr))
     return resample(y, played, sr, tool)
 
 
