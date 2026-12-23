@@ -7,8 +7,6 @@ Pilia et al. (2021, doi 10.1109/WIFS53200.2021.9648389) also gave the phase to t
 
 import torch
 
-from model import waveform_to_views
-
 N_FFT, HOP = 512, 128
 FLOOR_DB = 60.0  # the phase of near silence is only noise, so quiet spots fade to zero
 
@@ -26,7 +24,3 @@ def phase_views(wave: torch.Tensor) -> torch.Tensor:
     level = 20 * torch.log10(spectrum.abs() + 1e-6)
     loud = ((level - level.amax(dim=(1, 2), keepdim=True)) / FLOOR_DB + 1).clamp(0, 1)
     return torch.stack([breaks * loud, jumps * loud], dim=1)
-
-
-def views(wave: torch.Tensor) -> tuple[torch.Tensor]:
-    return (torch.cat([waveform_to_views(wave), phase_views(wave)], dim=1),)

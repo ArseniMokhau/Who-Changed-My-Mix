@@ -1,6 +1,7 @@
 """Trains and tests one version from `experiments/history`, so that every idea is measured in the same way.
 
 Usage:  python -m experiments.lab v4_phase --seed 0          train, then answer the validation clips
+        python -m experiments.lab v4_phase --seed 0 --check  only answer the validation clips again
         python -m experiments.lab v4_phase --seed 0 --test   answer the development test files
 
 A version is a folder with a `version.py`: its settings, its input pictures (`views`) and its network (`build`).
@@ -10,6 +11,7 @@ import argparse
 import csv
 import importlib
 import json
+import os
 import time
 from collections import defaultdict
 from collections.abc import Iterator
@@ -29,10 +31,9 @@ from train import choose_thresholds, hide_parts
 
 HISTORY = WORKER / "experiments" / "history"
 CHECKS = DATA / "pools-v3"  # every version answers the same validation clips
-CHECK_SETS = {"val": "", "rooms": "church: ", "unseen": "unseen tool: "}  # pool, and how its rows are named
+CHECK_SETS = {"val": "", "rooms": "church: ", "unseen": "unseen tool: ", "whole": "whole semitones: "}  # pool, and how its rows are named
 CLIPS_PER_EXCERPT = 3
 BATCH = 128
-AVERAGE = 0.998  # how slowly the averaged weights follow the trained ones
 
 
 def answers(version: ModuleType, model: nn.Module, waves: Iterator[torch.Tensor]) -> np.ndarray:
@@ -46,6 +47,8 @@ def pool_answers(version: ModuleType, model: nn.Module, pool: Pool) -> np.ndarra
 
 
 def train(version: ModuleType, seed: int, folder: Path) -> nn.Module:
+    os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"  # the same seed gives the same model, also on a GPU
+    torch.use_deterministic_algorithms(True)
     torch.manual_seed(seed)
     rng = torch.Generator().manual_seed(seed)
     clips, val = Pool(DATA / version.TRAIN_CLIPS, "train"), Pool(CHECKS, "val")
@@ -54,8 +57,8 @@ def train(version: ModuleType, seed: int, folder: Path) -> nn.Module:
     steps = version.EPOCHS * -(-len(clips.y) // BATCH)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, version.MAX_LR, total_steps=steps, pct_start=version.WARM_UP)
     average = torch.optim.swa_utils.AveragedModel(
-        model, multi_avg_fn=torch.optim.swa_utils.get_ema_multi_avg_fn(AVERAGE), use_buffers=True)
-    kept = average.module if version.AVERAGED else model
+        model, multi_avg_fn=torch.optim.swa_utils.get_ema_multi_avg_fn(version.AVERAGE or 0.0), use_buffers=True)
+    kept = average.module if version.AVERAGE else model
     loss_fn = nn.BCEWithLogitsLoss()
     with (folder / f"training_seed{seed}.csv").open("w", newline="") as f:
         log = csv.writer(f)
@@ -114,15 +117,20 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("version")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--check", action="store_true")
     ap.add_argument("--test", action="store_true")
     a = ap.parse_args()
     version = importlib.import_module(f"experiments.history.{a.version}.version")
     folder = HISTORY / a.version
     weights = WEIGHTS / a.version / f"seed{a.seed}.pt"
-    if a.test:
+    if a.test or a.check:
         saved = torch.load(weights, map_location="cuda")
-        model, thresholds = version.build().to("cuda"), np.array(saved["thresholds"])
+        model = version.build().to("cuda")
         model.load_state_dict(saved["state_dict"])
+    else:
+        model = train(version, a.seed, folder)
+    if a.test:
+        thresholds = np.array(saved["thresholds"])
 
         def file_probs(y: np.ndarray) -> np.ndarray:
             y = np.pad(y, (0, max(0, SEGMENT_LEN - len(y))))
@@ -132,11 +140,11 @@ def main() -> None:
 
         write_predictions(f"{a.version}_seed{a.seed}", ["original", *EDITS], map(file_probs, test_audio()), multi_label=True)
         return
-    model = train(version, a.seed, folder)
     clean = pool_answers(version, model, Pool(CHECKS, "calibration"))
     thresholds = choose_thresholds(1 / (1 + np.exp(-clean)))
-    weights.parent.mkdir(parents=True, exist_ok=True)
-    torch.save({"state_dict": model.state_dict(), "thresholds": thresholds.tolist()}, weights)
+    if not a.check:
+        weights.parent.mkdir(parents=True, exist_ok=True)
+        torch.save({"state_dict": model.state_dict(), "thresholds": thresholds.tolist()}, weights)
     flags = {n: excerpt_flags(calibrate(pool_answers(version, model, Pool(CHECKS, n)), thresholds)) for n in CHECK_SETS}
     rows = validation_rows(flags, CHECKS)
     with (folder / f"validation_seed{a.seed}.csv").open("w", newline="", encoding="utf-8") as f:

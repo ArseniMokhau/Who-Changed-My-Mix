@@ -15,7 +15,7 @@ def main() -> None:
     songs, _ = split_by_artist(list_audio(SOURCES / "train"), exclude=list_audio(SOURCES / "test"))
     out = DATA / "pools-v5"
     out.mkdir(exist_ok=True)
-    make_pool.build("train", songs, out, processes=6, echoes=[])
+    make_pool.build("train", songs, out, processes=3, echoes=[])
 
 
 if __name__ == "__main__":

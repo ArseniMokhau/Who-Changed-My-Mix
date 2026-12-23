@@ -1,11 +1,13 @@
-"""Validation clips edited with a tool that no version trains on, so versions can be chosen by how they cope with one.
+"""Two extra sets of validation clips: `unseen`, edited with a tool that no version trains on, and `whole`, pitch shifts
+by whole semitones. Most people shift by whole semitones, and then the music stays in tune, which hides the edit.
 
-Usage:  python -m experiments.unseen_clips
+Usage:  python -m experiments.unseen_clips unseen|whole
 
 SoX and Audacity cannot have this job: they are kept for the tests. AudioStretchy (BSD licence) uses time-domain
 harmonic scaling, which repeats or drops whole periods of the sound."""
 
 import random
+import sys
 
 import numpy as np
 from audiostretchy.interface.tdhs import TDHSAudioStretch
@@ -13,7 +15,7 @@ from audiostretchy.interface.tdhs import TDHSAudioStretch
 import edits
 import make_pool
 from dataset import draw_ratio, draw_semitones, list_audio, split_by_artist
-from edits import HEADROOM, SOURCE_SR, Step
+from edits import HEADROOM, SOURCE_SR, TRAIN_TOOLS, Step
 from experiments.paths import DATA, SOURCES
 
 TOOL = "audiostretchy"
@@ -36,7 +38,9 @@ def audiostretchy(y: np.ndarray, rate: float, semitones: float) -> np.ndarray:
 edits.EXTRA_TOOLS[TOOL] = audiostretchy
 
 
-def draw(rng: random.Random, _: tuple[str, ...]) -> list[Step]:
+def draw(rng: random.Random, tools: tuple[str, ...]) -> list[Step]:
+    if tools != (TOOL,):
+        return [Step("pitch_shift", rng.choice([-1, 1]) * rng.randint(1, 5), rng.choice(tools))]
     if rng.random() < 0.5:
         return [Step("time_stretch", draw_ratio(rng), TOOL)]
     return [Step("pitch_shift", draw_semitones(rng), TOOL)]
@@ -46,9 +50,10 @@ make_pool.draw_edits = draw  # worker processes import this file again, so they 
 
 
 def main() -> None:
-    make_pool.POOLS["unseen"] = ("val", EXCERPTS, (TOOL,))
+    name = sys.argv[1]
+    make_pool.POOLS[name] = ("val", EXCERPTS, {"unseen": (TOOL,), "whole": TRAIN_TOOLS}[name])
     _, songs = split_by_artist(list_audio(SOURCES / "train"), exclude=list_audio(SOURCES / "test"))
-    make_pool.build("unseen", songs, DATA / "pools-v3", processes=4, echoes=[])
+    make_pool.build(name, songs, DATA / "pools-v3", processes=4, echoes=[])
 
 
 if __name__ == "__main__":
