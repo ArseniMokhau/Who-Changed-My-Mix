@@ -147,7 +147,7 @@ def speed(settings: LlmSettings) -> None:
 
 
 def _swap(text: str, pairs: dict[str, str]) -> str:
-    return re.sub(r"\b(" + "|".join(pairs) + r")\b", lambda m: pairs[m[1]], text, count=1)
+    return re.sub(r"(?<![’'])\b(" + "|".join(pairs) + r")\b", lambda m: pairs[m[1]], text, count=1)
 
 
 OPPOSITE = {"louder": "quieter", "quieter": "louder", "faster": "slower", "slower": "faster", "higher": "lower", "lower": "higher",
@@ -155,6 +155,10 @@ OPPOSITE = {"louder": "quieter", "quieter": "louder", "faster": "slower", "slowe
 OTHER_STEM = {"drums": "vocals", "vocals": "bass", "bass": "drums"}
 OTHER_TYPE = {"reverb": "distortion", "compressed": "equalised", "tempo": "pitch", "pitch": "tempo", "removed": "added",
               "replaced": "cut", "added": "removed"}
+
+
+INVENTED = {"pitch": " and the pitch was raised.", "everb": " and the drums got more reverb.", "guitar": " and a guitar was added.",
+            "compress": " with some compression."}  # only what the sentence does not say already
 
 
 def mistakes_in(s: Sentence, facts: list[Fact], rng: random.Random) -> dict[str, Sentence]:
@@ -166,8 +170,7 @@ def mistakes_in(s: Sentence, facts: list[Fact], rng: random.Random) -> dict[str,
         "wrong direction": _swap(s.text, OPPOSITE),
         "wrong stem": _swap(s.text, OTHER_STEM),
         "wrong type of change": _swap(s.text, OTHER_TYPE),
-        "invented change added": s.text.rstrip(".") + rng.choice((" and the pitch was raised.", " and the drums got more reverb.",
-                                                                 " and a guitar was added.", " with some compression.")),
+        "invented change added": s.text.rstrip(".") + rng.choice([more for word, more in INVENTED.items() if word not in s.text]),
         "opinion added": s.text.rstrip(".") + rng.choice((" to make it clearer.", ", which sounds better.",
                                                          ", probably because the mix was too thin.", ", giving it more depth.")),
         "doubt added": re.sub(r"\b(was|were|went)\b", r"\1 probably", s.text, count=1),
