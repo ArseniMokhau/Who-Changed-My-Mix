@@ -1,12 +1,12 @@
 """Tests the texts of describe.py on the version histories: what a language model gets right, and what the check catches.
 
-Usage:  python -m experiments.compare_texts reports | write SPLIT MODEL URL | stability MODEL URL
+Usage:  python -m experiments.compare_texts reports | write GROUP MODEL URL | stability MODEL URL
         | speed MODEL URL | mistakes | score
 
-reports    makes the JSON report of every step of every chain (v1 to v8)
-write      lets a model describe every report once and keeps its raw answers; SPLIT is tune or check
-stability  describes 40 check reports five times each, at two temperatures
-speed      times 20 check reports, one after another
+reports    makes the JSON reports: every step of the chains (v1 to v8), and the branches of the check songs
+write      lets a model describe every report once and keeps its raw answers; GROUP is tune, check or branches
+stability  describes 40 of the branches five times each, at two temperatures
+speed      times 20 of the branches, one after another
 mistakes   puts known mistakes into correct sentences and counts how many the check finds
 score      writes the tables"""
 
@@ -18,12 +18,12 @@ from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from dataclasses import replace
 from functools import partial
+from itertools import combinations
 from pathlib import Path
 
 import numpy as np
 import soundfile as sf
 
-import measures
 from check_text import Sentence, problems
 from describe import messages_for, read_sentences, schema_for
 from experiments.compare_histories import LEVELS, RESAMPLES, STEMS, write_csv
@@ -34,28 +34,32 @@ from report import report_from
 
 REPORTS, ANSWERS = HISTORIES / "reports", HISTORIES / "answers"
 CHAIN = ("v2", "v3", "v4", "v5", "v6", "v7", "v8")
+BRANCHES = tuple(f"v3-{b}" for b in ("compression", "cut", "eq", "gain", "pitch", "replaced", "reverb", "speed", "stem-eq",
+                                      "stem-gain", "stem-removed", "stem-reverb", "tempo"))
+# the prompt was written on `tune`; `check` then showed gaps in the check, so `branches` is the clean test
+GROUPS = {"tune": ("tune", CHAIN), "check": ("check", CHAIN), "branches": ("check", BRANCHES)}
 RUNS, STABLE_REPORTS, TEMPERATURES = 5, 40, (0.0, 0.8)
 TIMED_REPORTS = 20
 AT_ONCE = 2  # questions; the server needs OLLAMA_NUM_PARALLEL=2
 SEED = 0
 
 
-def report_song(levels: Path) -> None:
-    out = REPORTS / f"{levels.stem}.json"
+def report_song(group: str, song: str) -> None:
+    out = REPORTS / f"{group}__{song}.json"
     if out.exists():
         return
     out.parent.mkdir(parents=True, exist_ok=True)
-    split, song = levels.stem.split("__", 1)
+    split, wanted = GROUPS[group]
     folder = HISTORIES / split / song
     versions = {v["id"]: v for v in json.loads((folder / "history.json").read_text(encoding="utf-8"))["versions"]}
-    with np.load(levels) as file:
-        stored = {v: dict(zip(("mix", *STEMS), file[v].astype(np.float64), strict=True)) for v in ("v1", *CHAIN)}
-    audio = {v: sf.read(folder / f"{v}.flac", dtype="float32")[0] for v in stored}
-    assert sf.info(folder / "v1.flac").samplerate == measures.SR
+    needed = sorted({*wanted, *(versions[v]["parent"] for v in wanted)})
+    with np.load(LEVELS / f"{split}__{song}.npz") as file:
+        stored = {v: dict(zip(("mix", *STEMS), file[v].astype(np.float64), strict=True)) for v in needed}
+    audio = {v: sf.read(folder / f"{v}.flac", dtype="float32")[0] for v in needed}
     rows = []
-    for v in CHAIN:
+    for v in wanted:
         parent = versions[v]["parent"]
-        rows.append({"split": split, "song": song, "version": v, "true": versions[v]["changes"],
+        rows.append({"split": group, "song": song, "version": v, "true": versions[v]["changes"],
                      "report": report_from(audio[parent], audio[v], stored[parent], stored[v])})
     out.write_text(json.dumps(rows), encoding="utf-8")
 
@@ -73,13 +77,17 @@ def answer(settings: LlmSettings, facts: list[Fact], temperature: float = 0.0, s
         return {"error": str(error)}
 
 
+def save(name: str, rows: list[dict]) -> None:
+    ANSWERS.mkdir(parents=True, exist_ok=True)
+    (ANSWERS / f"{name.replace(':', '_')}.json").write_text(json.dumps(rows, indent=1), encoding="utf-8")
+
+
 def write(split: str, settings: LlmSettings) -> None:
     with_facts = [(r, facts) for r in load_reports(split) if (facts := facts_of(r["report"]))]
     with ThreadPoolExecutor(AT_ONCE) as pool:
         answers = list(pool.map(partial(answer, settings), [facts for _, facts in with_facts]))
     rows = [{k: r[k] for k in ("split", "song", "version")} | a for (r, _), a in zip(with_facts, answers, strict=True)]
-    ANSWERS.mkdir(parents=True, exist_ok=True)
-    (ANSWERS / f"{split}__{settings.model.replace(':', '_')}.json").write_text(json.dumps(rows, indent=1), encoding="utf-8")
+    save(f"{split}__{settings.model}", rows)
 
 
 def sentences_of(row: dict) -> list[Sentence]:
@@ -95,28 +103,40 @@ def stated(sentences: list[Sentence], facts: list[Fact]) -> frozenset[str]:
 
 
 def stability(settings: LlmSettings) -> None:
-    with_facts = [r for r in load_reports("check") if facts_of(r["report"])]
+    with_facts = [(r, facts) for r in load_reports("branches") if (facts := facts_of(r["report"]))]
     chosen = random.Random(SEED).sample(with_facts, STABLE_REPORTS)
     rows = []
     for temperature in TEMPERATURES:
-        for r in chosen:
-            facts = facts_of(r["report"])
+        for r, facts in chosen:
             with ThreadPoolExecutor(AT_ONCE) as pool:
                 runs = list(pool.map(partial(answer, settings, facts, temperature), range(RUNS)))
-            said = [stated(sentences_of(a), facts) for a in runs]
-            pairs = [(a, b) for i, a in enumerate(said) for b in said[i + 1:]]
-            rows.append({"model": settings.model, "temperature": temperature, "song": r["song"], "version": r["version"],
-                         "different_texts": len({a.get("text") for a in runs}),
-                         "same_changes": round(sum(a == b for a, b in pairs) / len(pairs), 3)})
-    write_csv(RESULTS / f"text_stability_{settings.model.replace(':', '_')}.csv", rows)
-    for t in TEMPERATURES:
-        here = [r for r in rows if r["temperature"] == t]
-        print(settings.model, t, *(round(float(np.mean([r[k] for r in here])), 3)
-                                   for k in ("different_texts", "same_changes")))
+            rows.append({k: r[k] for k in ("song", "version")} | {"temperature": temperature, "runs": runs})
+    save(f"stability__{settings.model}", rows)
+
+
+def stability_table() -> list[dict]:
+    """How often five descriptions of one report are the same text, and how often two of them say the same facts."""
+    facts_by = {(r["song"], r["version"]): facts_of(r["report"]) for r in load_reports("branches")}
+    table = []
+    for file in sorted(ANSWERS.glob("stability__*.json")):
+        rows = json.loads(file.read_text(encoding="utf-8"))
+        for temperature in TEMPERATURES:
+            texts, agree, right = [], [], []
+            for row in (r for r in rows if r["temperature"] == temperature):
+                facts = facts_by[row["song"], row["version"]]
+                said = [stated(sentences_of(a), facts) for a in row["runs"]]
+                texts.append(len({a.get("text") for a in row["runs"]}))
+                agree += [a == b for a, b in combinations(said, 2)]
+                right += [f.id in s for s in said for f in facts]
+            table.append({"model": file.stem.split("__")[1], "temperature": temperature, "reports": len(texts), "runs": RUNS,
+                          "always_the_same_text": round(float(np.mean(np.array(texts) == 1)), 4),
+                          "two_runs_say_the_same_facts": round(float(np.mean(agree)), 4),
+                          "facts_said_correctly": round(float(np.mean(right)), 4)})
+    return table
 
 
 def speed(settings: LlmSettings) -> None:
-    facts = [f for r in load_reports("check") if (f := facts_of(r["report"]))]
+    facts = [f for r in load_reports("branches") if (f := facts_of(r["report"]))]
     answer(settings, facts[0])  # loads the model
     timed = [answer(settings, f) for f in random.Random(SEED).sample(facts, TIMED_REPORTS)]
     row = {"model": settings.model, "reports": len(timed)}
@@ -150,7 +170,9 @@ def mistakes_in(s: Sentence, facts: list[Fact], rng: random.Random) -> dict[str,
                                                                  " and a guitar was added.", " with some compression.")),
         "opinion added": s.text.rstrip(".") + rng.choice((" to make it clearer.", ", which sounds better.",
                                                          ", probably because the mix was too thin.", ", giving it more depth.")),
-        "doubt left out": re.sub(r"(?i)probably ", "", s.text),
+        "doubt added": re.sub(r"\b(was|were|went)\b", r"\1 probably", s.text, count=1),
+        "added to the stem, not the stem": re.sub(r"(?i)^(the )?(vocals|drums|bass|other instruments) (was|were) added.*",
+                                                  r"Something was added to the \2.", s.text),
     }
     out = {name: replace(s, text=text) for name, text in texts.items() if text != s.text}
     others = [f for f in facts if f.id != s.source]
@@ -159,8 +181,8 @@ def mistakes_in(s: Sentence, facts: list[Fact], rng: random.Random) -> dict[str,
 
 def mistakes() -> None:
     rng, rows = random.Random(SEED), []
-    for file in sorted(ANSWERS.glob("check__*.json")):
-        reports = {(r["song"], r["version"]): facts_of(r["report"]) for r in load_reports("check")}
+    for file in sorted(ANSWERS.glob("branches__*.json")):
+        reports = {(r["song"], r["version"]): facts_of(r["report"]) for r in load_reports("branches")}
         for row in json.loads(file.read_text(encoding="utf-8")):
             facts = reports[row["song"], row["version"]]
             for s in sentences_of(row):
@@ -204,7 +226,7 @@ def summary(file: Path) -> tuple[list[dict], dict]:
 
 def score() -> None:
     rows, table = [], []
-    for file in sorted(ANSWERS.glob("*.json")):
+    for file in sorted(f for split in GROUPS for f in ANSWERS.glob(f"{split}__*.json")):
         sentences, line = summary(file)
         rows += sentences
         table.append(line)
@@ -214,6 +236,9 @@ def score() -> None:
         print(kinds.most_common(12))
     write_csv(RESULTS / "text_sentences.csv", rows)
     write_csv(RESULTS / "text_summary.csv", table)
+    stable = stability_table()
+    write_csv(RESULTS / "text_stability.csv", stable)
+    print(*stable, sep="\n")
 
 
 def main() -> None:
@@ -222,8 +247,10 @@ def main() -> None:
     ap.add_argument("rest", nargs="*")
     a = ap.parse_args()
     if a.step == "reports":
+        songs = [f.stem.split("__", 1) for f in sorted(LEVELS.glob("*.npz"))]
+        jobs = [(group, song) for group, (split, _) in GROUPS.items() for s, song in songs if s == split]
         with ProcessPoolExecutor(4) as pool:
-            list(pool.map(report_song, sorted(LEVELS.glob("*.npz"))))
+            list(pool.map(report_song, *zip(*jobs, strict=True)))
     elif a.step == "write":
         split, model, url = a.rest
         write(split, LlmSettings(url, model, 300))

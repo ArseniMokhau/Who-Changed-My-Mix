@@ -1,8 +1,8 @@
 """Checks a text about two versions against the facts it was written from.
 
 Every sentence belongs to one fact. It passes only if its numbers, units, direction, stem and type of change are
-those of the fact, if it leaves none of them out, if it says "probably" where the report is not sure, and if it
-adds no opinion, reason or denial. The check knows English words only and is strict: when in doubt, a sentence fails."""
+those of the fact, if it leaves none of them out, and if it adds no doubt, opinion, reason or denial. (Whether a
+change is only probable is not left to the writer: describe.py adds that word itself.) The check knows English words only and is strict: when in doubt, a sentence fails."""
 
 import re
 from dataclasses import dataclass
@@ -25,7 +25,8 @@ TYPE_WORDS = {
     r"tempo|speed\w*|sped|faster|slower|slowed": {"tempo"},
     r"pitch\w*|semitones?|transpos\w*|musical key": {"pitch"},
     r"replac\w*|swapp\w*|substitut\w*": {"part_replaced"},
-    r"cut|shorter|shorten\w*|trimm\w*": {"cut"},
+    r"cut|shorter|shorten\w*|trimm\w*|longer|length\w*|duration|extend\w*|timing": {"cut"},
+    r"shift\w*": {"pitch"},
     r"add(?:ed|ing|ition)?|introduced|inserted": {"stem_added", "reverb", "stem_reverb", "cut"},
     r"remov\w*|delet\w*|missing|taken out": {"stem_removed", "cut"},
     r"loud\w*|quiet\w*|volume|level\w*|gain\w*|softer": {"gain", "stem_gain", "loudness"},
@@ -34,8 +35,8 @@ TYPE_WORDS = {
 NAMES = {
     "reverb": r"reverb\w*", "eq": r"eq|equali[sz]\w*|treble|tone|tonal|frequenc\w*", "compression": r"compress\w*",
     "tempo": r"tempo|speed\w*|sped|faster|slower|slowed", "pitch": r"pitch\w*|semitones?|transpos\w*", "part_replaced": r"replac\w*|swapp\w*",
-    "cut": r"cut|remov\w*|shorter|add(?:ed)?|inserted|longer|repeat\w*", "stem_added": r"add(?:ed|ition)?|introduced",
-    "stem_removed": r"remov\w*|taken out|delet\w*", "gain": r"loud\w*|quiet\w*|volume|level|gain|softer", "loudness": r"loud\w*|LUFS",
+    "cut": r"cut|remov\w*|shorter|add(?:ed)?|inserted|longer|repeat\w*", "stem_added": r"added|introduced|joined",
+    "stem_removed": r"removed|taken out|deleted|left", "gain": r"loud\w*|quiet\w*|volume|level|gain|softer", "loudness": r"loud\w*|LUFS",
 }
 STEMS = {"drums": r"drums?|percussion", "bass": r"bass", "vocals": r"vocals?|voices?|sing(?:er|ing)", "other": r"other\w*"}
 UNKNOWN = (r"guitars?|pianos?|synth\w*|keyboards?|strings|brass|choir|stereo|pann\w*|limit(?:er|ing)|distort\w*|nois\w*|delay\w*|"
@@ -43,6 +44,8 @@ UNKNOWN = (r"guitars?|pianos?|synth\w*|keyboards?|strings|brass|choir|stereo|pan
 OPINION = (r"improv\w*|better|worse|enhanc\w*|profession\w*|inten[dt]\w*|in order to|because|so that|to make|giving|creat\w*|"
            r"result\w*|bright\w*|dark\w*|warm\w*|punch\w*|clean\w*|clear\w*|rich\w*|power\w*|energ\w*|feel\w*|impact\w*|"
            r"significant\w*|slight\w*|subtl\w*|dramatic\w*|noticeabl\w*|suggest\w*|emphasi\w*|focus\w*|overall|engineers?|producers?|artists?")
+# "something was added to the vocals" is not "the vocals were added"
+PART_OF_STEM = r"something|effects?|elements?|sounds?|extra|more|addition\w*|(?:to|from) the (?:drums?|bass|vocals?|other)|had|parts?"
 DENIAL = r"no|not|never|nothing|none|without|unchanged|unaltered|same|neither|nor|remain\w*|\w+n't"
 SIGNED = ("gain", "stem_gain", "tempo", "pitch")  # a change of these without a direction says too little
 
@@ -82,8 +85,6 @@ def _missing(text: str, fact: Fact) -> list[str]:
         out.append("does not say how much or where")
     if fact.type in SIGNED and fact.direction and not _has(f"{UP}|{DOWN}", text) and not re.search(r"(?<!\d)[-+−]\d", text):
         out.append("does not say in which direction")
-    if not fact.certain and not _has(HEDGE, text):
-        out.append("sounds certain, but the report is not")
     return out
 
 
@@ -96,6 +97,8 @@ def problems(sentence: Sentence, facts: list[Fact]) -> list[str]:
     kinds = {fact.type} | ({fact.type.removeprefix("stem_")} if fact.type not in ("stem_added", "stem_removed") else set())
 
     out = [f"the number {m[0].strip()} is not in its fact" for m in NUMBER.finditer(text) if not _fits(m, fact)]
+    if fact.type == "loudness" and re.search(r"\bby\s+[-+−]?\d", text):
+        out.append("gives a level as if it were the change")
     out += [f"the number '{w}' is not in its fact" for w in _has(NUMBER_WORDS, text)]
     for words, allowed in TYPE_WORDS.items():
         if (said := _has(words, text)) and not allowed & kinds:
@@ -108,6 +111,9 @@ def problems(sentence: Sentence, facts: list[Fact]) -> list[str]:
         if fact.direction != sign and (said := _has(words, text)):
             out.append(f"'{said[0]}' is the wrong direction")
     out += [f"'{w}' cannot come from the report" for w in _has(UNKNOWN, text)]
+    out += [f"'{w}' adds a doubt" for w in _has(HEDGE, text)]
+    if fact.type in ("stem_added", "stem_removed"):
+        out += [f"'{w}' is not the stem itself" for w in _has(PART_OF_STEM, text)]
     out += [f"'{w}' is an opinion or a guess" for w in _has(OPINION, text)]
     out += [f"'{w}' denies something" for w in _has(DENIAL, text)]
     return out + _missing(text, fact)

@@ -24,7 +24,6 @@ understood on its own.
 
 - Say everything the fact says: what was changed, on what, how much, and where.
 - Copy numbers in digits and units exactly (3.0 dB). Do not calculate.
-- Some facts are not certain. Their sentences need the word "probably" too.
 - Add nothing: no reasons, no opinions, no effects, nothing about what stayed the same."""
 # small models weigh the end of a prompt most, so the rules they forget are repeated there
 REMINDER = "Write one sentence for each fact. Name what was changed and how, and repeat its numbers in digits."
@@ -34,20 +33,18 @@ Ask = Callable[[list[dict[str, str]], dict], Answer]
 def _for_model(fact: Fact) -> dict[str, object]:
     """A fact in words a small model understands: a direction is part of the amount, not a sign."""
     up = fact.direction > 0
-    louder, boosted = "louder" if up else "quieter", "boosted" if up else "reduced"
-    change = {"gain": "volume", "stem_gain": "volume", "loudness": "loudness of the whole mix went " + ("up" if up else "down"),
-              "tempo": "tempo", "pitch": "pitch", "eq": "tone, with an equaliser", "stem_eq": "tone, with an equaliser", "reverb": "reverb was added",
-              "stem_reverb": "reverb was added", "compression": "was compressed", "stem_added": "was added",
-              "stem_removed": "was removed", "part_replaced": "a part was replaced with something else",
-              "cut": "a part was added" if up else "a part was cut out"}[fact.type]
-    names = {"cut": ("length", "at"), "part_replaced": ("from", "to"), "loudness": ("before", "after"),
+    on = {None: "the whole mix", "other": "the other instruments"}.get(fact.stem, f"the {fact.stem}")
+    whole = {"stem_added": f"{on} joined the song (added)", "stem_removed": f"{on} left the song (removed)",
+             "part_replaced": "a part of the song was replaced with something else",
+             "cut": f"a part was {'added' if up else 'cut out'}", "loudness": f"the loudness {'rose' if up else 'fell'}"}
+    changed = {"gain": "volume", "stem_gain": "volume", "tempo": "tempo", "pitch": "pitch", "eq": "tone, with an equaliser",
+               "stem_eq": "tone, with an equaliser", "reverb": "reverb was added", "stem_reverb": "reverb was added",
+               "compression": "compressed"}
+    names = {"cut": ("length", "at"), "part_replaced": ("start", "end"), "loudness": ("from", "to"),
              "eq": ("amount", "around"), "stem_eq": ("amount", "around")}.get(fact.type, ("amount",))
-    after = {"gain": louder, "stem_gain": louder, "eq": boosted, "stem_eq": boosted, "tempo": "faster" if up else "slower",
-             "pitch": "higher" if up else "lower"}.get(fact.type)
-    out: dict[str, object] = {}
-    if fact.type not in ("cut", "part_replaced", "tempo", "pitch", "loudness"):
-        out["on"] = {None: "the whole mix", "other": "the other instruments"}.get(fact.stem, f"the {fact.stem}")
-    out["change"] = change if fact.certain else f"probably {change}"
+    after = {"gain": "louder" if up else "quieter", "eq": "boosted" if up else "reduced", "tempo": "faster" if up else "slower",
+             "pitch": "higher" if up else "lower"}.get(fact.type.removeprefix("stem_"))
+    out: dict[str, object] = {"what": whole[fact.type]} if fact.type in whole else {"what": changed[fact.type], "on": on}
     out |= {name: str(number) for name, number in zip(names, fact.numbers, strict=False)}
     if after and "amount" in out:
         out["amount"] = f"{out['amount']} {after}"
@@ -56,9 +53,7 @@ def _for_model(fact: Fact) -> dict[str, object]:
 
 def messages_for(facts: list[Fact]) -> list[dict[str, str]]:
     listed = json.dumps({f.id: _for_model(f) for f in facts}, indent=1)
-    unsure = ", ".join(f.id for f in facts if not f.certain)
-    reminder = f'{REMINDER} Use the word "probably" for: {unsure}.' if unsure else REMINDER
-    return [{"role": "system", "content": RULES}, {"role": "user", "content": f"{listed}\n\n{reminder}"}]
+    return [{"role": "system", "content": RULES}, {"role": "user", "content": f"{listed}\n\n{REMINDER}"}]
 
 
 def schema_for(facts: list[Fact]) -> dict:
@@ -87,7 +82,7 @@ def describe(report: dict, ask_model: Ask | None = None) -> dict:
     sentences = []
     for fact in facts:
         by_model = fact.id in written and fact.id not in wrong
-        sentences.append({"text": written[fact.id].text if by_model else fact.plain, "source": fact.source,
+        sentences.append({"text": fact.as_sure(written[fact.id].text if by_model else fact.sentence), "source": fact.source,
                           "confidence": fact.confidence, "written_by": "language model" if by_model else "template"})
     return {"schema": SCHEMA, "text": " ".join(s["text"] for s in sentences) or NOTHING, "sentences": sentences,
             "rejected": [{"text": written[i].text, "problems": found} for i, found in wrong.items()], "error": error}

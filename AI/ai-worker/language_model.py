@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 import requests
 
-DEFAULT_MODEL = "gemma3:4b"
+DEFAULT_MODEL = "qwen3.5:4b"  # the best on the tuning songs, see EXPERIMENTS.md, section 16
 
 
 class LanguageModelError(RuntimeError):

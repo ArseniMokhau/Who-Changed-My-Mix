@@ -8,7 +8,7 @@ from dataclasses import dataclass
 
 from classify import STEM_TYPES
 
-CERTAIN = 0.9  # below this a sentence has to say "probably"
+CERTAIN = 0.9  # below this a sentence says "probably"
 MIN_LOUDNESS_LU = 0.5
 
 
@@ -37,10 +37,9 @@ class Fact:
     def certain(self) -> bool:
         return self.confidence >= CERTAIN
 
-    @property
-    def plain(self) -> str:
-        """The fixed sentence, with "probably" where it belongs."""
-        return self.sentence if self.certain else f"Probably {self.sentence[0].lower()}{self.sentence[1:]}"
+    def as_sure(self, sentence: str) -> str:
+        """The sentence, with "probably" where the report is not sure."""
+        return sentence if self.certain else f"Probably {sentence[0].lower()}{sentence[1:]}"
 
 
 def _sign(value: float) -> int:

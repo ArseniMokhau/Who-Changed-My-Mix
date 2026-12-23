@@ -42,7 +42,7 @@ def test_every_fixed_sentence_passes_the_check() -> None:
     facts = facts_of(EVERYTHING)
 
     assert {f.type for f in facts} == {*SCOPES, "loudness"}
-    assert {f.sentence: problems(Sentence(f.plain, f.id), facts) for f in facts} == {f.sentence: [] for f in facts}
+    assert {f.sentence: problems(Sentence(f.sentence, f.id), facts) for f in facts} == {f.sentence: [] for f in facts}
 
 
 def test_fixed_sentences_say_what_the_report_says() -> None:
@@ -81,15 +81,25 @@ def test_false_or_unsupported_sentences_fail(text: str, why: str) -> None:
     assert any(why in p for p in problems(Sentence(text, "C1"), facts_of(VOCALS)))
 
 
+@pytest.mark.parametrize(("source", "text", "why"), [
+    ("M1", "The loudness of the mix went up by -16.2 LUFS.", "level"),
+    ("C7.1", "A part was replaced, extending the duration from 8.0 seconds to 13.0 seconds.", "extending"),
+    ("C4", "Something was added to the vocals.", "the stem itself"),
+    ("C10", "The whole mix was probably made 4.0 dB louder.", "doubt"),
+])
+def test_mistakes_a_language_model_really_made_fail(source: str, text: str, why: str) -> None:
+    assert any(why in p for p in problems(Sentence(text, source), facts_of(EVERYTHING)))
+
+
 def test_a_sentence_needs_a_fact_that_exists() -> None:
     assert problems(Sentence("The vocals were made 3.3 dB louder.", "C9"), facts_of(VOCALS)) == ["belongs to no fact"]
 
 
-def test_an_unsure_change_must_sound_unsure() -> None:
-    facts = facts_of(report_with(change("compression", confidence=0.6)))
+def test_the_doubt_of_the_report_is_added_to_every_sentence() -> None:
+    report = report_with(change("compression", confidence=0.6))
 
-    assert problems(Sentence("The mix was compressed.", "C1"), facts) == ["sounds certain, but the report is not"]
-    assert problems(Sentence("The mix was probably compressed.", "C1"), facts) == []
+    assert describe(report)["text"] == "Probably the whole mix was compressed."
+    assert describe(report, answers(C1="The mix was compressed."))["text"] == "Probably the mix was compressed."
 
 
 def test_a_sentence_about_another_change_fails() -> None:
@@ -172,7 +182,7 @@ def test_a_stopped_server_is_an_error(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_llm_settings_come_from_the_environment() -> None:
-    assert load_llm_settings({}) == LlmSettings("http://127.0.0.1:11434", "gemma3:4b", 120)
+    assert load_llm_settings({}) == LlmSettings("http://127.0.0.1:11434", "qwen3.5:4b", 120)
     assert load_llm_settings({"LLM_URL": "http://ollama:11434/", "LLM_MODEL": "x", "LLM_TIMEOUT_SEC": "9"}) == \
         LlmSettings("http://ollama:11434", "x", 9)
     with pytest.raises(ValueError, match="LLM_TIMEOUT_SEC"):
