@@ -3,6 +3,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { BullModule } from '@nestjs/bull';
 import { AudioModule } from './audio/audio.module';
 import { SongsModule } from './songs/songs.module';
+import { VersionsModule } from './versions/versions.module';
 import { loadConnectionSettings } from './config/connections';
 
 const connections = loadConnectionSettings();
@@ -22,6 +23,7 @@ const connections = loadConnectionSettings();
     }),
     AudioModule,
     SongsModule,
+    VersionsModule,
   ],
 })
 export class AppModule {}

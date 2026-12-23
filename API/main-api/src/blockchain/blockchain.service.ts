@@ -10,6 +10,8 @@ import {
 import { readFile, stat } from 'fs/promises';
 import { BLOCKCHAIN_CONFIG } from './blockchain.config';
 import type { BlockchainConfig } from './blockchain.config';
+import { signatureRequest } from './version-signature';
+import type { SignatureRequest, VersionMessage } from './version-signature';
 
 const HARDHAT_CHAIN_ID = 31337;
 // Account #0 of Hardhat's public test mnemonic. Used only when talking to a local chain.
@@ -36,6 +38,13 @@ export interface ChainRecord {
   registrant: string;
 }
 
+export interface ChainVersion {
+  registeredAt: Date;
+  author: string;
+  metadataHash: string;
+  parents: string[];
+}
+
 export interface MinedTransaction {
   blockNumber: number;
   succeeded: boolean;
@@ -55,6 +64,8 @@ export interface ChainStatus {
 export class BlockchainService {
   private readonly logger = new Logger(BlockchainService.name);
   private connection?: Connection;
+  /** The transaction sent last. Songs and versions share one wallet, so sending takes turns. */
+  private lastSent: Promise<unknown> = Promise.resolve();
 
   constructor(
     @Inject(BLOCKCHAIN_CONFIG) private readonly config: BlockchainConfig,
@@ -74,8 +85,63 @@ export class BlockchainService {
     return { registeredAt: new Date(Number(registeredAt) * 1000), registrant };
   }
 
+  /** Free read. Returns null when the version is not registered. */
+  async getVersion(fileHash: string): Promise<ChainVersion | null> {
+    const { registry } = await this.connect();
+    const [registeredAt, author, metadataHash, parents] =
+      await this.withTimeout(
+        registry.getFunction('getVersion').staticCall(fileHash) as Promise<
+          [bigint, string, string, string[]]
+        >,
+      );
+    if (registeredAt === 0n) {
+      return null;
+    }
+    return {
+      registeredAt: new Date(Number(registeredAt) * 1000),
+      author,
+      metadataHash,
+      parents: [...parents],
+    };
+  }
+
+  /** What the author has to sign for the contract deployed right now. Does not ask the chain. */
+  async getSignatureRequest(
+    message: VersionMessage,
+  ): Promise<SignatureRequest> {
+    const { chainId, address } = await this.connect();
+    return signatureRequest(chainId, address, message);
+  }
+
+  submitBatch(fileHashes: string[]): Promise<string> {
+    return this.send('registerBatch', [fileHashes]);
+  }
+
+  submitVersions(
+    versions: (VersionMessage & { signature: string })[],
+  ): Promise<string> {
+    return this.send('registerVersions', [
+      versions.map(({ fileHash, parents, metadataHash, author }) => ({
+        fileHash,
+        parents,
+        metadataHash,
+        author,
+      })),
+      versions.map(({ signature }) => signature),
+    ]);
+  }
+
+  /** Two transactions sent at the same moment would get the same nonce, so each waits for the one before. */
+  private send(method: string, args: unknown[]): Promise<string> {
+    const sent = this.lastSent
+      .catch(() => undefined)
+      .then(() => this.sendNow(method, args));
+    this.lastSent = sent;
+    return sent;
+  }
+
   /** Sends the transaction and returns its hash without waiting for it to be mined. */
-  async submitBatch(fileHashes: string[]): Promise<string> {
+  private async sendNow(method: string, args: unknown[]): Promise<string> {
     const { provider, registry, address } = await this.connect();
     // A call to an address without code "succeeds" and does nothing. On a fresh
     // chain it would also use the nonce the deployer expects, moving the contract
@@ -85,8 +151,8 @@ export class BlockchainService {
         `No contract at ${address} yet. Waiting for the deployment.`,
       );
     }
-    const tx = (await registry.getFunction('registerBatch')(
-      fileHashes,
+    const tx = (await registry.getFunction(method)(
+      ...args,
     )) as ContractTransactionResponse;
     return tx.hash;
   }
