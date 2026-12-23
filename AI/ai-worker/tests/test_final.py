@@ -34,3 +34,10 @@ def test_rooms_do_not_lower_the_rank_score_and_order_of_edits_does_not_matter() 
     assert m["two edits, sox", "right_edits"] == 1.0
     assert m["unedited, mixing", "flagged"] == 1.0
     assert set(m) >= {(g, "flagged") for g in UNEDITED}
+
+
+def test_a_method_that_only_hears_the_room_gets_no_credit_in_the_same_room() -> None:
+    m = measures(prepare(ROWS), np.ones(len(ROWS)))
+
+    assert m["edited, minster", "rank"] > 0.5
+    assert m["edited, minster", "rank_same_room"] == 0
