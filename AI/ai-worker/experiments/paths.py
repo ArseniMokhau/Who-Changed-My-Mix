@@ -8,6 +8,7 @@ DATA = Path(os.environ.get("MIXAUDITOR_DATA", "D:/WCMM/Training data/mixauditor"
 SOURCES = DATA / "sources"  # 44.1 kHz mono WAV, in train/ and test/
 TESTSETS = DATA / "testsets"
 POOLS = DATA / "pools"
+ROOMS = DATA / "rooms" / "Audio"
 RESULTS = WORKER / "experiments" / "results"
 PREDICTIONS = RESULTS / "predictions"
 WEIGHTS = WORKER / "weights"

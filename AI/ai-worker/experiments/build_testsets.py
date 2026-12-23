@@ -12,8 +12,10 @@ from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict
 from pathlib import Path
 
+import librosa
 import numpy as np
 import soundfile as sf
+from scipy.signal import fftconvolve
 
 from edits import (
     HELD_OUT_TOOL,
@@ -25,8 +27,8 @@ from edits import (
     ffmpeg_to_model_rate,
     to_model_rate,
 )
-from experiments.paths import JOBS, RESULTS, SOURCES, TESTSETS
-from model import SR
+from experiments.paths import JOBS, RESULTS, ROOMS, SOURCES, TESTSETS
+from model import EDITS, SR
 
 SEED = 2026
 EXCERPT_SEC = 30.0
@@ -35,6 +37,11 @@ SEMITONES = (-3, -1, 1, 3)
 STRENGTH_RATES = (0.67, 0.75, 0.85, 0.9, 0.95, 0.97, 0.98, 0.99, 1.01, 1.02, 1.03, 1.05, 1.1, 1.15, 1.25, 1.5)
 STRENGTH_SEMITONES = (-6, -4, -3, -2, -1, -0.5, -0.25, 0.25, 0.5, 1, 2, 3, 4, 6)
 SPEEDS = (0.67, 0.8, 0.9, 0.95, 0.99, 1.01, 1.05, 1.1, 1.25, 1.5)
+ROOM_FILES = {  # echoes recorded in real places (MIT IR Survey), never used in training
+    "auditorium": "h252_Auditorium_1txts.wav",
+    "gym": "h026_Gym_8txts.wav",
+    "station": "h041_TrainStation_SouthStationBoston_4txts.wav",
+}
 COMBINED = ((0.8, -3), (0.9, 2), (1.1, -2), (1.25, 3))
 
 
@@ -53,6 +60,11 @@ def conditions() -> list[tuple[str, str, list[Step]]]:
     rows += [("resample", f"resample {f} {HELD_OUT_TOOL}", [Step("resample", f, HELD_OUT_TOOL)]) for f in SPEEDS]
     rows += [("mixing", name, [Step("mix", name, "pedalboard")]) for name in MIXES]
     rows += [("mixing", f"reverb {room}", [Step("reverb", room, "pedalboard")]) for room in (0.3, 0.7)]
+    rows += [("rooms", room, [Step("room", room, "recorded")]) for room in ROOM_FILES]
+    rows += [("rooms", "reverb 0.9", [Step("reverb", 0.9, "pedalboard")])]
+    rows += [("rooms", f"{room} {k} {a} {tool}", [Step("room", room, "recorded"), Step(k, a, tool)])
+             for room in ("auditorium", "station") for k, a in (("time_stretch", 1.1), ("pitch_shift", 3))
+             for tool in (*TRAIN_TOOLS, HELD_OUT_TOOL)]
     rows += [("originals", "original", [])]
     rows += [("originals", f"mp3 {kbps}", [Step("mp3", kbps, "ffmpeg")]) for kbps in (128, 320)]
     return rows
@@ -66,7 +78,16 @@ def excerpt(path: Path) -> np.ndarray:
     return y
 
 
+def in_room(y: np.ndarray, echo: np.ndarray) -> np.ndarray:
+    """The song as heard in a room, as loud as before."""
+    out = fftconvolve(y, echo)[:len(y)]
+    return (out * y.std() / (out.std() + 1e-9)).astype(np.float32)
+
+
 def make(test_set: str, steps: list[Step], y: np.ndarray) -> np.ndarray:
+    if steps and steps[0].kind == "room":
+        echo, _ = librosa.load(ROOMS / ROOM_FILES[str(steps[0].amount)], sr=SOURCE_SR)
+        y, steps = in_room(y, echo), steps[1:]
     if test_set != "indist":
         return to_model_rate(apply_steps(y, SOURCE_SR, steps))
     # as v1 was trained and first tested: ffmpeg brings the song to 22.05 kHz, then librosa edits it
@@ -82,7 +103,7 @@ def build_song(path: Path) -> list[dict[str, object]]:
         if not out.exists():
             out.parent.mkdir(parents=True, exist_ok=True)
             sf.write(out, make(test_set, steps, y), SR, subtype="FLOAT")
-        kinds = [s.kind for s in steps if s.kind not in ("mix", "mp3")]
+        kinds = [s.kind for s in steps if s.kind in EDITS]
         rows.append({"set": test_set, "condition": name, "song": path.stem, "edits": "|".join(kinds),
                      "steps": json.dumps([asdict(s) for s in steps]), "seed": SEED, "file": file.as_posix()})
     return rows
