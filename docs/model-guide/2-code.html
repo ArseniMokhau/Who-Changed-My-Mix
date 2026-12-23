@@ -1,0 +1,92 @@
+<h2>The data: making our own right answers</h2>
+<p>To train, we need clips where we <i>know</i> the answer. We use <b>MUSDB18</b>, a collection of 150 songs made for research (for educational use only). The songs are untouched, so we make the edits ourselves and write down what we did.</p>
+<h3>Three groups of songs that never mix</h3>
+<table>
+<tr><th>Group</th><th class="n">Songs</th><th>Used for</th></tr>
+<tr><td>Training</td><td class="n">81</td><td>The model learns from these.</td></tr>
+<tr><td>Validation</td><td class="n">15</td><td>Checking during training, and choosing the thresholds.</td></tr>
+<tr><td>Test</td><td class="n">50</td><td>The final exam. The model never sees these songs before the end.</td></tr>
+</table>
+<p>If the same song were in training and in the exam, the model could remember the song and look clever without having learned anything. We go one step further and also keep <b>artists</b> apart. Two songs by one band often share the same studio sound. Four training songs were left out because their artist also appears in the test group.</p>
+<pre><code>def split_by_artist(files, exclude=(), val_frac=0.15, seed=42):
+    banned = {artist(f) for f in exclude}      # artists of the test songs
+    by_artist = {}
+    for f in files:
+        if artist(f) not in banned:
+            by_artist.setdefault(artist(f), []).append(f)
+    names = sorted(by_artist)
+    random.Random(seed).shuffle(names)         # random, but always the same order
+    ...</code></pre>
+
+<h3><code>edits.py</code>: the editing tools</h3>
+<p>Every tool stretches sound in its own way and leaves its own traces. This file can make the same edit with four different programs.</p>
+<table>
+<tr><th>Tool</th><th>Used in training?</th><th>How it stretches</th></tr>
+<tr><td>librosa</td><td>yes</td><td>Works on the spectrogram (a "phase vocoder")</td></tr>
+<tr><td>pedalboard</td><td>yes</td><td>Uses the Rubber Band engine, common in music software</td></tr>
+<tr><td>ffmpeg</td><td>yes</td><td>Cuts the sound into small pieces and overlaps them</td></tr>
+<tr><td>SoX</td><td><b>never</b></td><td>Also overlaps small pieces, but with its own code</td></tr>
+</table>
+<div class="idea"><b>Why keep one tool secret?</b> In real life somebody will use a program we never trained on. SoX plays that role in our tests. If the model also catches SoX edits, it has learned something general about edited sound and not just the habits of three programs.</div>
+<pre><code>@dataclass(frozen=True)
+class Step:
+    kind: str       # "time_stretch", "pitch_shift", "resample", ...
+    amount: float   # 1.25 = 25% faster, or 3 = three semitones up
+    tool: str       # which program makes the edit</code></pre>
+<p>An edit is written down as a <code>Step</code>. A clip with two edits has two steps. <code>apply_steps</code> carries them out in order. Because each step is saved in a CSV file, every clip can be made again.</p>
+
+<h3><code>dataset.py</code>: choosing random edits</h3>
+<p><code>draw_edits</code> rolls the dice for each clip. About 31% stay unedited. The others get a stretch, a pitch shift, a speed change, or two edits together. About 30% of all clips, edited or not, also get reverb, which the model should ignore. About a third of the changes are very small (1 to 5% speed, or less than a semitone), because those are the hard ones and the model needs practice on them.</p>
+
+<h3><code>make_pool.py</code>: cooking everything in advance</h3>
+<p>Editing is slow, so we do it once and save the clips. Training then only reads them. This has a second advantage: every model and every simpler method learns from exactly the same clips, so the comparison is fair.</p>
+<p>Some clips also get a random "finish": a bit of equaliser, compression or MP3 encoding. The label does not change. The model learns that these things say nothing about speed or pitch.</p>
+
+<h2>Training step by step</h2>
+<p>The file is <code>train.py</code>. Its heart is short:</p>
+<pre><code>for x, y in batches:                      # x = 128 clips, y = their right answers
+    features = waveform_to_views(x, n_mels)   # sound to picture
+    if train:
+        features = hide_parts(features, rng)  # blank out a few stripes
+    logits = model(features)
+    loss = loss_fn(logits, y)             # how wrong was the guess?
+    if train:
+        opt.zero_grad()                   # forget the previous correction
+        loss.backward()                   # which weights caused the mistake?
+        opt.step()                        # change them a little</code></pre>
+<ol>
+<li><b>Guess.</b> The model gets 128 clips at once, called a <b>batch</b>.</li>
+<li><b>Measure.</b> <code>BCEWithLogitsLoss</code> compares each yes/no answer with the truth. Being sure and wrong costs the most.</li>
+<li><b>Blame.</b> <code>backward()</code> works out for each of the 591,000 weights whether a bit more or a bit less would have been better.</li>
+<li><b>Correct.</b> The optimiser (<code>AdamW</code>) takes a small step in that direction. The size of the step is the <b>learning rate</b>. It climbs to 0.002 in the first third of the training and then shrinks to almost zero, like speeding up on the motorway and slowing down before you park.</li>
+</ol>
+
+<h3>Small changes that make the model tougher</h3>
+<p>Every time a clip is used, it is cut at a slightly different place, its volume changes a little, and some very quiet noise is added. The model never sees exactly the same clip twice, which makes it harder to learn the clips by heart. This is called <b>augmentation</b>.</p>
+
+<h3>Keeping the best version</h3>
+<p>After each epoch the model is tested on the validation songs. If it did better than ever before, we remember its weights. At the end we save that version, not the last one. Later versions are sometimes worse because the model begins to memorise the training songs. That is called <b>overfitting</b>.</p>
+
+<h3>Choosing the thresholds</h3>
+<p>When is "sure" sure enough? If we say "edited" too easily, we accuse innocent songs. So we chose a rule first: <b>at most 1% of untouched validation segments may be flagged</b>. <code>choose_thresholds</code> finds the lowest line for each edit that keeps this promise.</p>
+<p>The panel always shows a line at 0.50. To keep that true, <code>calibrate</code> in <code>detector.py</code> moves the scale so that each edit's own threshold lands exactly on 0.50.</p>
+
+<h3>Why three seeds?</h3>
+<p>Training starts from random weights. One lucky start can look better than it is. We train three times with seeds 0, 1 and 2 and report the average and the spread. If the spread is small, the result is not luck.</p>
+
+<h2>Using the trained model</h2>
+<p>When someone uploads a file, the worker runs these files in order:</p>
+<table>
+<tr><th style="width:27%">File</th><th>Job</th></tr>
+<tr><td><code>settings.py</code></td><td>Reads which model to use. <code>MODEL_VERSION=v1</code> brings the old one back.</td></tr>
+<tr><td><code>ai_engine.py</code></td><td>Loads the song and runs everything below.</td></tr>
+<tr><td><code>detector.py</code></td><td>Cuts up to 20 segments, spread evenly over the song, and asks the model about each one.</td></tr>
+<tr><td><code>analysis_result.py</code></td><td>Turns 20 answers into one verdict for the whole song.</td></tr>
+<tr><td><code>webhook.py</code></td><td>Packs the verdict into a message for the API.</td></tr>
+</table>
+<h3>From segments to one verdict</h3>
+<p>One segment can be wrong. A quiet intro has few traces to find. So we take the average over all segments for each edit. An edit counts as found when its average is above 0.50. Two edits can both be above the line, and then we report both.</p>
+<pre><code>def file_probabilities(segment_probs, multi_label):
+    mean = [sum(column) / len(segment_probs) for column in zip(*segment_probs)]
+    # original only as far as the most likely edit is unlikely
+    return [1.0 - max(mean[1:]), *mean[1:]] if multi_label else mean</code></pre>

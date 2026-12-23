@@ -1,0 +1,31 @@
+<h2>Comparing a file with its original</h2>
+<p>The model listens to one file and guesses. If you also have the original, you can do much better, because you can measure the difference. <code>compare.py</code> does that. It has no trained model and no weights. It only calculates.</p>
+<pre><code>python compare.py original.wav suspect.wav</code></pre>
+<h3>The five steps</h3>
+<ol>
+<li><b>Find the pitch change.</b> Both files become a picture in which every semitone has the same height. A pitch shift then moves the whole picture up or down. We slide one over the other until they fit best.</li>
+<li><b>Line up the time.</b> Imagine two people reading the same text aloud at different speeds. You could still draw a line from each word of one to the same word of the other. <i>Dynamic time warping</i> does this for sound.</li>
+<li><b>Read the tempo.</b> If the matching moments run at 1.1 seconds of the original per second of the suspect, the suspect is 10% faster.</li>
+<li><b>Compare matching moments.</b> In eight frequency bands we measure how much louder or quieter the suspect is. This gives the volume, the equaliser curve and the dynamics.</li>
+<li><b>Mark what does not fit.</b> Parts that do not match for at least one second are listed, for example a replaced verse.</li>
+</ol>
+<h3>What you get back</h3>
+<pre><code>class Comparison:
+    tempo_ratio: float       # above 1: the suspect is faster
+    pitch_semitones: float
+    gain_db: float           # change in volume
+    eq_db: dict[int, float]  # change per frequency band, on top of the volume
+    dynamics_ratio: float    # below 1: loud and quiet parts are closer together
+    different: list          # (start, end) in seconds of parts that do not match
+    similarity: float</code></pre>
+<h3>How exact is it?</h3>
+<p>We tested 1,450 pairs made from the 50 test songs. The edits were made with SoX.</p>
+<table>
+<tr><th>What we measured</th><th class="n">Average error</th></tr>
+<tr><td>Tempo</td><td class="n">0.04% or less for every kind of edit</td></tr>
+<tr><td>Pitch</td><td class="n">0.01 semitone or less for every kind of edit</td></tr>
+<tr><td>Volume, when only the volume changed</td><td class="n">0.05 dB</td></tr>
+<tr><td>Equaliser</td><td class="n">0.09 to 0.15 dB</td></tr>
+<tr><td>Replaced 5-second part</td><td class="n">97.5% of it found, 0.1% of the file wrongly marked</td></tr>
+</table>
+<div class="warn"><b>Know the limits.</b> Compression and reverb change the volume too, so the volume result then also contains their effect (about 6 and 3 dB in our test). The dynamics number says <i>that</i> the dynamics changed, not which compressor setting was used. And our system stores only a fingerprint (hash) of each registered song, not the sound, so you have to supply both files yourself. That is why this is a separate program and not a button in the panel.</div>

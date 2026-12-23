@@ -17,6 +17,7 @@ Everything was committed by Azami as Conventional Commits on one branch per mile
 9. [Changes outside the repository](#changes-outside-the-repository)
 10. [Open items](#open-items)
 11. [All commits](#all-commits)
+12. [Milestone 8: model v2 (22–23 December 2026)](#milestone-8-model-v2-2223-december-2026)
 
 ---
 
@@ -273,3 +274,17 @@ These were made on the development machine while working and are not part of any
 | `097d51b` | 2026-11-29 | docs: add design B and describe the new dashboard and API fields |
 
 The commits of milestone 7 are listed in the history of `feat/docker-compose`.
+
+---
+
+## Milestone 8: model v2 (22–23 December 2026)
+
+Branch `feat/model-v2`, not merged. It follows `MODEL_IMPROVEMENTS.md`; P0 and P1 are finished. All results are in [EXPERIMENTS.md](../AI/ai-worker/EXPERIMENTS.md), an introduction is in [model-guide.pdf](model-guide.pdf).
+
+- **Worker:** model v2 with one yes/no answer each for time-stretch, pitch shift and plain speed change, trained on edits from librosa, pedalboard and ffmpeg. `MODEL_VERSION` chooses v1 or v2 (default). `compare.py` compares a file with its original.
+- **Experiments:** 7,450 test files, evaluation scripts, figures and model cards in `AI/ai-worker/experiments/` and `AI/ai-worker/model_cards/`.
+- **API:** accepts the class `resample`. No database change.
+- **Dashboard:** says "speed or pitch probably changed" with the closest match, or "no signs of speed or pitch changes", which is no longer shown in the colour of an original.
+- **New packages (training only):** pedalboard, scikit-learn, matplotlib. On this machine also SoX, used only for tests.
+- **Setup:** weights now belong in `weights/v1/` and `weights/v2/`.
+- **Open:** P2 (methods and CNN variants), P3 to be reviewed, P4 (error analysis, speed). Strong echo causes false alarms.

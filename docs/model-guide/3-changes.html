@@ -1,0 +1,123 @@
+<h2>Change 1: Notes and repeatable training</h2>
+<p><b>The problem.</b> The first model, v1, was trained without keeping any notes. Nobody could say how many rounds it had, or train it again and get the same result.</p>
+<p><b>What we did.</b> <code>train.py</code> now has a <code>--seed</code> and writes one line per epoch to a CSV file.</p>
+<pre><code>torch.use_deterministic_algorithms(True)   # a graphics card is slightly random by default
+torch.manual_seed(a.seed)                  # same seed, same "random" numbers</code></pre>
+<p><b>Did it work?</b> Two runs with the same seed gave exactly the same file. At first they did not. Graphics cards add numbers in a changing order, which gives tiny differences, so we had to switch that off as well.</p>
+
+<h2>Change 2: A fair exam</h2>
+<p><b>The problem.</b> v1 scored 100% in its first test. That test used the same editing program (librosa), at the same sound quality, as the training. It is like giving students the exact questions they practised.</p>
+<p><b>What we did.</b> We built 6,450 test files from the 50 test songs. There are 129 kinds of file: four editing programs, tiny and huge changes, two edits at once, and songs that were only mixed differently. The list is in <code>testsets.csv</code>.</p>
+<table>
+<tr><th>Edits made with</th><th class="n">v1 flagged</th></tr>
+<tr><td>librosa, exactly as in v1's training</td><td class="n">100%</td></tr>
+<tr><td>librosa, on full-quality sound</td><td class="n">43.8%</td></tr>
+<tr><td>pedalboard</td><td class="n">1.5%</td></tr>
+<tr><td>ffmpeg</td><td class="n">0.2%</td></tr>
+<tr><td>SoX</td><td class="n">0%</td></tr>
+</table>
+<div class="warn"><b>What this teaches.</b> v1 had not learned to hear edited sound. It had learned to recognise one program working at one sound quality. A perfect score on an easy test tells you very little.</div>
+<p>One detail matters a lot here. v1's training songs were reduced to 22,050 numbers per second <i>before</i> the edit. Real files are edited at full quality and reduced later. That small difference in order was enough to halve the score. All new edits are therefore made at full quality.</p>
+
+<h2>Change 3: Better practice material</h2>
+<p><b>What we did.</b></p>
+<ul>
+<li>Edits come from three programs instead of one.</li>
+<li>Changes go from 1% to 50% in speed and from 0.2 to 6 semitones in pitch.</li>
+<li>Two new answers: <code>resample</code> (speed and pitch together) and <code>reverb</code>. (Reverb was removed again, see Change 7.)</li>
+<li>Some clips have two edits at once.</li>
+<li>Equaliser, compression and MP3 are added at random, without changing the label.</li>
+</ul>
+<h3>From "pick one" to "yes or no for each"</h3>
+<p>v1 had to pick exactly one answer: original, stretch <i>or</i> pitch. A song with both edits did not fit. v2 answers a separate question for each edit. If all answers are no, the song counts as original.</p>
+<table>
+<tr><th></th><th>v1 (softmax)</th><th>v2 (sigmoid)</th></tr>
+<tr><td>Question</td><td>Which one of these three is it?</td><td>Is this edit there? Asked four times.</td></tr>
+<tr><td>Answers for a stretched and shifted song</td><td>original 5%, stretch 45%, pitch 50%</td><td>stretch 90%, pitch 85%, speed 3%, reverb 2%</td></tr>
+<tr><td>Can report two edits?</td><td>No</td><td>Yes</td></tr>
+</table>
+<p>(The percentages in this table are made up to show the idea.)</p>
+
+<h2>Change 4: When the first try was not good enough</h2>
+<p>Our first v2 used the same network as v1 with the better practice material. After 20 epochs it found only 27% of the edited validation segments. Worse, its score on the training songs kept rising while the score on the validation songs moved up and down. That is overfitting: it was starting to remember its 81 songs.</p>
+<p>So we stopped and tried several ideas, most of them for only 4 epochs. We compared them on the <b>validation</b> songs. The test songs stayed locked away, because choosing the winner on the exam would be cheating.</p>
+<table>
+<tr><th>Idea</th><th class="n">Edited segments found</th></tr>
+<tr><td>First v2, 20 epochs</td><td class="n">27%</td></tr>
+<tr><td>Same picture, new training settings</td><td class="n">37%</td></tr>
+<tr><td>… plus a second view of the picture</td><td class="n">37%</td></tr>
+<tr><td>Finer picture, 4 epochs</td><td class="n">41%</td></tr>
+<tr><td>… plus the second view</td><td class="n">43%</td></tr>
+<tr><td>… plus an even finer time grid</td><td class="n">49%</td></tr>
+<tr><td><b>… plus hiding parts, 8 epochs (chosen)</b></td><td class="n"><b>56%</b></td></tr>
+</table>
+<p>In every row the thresholds allow 1% false alarms, so the numbers can be compared.</p>
+<ul>
+<li><b>New training settings.</b> The learning rate first goes up and then down, and <i>weight decay</i> is 100 times stronger. Weight decay pulls all weights gently towards zero, which makes it harder to memorise.</li>
+<li><b>A finer picture.</b> The Mel picture is made for human ears and merges many high frequencies into one row. But the blur of a drum hit is easiest to see there. v2 uses 257 evenly spaced rows and four times as many time steps.</li>
+<li><b>Two views.</b> The second view subtracts each row's own average, so the song's general sound colour is gone and only the changes over time remain. To be honest, this made no clear difference. We kept it because it does no harm.</li>
+<li><b>Hiding parts.</b> In every training round we blank out a few random stripes of the picture. The model can then not rely on one single spot. This helped the most against memorising.</li>
+</ul>
+<div class="idea"><b>A lesson on the way.</b> Plain speed changes stayed very hard. No idea found more than 15% of them. That makes sense: when a record simply plays faster, no sound has to be invented, so there is almost nothing to notice. The song may only sound a little too bright or too dark, and some songs are like that anyway.</div>
+<pre><code>def waveform_to_views(wave, n_mels=0):
+    x = _decibels(wave, n_mels)
+    normal = (x - x.mean(dim=(1, 2, 3), keepdim=True)) / _spread(x)
+    changes = x - x.mean(dim=3, keepdim=True)   # each row minus its own average over time
+    return torch.cat([normal, changes / _spread(changes)], dim=1)</code></pre>
+
+<h2>Change 5: A repair that did not work</h2>
+<p><b>The problem.</b> v2 noticed many pitch shifts but called them time-stretches. This happened mostly with shifts by whole semitones, the steps between neighbouring piano keys.</p>
+<p><b>Our idea.</b> In training, all shifts were random amounts such as 2.37 semitones. A song shifted like that is slightly out of tune. Maybe the model had learned "out of tune means pitch shift". A whole-semitone shift stays in tune, so that clue is missing.</p>
+<p><b>What we did.</b> We made half of the training shifts whole semitones and trained three new models.</p>
+<p><b>Did it work?</b> No. Whole-semitone shifts were named exactly right in 10.4% of the validation clips, before the change in 9.9%. So we undid it. A likely reason is that many programs shift the pitch by stretching the song first, so both edits leave similar traces. We have not tested that.</p>
+<div class="idea"><b>Why write this down?</b> A failed idea is a result too. The next person does not have to try it again.</div>
+
+<h2>Change 6: A line that looked better than it was</h2>
+<p><b>The idea.</b> v2 judges 3-second pieces and averages them. The limit for "edited" was set for single pieces. Perhaps a limit made for whole songs would find more.</p>
+<table>
+<tr><th>Test files flagged</th><th class="n">Old limit</th><th class="n">Whole-song limit</th></tr>
+<tr><td>Edited, four programs</td><td class="n">37.7%</td><td class="n">59.3%</td></tr>
+<tr><td>Unedited songs (false alarms)</td><td class="n">1.6%</td><td class="n">11.3%</td></tr>
+</table>
+<p>It found more edits, but it also accused many more innocent songs. When we allowed both the same number of false alarms, they found about the same. The model had not become smarter, only less strict. We kept the old limit.</p>
+<div class="warn"><b>Always look at both numbers.</b> A smoke alarm that rings all day also finds every fire.</div>
+
+<h2>Change 7: Ignoring reverb instead of reporting it</h2>
+<p><b>The problem.</b> The first v2 reported reverb as an edit. But every concert hall adds reverb, and so does almost every studio mix. It says nothing about whether somebody changed the song later.</p>
+<p><b>What we did.</b> We removed the answer and now add reverb to 30% of the training clips, edited or not. Then reverb is no help in guessing the answer, and the model learns to look past it.</p>
+<pre><code>def maybe_reverb(rng, steps):
+    if rng.random() >= REVERB_SHARE:         # 70% of the clips: no reverb
+        return steps
+    reverb = Step("reverb", rng.uniform(0.1, 0.95), "pedalboard")
+    # before the edit (a concert that is edited later) or after it (a new mix)
+    return [reverb, *steps] if rng.random() < 0.5 else [*steps, reverb]</code></pre>
+<p><b>Did it work?</b> Yes, better than we expected. All numbers are averages of three models trained with different seeds.</p>
+<table>
+<tr><th>Files flagged as speed or pitch change</th><th class="n">v1</th><th class="n">First v2</th><th class="n">Final v2</th></tr>
+<tr><td>Edited with librosa</td><td class="n">43.8%</td><td class="n">78.3%</td><td class="n"><b>90.8%</b></td></tr>
+<tr><td>Edited with pedalboard</td><td class="n">1.5%</td><td class="n">56.1%</td><td class="n"><b>71.9%</b></td></tr>
+<tr><td>Edited with ffmpeg</td><td class="n">0.2%</td><td class="n">12.0%</td><td class="n"><b>19.6%</b></td></tr>
+<tr><td>Edited with SoX (never heard in training)</td><td class="n">0%</td><td class="n">3.5%</td><td class="n"><b>5.6%</b></td></tr>
+<tr><td>Plain speed change</td><td class="n">0.4%</td><td class="n">3.7%</td><td class="n">3.1%</td></tr>
+<tr><td>Unedited songs (false alarms)</td><td class="n">0%</td><td class="n">0.7%</td><td class="n"><b>0%</b></td></tr>
+</table>
+<p>We cannot say for sure that ignoring reverb is the reason. With one answer less there were also slightly more practice clips for the other edits.</p>
+<h3>Real rooms</h3>
+<p>For the exam we "played" the songs in places whose echo researchers had recorded. The model never heard these places in training.</p>
+<table>
+<tr><th>Unedited songs flagged by mistake</th><th class="n">First v2</th><th class="n">Final v2</th></tr>
+<tr><td>Auditorium</td><td class="n">3.3%</td><td class="n">2.0%</td></tr>
+<tr><td>Gym</td><td class="n">4.7%</td><td class="n">3.3%</td></tr>
+<tr><td>Train station</td><td class="n">42.0%</td><td class="n">53.3%</td></tr>
+</table>
+<p>In normal rooms the model does well. In the station the echo is much stronger than the sound that arrives directly, and the model takes the smeared sound for an edit. This is still unsolved.</p>
+
+<h2>Where the model stands now</h2>
+<figure><img src="strength.png" alt="Share of files flagged against the size of the edit"><figcaption>How many files are flagged (up) for small and large edits (sideways). Orange is v2, grey is v1. The coloured band shows the best and the worst of the three models. The dashed line marks 90%.</figcaption></figure>
+<p>With librosa, v2 hears a song that is only 3% slower or a quarter of a semitone higher in at least 90% of the files. With SoX (bottom row) it hears almost nothing.</p>
+<figure><img src="confusion_v2.png" style="max-width: 105mm" alt="Table of true edits against the answers of v2"><figcaption>Each row is what we really did, each column what v2 answered. A perfect model would have 100% on the diagonal.</figcaption></figure>
+<p>The table shows the two weak points. About half of the edits are missed (first column), and most pitch shifts it finds are called time-stretches. That is why the website now says "speed or pitch probably changed" and names the exact type only as the closest match.</p>
+<figure><img src="training_v2.png" alt="Loss and accuracy per epoch"><figcaption>Training of the three models. The validation curve jumps at first, because the learning rate is high, and calms down when it falls.</figcaption></figure>
+<div class="warn"><b>How to read an answer.</b> "Probably changed" is a good reason to look closer. "No signs found" does not mean that the song is original.</div>
+<h3>From the model to the website</h3>
+<p><code>ai_engine.py</code> loads <code>weights/v2/mixauditor-v2.pt</code> and analyses each uploaded file. The setting <code>MODEL_VERSION=v1</code> brings the old model back. Of our three models we use the one with the lowest <b>validation</b> loss (seed 2). Picking the one with the best test result would again be cheating.</p>
