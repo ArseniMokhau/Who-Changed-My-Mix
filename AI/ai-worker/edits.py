@@ -6,7 +6,7 @@ the model's rate, like a real file on its way through the worker. SoX is never u
 import os
 import shutil
 import subprocess
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from fractions import Fraction
 from pathlib import Path
@@ -26,6 +26,8 @@ SOURCE_SR = 44100
 TRAIN_TOOLS = ("librosa", "pedalboard", "ffmpeg", "audiotsm", "audiotsm_long")
 WSOLA = {"audiotsm": (1024, 512), "audiotsm_long": (3072, 1920)}  # window and step in samples; the step must stay
 # below 2/3 of the window, or speeds near 1.5 come out wrong
+# name -> function (sound, rate, semitones), for the tools of single experiments
+EXTRA_TOOLS: dict[str, Callable[[np.ndarray, float, float], np.ndarray]] = {}
 RESAMPLERS = ("librosa", "ffmpeg", "pedalboard", "polyphase", "soxr_mq")
 HELD_OUT_TOOL = "sox"
 HEADROOM = 0.5  # external tools clip above 1.0, so they get a quieter signal
@@ -111,6 +113,8 @@ def time_stretch(y: np.ndarray, sr: int, rate: float, tool: str) -> np.ndarray:
         return _ffmpeg(y, sr, f"atempo={rate}")
     if tool in WSOLA:
         return _wsola(y, rate, tool)
+    if tool in EXTRA_TOOLS:
+        return EXTRA_TOOLS[tool](y, rate, 0.0)
     if tool == "sox":
         return _sox(y, sr, "tempo", "-m", str(rate))
     raise ValueError(f"Unknown tool {tool!r}.")
@@ -128,6 +132,8 @@ def pitch_shift(y: np.ndarray, sr: int, steps: float, tool: str) -> np.ndarray:
         return _ffmpeg(y, sr, f"asetrate={played},aresample={sr},atempo={sr / played}")
     if tool == "sox":
         return _sox(y, sr, "pitch", str(100 * steps))
+    if tool in EXTRA_TOOLS:
+        return EXTRA_TOOLS[tool](y, 1.0, steps)
     if tool in WSOLA:
         played = round(sr * 2 ** (steps / 12))  # make it longer or shorter, then play it back at the old length
         return resample(_wsola(y, sr / played, tool), played, sr)
