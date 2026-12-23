@@ -204,6 +204,37 @@ def summarise(answered: list[tuple[Pair, dict[str, dict[str, float]]]], split: s
     return rows
 
 
+def amounts(answered: list[tuple[Pair, dict[str, dict[str, float]]]], split: str) -> list[dict[str, object]]:
+    """How far the reported amounts are from the true ones, where the change was found."""
+    errors: dict[str, list[float]] = {}
+    for pair, answers in answered:
+        found = said(answers["with_stems"], with_names=True)
+        for c in pair["true"]:
+            key = c["type"] + (f":{c['stem']}" if c["stem"] else "")
+            value = pair["measured"].get(key)
+            if key not in found or value is None or c["amount"] is None:
+                continue
+            true = float(str(c["amount"]).split()[-1])  # an equaliser is written as "treble +4.5"
+            errors.setdefault(c["type"], []).append(abs(value / true - 1) * 100 if c["type"] == "tempo" else abs(value - true))
+    units = {"tempo": "percent", "pitch": "semitones", "cut": "seconds", "part_replaced": "seconds"}
+    return [{"split": split, "type": kind, "changes": len(v), "unit": units.get(kind, "dB"),
+             "median_error": round(float(np.median(v)), 3), "error_90_percent": round(float(np.percentile(v, 90)), 3)}
+            for kind, v in errors.items()]
+
+
+def confidence(answered: list[tuple[Pair, dict[str, dict[str, float]]]], split: str) -> list[dict[str, object]]:
+    """Of the changes reported with a certain confidence, how many are true?"""
+    claims = [(p, truth(pair, kind.split(":")[0], kind.partition(":")[2] or None))
+              for pair, answers in answered for kind, p in answers["with_stems"].items() if p > SURE]
+    chance, right = (np.array(v) for v in zip(*claims, strict=True))
+    rows = []
+    for low, high in ((0.5, 0.7), (0.7, 0.9), (0.9, 0.99), (0.99, 1.01)):
+        here = (chance >= low) & (chance < high)
+        rows.append({"split": split, "from": low, "to": min(high, 1.0), "claims": int(here.sum()),
+                     "mean_confidence": round(float(chance[here].mean()), 3), "true": round(float(right[here].mean()), 3)})
+    return rows
+
+
 def write_csv(path: Path, rows: list[dict[str, object]]) -> None:
     with path.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
@@ -253,6 +284,8 @@ def main() -> None:
         rows = summarise(tune, "tune") + summarise(check, "check")
         write_csv(RESULTS / "history_summary.csv", rows)
         write_csv(RESULTS / "history_pairs.csv", [pair_row(p, answers) for p, answers in [*tune, *check]])
+        write_csv(RESULTS / "history_amounts.csv", amounts(tune, "tune") + amounts(check, "check"))
+        write_csv(RESULTS / "history_confidence.csv", confidence(tune, "tune") + confidence(check, "check"))
         show(rows)
 
 

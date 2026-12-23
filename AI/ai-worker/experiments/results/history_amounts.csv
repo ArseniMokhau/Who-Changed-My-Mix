@@ -1,0 +1,17 @@
+split,type,changes,unit,median_error,error_90_percent
+tune,eq,38,dB,0.4,0.93
+tune,gain,38,dB,0.0,1.2
+tune,cut,26,seconds,0.01,0.01
+tune,pitch,49,semitones,0.0,0.0
+tune,stem_eq,21,dB,1.9,10.6
+tune,part_replaced,34,seconds,0.035,0.087
+tune,tempo,51,percent,0.018,0.173
+tune,stem_gain,28,dB,0.1,0.43
+check,stem_gain,33,dB,0.2,0.58
+check,stem_eq,14,dB,3.4,6.24
+check,eq,38,dB,0.85,2.16
+check,gain,39,dB,0.0,1.6
+check,part_replaced,33,seconds,0.03,0.1
+check,pitch,50,semitones,0.0,0.01
+check,cut,27,seconds,0.01,0.01
+check,tempo,50,percent,0.009,0.012

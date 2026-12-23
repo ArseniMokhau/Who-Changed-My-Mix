@@ -1,0 +1,9 @@
+split,group,stem_is_inside,questions,said_yes,lowest,median,highest
+tune,same tempo and pitch,True,1304,0.9977,15.2,399.6,1266.2
+tune,same tempo and pitch,False,772,0.0,5.6,6.7,12.8
+tune,tempo or pitch changed,True,264,0.0227,5.5,7.2,28.8
+tune,tempo or pitch changed,False,132,0.0,5.6,6.6,12.2
+check,same tempo and pitch,True,1308,0.9954,13.8,414.0,1267.7
+check,same tempo and pitch,False,774,0.0,5.2,6.5,17.5
+check,tempo or pitch changed,True,268,0.0858,5.5,7.3,89.2
+check,tempo or pitch changed,False,134,0.0,5.2,6.4,13.7

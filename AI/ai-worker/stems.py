@@ -1,7 +1,8 @@
 """Splits a mix into drums, bass, vocals and the rest with Hybrid Demucs, a trained separation model.
 
 It comes with torchaudio and was trained on the training songs of MUSDB18 only, so our test songs are new to it.
-The weights (320 MB) are downloaded on first use. On a CPU it takes about 1.4 times the length of the song."""
+The weights (320 MB) are downloaded on first use. A whole report on two
+versions of 40 s takes about 15 s on a laptop CPU."""
 
 from functools import cache
 
