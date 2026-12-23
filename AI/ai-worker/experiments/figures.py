@@ -21,7 +21,7 @@ FIGURES = RESULTS / "figures"
 SEEDS = ("v2_seed0", "v2_seed1", "v2_seed2")
 ORANGE, BLUE, GREY = "#d9661f", "#2447b0", "#8a909c"
 NAMES = {"rules": "Fixed rules", "svm": "SVM", "forest": "Random forest", "v1": "CNN v1", "librosa": "CNN, librosa only",
-         "mel64": "CNN, 64 Mel bands", "short": "CNN, 1.5 s segments", "v2": "CNN v2"}
+         "mel128": "CNN, 128 Mel bands", "mel64": "CNN, 64 Mel bands", "short": "CNN, 1.5 s segments", "v2": "CNN v2"}
 
 
 def save(fig: plt.Figure, name: str, rows: list[dict[str, object]]) -> None:
@@ -74,7 +74,7 @@ def strength_figure() -> None:
 
 
 def confusion_figure() -> None:
-    """All files with at most one edit made with SoX, pedalboard or nothing: the true edit against the main answer."""
+    """Files with at most one edit, all four tools: the true edit against the main answer."""
     labels = ["original", *EDITS]
     counts = np.zeros((len(labels), len(labels)))
     for run in runs("v2"):

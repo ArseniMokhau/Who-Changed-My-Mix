@@ -1,0 +1,1431 @@
+method,set,condition,files,flagged,low95,high95,right_edits,tempo_or_pitch,segments_flagged,auc
+v1,indist,original,50,0.0,0.0,0.0714,1.0,0.0,0.006,
+v1,indist,time_stretch 0.8 librosa,50,1.0,0.9286,1.0,1.0,1.0,0.995,1.0
+v1,indist,time_stretch 0.9 librosa,50,1.0,0.9286,1.0,1.0,1.0,0.9964,1.0
+v1,indist,time_stretch 1.1 librosa,50,1.0,0.9286,1.0,1.0,1.0,0.9889,1.0
+v1,indist,time_stretch 1.25 librosa,50,1.0,0.9286,1.0,1.0,1.0,0.9875,1.0
+v1,indist,pitch_shift -3 librosa,50,1.0,0.9286,1.0,1.0,1.0,0.998,1.0
+v1,indist,pitch_shift -1 librosa,50,1.0,0.9286,1.0,1.0,1.0,0.998,1.0
+v1,indist,pitch_shift 1 librosa,50,1.0,0.9286,1.0,1.0,1.0,0.996,1.0
+v1,indist,pitch_shift 3 librosa,50,1.0,0.9286,1.0,1.0,1.0,0.996,1.0
+v1,tools,time_stretch 0.8 librosa,50,0.72,0.5833,0.8253,0.0,0.72,0.69,0.9864
+v1,tools,time_stretch 0.9 librosa,50,0.58,0.4423,0.7063,0.0,0.58,0.5527,0.9688
+v1,tools,time_stretch 1.1 librosa,50,0.28,0.1747,0.4167,0.0,0.28,0.3178,0.9132
+v1,tools,time_stretch 1.25 librosa,50,0.14,0.0695,0.2619,0.0,0.14,0.2075,0.862
+v1,tools,pitch_shift -3 librosa,50,0.62,0.4815,0.7414,0.62,0.62,0.554,0.9716
+v1,tools,pitch_shift -1 librosa,50,0.48,0.348,0.6149,0.48,0.48,0.456,0.9392
+v1,tools,pitch_shift 1 librosa,50,0.38,0.2586,0.5185,0.38,0.38,0.378,0.926
+v1,tools,pitch_shift 3 librosa,50,0.3,0.191,0.4375,0.3,0.3,0.302,0.9128
+v1,tools,time_stretch 0.8 pedalboard,50,0.04,0.011,0.1346,0.0,0.04,0.12,0.7142
+v1,tools,time_stretch 0.9 pedalboard,50,0.02,0.0035,0.105,0.0,0.02,0.0582,0.6362
+v1,tools,time_stretch 1.1 pedalboard,50,0.0,0.0,0.0714,0.0,0.0,0.0311,0.5462
+v1,tools,time_stretch 1.25 pedalboard,50,0.0,0.0,0.0714,0.0,0.0,0.015,0.5266
+v1,tools,pitch_shift -3 pedalboard,50,0.02,0.0035,0.105,0.02,0.02,0.032,0.592
+v1,tools,pitch_shift -1 pedalboard,50,0.0,0.0,0.0714,0.0,0.0,0.03,0.5622
+v1,tools,pitch_shift 1 pedalboard,50,0.02,0.0035,0.105,0.02,0.02,0.038,0.5948
+v1,tools,pitch_shift 3 pedalboard,50,0.02,0.0035,0.105,0.02,0.02,0.072,0.6548
+v1,tools,time_stretch 0.8 ffmpeg,50,0.02,0.0035,0.105,0.0,0.02,0.0367,0.5856
+v1,tools,time_stretch 0.9 ffmpeg,50,0.0,0.0,0.0714,0.0,0.0,0.0236,0.5258
+v1,tools,time_stretch 1.1 ffmpeg,50,0.0,0.0,0.0714,0.0,0.0,0.0156,0.4796
+v1,tools,time_stretch 1.25 ffmpeg,50,0.0,0.0,0.0714,0.0,0.0,0.0127,0.4604
+v1,tools,pitch_shift -3 ffmpeg,50,0.0,0.0,0.0714,0.0,0.0,0.024,0.5352
+v1,tools,pitch_shift -1 ffmpeg,50,0.0,0.0,0.0714,0.0,0.0,0.024,0.5252
+v1,tools,pitch_shift 1 ffmpeg,50,0.0,0.0,0.0714,0.0,0.0,0.0222,0.497
+v1,tools,pitch_shift 3 ffmpeg,50,0.0,0.0,0.0714,0.0,0.0,0.0111,0.4874
+v1,tools,time_stretch 0.8 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0417,0.5852
+v1,tools,time_stretch 0.9 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0236,0.5232
+v1,tools,time_stretch 1.1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0222,0.4766
+v1,tools,time_stretch 1.25 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0075,0.4572
+v1,tools,pitch_shift -3 sox,50,0.0,0.0,0.0714,0.0,0.0,0.028,0.5262
+v1,tools,pitch_shift -1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.02,0.5068
+v1,tools,pitch_shift 1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.022,0.5
+v1,tools,pitch_shift 3 sox,50,0.0,0.0,0.0714,0.0,0.0,0.012,0.5052
+v1,strength,time_stretch 0.67 librosa,50,0.94,0.8378,0.9794,0.0,0.94,0.89,0.9996
+v1,strength,time_stretch 0.75 librosa,50,0.76,0.6259,0.857,0.0,0.76,0.7431,0.9912
+v1,strength,time_stretch 0.85 librosa,50,0.72,0.5833,0.8253,0.0,0.72,0.6218,0.9772
+v1,strength,time_stretch 0.9 librosa,50,0.58,0.4423,0.7063,0.0,0.58,0.5527,0.9688
+v1,strength,time_stretch 0.95 librosa,50,0.5,0.3664,0.6336,0.0,0.5,0.474,0.9536
+v1,strength,time_stretch 0.97 librosa,50,0.46,0.3297,0.596,0.0,0.46,0.43,0.944
+v1,strength,time_stretch 0.98 librosa,50,0.44,0.3116,0.5769,0.0,0.44,0.414,0.9428
+v1,strength,time_stretch 0.99 librosa,50,0.4,0.2761,0.5382,0.0,0.4,0.398,0.9384
+v1,strength,time_stretch 1.01 librosa,50,0.36,0.2414,0.4986,0.0,0.36,0.3667,0.9296
+v1,strength,time_stretch 1.02 librosa,50,0.32,0.2076,0.4581,0.0,0.32,0.3622,0.9308
+v1,strength,time_stretch 1.03 librosa,50,0.38,0.2586,0.5185,0.0,0.38,0.3689,0.926
+v1,strength,time_stretch 1.05 librosa,50,0.32,0.2076,0.4581,0.0,0.32,0.3222,0.92
+v1,strength,time_stretch 1.1 librosa,50,0.28,0.1747,0.4167,0.0,0.28,0.3178,0.9132
+v1,strength,time_stretch 1.15 librosa,50,0.22,0.1275,0.3524,0.0,0.22,0.2575,0.8876
+v1,strength,time_stretch 1.25 librosa,50,0.14,0.0695,0.2619,0.0,0.14,0.2075,0.862
+v1,strength,time_stretch 1.5 librosa,50,0.02,0.0035,0.105,0.0,0.02,0.11,0.784
+v1,strength,pitch_shift -6 librosa,50,0.78,0.6476,0.8725,0.78,0.78,0.722,0.99
+v1,strength,pitch_shift -4 librosa,50,0.64,0.5014,0.7586,0.64,0.64,0.594,0.9776
+v1,strength,pitch_shift -3 librosa,50,0.62,0.4815,0.7414,0.62,0.62,0.554,0.9716
+v1,strength,pitch_shift -2 librosa,50,0.5,0.3664,0.6336,0.5,0.5,0.47,0.9628
+v1,strength,pitch_shift -1 librosa,50,0.48,0.348,0.6149,0.48,0.48,0.456,0.9392
+v1,strength,pitch_shift -0.5 librosa,50,0.48,0.348,0.6149,0.48,0.48,0.434,0.936
+v1,strength,pitch_shift -0.25 librosa,50,0.44,0.3116,0.5769,0.44,0.44,0.424,0.938
+v1,strength,pitch_shift 0.25 librosa,50,0.38,0.2586,0.5185,0.38,0.38,0.384,0.932
+v1,strength,pitch_shift 0.5 librosa,50,0.44,0.3116,0.5769,0.44,0.44,0.402,0.936
+v1,strength,pitch_shift 1 librosa,50,0.38,0.2586,0.5185,0.38,0.38,0.378,0.926
+v1,strength,pitch_shift 2 librosa,50,0.38,0.2586,0.5185,0.38,0.38,0.35,0.9256
+v1,strength,pitch_shift 3 librosa,50,0.3,0.191,0.4375,0.3,0.3,0.302,0.9128
+v1,strength,pitch_shift 4 librosa,50,0.34,0.2244,0.4785,0.34,0.34,0.306,0.9008
+v1,strength,pitch_shift 6 librosa,50,0.18,0.0977,0.308,0.18,0.18,0.252,0.8864
+v1,combined,stretch 0.8 pitch -3 librosa,50,1.0,0.9286,1.0,0.0,1.0,0.9933,1.0
+v1,combined,stretch 0.9 pitch 2 librosa,50,1.0,0.9286,1.0,0.0,1.0,0.9764,1.0
+v1,combined,stretch 1.1 pitch -2 librosa,50,1.0,0.9286,1.0,0.0,1.0,0.9689,1.0
+v1,combined,stretch 1.25 pitch 3 librosa,50,0.92,0.8116,0.9685,0.0,0.92,0.8625,1.0
+v1,strength,time_stretch 0.67 sox,50,0.02,0.0035,0.105,0.0,0.02,0.06,0.6888
+v1,strength,time_stretch 0.75 sox,50,0.02,0.0035,0.105,0.0,0.02,0.0477,0.627
+v1,strength,time_stretch 0.85 sox,50,0.0,0.0,0.0714,0.0,0.0,0.02,0.5592
+v1,strength,time_stretch 0.9 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0236,0.5232
+v1,strength,time_stretch 0.95 sox,50,0.0,0.0,0.0714,0.0,0.0,0.026,0.525
+v1,strength,time_stretch 0.97 sox,50,0.0,0.0,0.0714,0.0,0.0,0.026,0.5332
+v1,strength,time_stretch 0.98 sox,50,0.0,0.0,0.0714,0.0,0.0,0.02,0.5102
+v1,strength,time_stretch 0.99 sox,50,0.0,0.0,0.0714,0.0,0.0,0.026,0.5232
+v1,strength,time_stretch 1.01 sox,50,0.0,0.0,0.0714,0.0,0.0,0.02,0.4914
+v1,strength,time_stretch 1.02 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0111,0.4938
+v1,strength,time_stretch 1.03 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0178,0.4892
+v1,strength,time_stretch 1.05 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0133,0.5024
+v1,strength,time_stretch 1.1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0222,0.4766
+v1,strength,time_stretch 1.15 sox,50,0.0,0.0,0.0714,0.0,0.0,0.015,0.4636
+v1,strength,time_stretch 1.25 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0075,0.4572
+v1,strength,time_stretch 1.5 sox,50,0.0,0.0,0.0714,0.0,0.0,0.01,0.4448
+v1,strength,pitch_shift -6 sox,50,0.0,0.0,0.0714,0.0,0.0,0.032,0.5694
+v1,strength,pitch_shift -4 sox,50,0.0,0.0,0.0714,0.0,0.0,0.026,0.555
+v1,strength,pitch_shift -3 sox,50,0.0,0.0,0.0714,0.0,0.0,0.028,0.5262
+v1,strength,pitch_shift -2 sox,50,0.0,0.0,0.0714,0.0,0.0,0.024,0.5146
+v1,strength,pitch_shift -1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.02,0.5068
+v1,strength,pitch_shift -0.5 sox,50,0.0,0.0,0.0714,0.0,0.0,0.03,0.5278
+v1,strength,pitch_shift -0.25 sox,50,0.0,0.0,0.0714,0.0,0.0,0.026,0.5272
+v1,strength,pitch_shift 0.25 sox,50,0.0,0.0,0.0714,0.0,0.0,0.02,0.508
+v1,strength,pitch_shift 0.5 sox,50,0.0,0.0,0.0714,0.0,0.0,0.024,0.5278
+v1,strength,pitch_shift 1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.022,0.5
+v1,strength,pitch_shift 2 sox,50,0.0,0.0,0.0714,0.0,0.0,0.022,0.504
+v1,strength,pitch_shift 3 sox,50,0.0,0.0,0.0714,0.0,0.0,0.012,0.5052
+v1,strength,pitch_shift 4 sox,50,0.0,0.0,0.0714,0.0,0.0,0.016,0.56
+v1,strength,pitch_shift 6 sox,50,0.0,0.0,0.0714,0.0,0.0,0.024,0.6034
+v1,combined,stretch 0.8 pitch -3 sox,50,0.02,0.0035,0.105,0.0,0.02,0.0517,0.6098
+v1,combined,stretch 0.9 pitch 2 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0236,0.536
+v1,combined,stretch 1.1 pitch -2 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0111,0.49
+v1,combined,stretch 1.25 pitch 3 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0075,0.4626
+v1,resample,resample 0.67 sox,50,0.02,0.0035,0.105,0.0,0.02,0.0814,0.64
+v1,resample,resample 0.8 sox,50,0.02,0.0035,0.105,0.0,0.02,0.0683,0.5772
+v1,resample,resample 0.9 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0255,0.5436
+v1,resample,resample 0.95 sox,50,0.0,0.0,0.0714,0.0,0.0,0.028,0.5344
+v1,resample,resample 0.99 sox,50,0.0,0.0,0.0714,0.0,0.0,0.03,0.5206
+v1,resample,resample 1.01 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0222,0.4912
+v1,resample,resample 1.05 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0222,0.4978
+v1,resample,resample 1.1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0222,0.4688
+v1,resample,resample 1.25 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0075,0.4262
+v1,resample,resample 1.5 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0067,0.3706
+v1,mixing,gain_down,50,0.0,0.0,0.0714,1.0,0.0,0.024,
+v1,mixing,eq_bass,50,0.0,0.0,0.0714,1.0,0.0,0.03,
+v1,mixing,eq_treble,50,0.0,0.0,0.0714,1.0,0.0,0.024,
+v1,mixing,eq_mid,50,0.0,0.0,0.0714,1.0,0.0,0.022,
+v1,mixing,compression,50,0.0,0.0,0.0714,1.0,0.0,0.032,
+v1,mixing,reverb 0.3,50,0.0,0.0,0.0714,1.0,0.0,0.026,
+v1,mixing,reverb 0.7,50,0.0,0.0,0.0714,1.0,0.0,0.034,
+v1,rooms,auditorium,50,0.02,0.0035,0.105,0.98,0.02,0.074,
+v1,rooms,gym,50,0.02,0.0035,0.105,0.98,0.02,0.084,
+v1,rooms,station,50,0.04,0.011,0.1346,0.96,0.04,0.134,
+v1,rooms,reverb 0.9,50,0.0,0.0,0.0714,1.0,0.0,0.05,
+v1,rooms,auditorium time_stretch 1.1 librosa,50,0.54,0.404,0.6703,0.0,0.54,0.4667,0.9296
+v1,rooms,auditorium time_stretch 1.1 pedalboard,50,0.02,0.0035,0.105,0.0,0.02,0.0756,0.6364
+v1,rooms,auditorium time_stretch 1.1 ffmpeg,50,0.02,0.0035,0.105,0.0,0.02,0.0556,0.5836
+v1,rooms,auditorium time_stretch 1.1 sox,50,0.02,0.0035,0.105,0.0,0.02,0.0578,0.5822
+v1,rooms,auditorium pitch_shift 3 librosa,50,0.58,0.4423,0.7063,0.58,0.58,0.552,0.9532
+v1,rooms,auditorium pitch_shift 3 pedalboard,50,0.06,0.0206,0.1622,0.06,0.06,0.152,0.7328
+v1,rooms,auditorium pitch_shift 3 ffmpeg,50,0.02,0.0035,0.105,0.02,0.02,0.0622,0.6194
+v1,rooms,auditorium pitch_shift 3 sox,50,0.02,0.0035,0.105,0.02,0.02,0.084,0.658
+v1,rooms,station time_stretch 1.1 librosa,50,0.72,0.5833,0.8253,0.0,0.72,0.6822,0.9848
+v1,rooms,station time_stretch 1.1 pedalboard,50,0.04,0.011,0.1346,0.0,0.04,0.1311,0.7698
+v1,rooms,station time_stretch 1.1 ffmpeg,50,0.02,0.0035,0.105,0.0,0.02,0.1022,0.7612
+v1,rooms,station time_stretch 1.1 sox,50,0.04,0.011,0.1346,0.0,0.04,0.1089,0.7568
+v1,rooms,station pitch_shift 3 librosa,50,0.88,0.7619,0.9438,0.88,0.88,0.812,0.9952
+v1,rooms,station pitch_shift 3 pedalboard,50,0.22,0.1275,0.3524,0.22,0.22,0.276,0.882
+v1,rooms,station pitch_shift 3 ffmpeg,50,0.1,0.0435,0.2136,0.1,0.1,0.1644,0.8272
+v1,rooms,station pitch_shift 3 sox,50,0.12,0.0562,0.2381,0.12,0.12,0.188,0.834
+v1,originals,original,50,0.0,0.0,0.0714,1.0,0.0,0.024,
+v1,originals,mp3 128,50,0.0,0.0,0.0714,1.0,0.0,0.018,
+v1,originals,mp3 320,50,0.0,0.0,0.0714,1.0,0.0,0.02,
+v2_seed0,indist,original,50,0.0,0.0,0.0714,1.0,0.0,0.036,
+v2_seed0,indist,time_stretch 0.8 librosa,50,0.34,0.2244,0.4785,0.24,0.34,0.4817,0.936
+v2_seed0,indist,time_stretch 0.9 librosa,50,0.42,0.2937,0.5577,0.32,0.42,0.4691,0.9348
+v2_seed0,indist,time_stretch 1.1 librosa,50,0.52,0.3851,0.652,0.44,0.52,0.5267,0.9368
+v2_seed0,indist,time_stretch 1.25 librosa,50,0.62,0.4815,0.7414,0.5,0.62,0.585,0.9376
+v2_seed0,indist,pitch_shift -3 librosa,50,0.04,0.011,0.1346,0.02,0.04,0.126,0.7036
+v2_seed0,indist,pitch_shift -1 librosa,50,0.2,0.1124,0.3304,0.06,0.2,0.268,0.7712
+v2_seed0,indist,pitch_shift 1 librosa,50,0.34,0.2244,0.4785,0.06,0.34,0.394,0.902
+v2_seed0,indist,pitch_shift 3 librosa,50,0.36,0.2414,0.4986,0.04,0.36,0.472,0.9356
+v2_seed0,tools,time_stretch 0.8 librosa,50,0.98,0.895,0.9965,0.58,0.98,0.9767,1.0
+v2_seed0,tools,time_stretch 0.9 librosa,50,0.96,0.8654,0.989,0.6,0.96,0.9582,1.0
+v2_seed0,tools,time_stretch 1.1 librosa,50,0.92,0.8116,0.9685,0.66,0.92,0.9111,0.9996
+v2_seed0,tools,time_stretch 1.25 librosa,50,0.92,0.8116,0.9685,0.7,0.92,0.9175,1.0
+v2_seed0,tools,pitch_shift -3 librosa,50,0.7,0.5625,0.809,0.1,0.7,0.744,0.9972
+v2_seed0,tools,pitch_shift -1 librosa,50,0.86,0.7381,0.9305,0.1,0.86,0.836,0.9988
+v2_seed0,tools,pitch_shift 1 librosa,50,0.94,0.8378,0.9794,0.0,0.94,0.938,1.0
+v2_seed0,tools,pitch_shift 3 librosa,50,1.0,0.9286,1.0,0.0,1.0,0.986,1.0
+v2_seed0,tools,time_stretch 0.8 pedalboard,50,0.98,0.895,0.9965,0.64,0.98,0.955,1.0
+v2_seed0,tools,time_stretch 0.9 pedalboard,50,0.8,0.6696,0.8876,0.62,0.8,0.8273,0.9976
+v2_seed0,tools,time_stretch 1.1 pedalboard,50,0.4,0.2761,0.5382,0.3,0.4,0.4533,0.9572
+v2_seed0,tools,time_stretch 1.25 pedalboard,50,0.44,0.3116,0.5769,0.34,0.44,0.5125,0.9624
+v2_seed0,tools,pitch_shift -3 pedalboard,50,0.76,0.6259,0.857,0.18,0.76,0.798,0.9972
+v2_seed0,tools,pitch_shift -1 pedalboard,50,0.82,0.692,0.9023,0.2,0.82,0.84,0.996
+v2_seed0,tools,pitch_shift 1 pedalboard,50,0.92,0.8116,0.9685,0.1,0.92,0.91,0.9992
+v2_seed0,tools,pitch_shift 3 pedalboard,50,0.9,0.7864,0.9565,0.1,0.9,0.91,1.0
+v2_seed0,tools,time_stretch 0.8 ffmpeg,50,0.8,0.6696,0.8876,0.66,0.8,0.8083,0.996
+v2_seed0,tools,time_stretch 0.9 ffmpeg,50,0.26,0.1587,0.3955,0.18,0.26,0.36,0.9352
+v2_seed0,tools,time_stretch 1.1 ffmpeg,50,0.0,0.0,0.0714,0.0,0.0,0.0778,0.6884
+v2_seed0,tools,time_stretch 1.25 ffmpeg,50,0.1,0.0435,0.2136,0.06,0.1,0.2005,0.8524
+v2_seed0,tools,pitch_shift -3 ffmpeg,50,0.02,0.0035,0.105,0.02,0.02,0.104,0.7284
+v2_seed0,tools,pitch_shift -1 ffmpeg,50,0.0,0.0,0.0714,0.0,0.0,0.046,0.5748
+v2_seed0,tools,pitch_shift 1 ffmpeg,50,0.04,0.011,0.1346,0.04,0.04,0.1489,0.72
+v2_seed0,tools,pitch_shift 3 ffmpeg,50,0.46,0.3297,0.596,0.08,0.46,0.5889,0.9864
+v2_seed0,tools,time_stretch 0.8 sox,50,0.16,0.0834,0.2851,0.1,0.16,0.2867,0.8972
+v2_seed0,tools,time_stretch 0.9 sox,50,0.04,0.011,0.1346,0.04,0.04,0.1782,0.8232
+v2_seed0,tools,time_stretch 1.1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0511,0.594
+v2_seed0,tools,time_stretch 1.25 sox,50,0.04,0.011,0.1346,0.04,0.04,0.09,0.7144
+v2_seed0,tools,pitch_shift -3 sox,50,0.0,0.0,0.0714,0.0,0.0,0.046,0.5908
+v2_seed0,tools,pitch_shift -1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.044,0.5408
+v2_seed0,tools,pitch_shift 1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.096,0.6472
+v2_seed0,tools,pitch_shift 3 sox,50,0.16,0.0834,0.2851,0.06,0.16,0.29,0.906
+v2_seed0,strength,time_stretch 0.67 librosa,50,1.0,0.9286,1.0,0.5,1.0,0.9857,1.0
+v2_seed0,strength,time_stretch 0.75 librosa,50,1.0,0.9286,1.0,0.52,1.0,0.9831,1.0
+v2_seed0,strength,time_stretch 0.85 librosa,50,0.96,0.8654,0.989,0.52,0.96,0.9727,1.0
+v2_seed0,strength,time_stretch 0.9 librosa,50,0.96,0.8654,0.989,0.6,0.96,0.9582,1.0
+v2_seed0,strength,time_stretch 0.95 librosa,50,0.96,0.8654,0.989,0.7,0.96,0.932,1.0
+v2_seed0,strength,time_stretch 0.97 librosa,50,0.94,0.8378,0.9794,0.7,0.94,0.896,1.0
+v2_seed0,strength,time_stretch 0.98 librosa,50,0.92,0.8116,0.9685,0.66,0.92,0.868,0.9992
+v2_seed0,strength,time_stretch 0.99 librosa,50,0.84,0.7149,0.9166,0.64,0.84,0.812,0.9944
+v2_seed0,strength,time_stretch 1.01 librosa,50,0.76,0.6259,0.857,0.62,0.76,0.7644,0.9936
+v2_seed0,strength,time_stretch 1.02 librosa,50,0.84,0.7149,0.9166,0.64,0.84,0.82,0.998
+v2_seed0,strength,time_stretch 1.03 librosa,50,0.9,0.7864,0.9565,0.7,0.9,0.84,0.998
+v2_seed0,strength,time_stretch 1.05 librosa,50,0.92,0.8116,0.9685,0.72,0.92,0.8844,0.998
+v2_seed0,strength,time_stretch 1.1 librosa,50,0.92,0.8116,0.9685,0.66,0.92,0.9111,0.9996
+v2_seed0,strength,time_stretch 1.15 librosa,50,0.92,0.8116,0.9685,0.72,0.92,0.905,1.0
+v2_seed0,strength,time_stretch 1.25 librosa,50,0.92,0.8116,0.9685,0.7,0.92,0.9175,1.0
+v2_seed0,strength,time_stretch 1.5 librosa,50,0.94,0.8378,0.9794,0.74,0.94,0.9333,1.0
+v2_seed0,strength,pitch_shift -6 librosa,50,0.38,0.2586,0.5185,0.14,0.38,0.45,0.952
+v2_seed0,strength,pitch_shift -4 librosa,50,0.5,0.3664,0.6336,0.06,0.5,0.626,0.9876
+v2_seed0,strength,pitch_shift -3 librosa,50,0.7,0.5625,0.809,0.1,0.7,0.744,0.9972
+v2_seed0,strength,pitch_shift -2 librosa,50,0.8,0.6696,0.8876,0.04,0.8,0.788,0.9952
+v2_seed0,strength,pitch_shift -1 librosa,50,0.86,0.7381,0.9305,0.1,0.86,0.836,0.9988
+v2_seed0,strength,pitch_shift -0.5 librosa,50,0.9,0.7864,0.9565,0.62,0.9,0.848,0.9996
+v2_seed0,strength,pitch_shift -0.25 librosa,50,0.86,0.7381,0.9305,0.52,0.86,0.804,0.9996
+v2_seed0,strength,pitch_shift 0.25 librosa,50,0.96,0.8654,0.989,0.58,0.96,0.89,0.9996
+v2_seed0,strength,pitch_shift 0.5 librosa,50,0.98,0.895,0.9965,0.56,0.98,0.936,1.0
+v2_seed0,strength,pitch_shift 1 librosa,50,0.94,0.8378,0.9794,0.0,0.94,0.938,1.0
+v2_seed0,strength,pitch_shift 2 librosa,50,1.0,0.9286,1.0,0.0,1.0,0.976,1.0
+v2_seed0,strength,pitch_shift 3 librosa,50,1.0,0.9286,1.0,0.0,1.0,0.986,1.0
+v2_seed0,strength,pitch_shift 4 librosa,50,1.0,0.9286,1.0,0.0,1.0,0.99,1.0
+v2_seed0,strength,pitch_shift 6 librosa,50,1.0,0.9286,1.0,0.0,1.0,0.988,1.0
+v2_seed0,combined,stretch 0.8 pitch -3 librosa,50,1.0,0.9286,1.0,0.66,1.0,0.9817,1.0
+v2_seed0,combined,stretch 0.9 pitch 2 librosa,50,1.0,0.9286,1.0,0.62,1.0,0.9927,1.0
+v2_seed0,combined,stretch 1.1 pitch -2 librosa,50,0.98,0.895,0.9965,0.58,0.98,0.9622,1.0
+v2_seed0,combined,stretch 1.25 pitch 3 librosa,50,1.0,0.9286,1.0,0.82,1.0,0.9975,1.0
+v2_seed0,strength,time_stretch 0.67 sox,50,0.04,0.011,0.1346,0.0,0.04,0.1029,0.5612
+v2_seed0,strength,time_stretch 0.75 sox,50,0.04,0.011,0.1346,0.02,0.04,0.12,0.754
+v2_seed0,strength,time_stretch 0.85 sox,50,0.1,0.0435,0.2136,0.08,0.1,0.2436,0.866
+v2_seed0,strength,time_stretch 0.9 sox,50,0.04,0.011,0.1346,0.04,0.04,0.1782,0.8232
+v2_seed0,strength,time_stretch 0.95 sox,50,0.02,0.0035,0.105,0.02,0.02,0.078,0.6788
+v2_seed0,strength,time_stretch 0.97 sox,50,0.0,0.0,0.0714,0.0,0.0,0.054,0.6128
+v2_seed0,strength,time_stretch 0.98 sox,50,0.0,0.0,0.0714,0.0,0.0,0.046,0.56
+v2_seed0,strength,time_stretch 0.99 sox,50,0.0,0.0,0.0714,0.0,0.0,0.042,0.5308
+v2_seed0,strength,time_stretch 1.01 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0378,0.506
+v2_seed0,strength,time_stretch 1.02 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0378,0.5288
+v2_seed0,strength,time_stretch 1.03 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0311,0.5276
+v2_seed0,strength,time_stretch 1.05 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0333,0.544
+v2_seed0,strength,time_stretch 1.1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0511,0.594
+v2_seed0,strength,time_stretch 1.15 sox,50,0.02,0.0035,0.105,0.02,0.02,0.075,0.6304
+v2_seed0,strength,time_stretch 1.25 sox,50,0.04,0.011,0.1346,0.04,0.04,0.09,0.7144
+v2_seed0,strength,time_stretch 1.5 sox,50,0.08,0.0315,0.1884,0.08,0.08,0.1733,0.828
+v2_seed0,strength,pitch_shift -6 sox,50,0.02,0.0035,0.105,0.02,0.02,0.058,0.6336
+v2_seed0,strength,pitch_shift -4 sox,50,0.02,0.0035,0.105,0.02,0.02,0.052,0.6208
+v2_seed0,strength,pitch_shift -3 sox,50,0.0,0.0,0.0714,0.0,0.0,0.046,0.5908
+v2_seed0,strength,pitch_shift -2 sox,50,0.0,0.0,0.0714,0.0,0.0,0.042,0.5576
+v2_seed0,strength,pitch_shift -1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.044,0.5408
+v2_seed0,strength,pitch_shift -0.5 sox,50,0.08,0.0315,0.1884,0.02,0.08,0.236,0.8988
+v2_seed0,strength,pitch_shift -0.25 sox,50,0.06,0.0206,0.1622,0.0,0.06,0.184,0.8816
+v2_seed0,strength,pitch_shift 0.25 sox,50,0.06,0.0206,0.1622,0.02,0.06,0.156,0.876
+v2_seed0,strength,pitch_shift 0.5 sox,50,0.08,0.0315,0.1884,0.04,0.08,0.192,0.8984
+v2_seed0,strength,pitch_shift 1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.096,0.6472
+v2_seed0,strength,pitch_shift 2 sox,50,0.16,0.0834,0.2851,0.02,0.16,0.242,0.8564
+v2_seed0,strength,pitch_shift 3 sox,50,0.16,0.0834,0.2851,0.06,0.16,0.29,0.906
+v2_seed0,strength,pitch_shift 4 sox,50,0.36,0.2414,0.4986,0.08,0.36,0.482,0.9688
+v2_seed0,strength,pitch_shift 6 sox,50,0.36,0.2414,0.4986,0.12,0.36,0.5,0.9736
+v2_seed0,combined,stretch 0.8 pitch -3 sox,50,0.02,0.0035,0.105,0.0,0.02,0.1233,0.726
+v2_seed0,combined,stretch 0.9 pitch 2 sox,50,0.48,0.348,0.6149,0.0,0.48,0.5891,0.986
+v2_seed0,combined,stretch 1.1 pitch -2 sox,50,0.02,0.0035,0.105,0.0,0.02,0.0822,0.649
+v2_seed0,combined,stretch 1.25 pitch 3 sox,50,0.4,0.2761,0.5382,0.02,0.4,0.52,0.9776
+v2_seed0,resample,resample 0.67 sox,50,0.04,0.011,0.1346,0.04,0.04,0.0871,0.6568
+v2_seed0,resample,resample 0.8 sox,50,0.02,0.0035,0.105,0.02,0.02,0.15,0.8432
+v2_seed0,resample,resample 0.9 sox,50,0.06,0.0206,0.1622,0.06,0.06,0.1782,0.8324
+v2_seed0,resample,resample 0.95 sox,50,0.0,0.0,0.0714,0.0,0.0,0.066,0.6948
+v2_seed0,resample,resample 0.99 sox,50,0.02,0.0035,0.105,0.02,0.02,0.134,0.7932
+v2_seed0,resample,resample 1.01 sox,50,0.02,0.0035,0.105,0.02,0.02,0.1333,0.7624
+v2_seed0,resample,resample 1.05 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0978,0.8112
+v2_seed0,resample,resample 1.1 sox,50,0.1,0.0435,0.2136,0.08,0.1,0.2711,0.93
+v2_seed0,resample,resample 1.25 sox,50,0.06,0.0206,0.1622,0.06,0.06,0.15,0.78
+v2_seed0,resample,resample 1.5 sox,50,0.0,0.0,0.0714,0.0,0.0,0.03,0.5472
+v2_seed0,mixing,gain_down,50,0.0,0.0,0.0714,1.0,0.0,0.03,
+v2_seed0,mixing,eq_bass,50,0.0,0.0,0.0714,1.0,0.0,0.036,
+v2_seed0,mixing,eq_treble,50,0.0,0.0,0.0714,1.0,0.0,0.036,
+v2_seed0,mixing,eq_mid,50,0.0,0.0,0.0714,1.0,0.0,0.034,
+v2_seed0,mixing,compression,50,0.0,0.0,0.0714,1.0,0.0,0.048,
+v2_seed0,mixing,reverb 0.3,50,0.0,0.0,0.0714,1.0,0.0,0.036,
+v2_seed0,mixing,reverb 0.7,50,0.02,0.0035,0.105,0.98,0.02,0.046,
+v2_seed0,rooms,auditorium,50,0.02,0.0035,0.105,0.98,0.02,0.1,
+v2_seed0,rooms,gym,50,0.02,0.0035,0.105,0.98,0.02,0.082,
+v2_seed0,rooms,station,50,0.58,0.4423,0.7063,0.42,0.58,0.604,
+v2_seed0,rooms,reverb 0.9,50,0.02,0.0035,0.105,0.98,0.02,0.062,
+v2_seed0,rooms,auditorium time_stretch 1.1 librosa,50,0.9,0.7864,0.9565,0.54,0.9,0.9089,0.9984
+v2_seed0,rooms,auditorium time_stretch 1.1 pedalboard,50,0.74,0.6045,0.8413,0.48,0.74,0.7222,0.9924
+v2_seed0,rooms,auditorium time_stretch 1.1 ffmpeg,50,0.12,0.0562,0.2381,0.08,0.12,0.24,0.8836
+v2_seed0,rooms,auditorium time_stretch 1.1 sox,50,0.08,0.0315,0.1884,0.08,0.08,0.1622,0.8276
+v2_seed0,rooms,auditorium pitch_shift 3 librosa,50,1.0,0.9286,1.0,0.04,1.0,0.976,1.0
+v2_seed0,rooms,auditorium pitch_shift 3 pedalboard,50,1.0,0.9286,1.0,0.16,1.0,0.96,1.0
+v2_seed0,rooms,auditorium pitch_shift 3 ffmpeg,50,0.76,0.6259,0.857,0.24,0.76,0.7867,0.9964
+v2_seed0,rooms,auditorium pitch_shift 3 sox,50,0.22,0.1275,0.3524,0.1,0.22,0.454,0.9696
+v2_seed0,rooms,station time_stretch 1.1 librosa,50,0.98,0.895,0.9965,0.56,0.98,0.9578,1.0
+v2_seed0,rooms,station time_stretch 1.1 pedalboard,50,0.98,0.895,0.9965,0.58,0.98,0.9644,1.0
+v2_seed0,rooms,station time_stretch 1.1 ffmpeg,50,0.82,0.692,0.9023,0.58,0.82,0.8044,0.9972
+v2_seed0,rooms,station time_stretch 1.1 sox,50,0.62,0.4815,0.7414,0.44,0.62,0.6689,0.9824
+v2_seed0,rooms,station pitch_shift 3 librosa,50,1.0,0.9286,1.0,0.04,1.0,0.988,1.0
+v2_seed0,rooms,station pitch_shift 3 pedalboard,50,1.0,0.9286,1.0,0.08,1.0,0.986,1.0
+v2_seed0,rooms,station pitch_shift 3 ffmpeg,50,1.0,0.9286,1.0,0.08,1.0,0.9756,1.0
+v2_seed0,rooms,station pitch_shift 3 sox,50,0.94,0.8378,0.9794,0.34,0.94,0.91,1.0
+v2_seed0,originals,original,50,0.0,0.0,0.0714,1.0,0.0,0.03,
+v2_seed0,originals,mp3 128,50,0.0,0.0,0.0714,1.0,0.0,0.036,
+v2_seed0,originals,mp3 320,50,0.0,0.0,0.0714,1.0,0.0,0.026,
+v2_seed1,indist,original,50,0.0,0.0,0.0714,1.0,0.0,0.028,
+v2_seed1,indist,time_stretch 0.8 librosa,50,0.34,0.2244,0.4785,0.22,0.34,0.4167,0.9392
+v2_seed1,indist,time_stretch 0.9 librosa,50,0.38,0.2586,0.5185,0.26,0.38,0.4345,0.9408
+v2_seed1,indist,time_stretch 1.1 librosa,50,0.44,0.3116,0.5769,0.32,0.44,0.4778,0.9456
+v2_seed1,indist,time_stretch 1.25 librosa,50,0.48,0.348,0.6149,0.38,0.48,0.51,0.9528
+v2_seed1,indist,pitch_shift -3 librosa,50,0.04,0.011,0.1346,0.0,0.04,0.14,0.7048
+v2_seed1,indist,pitch_shift -1 librosa,50,0.24,0.143,0.3741,0.02,0.24,0.268,0.8424
+v2_seed1,indist,pitch_shift 1 librosa,50,0.28,0.1747,0.4167,0.04,0.28,0.412,0.9208
+v2_seed1,indist,pitch_shift 3 librosa,50,0.44,0.3116,0.5769,0.06,0.44,0.486,0.9504
+v2_seed1,tools,time_stretch 0.8 librosa,50,0.98,0.895,0.9965,0.52,0.98,0.9767,1.0
+v2_seed1,tools,time_stretch 0.9 librosa,50,0.94,0.8378,0.9794,0.54,0.94,0.9582,0.9996
+v2_seed1,tools,time_stretch 1.1 librosa,50,0.92,0.8116,0.9685,0.64,0.92,0.9067,0.9984
+v2_seed1,tools,time_stretch 1.25 librosa,50,0.92,0.8116,0.9685,0.64,0.92,0.9,0.9988
+v2_seed1,tools,pitch_shift -3 librosa,50,0.68,0.5419,0.7924,0.06,0.68,0.718,0.9952
+v2_seed1,tools,pitch_shift -1 librosa,50,0.82,0.692,0.9023,0.1,0.82,0.838,0.9976
+v2_seed1,tools,pitch_shift 1 librosa,50,0.96,0.8654,0.989,0.06,0.96,0.936,0.998
+v2_seed1,tools,pitch_shift 3 librosa,50,0.98,0.895,0.9965,0.0,0.98,0.988,1.0
+v2_seed1,tools,time_stretch 0.8 pedalboard,50,0.98,0.895,0.9965,0.64,0.98,0.9283,0.9988
+v2_seed1,tools,time_stretch 0.9 pedalboard,50,0.76,0.6259,0.857,0.62,0.76,0.7509,0.9932
+v2_seed1,tools,time_stretch 1.1 pedalboard,50,0.3,0.191,0.4375,0.22,0.3,0.4178,0.9496
+v2_seed1,tools,time_stretch 1.25 pedalboard,50,0.34,0.2244,0.4785,0.26,0.34,0.425,0.954
+v2_seed1,tools,pitch_shift -3 pedalboard,50,0.72,0.5833,0.8253,0.2,0.72,0.744,0.992
+v2_seed1,tools,pitch_shift -1 pedalboard,50,0.76,0.6259,0.857,0.14,0.76,0.776,0.994
+v2_seed1,tools,pitch_shift 1 pedalboard,50,0.9,0.7864,0.9565,0.16,0.9,0.872,0.9976
+v2_seed1,tools,pitch_shift 3 pedalboard,50,0.84,0.7149,0.9166,0.14,0.84,0.86,0.9988
+v2_seed1,tools,time_stretch 0.8 ffmpeg,50,0.78,0.6476,0.8725,0.66,0.78,0.7533,0.992
+v2_seed1,tools,time_stretch 0.9 ffmpeg,50,0.16,0.0834,0.2851,0.12,0.16,0.2436,0.926
+v2_seed1,tools,time_stretch 1.1 ffmpeg,50,0.0,0.0,0.0714,0.0,0.0,0.06,0.71
+v2_seed1,tools,time_stretch 1.25 ffmpeg,50,0.04,0.011,0.1346,0.04,0.04,0.132,0.8476
+v2_seed1,tools,pitch_shift -3 ffmpeg,50,0.02,0.0035,0.105,0.0,0.02,0.05,0.7652
+v2_seed1,tools,pitch_shift -1 ffmpeg,50,0.0,0.0,0.0714,0.0,0.0,0.026,0.6052
+v2_seed1,tools,pitch_shift 1 ffmpeg,50,0.0,0.0,0.0714,0.0,0.0,0.0822,0.77
+v2_seed1,tools,pitch_shift 3 ffmpeg,50,0.36,0.2414,0.4986,0.06,0.36,0.5111,0.9724
+v2_seed1,tools,time_stretch 0.8 sox,50,0.18,0.0977,0.308,0.14,0.18,0.275,0.9296
+v2_seed1,tools,time_stretch 0.9 sox,50,0.04,0.011,0.1346,0.04,0.04,0.1182,0.8572
+v2_seed1,tools,time_stretch 1.1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0356,0.6456
+v2_seed1,tools,time_stretch 1.25 sox,50,0.02,0.0035,0.105,0.02,0.02,0.0625,0.7372
+v2_seed1,tools,pitch_shift -3 sox,50,0.0,0.0,0.0714,0.0,0.0,0.018,0.6716
+v2_seed1,tools,pitch_shift -1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.02,0.5386
+v2_seed1,tools,pitch_shift 1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.076,0.7236
+v2_seed1,tools,pitch_shift 3 sox,50,0.22,0.1275,0.3524,0.04,0.22,0.298,0.9188
+v2_seed1,strength,time_stretch 0.67 librosa,50,1.0,0.9286,1.0,0.48,1.0,0.9786,1.0
+v2_seed1,strength,time_stretch 0.75 librosa,50,0.98,0.895,0.9965,0.5,0.98,0.9815,1.0
+v2_seed1,strength,time_stretch 0.85 librosa,50,0.98,0.895,0.9965,0.54,0.98,0.9636,0.9996
+v2_seed1,strength,time_stretch 0.9 librosa,50,0.94,0.8378,0.9794,0.54,0.94,0.9582,0.9996
+v2_seed1,strength,time_stretch 0.95 librosa,50,0.96,0.8654,0.989,0.62,0.96,0.934,0.9992
+v2_seed1,strength,time_stretch 0.97 librosa,50,0.9,0.7864,0.9565,0.6,0.9,0.886,0.9984
+v2_seed1,strength,time_stretch 0.98 librosa,50,0.88,0.7619,0.9438,0.6,0.88,0.854,0.9972
+v2_seed1,strength,time_stretch 0.99 librosa,50,0.8,0.6696,0.8876,0.52,0.8,0.804,0.9956
+v2_seed1,strength,time_stretch 1.01 librosa,50,0.72,0.5833,0.8253,0.5,0.72,0.7467,0.9936
+v2_seed1,strength,time_stretch 1.02 librosa,50,0.82,0.692,0.9023,0.56,0.82,0.8333,0.9952
+v2_seed1,strength,time_stretch 1.03 librosa,50,0.88,0.7619,0.9438,0.58,0.88,0.8333,0.9968
+v2_seed1,strength,time_stretch 1.05 librosa,50,0.88,0.7619,0.9438,0.64,0.88,0.8867,0.9972
+v2_seed1,strength,time_stretch 1.1 librosa,50,0.92,0.8116,0.9685,0.64,0.92,0.9067,0.9984
+v2_seed1,strength,time_stretch 1.15 librosa,50,0.92,0.8116,0.9685,0.62,0.92,0.915,0.9988
+v2_seed1,strength,time_stretch 1.25 librosa,50,0.92,0.8116,0.9685,0.64,0.92,0.9,0.9988
+v2_seed1,strength,time_stretch 1.5 librosa,50,0.96,0.8654,0.989,0.74,0.96,0.92,0.9988
+v2_seed1,strength,pitch_shift -6 librosa,50,0.32,0.2076,0.4581,0.14,0.32,0.452,0.9428
+v2_seed1,strength,pitch_shift -4 librosa,50,0.52,0.3851,0.652,0.08,0.52,0.618,0.98
+v2_seed1,strength,pitch_shift -3 librosa,50,0.68,0.5419,0.7924,0.06,0.68,0.718,0.9952
+v2_seed1,strength,pitch_shift -2 librosa,50,0.82,0.692,0.9023,0.04,0.82,0.79,0.9956
+v2_seed1,strength,pitch_shift -1 librosa,50,0.82,0.692,0.9023,0.1,0.82,0.838,0.9976
+v2_seed1,strength,pitch_shift -0.5 librosa,50,0.94,0.8378,0.9794,0.72,0.94,0.928,0.9996
+v2_seed1,strength,pitch_shift -0.25 librosa,50,0.88,0.7619,0.9438,0.64,0.88,0.852,0.9988
+v2_seed1,strength,pitch_shift 0.25 librosa,50,0.9,0.7864,0.9565,0.56,0.9,0.892,0.998
+v2_seed1,strength,pitch_shift 0.5 librosa,50,0.96,0.8654,0.989,0.62,0.96,0.962,1.0
+v2_seed1,strength,pitch_shift 1 librosa,50,0.96,0.8654,0.989,0.06,0.96,0.936,0.998
+v2_seed1,strength,pitch_shift 2 librosa,50,0.98,0.895,0.9965,0.02,0.98,0.98,1.0
+v2_seed1,strength,pitch_shift 3 librosa,50,0.98,0.895,0.9965,0.0,0.98,0.988,1.0
+v2_seed1,strength,pitch_shift 4 librosa,50,1.0,0.9286,1.0,0.0,1.0,0.99,1.0
+v2_seed1,strength,pitch_shift 6 librosa,50,1.0,0.9286,1.0,0.0,1.0,0.986,1.0
+v2_seed1,combined,stretch 0.8 pitch -3 librosa,50,1.0,0.9286,1.0,0.62,1.0,0.975,1.0
+v2_seed1,combined,stretch 0.9 pitch 2 librosa,50,1.0,0.9286,1.0,0.8,1.0,0.9836,1.0
+v2_seed1,combined,stretch 1.1 pitch -2 librosa,50,0.98,0.895,0.9965,0.6,0.98,0.9711,1.0
+v2_seed1,combined,stretch 1.25 pitch 3 librosa,50,1.0,0.9286,1.0,0.86,1.0,0.99,1.0
+v2_seed1,strength,time_stretch 0.67 sox,50,0.02,0.0035,0.105,0.0,0.02,0.0257,0.4292
+v2_seed1,strength,time_stretch 0.75 sox,50,0.06,0.0206,0.1622,0.04,0.06,0.1508,0.8688
+v2_seed1,strength,time_stretch 0.85 sox,50,0.1,0.0435,0.2136,0.08,0.1,0.2182,0.8992
+v2_seed1,strength,time_stretch 0.9 sox,50,0.04,0.011,0.1346,0.04,0.04,0.1182,0.8572
+v2_seed1,strength,time_stretch 0.95 sox,50,0.02,0.0035,0.105,0.02,0.02,0.056,0.734
+v2_seed1,strength,time_stretch 0.97 sox,50,0.0,0.0,0.0714,0.0,0.0,0.048,0.6476
+v2_seed1,strength,time_stretch 0.98 sox,50,0.0,0.0,0.0714,0.0,0.0,0.03,0.6144
+v2_seed1,strength,time_stretch 0.99 sox,50,0.0,0.0,0.0714,0.0,0.0,0.036,0.5884
+v2_seed1,strength,time_stretch 1.01 sox,50,0.0,0.0,0.0714,0.0,0.0,0.02,0.546
+v2_seed1,strength,time_stretch 1.02 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0267,0.5676
+v2_seed1,strength,time_stretch 1.03 sox,50,0.0,0.0,0.0714,0.0,0.0,0.02,0.565
+v2_seed1,strength,time_stretch 1.05 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0311,0.5904
+v2_seed1,strength,time_stretch 1.1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0356,0.6456
+v2_seed1,strength,time_stretch 1.15 sox,50,0.0,0.0,0.0714,0.0,0.0,0.05,0.679
+v2_seed1,strength,time_stretch 1.25 sox,50,0.02,0.0035,0.105,0.02,0.02,0.0625,0.7372
+v2_seed1,strength,time_stretch 1.5 sox,50,0.04,0.011,0.1346,0.04,0.04,0.0933,0.8264
+v2_seed1,strength,pitch_shift -6 sox,50,0.02,0.0035,0.105,0.02,0.02,0.042,0.7356
+v2_seed1,strength,pitch_shift -4 sox,50,0.0,0.0,0.0714,0.0,0.0,0.042,0.682
+v2_seed1,strength,pitch_shift -3 sox,50,0.0,0.0,0.0714,0.0,0.0,0.018,0.6716
+v2_seed1,strength,pitch_shift -2 sox,50,0.0,0.0,0.0714,0.0,0.0,0.02,0.6356
+v2_seed1,strength,pitch_shift -1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.02,0.5386
+v2_seed1,strength,pitch_shift -0.5 sox,50,0.04,0.011,0.1346,0.02,0.04,0.176,0.8796
+v2_seed1,strength,pitch_shift -0.25 sox,50,0.02,0.0035,0.105,0.02,0.02,0.124,0.8284
+v2_seed1,strength,pitch_shift 0.25 sox,50,0.02,0.0035,0.105,0.02,0.02,0.098,0.8464
+v2_seed1,strength,pitch_shift 0.5 sox,50,0.04,0.011,0.1346,0.04,0.04,0.156,0.882
+v2_seed1,strength,pitch_shift 1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.076,0.7236
+v2_seed1,strength,pitch_shift 2 sox,50,0.1,0.0435,0.2136,0.0,0.1,0.192,0.8784
+v2_seed1,strength,pitch_shift 3 sox,50,0.22,0.1275,0.3524,0.04,0.22,0.298,0.9188
+v2_seed1,strength,pitch_shift 4 sox,50,0.42,0.2937,0.5577,0.08,0.42,0.46,0.9684
+v2_seed1,strength,pitch_shift 6 sox,50,0.48,0.348,0.6149,0.1,0.48,0.562,0.9748
+v2_seed1,combined,stretch 0.8 pitch -3 sox,50,0.02,0.0035,0.105,0.0,0.02,0.1633,0.864
+v2_seed1,combined,stretch 0.9 pitch 2 sox,50,0.42,0.2937,0.5577,0.0,0.42,0.5182,0.9736
+v2_seed1,combined,stretch 1.1 pitch -2 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0556,0.7428
+v2_seed1,combined,stretch 1.25 pitch 3 sox,50,0.38,0.2586,0.5185,0.02,0.38,0.46,0.9692
+v2_seed1,resample,resample 0.67 sox,50,0.02,0.0035,0.105,0.02,0.02,0.0429,0.6348
+v2_seed1,resample,resample 0.8 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0367,0.764
+v2_seed1,resample,resample 0.9 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0564,0.7684
+v2_seed1,resample,resample 0.95 sox,50,0.0,0.0,0.0714,0.0,0.0,0.022,0.626
+v2_seed1,resample,resample 0.99 sox,50,0.0,0.0,0.0714,0.0,0.0,0.062,0.7372
+v2_seed1,resample,resample 1.01 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0511,0.7304
+v2_seed1,resample,resample 1.05 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0644,0.7396
+v2_seed1,resample,resample 1.1 sox,50,0.02,0.0035,0.105,0.0,0.02,0.1778,0.9092
+v2_seed1,resample,resample 1.25 sox,50,0.0,0.0,0.0714,0.0,0.0,0.035,0.736
+v2_seed1,resample,resample 1.5 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0167,0.5404
+v2_seed1,mixing,gain_down,50,0.0,0.0,0.0714,1.0,0.0,0.034,
+v2_seed1,mixing,eq_bass,50,0.0,0.0,0.0714,1.0,0.0,0.034,
+v2_seed1,mixing,eq_treble,50,0.0,0.0,0.0714,1.0,0.0,0.03,
+v2_seed1,mixing,eq_mid,50,0.0,0.0,0.0714,1.0,0.0,0.032,
+v2_seed1,mixing,compression,50,0.0,0.0,0.0714,1.0,0.0,0.032,
+v2_seed1,mixing,reverb 0.3,50,0.0,0.0,0.0714,1.0,0.0,0.026,
+v2_seed1,mixing,reverb 0.7,50,0.0,0.0,0.0714,1.0,0.0,0.036,
+v2_seed1,rooms,auditorium,50,0.0,0.0,0.0714,1.0,0.0,0.06,
+v2_seed1,rooms,gym,50,0.02,0.0035,0.105,0.98,0.02,0.066,
+v2_seed1,rooms,station,50,0.5,0.3664,0.6336,0.5,0.5,0.59,
+v2_seed1,rooms,reverb 0.9,50,0.02,0.0035,0.105,0.98,0.02,0.048,
+v2_seed1,rooms,auditorium time_stretch 1.1 librosa,50,0.9,0.7864,0.9565,0.42,0.9,0.88,0.9964
+v2_seed1,rooms,auditorium time_stretch 1.1 pedalboard,50,0.48,0.348,0.6149,0.28,0.48,0.5733,0.98
+v2_seed1,rooms,auditorium time_stretch 1.1 ffmpeg,50,0.08,0.0315,0.1884,0.02,0.08,0.1511,0.8296
+v2_seed1,rooms,auditorium time_stretch 1.1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.08,0.7798
+v2_seed1,rooms,auditorium pitch_shift 3 librosa,50,0.98,0.895,0.9965,0.06,0.98,0.976,1.0
+v2_seed1,rooms,auditorium pitch_shift 3 pedalboard,50,0.98,0.895,0.9965,0.2,0.98,0.954,1.0
+v2_seed1,rooms,auditorium pitch_shift 3 ffmpeg,50,0.52,0.3851,0.652,0.18,0.52,0.6267,0.9864
+v2_seed1,rooms,auditorium pitch_shift 3 sox,50,0.22,0.1275,0.3524,0.1,0.22,0.332,0.9332
+v2_seed1,rooms,station time_stretch 1.1 librosa,50,1.0,0.9286,1.0,0.34,1.0,0.9689,1.0
+v2_seed1,rooms,station time_stretch 1.1 pedalboard,50,0.96,0.8654,0.989,0.38,0.96,0.9444,0.9992
+v2_seed1,rooms,station time_stretch 1.1 ffmpeg,50,0.76,0.6259,0.857,0.34,0.76,0.7756,0.9948
+v2_seed1,rooms,station time_stretch 1.1 sox,50,0.62,0.4815,0.7414,0.28,0.62,0.6822,0.9864
+v2_seed1,rooms,station pitch_shift 3 librosa,50,1.0,0.9286,1.0,0.02,1.0,0.982,1.0
+v2_seed1,rooms,station pitch_shift 3 pedalboard,50,1.0,0.9286,1.0,0.02,1.0,0.978,1.0
+v2_seed1,rooms,station pitch_shift 3 ffmpeg,50,1.0,0.9286,1.0,0.12,1.0,0.9622,1.0
+v2_seed1,rooms,station pitch_shift 3 sox,50,0.86,0.7381,0.9305,0.26,0.86,0.864,0.9984
+v2_seed1,originals,original,50,0.0,0.0,0.0714,1.0,0.0,0.034,
+v2_seed1,originals,mp3 128,50,0.0,0.0,0.0714,1.0,0.0,0.032,
+v2_seed1,originals,mp3 320,50,0.0,0.0,0.0714,1.0,0.0,0.032,
+v2_seed2,indist,original,50,0.0,0.0,0.0714,1.0,0.0,0.042,
+v2_seed2,indist,time_stretch 0.8 librosa,50,0.26,0.1587,0.3955,0.12,0.26,0.42,0.9128
+v2_seed2,indist,time_stretch 0.9 librosa,50,0.24,0.143,0.3741,0.12,0.24,0.4291,0.9184
+v2_seed2,indist,time_stretch 1.1 librosa,50,0.34,0.2244,0.4785,0.22,0.34,0.4578,0.9284
+v2_seed2,indist,time_stretch 1.25 librosa,50,0.34,0.2244,0.4785,0.24,0.34,0.4825,0.9316
+v2_seed2,indist,pitch_shift -3 librosa,50,0.14,0.0695,0.2619,0.08,0.14,0.23,0.7832
+v2_seed2,indist,pitch_shift -1 librosa,50,0.26,0.1587,0.3955,0.1,0.26,0.328,0.8502
+v2_seed2,indist,pitch_shift 1 librosa,50,0.3,0.191,0.4375,0.06,0.3,0.432,0.8988
+v2_seed2,indist,pitch_shift 3 librosa,50,0.34,0.2244,0.4785,0.06,0.34,0.504,0.9384
+v2_seed2,tools,time_stretch 0.8 librosa,50,0.98,0.895,0.9965,0.5,0.98,0.975,0.9996
+v2_seed2,tools,time_stretch 0.9 librosa,50,0.96,0.8654,0.989,0.56,0.96,0.9564,0.9984
+v2_seed2,tools,time_stretch 1.1 librosa,50,0.88,0.7619,0.9438,0.62,0.88,0.9044,0.9956
+v2_seed2,tools,time_stretch 1.25 librosa,50,0.88,0.7619,0.9438,0.68,0.88,0.8725,0.996
+v2_seed2,tools,pitch_shift -3 librosa,50,0.78,0.6476,0.8725,0.18,0.78,0.78,0.9928
+v2_seed2,tools,pitch_shift -1 librosa,50,0.9,0.7864,0.9565,0.12,0.9,0.86,0.9936
+v2_seed2,tools,pitch_shift 1 librosa,50,0.92,0.8116,0.9685,0.04,0.92,0.936,0.9972
+v2_seed2,tools,pitch_shift 3 librosa,50,1.0,0.9286,1.0,0.0,1.0,0.986,1.0
+v2_seed2,tools,time_stretch 0.8 pedalboard,50,0.98,0.895,0.9965,0.54,0.98,0.9417,0.9984
+v2_seed2,tools,time_stretch 0.9 pedalboard,50,0.78,0.6476,0.8725,0.58,0.78,0.76,0.9888
+v2_seed2,tools,time_stretch 1.1 pedalboard,50,0.3,0.191,0.4375,0.22,0.3,0.4044,0.9284
+v2_seed2,tools,time_stretch 1.25 pedalboard,50,0.26,0.1587,0.3955,0.2,0.26,0.3975,0.9288
+v2_seed2,tools,pitch_shift -3 pedalboard,50,0.74,0.6045,0.8413,0.14,0.74,0.78,0.9868
+v2_seed2,tools,pitch_shift -1 pedalboard,50,0.76,0.6259,0.857,0.14,0.76,0.81,0.9908
+v2_seed2,tools,pitch_shift 1 pedalboard,50,0.92,0.8116,0.9685,0.14,0.92,0.87,0.9964
+v2_seed2,tools,pitch_shift 3 pedalboard,50,0.9,0.7864,0.9565,0.08,0.9,0.89,0.9968
+v2_seed2,tools,time_stretch 0.8 ffmpeg,50,0.86,0.7381,0.9305,0.52,0.86,0.8183,0.992
+v2_seed2,tools,time_stretch 0.9 ffmpeg,50,0.24,0.143,0.3741,0.14,0.24,0.3418,0.9212
+v2_seed2,tools,time_stretch 1.1 ffmpeg,50,0.02,0.0035,0.105,0.0,0.02,0.0689,0.6864
+v2_seed2,tools,time_stretch 1.25 ffmpeg,50,0.08,0.0315,0.1884,0.06,0.08,0.1777,0.8216
+v2_seed2,tools,pitch_shift -3 ffmpeg,50,0.04,0.011,0.1346,0.04,0.04,0.1,0.7468
+v2_seed2,tools,pitch_shift -1 ffmpeg,50,0.0,0.0,0.0714,0.0,0.0,0.052,0.5468
+v2_seed2,tools,pitch_shift 1 ffmpeg,50,0.02,0.0035,0.105,0.02,0.02,0.1044,0.7408
+v2_seed2,tools,pitch_shift 3 ffmpeg,50,0.4,0.2761,0.5382,0.1,0.4,0.5667,0.966
+v2_seed2,tools,time_stretch 0.8 sox,50,0.2,0.1124,0.3304,0.12,0.2,0.3483,0.9168
+v2_seed2,tools,time_stretch 0.9 sox,50,0.06,0.0206,0.1622,0.02,0.06,0.1764,0.8356
+v2_seed2,tools,time_stretch 1.1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0511,0.6032
+v2_seed2,tools,time_stretch 1.25 sox,50,0.02,0.0035,0.105,0.02,0.02,0.0975,0.6864
+v2_seed2,tools,pitch_shift -3 sox,50,0.0,0.0,0.0714,0.0,0.0,0.054,0.5988
+v2_seed2,tools,pitch_shift -1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.048,0.5212
+v2_seed2,tools,pitch_shift 1 sox,50,0.02,0.0035,0.105,0.02,0.02,0.072,0.6584
+v2_seed2,tools,pitch_shift 3 sox,50,0.18,0.0977,0.308,0.08,0.18,0.35,0.8992
+v2_seed2,strength,time_stretch 0.67 librosa,50,1.0,0.9286,1.0,0.38,1.0,0.9871,1.0
+v2_seed2,strength,time_stretch 0.75 librosa,50,1.0,0.9286,1.0,0.46,1.0,0.9815,1.0
+v2_seed2,strength,time_stretch 0.85 librosa,50,0.96,0.8654,0.989,0.54,0.96,0.9727,0.9992
+v2_seed2,strength,time_stretch 0.9 librosa,50,0.96,0.8654,0.989,0.56,0.96,0.9564,0.9984
+v2_seed2,strength,time_stretch 0.95 librosa,50,0.96,0.8654,0.989,0.6,0.96,0.944,0.998
+v2_seed2,strength,time_stretch 0.97 librosa,50,0.88,0.7619,0.9438,0.56,0.88,0.892,0.9964
+v2_seed2,strength,time_stretch 0.98 librosa,50,0.86,0.7381,0.9305,0.54,0.86,0.892,0.9952
+v2_seed2,strength,time_stretch 0.99 librosa,50,0.82,0.692,0.9023,0.54,0.82,0.82,0.9916
+v2_seed2,strength,time_stretch 1.01 librosa,50,0.78,0.6476,0.8725,0.54,0.78,0.7689,0.9888
+v2_seed2,strength,time_stretch 1.02 librosa,50,0.84,0.7149,0.9166,0.56,0.84,0.8311,0.9932
+v2_seed2,strength,time_stretch 1.03 librosa,50,0.86,0.7381,0.9305,0.56,0.86,0.8511,0.9944
+v2_seed2,strength,time_stretch 1.05 librosa,50,0.88,0.7619,0.9438,0.58,0.88,0.8844,0.9948
+v2_seed2,strength,time_stretch 1.1 librosa,50,0.88,0.7619,0.9438,0.62,0.88,0.9044,0.9956
+v2_seed2,strength,time_stretch 1.15 librosa,50,0.9,0.7864,0.9565,0.62,0.9,0.9025,0.9956
+v2_seed2,strength,time_stretch 1.25 librosa,50,0.88,0.7619,0.9438,0.68,0.88,0.8725,0.996
+v2_seed2,strength,time_stretch 1.5 librosa,50,0.9,0.7864,0.9565,0.7,0.9,0.8933,0.9924
+v2_seed2,strength,pitch_shift -6 librosa,50,0.48,0.348,0.6149,0.28,0.48,0.548,0.9624
+v2_seed2,strength,pitch_shift -4 librosa,50,0.64,0.5014,0.7586,0.32,0.64,0.682,0.9832
+v2_seed2,strength,pitch_shift -3 librosa,50,0.78,0.6476,0.8725,0.18,0.78,0.78,0.9928
+v2_seed2,strength,pitch_shift -2 librosa,50,0.86,0.7381,0.9305,0.16,0.86,0.822,0.9936
+v2_seed2,strength,pitch_shift -1 librosa,50,0.9,0.7864,0.9565,0.12,0.9,0.86,0.9936
+v2_seed2,strength,pitch_shift -0.5 librosa,50,0.98,0.895,0.9965,0.82,0.98,0.938,0.9996
+v2_seed2,strength,pitch_shift -0.25 librosa,50,0.96,0.8654,0.989,0.76,0.96,0.902,0.9996
+v2_seed2,strength,pitch_shift 0.25 librosa,50,0.96,0.8654,0.989,0.72,0.96,0.938,0.9984
+v2_seed2,strength,pitch_shift 0.5 librosa,50,0.98,0.895,0.9965,0.72,0.98,0.978,0.9996
+v2_seed2,strength,pitch_shift 1 librosa,50,0.92,0.8116,0.9685,0.04,0.92,0.936,0.9972
+v2_seed2,strength,pitch_shift 2 librosa,50,0.96,0.8654,0.989,0.02,0.96,0.978,1.0
+v2_seed2,strength,pitch_shift 3 librosa,50,1.0,0.9286,1.0,0.0,1.0,0.986,1.0
+v2_seed2,strength,pitch_shift 4 librosa,50,1.0,0.9286,1.0,0.0,1.0,0.982,1.0
+v2_seed2,strength,pitch_shift 6 librosa,50,1.0,0.9286,1.0,0.0,1.0,0.99,1.0
+v2_seed2,combined,stretch 0.8 pitch -3 librosa,50,1.0,0.9286,1.0,0.72,1.0,0.985,1.0
+v2_seed2,combined,stretch 0.9 pitch 2 librosa,50,1.0,0.9286,1.0,0.68,1.0,0.9891,1.0
+v2_seed2,combined,stretch 1.1 pitch -2 librosa,50,0.98,0.895,0.9965,0.62,0.98,0.9711,0.9996
+v2_seed2,combined,stretch 1.25 pitch 3 librosa,50,1.0,0.9286,1.0,0.86,1.0,0.9975,1.0
+v2_seed2,strength,time_stretch 0.67 sox,50,0.04,0.011,0.1346,0.0,0.04,0.0743,0.5256
+v2_seed2,strength,time_stretch 0.75 sox,50,0.06,0.0206,0.1622,0.02,0.06,0.1923,0.8564
+v2_seed2,strength,time_stretch 0.85 sox,50,0.16,0.0834,0.2851,0.08,0.16,0.26,0.8808
+v2_seed2,strength,time_stretch 0.9 sox,50,0.06,0.0206,0.1622,0.02,0.06,0.1764,0.8356
+v2_seed2,strength,time_stretch 0.95 sox,50,0.02,0.0035,0.105,0.02,0.02,0.086,0.6984
+v2_seed2,strength,time_stretch 0.97 sox,50,0.0,0.0,0.0714,0.0,0.0,0.062,0.606
+v2_seed2,strength,time_stretch 0.98 sox,50,0.0,0.0,0.0714,0.0,0.0,0.036,0.5644
+v2_seed2,strength,time_stretch 0.99 sox,50,0.0,0.0,0.0714,0.0,0.0,0.054,0.5488
+v2_seed2,strength,time_stretch 1.01 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0511,0.5262
+v2_seed2,strength,time_stretch 1.02 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0556,0.5324
+v2_seed2,strength,time_stretch 1.03 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0511,0.5272
+v2_seed2,strength,time_stretch 1.05 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0467,0.5484
+v2_seed2,strength,time_stretch 1.1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0511,0.6032
+v2_seed2,strength,time_stretch 1.15 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0575,0.6236
+v2_seed2,strength,time_stretch 1.25 sox,50,0.02,0.0035,0.105,0.02,0.02,0.0975,0.6864
+v2_seed2,strength,time_stretch 1.5 sox,50,0.04,0.011,0.1346,0.04,0.04,0.1033,0.764
+v2_seed2,strength,pitch_shift -6 sox,50,0.04,0.011,0.1346,0.04,0.04,0.104,0.7316
+v2_seed2,strength,pitch_shift -4 sox,50,0.04,0.011,0.1346,0.04,0.04,0.076,0.638
+v2_seed2,strength,pitch_shift -3 sox,50,0.0,0.0,0.0714,0.0,0.0,0.054,0.5988
+v2_seed2,strength,pitch_shift -2 sox,50,0.02,0.0035,0.105,0.02,0.02,0.05,0.5712
+v2_seed2,strength,pitch_shift -1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.048,0.5212
+v2_seed2,strength,pitch_shift -0.5 sox,50,0.18,0.0977,0.308,0.06,0.18,0.304,0.902
+v2_seed2,strength,pitch_shift -0.25 sox,50,0.14,0.0695,0.2619,0.08,0.14,0.28,0.9004
+v2_seed2,strength,pitch_shift 0.25 sox,50,0.06,0.0206,0.1622,0.02,0.06,0.244,0.9072
+v2_seed2,strength,pitch_shift 0.5 sox,50,0.18,0.0977,0.308,0.1,0.18,0.316,0.912
+v2_seed2,strength,pitch_shift 1 sox,50,0.02,0.0035,0.105,0.02,0.02,0.072,0.6584
+v2_seed2,strength,pitch_shift 2 sox,50,0.14,0.0695,0.2619,0.04,0.14,0.23,0.8492
+v2_seed2,strength,pitch_shift 3 sox,50,0.18,0.0977,0.308,0.08,0.18,0.35,0.8992
+v2_seed2,strength,pitch_shift 4 sox,50,0.5,0.3664,0.6336,0.14,0.5,0.552,0.9612
+v2_seed2,strength,pitch_shift 6 sox,50,0.62,0.4815,0.7414,0.18,0.62,0.66,0.9792
+v2_seed2,combined,stretch 0.8 pitch -3 sox,50,0.08,0.0315,0.1884,0.0,0.08,0.21,0.8404
+v2_seed2,combined,stretch 0.9 pitch 2 sox,50,0.52,0.3851,0.652,0.02,0.52,0.6018,0.9736
+v2_seed2,combined,stretch 1.1 pitch -2 sox,50,0.02,0.0035,0.105,0.0,0.02,0.0911,0.6848
+v2_seed2,combined,stretch 1.25 pitch 3 sox,50,0.4,0.2761,0.5382,0.04,0.4,0.5125,0.9552
+v2_seed2,resample,resample 0.67 sox,50,0.06,0.0206,0.1622,0.04,0.06,0.0929,0.6844
+v2_seed2,resample,resample 0.8 sox,50,0.02,0.0035,0.105,0.0,0.02,0.1283,0.824
+v2_seed2,resample,resample 0.9 sox,50,0.08,0.0315,0.1884,0.08,0.08,0.1945,0.854
+v2_seed2,resample,resample 0.95 sox,50,0.0,0.0,0.0714,0.0,0.0,0.072,0.6924
+v2_seed2,resample,resample 0.99 sox,50,0.06,0.0206,0.1622,0.06,0.06,0.202,0.8296
+v2_seed2,resample,resample 1.01 sox,50,0.02,0.0035,0.105,0.02,0.02,0.1578,0.8096
+v2_seed2,resample,resample 1.05 sox,50,0.04,0.011,0.1346,0.02,0.04,0.1711,0.8068
+v2_seed2,resample,resample 1.1 sox,50,0.22,0.1275,0.3524,0.18,0.22,0.3644,0.9356
+v2_seed2,resample,resample 1.25 sox,50,0.04,0.011,0.1346,0.02,0.04,0.1575,0.7488
+v2_seed2,resample,resample 1.5 sox,50,0.02,0.0035,0.105,0.02,0.02,0.04,0.4922
+v2_seed2,mixing,gain_down,50,0.0,0.0,0.0714,1.0,0.0,0.05,
+v2_seed2,mixing,eq_bass,50,0.0,0.0,0.0714,1.0,0.0,0.05,
+v2_seed2,mixing,eq_treble,50,0.0,0.0,0.0714,1.0,0.0,0.046,
+v2_seed2,mixing,eq_mid,50,0.0,0.0,0.0714,1.0,0.0,0.048,
+v2_seed2,mixing,compression,50,0.0,0.0,0.0714,1.0,0.0,0.056,
+v2_seed2,mixing,reverb 0.3,50,0.02,0.0035,0.105,0.98,0.02,0.052,
+v2_seed2,mixing,reverb 0.7,50,0.02,0.0035,0.105,0.98,0.02,0.056,
+v2_seed2,rooms,auditorium,50,0.04,0.011,0.1346,0.96,0.04,0.1,
+v2_seed2,rooms,gym,50,0.06,0.0206,0.1622,0.94,0.06,0.102,
+v2_seed2,rooms,station,50,0.52,0.3851,0.652,0.48,0.52,0.644,
+v2_seed2,rooms,reverb 0.9,50,0.02,0.0035,0.105,0.98,0.02,0.074,
+v2_seed2,rooms,auditorium time_stretch 1.1 librosa,50,0.92,0.8116,0.9685,0.56,0.92,0.9289,0.9976
+v2_seed2,rooms,auditorium time_stretch 1.1 pedalboard,50,0.64,0.5014,0.7586,0.42,0.64,0.6756,0.9828
+v2_seed2,rooms,auditorium time_stretch 1.1 ffmpeg,50,0.14,0.0695,0.2619,0.06,0.14,0.2378,0.8958
+v2_seed2,rooms,auditorium time_stretch 1.1 sox,50,0.06,0.0206,0.1622,0.04,0.06,0.1556,0.842
+v2_seed2,rooms,auditorium pitch_shift 3 librosa,50,0.98,0.895,0.9965,0.04,0.98,0.972,0.9996
+v2_seed2,rooms,auditorium pitch_shift 3 pedalboard,50,0.96,0.8654,0.989,0.1,0.96,0.944,0.9992
+v2_seed2,rooms,auditorium pitch_shift 3 ffmpeg,50,0.8,0.6696,0.8876,0.4,0.8,0.8111,0.9904
+v2_seed2,rooms,auditorium pitch_shift 3 sox,50,0.4,0.2761,0.5382,0.26,0.4,0.532,0.9592
+v2_seed2,rooms,station time_stretch 1.1 librosa,50,1.0,0.9286,1.0,0.48,1.0,0.96,1.0
+v2_seed2,rooms,station time_stretch 1.1 pedalboard,50,0.98,0.895,0.9965,0.54,0.98,0.9578,0.9992
+v2_seed2,rooms,station time_stretch 1.1 ffmpeg,50,0.88,0.7619,0.9438,0.48,0.88,0.8289,0.9972
+v2_seed2,rooms,station time_stretch 1.1 sox,50,0.72,0.5833,0.8253,0.42,0.72,0.7511,0.9904
+v2_seed2,rooms,station pitch_shift 3 librosa,50,1.0,0.9286,1.0,0.0,1.0,0.978,1.0
+v2_seed2,rooms,station pitch_shift 3 pedalboard,50,1.0,0.9286,1.0,0.02,1.0,0.984,1.0
+v2_seed2,rooms,station pitch_shift 3 ffmpeg,50,1.0,0.9286,1.0,0.1,1.0,0.98,1.0
+v2_seed2,rooms,station pitch_shift 3 sox,50,0.9,0.7864,0.9565,0.3,0.9,0.9,0.9988
+v2_seed2,originals,original,50,0.0,0.0,0.0714,1.0,0.0,0.05,
+v2_seed2,originals,mp3 128,50,0.0,0.0,0.0714,1.0,0.0,0.056,
+v2_seed2,originals,mp3 320,50,0.0,0.0,0.0714,1.0,0.0,0.052,
+v2first_seed0,indist,original,50,0.0,0.0,0.0714,1.0,0.0,0.034,
+v2first_seed0,indist,time_stretch 0.8 librosa,50,0.16,0.0834,0.2851,0.12,0.16,0.2817,0.878
+v2first_seed0,indist,time_stretch 0.9 librosa,50,0.16,0.0834,0.2851,0.1,0.16,0.3255,0.8892
+v2first_seed0,indist,time_stretch 1.1 librosa,50,0.18,0.0977,0.308,0.12,0.18,0.38,0.9028
+v2first_seed0,indist,time_stretch 1.25 librosa,50,0.32,0.2076,0.4581,0.26,0.32,0.3975,0.899
+v2first_seed0,indist,pitch_shift -3 librosa,50,0.06,0.0206,0.1622,0.02,0.06,0.116,0.6832
+v2first_seed0,indist,pitch_shift -1 librosa,50,0.14,0.0695,0.2619,0.04,0.14,0.226,0.7898
+v2first_seed0,indist,pitch_shift 1 librosa,50,0.2,0.1124,0.3304,0.04,0.2,0.272,0.8432
+v2first_seed0,indist,pitch_shift 3 librosa,50,0.26,0.1587,0.3955,0.04,0.26,0.346,0.8872
+v2first_seed0,tools,time_stretch 0.8 librosa,50,0.98,0.895,0.9965,0.62,0.98,0.9683,0.9996
+v2first_seed0,tools,time_stretch 0.9 librosa,50,0.94,0.8378,0.9794,0.68,0.94,0.9364,0.9988
+v2first_seed0,tools,time_stretch 1.1 librosa,50,0.8,0.6696,0.8876,0.62,0.8,0.8267,0.9944
+v2first_seed0,tools,time_stretch 1.25 librosa,50,0.8,0.6696,0.8876,0.66,0.8,0.8575,0.9948
+v2first_seed0,tools,pitch_shift -3 librosa,50,0.58,0.4423,0.7063,0.06,0.58,0.622,0.9824
+v2first_seed0,tools,pitch_shift -1 librosa,50,0.58,0.4423,0.7063,0.06,0.58,0.68,0.9856
+v2first_seed0,tools,pitch_shift 1 librosa,50,0.92,0.8116,0.9685,0.06,0.92,0.852,0.9956
+v2first_seed0,tools,pitch_shift 3 librosa,50,0.96,0.8654,0.989,0.02,0.96,0.964,1.0
+v2first_seed0,tools,time_stretch 0.8 pedalboard,50,0.94,0.8378,0.9794,0.56,0.94,0.9067,0.9968
+v2first_seed0,tools,time_stretch 0.9 pedalboard,50,0.6,0.4618,0.7239,0.48,0.6,0.6491,0.9836
+v2first_seed0,tools,time_stretch 1.1 pedalboard,50,0.26,0.1587,0.3955,0.18,0.26,0.2978,0.9032
+v2first_seed0,tools,time_stretch 1.25 pedalboard,50,0.28,0.1747,0.4167,0.2,0.28,0.325,0.9176
+v2first_seed0,tools,pitch_shift -3 pedalboard,50,0.66,0.5215,0.7756,0.18,0.66,0.646,0.9752
+v2first_seed0,tools,pitch_shift -1 pedalboard,50,0.66,0.5215,0.7756,0.18,0.66,0.702,0.984
+v2first_seed0,tools,pitch_shift 1 pedalboard,50,0.74,0.6045,0.8413,0.14,0.74,0.746,0.9876
+v2first_seed0,tools,pitch_shift 3 pedalboard,50,0.82,0.692,0.9023,0.22,0.82,0.782,0.9904
+v2first_seed0,tools,time_stretch 0.8 ffmpeg,50,0.64,0.5014,0.7586,0.5,0.64,0.6467,0.9848
+v2first_seed0,tools,time_stretch 0.9 ffmpeg,50,0.14,0.0695,0.2619,0.06,0.14,0.2636,0.8862
+v2first_seed0,tools,time_stretch 1.1 ffmpeg,50,0.02,0.0035,0.105,0.0,0.02,0.0622,0.6768
+v2first_seed0,tools,time_stretch 1.25 ffmpeg,50,0.1,0.0435,0.2136,0.06,0.1,0.1574,0.8164
+v2first_seed0,tools,pitch_shift -3 ffmpeg,50,0.02,0.0035,0.105,0.02,0.02,0.084,0.7276
+v2first_seed0,tools,pitch_shift -1 ffmpeg,50,0.0,0.0,0.0714,0.0,0.0,0.054,0.5864
+v2first_seed0,tools,pitch_shift 1 ffmpeg,50,0.02,0.0035,0.105,0.02,0.02,0.0667,0.68
+v2first_seed0,tools,pitch_shift 3 ffmpeg,50,0.22,0.1275,0.3524,0.06,0.22,0.3956,0.9428
+v2first_seed0,tools,time_stretch 0.8 sox,50,0.16,0.0834,0.2851,0.1,0.16,0.2783,0.8976
+v2first_seed0,tools,time_stretch 0.9 sox,50,0.04,0.011,0.1346,0.02,0.04,0.1327,0.7892
+v2first_seed0,tools,time_stretch 1.1 sox,50,0.02,0.0035,0.105,0.0,0.02,0.0489,0.6048
+v2first_seed0,tools,time_stretch 1.25 sox,50,0.02,0.0035,0.105,0.0,0.02,0.0725,0.6884
+v2first_seed0,tools,pitch_shift -3 sox,50,0.0,0.0,0.0714,0.0,0.0,0.056,0.646
+v2first_seed0,tools,pitch_shift -1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.032,0.5508
+v2first_seed0,tools,pitch_shift 1 sox,50,0.02,0.0035,0.105,0.02,0.02,0.054,0.5912
+v2first_seed0,tools,pitch_shift 3 sox,50,0.12,0.0562,0.2381,0.06,0.12,0.23,0.8484
+v2first_seed0,strength,time_stretch 0.67 librosa,50,1.0,0.9286,1.0,0.58,1.0,0.9886,1.0
+v2first_seed0,strength,time_stretch 0.75 librosa,50,0.98,0.895,0.9965,0.56,0.98,0.9769,1.0
+v2first_seed0,strength,time_stretch 0.85 librosa,50,0.96,0.8654,0.989,0.68,0.96,0.9473,0.9992
+v2first_seed0,strength,time_stretch 0.9 librosa,50,0.94,0.8378,0.9794,0.68,0.94,0.9364,0.9988
+v2first_seed0,strength,time_stretch 0.95 librosa,50,0.86,0.7381,0.9305,0.62,0.86,0.866,0.996
+v2first_seed0,strength,time_stretch 0.97 librosa,50,0.76,0.6259,0.857,0.54,0.76,0.794,0.9936
+v2first_seed0,strength,time_stretch 0.98 librosa,50,0.82,0.692,0.9023,0.64,0.82,0.774,0.9908
+v2first_seed0,strength,time_stretch 0.99 librosa,50,0.74,0.6045,0.8413,0.58,0.74,0.702,0.986
+v2first_seed0,strength,time_stretch 1.01 librosa,50,0.64,0.5014,0.7586,0.48,0.64,0.6822,0.9832
+v2first_seed0,strength,time_stretch 1.02 librosa,50,0.74,0.6045,0.8413,0.56,0.74,0.7267,0.9852
+v2first_seed0,strength,time_stretch 1.03 librosa,50,0.76,0.6259,0.857,0.6,0.76,0.7467,0.988
+v2first_seed0,strength,time_stretch 1.05 librosa,50,0.76,0.6259,0.857,0.56,0.76,0.7733,0.988
+v2first_seed0,strength,time_stretch 1.1 librosa,50,0.8,0.6696,0.8876,0.62,0.8,0.8267,0.9944
+v2first_seed0,strength,time_stretch 1.15 librosa,50,0.82,0.692,0.9023,0.68,0.82,0.8125,0.9948
+v2first_seed0,strength,time_stretch 1.25 librosa,50,0.8,0.6696,0.8876,0.66,0.8,0.8575,0.9948
+v2first_seed0,strength,time_stretch 1.5 librosa,50,0.86,0.7381,0.9305,0.68,0.86,0.8633,0.9964
+v2first_seed0,strength,pitch_shift -6 librosa,50,0.2,0.1124,0.3304,0.1,0.2,0.364,0.9168
+v2first_seed0,strength,pitch_shift -4 librosa,50,0.38,0.2586,0.5185,0.14,0.38,0.498,0.9568
+v2first_seed0,strength,pitch_shift -3 librosa,50,0.58,0.4423,0.7063,0.06,0.58,0.622,0.9824
+v2first_seed0,strength,pitch_shift -2 librosa,50,0.66,0.5215,0.7756,0.14,0.66,0.678,0.9848
+v2first_seed0,strength,pitch_shift -1 librosa,50,0.58,0.4423,0.7063,0.06,0.58,0.68,0.9856
+v2first_seed0,strength,pitch_shift -0.5 librosa,50,0.9,0.7864,0.9565,0.78,0.9,0.874,0.9968
+v2first_seed0,strength,pitch_shift -0.25 librosa,50,0.84,0.7149,0.9166,0.72,0.84,0.81,0.9936
+v2first_seed0,strength,pitch_shift 0.25 librosa,50,0.9,0.7864,0.9565,0.78,0.9,0.882,0.998
+v2first_seed0,strength,pitch_shift 0.5 librosa,50,0.96,0.8654,0.989,0.82,0.96,0.932,0.9996
+v2first_seed0,strength,pitch_shift 1 librosa,50,0.92,0.8116,0.9685,0.06,0.92,0.852,0.9956
+v2first_seed0,strength,pitch_shift 2 librosa,50,0.96,0.8654,0.989,0.04,0.96,0.952,0.9996
+v2first_seed0,strength,pitch_shift 3 librosa,50,0.96,0.8654,0.989,0.02,0.96,0.964,1.0
+v2first_seed0,strength,pitch_shift 4 librosa,50,1.0,0.9286,1.0,0.0,1.0,0.974,1.0
+v2first_seed0,strength,pitch_shift 6 librosa,50,1.0,0.9286,1.0,0.0,1.0,0.986,1.0
+v2first_seed0,combined,stretch 0.8 pitch -3 librosa,50,0.98,0.895,0.9965,0.54,0.98,0.975,1.0
+v2first_seed0,combined,stretch 0.9 pitch 2 librosa,50,1.0,0.9286,1.0,0.54,1.0,0.9891,1.0
+v2first_seed0,combined,stretch 1.1 pitch -2 librosa,50,0.98,0.895,0.9965,0.5,0.98,0.9689,0.9996
+v2first_seed0,combined,stretch 1.25 pitch 3 librosa,50,1.0,0.9286,1.0,0.88,1.0,0.99,1.0
+v2first_seed0,strength,time_stretch 0.67 sox,50,0.04,0.011,0.1346,0.0,0.04,0.06,0.4706
+v2first_seed0,strength,time_stretch 0.75 sox,50,0.08,0.0315,0.1884,0.02,0.08,0.1338,0.8224
+v2first_seed0,strength,time_stretch 0.85 sox,50,0.08,0.0315,0.1884,0.04,0.08,0.1909,0.8496
+v2first_seed0,strength,time_stretch 0.9 sox,50,0.04,0.011,0.1346,0.02,0.04,0.1327,0.7892
+v2first_seed0,strength,time_stretch 0.95 sox,50,0.02,0.0035,0.105,0.0,0.02,0.062,0.6632
+v2first_seed0,strength,time_stretch 0.97 sox,50,0.0,0.0,0.0714,0.0,0.0,0.04,0.5736
+v2first_seed0,strength,time_stretch 0.98 sox,50,0.0,0.0,0.0714,0.0,0.0,0.04,0.5512
+v2first_seed0,strength,time_stretch 0.99 sox,50,0.0,0.0,0.0714,0.0,0.0,0.046,0.532
+v2first_seed0,strength,time_stretch 1.01 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0356,0.5016
+v2first_seed0,strength,time_stretch 1.02 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0311,0.5336
+v2first_seed0,strength,time_stretch 1.03 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0378,0.5488
+v2first_seed0,strength,time_stretch 1.05 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0422,0.5608
+v2first_seed0,strength,time_stretch 1.1 sox,50,0.02,0.0035,0.105,0.0,0.02,0.0489,0.6048
+v2first_seed0,strength,time_stretch 1.15 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0575,0.6292
+v2first_seed0,strength,time_stretch 1.25 sox,50,0.02,0.0035,0.105,0.0,0.02,0.0725,0.6884
+v2first_seed0,strength,time_stretch 1.5 sox,50,0.04,0.011,0.1346,0.02,0.04,0.0767,0.7764
+v2first_seed0,strength,pitch_shift -6 sox,50,0.06,0.0206,0.1622,0.04,0.04,0.094,0.7312
+v2first_seed0,strength,pitch_shift -4 sox,50,0.04,0.011,0.1346,0.02,0.02,0.056,0.6408
+v2first_seed0,strength,pitch_shift -3 sox,50,0.0,0.0,0.0714,0.0,0.0,0.056,0.646
+v2first_seed0,strength,pitch_shift -2 sox,50,0.02,0.0035,0.105,0.0,0.0,0.036,0.572
+v2first_seed0,strength,pitch_shift -1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.032,0.5508
+v2first_seed0,strength,pitch_shift -0.5 sox,50,0.06,0.0206,0.1622,0.02,0.06,0.234,0.8708
+v2first_seed0,strength,pitch_shift -0.25 sox,50,0.06,0.0206,0.1622,0.02,0.06,0.208,0.864
+v2first_seed0,strength,pitch_shift 0.25 sox,50,0.04,0.011,0.1346,0.02,0.04,0.174,0.8464
+v2first_seed0,strength,pitch_shift 0.5 sox,50,0.08,0.0315,0.1884,0.06,0.08,0.25,0.886
+v2first_seed0,strength,pitch_shift 1 sox,50,0.02,0.0035,0.105,0.02,0.02,0.054,0.5912
+v2first_seed0,strength,pitch_shift 2 sox,50,0.06,0.0206,0.1622,0.02,0.06,0.168,0.8028
+v2first_seed0,strength,pitch_shift 3 sox,50,0.12,0.0562,0.2381,0.06,0.12,0.23,0.8484
+v2first_seed0,strength,pitch_shift 4 sox,50,0.18,0.0977,0.308,0.06,0.18,0.38,0.9184
+v2first_seed0,strength,pitch_shift 6 sox,50,0.26,0.1587,0.3955,0.1,0.26,0.412,0.9372
+v2first_seed0,combined,stretch 0.8 pitch -3 sox,50,0.06,0.0206,0.1622,0.0,0.06,0.165,0.8136
+v2first_seed0,combined,stretch 0.9 pitch 2 sox,50,0.26,0.1587,0.3955,0.0,0.26,0.4073,0.9456
+v2first_seed0,combined,stretch 1.1 pitch -2 sox,50,0.02,0.0035,0.105,0.0,0.02,0.0644,0.6742
+v2first_seed0,combined,stretch 1.25 pitch 3 sox,50,0.2,0.1124,0.3304,0.02,0.2,0.4,0.9392
+v2first_seed0,resample,resample 0.67 sox,50,0.08,0.0315,0.1884,0.04,0.06,0.0957,0.6444
+v2first_seed0,resample,resample 0.8 sox,50,0.02,0.0035,0.105,0.0,0.0,0.1233,0.786
+v2first_seed0,resample,resample 0.9 sox,50,0.08,0.0315,0.1884,0.06,0.06,0.1364,0.796
+v2first_seed0,resample,resample 0.95 sox,50,0.0,0.0,0.0714,0.0,0.0,0.062,0.6884
+v2first_seed0,resample,resample 0.99 sox,50,0.04,0.011,0.1346,0.04,0.04,0.136,0.778
+v2first_seed0,resample,resample 1.01 sox,50,0.06,0.0206,0.1622,0.06,0.06,0.1,0.748
+v2first_seed0,resample,resample 1.05 sox,50,0.02,0.0035,0.105,0.02,0.02,0.1311,0.7888
+v2first_seed0,resample,resample 1.1 sox,50,0.16,0.0834,0.2851,0.12,0.16,0.2844,0.908
+v2first_seed0,resample,resample 1.25 sox,50,0.02,0.0035,0.105,0.0,0.02,0.1025,0.7662
+v2first_seed0,resample,resample 1.5 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0533,0.5392
+v2first_seed0,mixing,gain_down,50,0.0,0.0,0.0714,1.0,0.0,0.036,
+v2first_seed0,mixing,eq_bass,50,0.0,0.0,0.0714,1.0,0.0,0.036,
+v2first_seed0,mixing,eq_treble,50,0.0,0.0,0.0714,1.0,0.0,0.038,
+v2first_seed0,mixing,eq_mid,50,0.0,0.0,0.0714,1.0,0.0,0.038,
+v2first_seed0,mixing,compression,50,0.0,0.0,0.0714,1.0,0.0,0.048,
+v2first_seed0,mixing,reverb 0.3,50,0.12,0.0562,0.2381,0.88,0.0,0.214,
+v2first_seed0,mixing,reverb 0.7,50,0.64,0.5014,0.7586,0.36,0.0,0.616,
+v2first_seed0,rooms,auditorium,50,0.04,0.011,0.1346,0.96,0.04,0.112,
+v2first_seed0,rooms,gym,50,0.12,0.0562,0.2381,0.88,0.06,0.242,
+v2first_seed0,rooms,station,50,0.5,0.3664,0.6336,0.5,0.5,0.578,
+v2first_seed0,rooms,reverb 0.9,50,0.7,0.5625,0.809,0.3,0.0,0.692,
+v2first_seed0,rooms,auditorium time_stretch 1.1 librosa,50,0.86,0.7381,0.9305,0.54,0.86,0.8622,0.9928
+v2first_seed0,rooms,auditorium time_stretch 1.1 pedalboard,50,0.6,0.4618,0.7239,0.38,0.6,0.6044,0.974
+v2first_seed0,rooms,auditorium time_stretch 1.1 ffmpeg,50,0.12,0.0562,0.2381,0.06,0.12,0.1978,0.8576
+v2first_seed0,rooms,auditorium time_stretch 1.1 sox,50,0.06,0.0206,0.1622,0.02,0.04,0.1356,0.8044
+v2first_seed0,rooms,auditorium pitch_shift 3 librosa,50,0.98,0.895,0.9965,0.08,0.98,0.97,1.0
+v2first_seed0,rooms,auditorium pitch_shift 3 pedalboard,50,0.98,0.895,0.9965,0.24,0.98,0.952,1.0
+v2first_seed0,rooms,auditorium pitch_shift 3 ffmpeg,50,0.62,0.4815,0.7414,0.34,0.62,0.7,0.9916
+v2first_seed0,rooms,auditorium pitch_shift 3 sox,50,0.22,0.1275,0.3524,0.14,0.22,0.424,0.9464
+v2first_seed0,rooms,station time_stretch 1.1 librosa,50,0.96,0.8654,0.989,0.34,0.96,0.96,0.9996
+v2first_seed0,rooms,station time_stretch 1.1 pedalboard,50,0.94,0.8378,0.9794,0.42,0.94,0.9422,0.9992
+v2first_seed0,rooms,station time_stretch 1.1 ffmpeg,50,0.7,0.5625,0.809,0.32,0.7,0.7533,0.9872
+v2first_seed0,rooms,station time_stretch 1.1 sox,50,0.56,0.4231,0.6884,0.22,0.56,0.6422,0.972
+v2first_seed0,rooms,station pitch_shift 3 librosa,50,1.0,0.9286,1.0,0.06,1.0,0.992,1.0
+v2first_seed0,rooms,station pitch_shift 3 pedalboard,50,1.0,0.9286,1.0,0.12,1.0,0.992,1.0
+v2first_seed0,rooms,station pitch_shift 3 ffmpeg,50,1.0,0.9286,1.0,0.16,1.0,0.9778,1.0
+v2first_seed0,rooms,station pitch_shift 3 sox,50,0.92,0.8116,0.9685,0.28,0.92,0.898,1.0
+v2first_seed0,originals,original,50,0.0,0.0,0.0714,1.0,0.0,0.036,
+v2first_seed0,originals,mp3 128,50,0.0,0.0,0.0714,1.0,0.0,0.044,
+v2first_seed0,originals,mp3 320,50,0.0,0.0,0.0714,1.0,0.0,0.036,
+v2first_seed1,indist,original,50,0.0,0.0,0.0714,1.0,0.0,0.036,
+v2first_seed1,indist,time_stretch 0.8 librosa,50,0.12,0.0562,0.2381,0.1,0.12,0.2533,0.8804
+v2first_seed1,indist,time_stretch 0.9 librosa,50,0.2,0.1124,0.3304,0.14,0.2,0.28,0.884
+v2first_seed1,indist,time_stretch 1.1 librosa,50,0.22,0.1275,0.3524,0.16,0.22,0.3378,0.9
+v2first_seed1,indist,time_stretch 1.25 librosa,50,0.38,0.2586,0.5185,0.32,0.38,0.405,0.9142
+v2first_seed1,indist,pitch_shift -3 librosa,50,0.02,0.0035,0.105,0.0,0.02,0.064,0.6436
+v2first_seed1,indist,pitch_shift -1 librosa,50,0.1,0.0435,0.2136,0.02,0.1,0.16,0.7944
+v2first_seed1,indist,pitch_shift 1 librosa,50,0.18,0.0977,0.308,0.0,0.18,0.266,0.8756
+v2first_seed1,indist,pitch_shift 3 librosa,50,0.34,0.2244,0.4785,0.04,0.34,0.332,0.902
+v2first_seed1,tools,time_stretch 0.8 librosa,50,0.98,0.895,0.9965,0.62,0.98,0.9783,0.9996
+v2first_seed1,tools,time_stretch 0.9 librosa,50,0.94,0.8378,0.9794,0.68,0.94,0.9327,0.9976
+v2first_seed1,tools,time_stretch 1.1 librosa,50,0.8,0.6696,0.8876,0.62,0.8,0.7689,0.9912
+v2first_seed1,tools,time_stretch 1.25 librosa,50,0.78,0.6476,0.8725,0.62,0.78,0.81,0.99
+v2first_seed1,tools,pitch_shift -3 librosa,50,0.58,0.4423,0.7063,0.1,0.58,0.602,0.974
+v2first_seed1,tools,pitch_shift -1 librosa,50,0.58,0.4423,0.7063,0.06,0.58,0.664,0.9828
+v2first_seed1,tools,pitch_shift 1 librosa,50,0.88,0.7619,0.9438,0.04,0.88,0.858,0.994
+v2first_seed1,tools,pitch_shift 3 librosa,50,0.98,0.895,0.9965,0.0,0.98,0.97,0.9996
+v2first_seed1,tools,time_stretch 0.8 pedalboard,50,0.94,0.8378,0.9794,0.64,0.94,0.9133,0.9976
+v2first_seed1,tools,time_stretch 0.9 pedalboard,50,0.64,0.5014,0.7586,0.56,0.64,0.6455,0.9724
+v2first_seed1,tools,time_stretch 1.1 pedalboard,50,0.18,0.0977,0.308,0.12,0.18,0.2556,0.9188
+v2first_seed1,tools,time_stretch 1.25 pedalboard,50,0.2,0.1124,0.3304,0.16,0.2,0.2775,0.922
+v2first_seed1,tools,pitch_shift -3 pedalboard,50,0.6,0.4618,0.7239,0.14,0.6,0.596,0.9732
+v2first_seed1,tools,pitch_shift -1 pedalboard,50,0.56,0.4231,0.6884,0.12,0.56,0.618,0.9764
+v2first_seed1,tools,pitch_shift 1 pedalboard,50,0.74,0.6045,0.8413,0.1,0.74,0.768,0.9896
+v2first_seed1,tools,pitch_shift 3 pedalboard,50,0.78,0.6476,0.8725,0.12,0.78,0.798,0.9904
+v2first_seed1,tools,time_stretch 0.8 ffmpeg,50,0.6,0.4618,0.7239,0.5,0.6,0.615,0.9752
+v2first_seed1,tools,time_stretch 0.9 ffmpeg,50,0.06,0.0206,0.1622,0.02,0.06,0.1727,0.8872
+v2first_seed1,tools,time_stretch 1.1 ffmpeg,50,0.0,0.0,0.0714,0.0,0.0,0.0467,0.6936
+v2first_seed1,tools,time_stretch 1.25 ffmpeg,50,0.04,0.011,0.1346,0.04,0.04,0.0812,0.8248
+v2first_seed1,tools,pitch_shift -3 ffmpeg,50,0.02,0.0035,0.105,0.0,0.0,0.056,0.7272
+v2first_seed1,tools,pitch_shift -1 ffmpeg,50,0.0,0.0,0.0714,0.0,0.0,0.03,0.5904
+v2first_seed1,tools,pitch_shift 1 ffmpeg,50,0.0,0.0,0.0714,0.0,0.0,0.0422,0.6956
+v2first_seed1,tools,pitch_shift 3 ffmpeg,50,0.22,0.1275,0.3524,0.04,0.22,0.3578,0.9388
+v2first_seed1,tools,time_stretch 0.8 sox,50,0.12,0.0562,0.2381,0.06,0.12,0.23,0.8976
+v2first_seed1,tools,time_stretch 0.9 sox,50,0.04,0.011,0.1346,0.02,0.04,0.0927,0.8112
+v2first_seed1,tools,time_stretch 1.1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.04,0.6212
+v2first_seed1,tools,time_stretch 1.25 sox,50,0.0,0.0,0.0714,0.0,0.0,0.04,0.7412
+v2first_seed1,tools,pitch_shift -3 sox,50,0.02,0.0035,0.105,0.0,0.0,0.036,0.6536
+v2first_seed1,tools,pitch_shift -1 sox,50,0.02,0.0035,0.105,0.0,0.0,0.024,0.5536
+v2first_seed1,tools,pitch_shift 1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.04,0.6456
+v2first_seed1,tools,pitch_shift 3 sox,50,0.08,0.0315,0.1884,0.04,0.08,0.208,0.8904
+v2first_seed1,strength,time_stretch 0.67 librosa,50,1.0,0.9286,1.0,0.54,1.0,0.9857,1.0
+v2first_seed1,strength,time_stretch 0.75 librosa,50,0.98,0.895,0.9965,0.6,0.98,0.98,0.9996
+v2first_seed1,strength,time_stretch 0.85 librosa,50,0.96,0.8654,0.989,0.68,0.96,0.9636,0.9984
+v2first_seed1,strength,time_stretch 0.9 librosa,50,0.94,0.8378,0.9794,0.68,0.94,0.9327,0.9976
+v2first_seed1,strength,time_stretch 0.95 librosa,50,0.86,0.7381,0.9305,0.66,0.86,0.842,0.9948
+v2first_seed1,strength,time_stretch 0.97 librosa,50,0.78,0.6476,0.8725,0.64,0.78,0.78,0.9884
+v2first_seed1,strength,time_stretch 0.98 librosa,50,0.74,0.6045,0.8413,0.58,0.74,0.754,0.9856
+v2first_seed1,strength,time_stretch 0.99 librosa,50,0.7,0.5625,0.809,0.58,0.7,0.682,0.9792
+v2first_seed1,strength,time_stretch 1.01 librosa,50,0.54,0.404,0.6703,0.44,0.54,0.6178,0.9756
+v2first_seed1,strength,time_stretch 1.02 librosa,50,0.7,0.5625,0.809,0.54,0.7,0.7156,0.9828
+v2first_seed1,strength,time_stretch 1.03 librosa,50,0.74,0.6045,0.8413,0.62,0.74,0.72,0.9852
+v2first_seed1,strength,time_stretch 1.05 librosa,50,0.78,0.6476,0.8725,0.62,0.78,0.7578,0.9868
+v2first_seed1,strength,time_stretch 1.1 librosa,50,0.8,0.6696,0.8876,0.62,0.8,0.7689,0.9912
+v2first_seed1,strength,time_stretch 1.15 librosa,50,0.78,0.6476,0.8725,0.64,0.78,0.805,0.9912
+v2first_seed1,strength,time_stretch 1.25 librosa,50,0.78,0.6476,0.8725,0.62,0.78,0.81,0.99
+v2first_seed1,strength,time_stretch 1.5 librosa,50,0.84,0.7149,0.9166,0.72,0.84,0.8667,0.9932
+v2first_seed1,strength,pitch_shift -6 librosa,50,0.16,0.0834,0.2851,0.06,0.16,0.336,0.9256
+v2first_seed1,strength,pitch_shift -4 librosa,50,0.3,0.191,0.4375,0.1,0.3,0.46,0.9524
+v2first_seed1,strength,pitch_shift -3 librosa,50,0.58,0.4423,0.7063,0.1,0.58,0.602,0.974
+v2first_seed1,strength,pitch_shift -2 librosa,50,0.64,0.5014,0.7586,0.08,0.64,0.648,0.9804
+v2first_seed1,strength,pitch_shift -1 librosa,50,0.58,0.4423,0.7063,0.06,0.58,0.664,0.9828
+v2first_seed1,strength,pitch_shift -0.5 librosa,50,0.88,0.7619,0.9438,0.78,0.88,0.85,0.9932
+v2first_seed1,strength,pitch_shift -0.25 librosa,50,0.76,0.6259,0.857,0.68,0.76,0.748,0.9896
+v2first_seed1,strength,pitch_shift 0.25 librosa,50,0.84,0.7149,0.9166,0.74,0.84,0.8,0.992
+v2first_seed1,strength,pitch_shift 0.5 librosa,50,0.9,0.7864,0.9565,0.74,0.9,0.898,0.9968
+v2first_seed1,strength,pitch_shift 1 librosa,50,0.88,0.7619,0.9438,0.04,0.88,0.858,0.994
+v2first_seed1,strength,pitch_shift 2 librosa,50,0.98,0.895,0.9965,0.04,0.98,0.956,0.9996
+v2first_seed1,strength,pitch_shift 3 librosa,50,0.98,0.895,0.9965,0.0,0.98,0.97,0.9996
+v2first_seed1,strength,pitch_shift 4 librosa,50,1.0,0.9286,1.0,0.0,1.0,0.98,1.0
+v2first_seed1,strength,pitch_shift 6 librosa,50,1.0,0.9286,1.0,0.0,1.0,0.988,1.0
+v2first_seed1,combined,stretch 0.8 pitch -3 librosa,50,1.0,0.9286,1.0,0.56,1.0,0.9783,1.0
+v2first_seed1,combined,stretch 0.9 pitch 2 librosa,50,1.0,0.9286,1.0,0.5,1.0,0.9873,1.0
+v2first_seed1,combined,stretch 1.1 pitch -2 librosa,50,0.98,0.895,0.9965,0.46,0.98,0.9711,0.9988
+v2first_seed1,combined,stretch 1.25 pitch 3 librosa,50,1.0,0.9286,1.0,0.78,1.0,0.9875,1.0
+v2first_seed1,strength,time_stretch 0.67 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0314,0.4576
+v2first_seed1,strength,time_stretch 0.75 sox,50,0.06,0.0206,0.1622,0.02,0.06,0.1215,0.8508
+v2first_seed1,strength,time_stretch 0.85 sox,50,0.04,0.011,0.1346,0.02,0.04,0.1673,0.8682
+v2first_seed1,strength,time_stretch 0.9 sox,50,0.04,0.011,0.1346,0.02,0.04,0.0927,0.8112
+v2first_seed1,strength,time_stretch 0.95 sox,50,0.0,0.0,0.0714,0.0,0.0,0.042,0.7056
+v2first_seed1,strength,time_stretch 0.97 sox,50,0.0,0.0,0.0714,0.0,0.0,0.034,0.6172
+v2first_seed1,strength,time_stretch 0.98 sox,50,0.0,0.0,0.0714,0.0,0.0,0.032,0.5892
+v2first_seed1,strength,time_stretch 0.99 sox,50,0.0,0.0,0.0714,0.0,0.0,0.03,0.56
+v2first_seed1,strength,time_stretch 1.01 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0356,0.5448
+v2first_seed1,strength,time_stretch 1.02 sox,50,0.02,0.0035,0.105,0.0,0.0,0.0378,0.5388
+v2first_seed1,strength,time_stretch 1.03 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0356,0.5608
+v2first_seed1,strength,time_stretch 1.05 sox,50,0.02,0.0035,0.105,0.0,0.0,0.04,0.5572
+v2first_seed1,strength,time_stretch 1.1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.04,0.6212
+v2first_seed1,strength,time_stretch 1.15 sox,50,0.0,0.0,0.0714,0.0,0.0,0.055,0.6688
+v2first_seed1,strength,time_stretch 1.25 sox,50,0.0,0.0,0.0714,0.0,0.0,0.04,0.7412
+v2first_seed1,strength,time_stretch 1.5 sox,50,0.02,0.0035,0.105,0.02,0.02,0.0667,0.82
+v2first_seed1,strength,pitch_shift -6 sox,50,0.04,0.011,0.1346,0.02,0.02,0.058,0.7356
+v2first_seed1,strength,pitch_shift -4 sox,50,0.02,0.0035,0.105,0.0,0.0,0.036,0.6416
+v2first_seed1,strength,pitch_shift -3 sox,50,0.02,0.0035,0.105,0.0,0.0,0.036,0.6536
+v2first_seed1,strength,pitch_shift -2 sox,50,0.02,0.0035,0.105,0.0,0.0,0.032,0.6008
+v2first_seed1,strength,pitch_shift -1 sox,50,0.02,0.0035,0.105,0.0,0.0,0.024,0.5536
+v2first_seed1,strength,pitch_shift -0.5 sox,50,0.04,0.011,0.1346,0.02,0.04,0.138,0.8676
+v2first_seed1,strength,pitch_shift -0.25 sox,50,0.02,0.0035,0.105,0.0,0.02,0.116,0.8504
+v2first_seed1,strength,pitch_shift 0.25 sox,50,0.02,0.0035,0.105,0.0,0.02,0.088,0.8488
+v2first_seed1,strength,pitch_shift 0.5 sox,50,0.02,0.0035,0.105,0.0,0.02,0.122,0.8728
+v2first_seed1,strength,pitch_shift 1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.04,0.6456
+v2first_seed1,strength,pitch_shift 2 sox,50,0.06,0.0206,0.1622,0.02,0.06,0.114,0.8292
+v2first_seed1,strength,pitch_shift 3 sox,50,0.08,0.0315,0.1884,0.04,0.08,0.208,0.8904
+v2first_seed1,strength,pitch_shift 4 sox,50,0.2,0.1124,0.3304,0.04,0.2,0.39,0.9388
+v2first_seed1,strength,pitch_shift 6 sox,50,0.34,0.2244,0.4785,0.08,0.34,0.46,0.9568
+v2first_seed1,combined,stretch 0.8 pitch -3 sox,50,0.04,0.011,0.1346,0.0,0.04,0.1317,0.8244
+v2first_seed1,combined,stretch 0.9 pitch 2 sox,50,0.24,0.143,0.3741,0.0,0.24,0.38,0.948
+v2first_seed1,combined,stretch 1.1 pitch -2 sox,50,0.02,0.0035,0.105,0.0,0.02,0.0422,0.7
+v2first_seed1,combined,stretch 1.25 pitch 3 sox,50,0.26,0.1587,0.3955,0.02,0.26,0.4,0.944
+v2first_seed1,resample,resample 0.67 sox,50,0.04,0.011,0.1346,0.04,0.04,0.0671,0.672
+v2first_seed1,resample,resample 0.8 sox,50,0.04,0.011,0.1346,0.02,0.02,0.08,0.8012
+v2first_seed1,resample,resample 0.9 sox,50,0.04,0.011,0.1346,0.02,0.02,0.1127,0.8008
+v2first_seed1,resample,resample 0.95 sox,50,0.02,0.0035,0.105,0.0,0.0,0.054,0.6768
+v2first_seed1,resample,resample 0.99 sox,50,0.0,0.0,0.0714,0.0,0.0,0.08,0.784
+v2first_seed1,resample,resample 1.01 sox,50,0.02,0.0035,0.105,0.02,0.02,0.0756,0.7536
+v2first_seed1,resample,resample 1.05 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0711,0.8028
+v2first_seed1,resample,resample 1.1 sox,50,0.04,0.011,0.1346,0.04,0.04,0.1644,0.8888
+v2first_seed1,resample,resample 1.25 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0525,0.7318
+v2first_seed1,resample,resample 1.5 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0267,0.6084
+v2first_seed1,mixing,gain_down,50,0.0,0.0,0.0714,1.0,0.0,0.038,
+v2first_seed1,mixing,eq_bass,50,0.0,0.0,0.0714,1.0,0.0,0.036,
+v2first_seed1,mixing,eq_treble,50,0.0,0.0,0.0714,1.0,0.0,0.042,
+v2first_seed1,mixing,eq_mid,50,0.0,0.0,0.0714,1.0,0.0,0.038,
+v2first_seed1,mixing,compression,50,0.0,0.0,0.0714,1.0,0.0,0.036,
+v2first_seed1,mixing,reverb 0.3,50,0.14,0.0695,0.2619,0.86,0.0,0.222,
+v2first_seed1,mixing,reverb 0.7,50,0.64,0.5014,0.7586,0.36,0.0,0.648,
+v2first_seed1,rooms,auditorium,50,0.02,0.0035,0.105,0.98,0.02,0.062,
+v2first_seed1,rooms,gym,50,0.04,0.011,0.1346,0.96,0.02,0.152,
+v2first_seed1,rooms,station,50,0.4,0.2761,0.5382,0.6,0.4,0.47,
+v2first_seed1,rooms,reverb 0.9,50,0.68,0.5419,0.7924,0.32,0.0,0.68,
+v2first_seed1,rooms,auditorium time_stretch 1.1 librosa,50,0.76,0.6259,0.857,0.46,0.76,0.8044,0.9904
+v2first_seed1,rooms,auditorium time_stretch 1.1 pedalboard,50,0.36,0.2414,0.4986,0.2,0.36,0.4844,0.964
+v2first_seed1,rooms,auditorium time_stretch 1.1 ffmpeg,50,0.06,0.0206,0.1622,0.02,0.06,0.1244,0.8252
+v2first_seed1,rooms,auditorium time_stretch 1.1 sox,50,0.02,0.0035,0.105,0.0,0.02,0.0756,0.7488
+v2first_seed1,rooms,auditorium pitch_shift 3 librosa,50,0.98,0.895,0.9965,0.02,0.98,0.966,0.9996
+v2first_seed1,rooms,auditorium pitch_shift 3 pedalboard,50,0.96,0.8654,0.989,0.14,0.96,0.928,0.998
+v2first_seed1,rooms,auditorium pitch_shift 3 ffmpeg,50,0.38,0.2586,0.5185,0.08,0.38,0.5178,0.9668
+v2first_seed1,rooms,auditorium pitch_shift 3 sox,50,0.14,0.0695,0.2619,0.04,0.14,0.312,0.9272
+v2first_seed1,rooms,station time_stretch 1.1 librosa,50,0.94,0.8378,0.9794,0.48,0.94,0.9378,0.998
+v2first_seed1,rooms,station time_stretch 1.1 pedalboard,50,0.92,0.8116,0.9685,0.56,0.92,0.9,0.9956
+v2first_seed1,rooms,station time_stretch 1.1 ffmpeg,50,0.58,0.4423,0.7063,0.36,0.58,0.6333,0.9716
+v2first_seed1,rooms,station time_stretch 1.1 sox,50,0.48,0.348,0.6149,0.3,0.48,0.5289,0.9544
+v2first_seed1,rooms,station pitch_shift 3 librosa,50,1.0,0.9286,1.0,0.0,1.0,0.98,1.0
+v2first_seed1,rooms,station pitch_shift 3 pedalboard,50,1.0,0.9286,1.0,0.02,1.0,0.976,1.0
+v2first_seed1,rooms,station pitch_shift 3 ffmpeg,50,0.94,0.8378,0.9794,0.12,0.94,0.9356,0.9996
+v2first_seed1,rooms,station pitch_shift 3 sox,50,0.74,0.6045,0.8413,0.12,0.74,0.814,0.992
+v2first_seed1,originals,original,50,0.0,0.0,0.0714,1.0,0.0,0.038,
+v2first_seed1,originals,mp3 128,50,0.0,0.0,0.0714,1.0,0.0,0.04,
+v2first_seed1,originals,mp3 320,50,0.02,0.0035,0.105,0.98,0.0,0.034,
+v2first_seed2,indist,original,50,0.04,0.011,0.1346,0.96,0.02,0.046,
+v2first_seed2,indist,time_stretch 0.8 librosa,50,0.12,0.0562,0.2381,0.08,0.12,0.1967,0.8098
+v2first_seed2,indist,time_stretch 0.9 librosa,50,0.14,0.0695,0.2619,0.08,0.14,0.2236,0.8144
+v2first_seed2,indist,time_stretch 1.1 librosa,50,0.16,0.0834,0.2851,0.1,0.16,0.2689,0.8528
+v2first_seed2,indist,time_stretch 1.25 librosa,50,0.16,0.0834,0.2851,0.1,0.16,0.275,0.8588
+v2first_seed2,indist,pitch_shift -3 librosa,50,0.02,0.0035,0.105,0.0,0.02,0.112,0.6932
+v2first_seed2,indist,pitch_shift -1 librosa,50,0.16,0.0834,0.2851,0.04,0.16,0.196,0.7644
+v2first_seed2,indist,pitch_shift 1 librosa,50,0.2,0.1124,0.3304,0.04,0.2,0.216,0.8028
+v2first_seed2,indist,pitch_shift 3 librosa,50,0.28,0.1747,0.4167,0.04,0.28,0.306,0.8568
+v2first_seed2,tools,time_stretch 0.8 librosa,50,0.96,0.8654,0.989,0.66,0.96,0.96,0.996
+v2first_seed2,tools,time_stretch 0.9 librosa,50,0.86,0.7381,0.9305,0.64,0.86,0.8655,0.9872
+v2first_seed2,tools,time_stretch 1.1 librosa,50,0.68,0.5419,0.7924,0.58,0.68,0.7067,0.974
+v2first_seed2,tools,time_stretch 1.25 librosa,50,0.68,0.5419,0.7924,0.58,0.68,0.72,0.9724
+v2first_seed2,tools,pitch_shift -3 librosa,50,0.34,0.2244,0.4785,0.04,0.34,0.452,0.9444
+v2first_seed2,tools,pitch_shift -1 librosa,50,0.48,0.348,0.6149,0.08,0.48,0.582,0.958
+v2first_seed2,tools,pitch_shift 1 librosa,50,0.78,0.6476,0.8725,0.1,0.78,0.782,0.9764
+v2first_seed2,tools,pitch_shift 3 librosa,50,0.94,0.8378,0.9794,0.0,0.94,0.94,0.996
+v2first_seed2,tools,time_stretch 0.8 pedalboard,50,0.88,0.7619,0.9438,0.7,0.88,0.8717,0.984
+v2first_seed2,tools,time_stretch 0.9 pedalboard,50,0.54,0.404,0.6703,0.46,0.54,0.5345,0.9548
+v2first_seed2,tools,time_stretch 1.1 pedalboard,50,0.12,0.0562,0.2381,0.06,0.12,0.2222,0.8556
+v2first_seed2,tools,time_stretch 1.25 pedalboard,50,0.12,0.0562,0.2381,0.08,0.12,0.225,0.8576
+v2first_seed2,tools,pitch_shift -3 pedalboard,50,0.5,0.3664,0.6336,0.04,0.5,0.548,0.952
+v2first_seed2,tools,pitch_shift -1 pedalboard,50,0.42,0.2937,0.5577,0.08,0.42,0.546,0.9588
+v2first_seed2,tools,pitch_shift 1 pedalboard,50,0.58,0.4423,0.7063,0.08,0.58,0.668,0.9664
+v2first_seed2,tools,pitch_shift 3 pedalboard,50,0.7,0.5625,0.809,0.1,0.7,0.734,0.9772
+v2first_seed2,tools,time_stretch 0.8 ffmpeg,50,0.54,0.404,0.6703,0.42,0.54,0.5983,0.9576
+v2first_seed2,tools,time_stretch 0.9 ffmpeg,50,0.06,0.0206,0.1622,0.02,0.06,0.1527,0.8256
+v2first_seed2,tools,time_stretch 1.1 ffmpeg,50,0.0,0.0,0.0714,0.0,0.0,0.0511,0.6352
+v2first_seed2,tools,time_stretch 1.25 ffmpeg,50,0.02,0.0035,0.105,0.02,0.02,0.1117,0.7528
+v2first_seed2,tools,pitch_shift -3 ffmpeg,50,0.02,0.0035,0.105,0.0,0.0,0.054,0.7004
+v2first_seed2,tools,pitch_shift -1 ffmpeg,50,0.02,0.0035,0.105,0.0,0.0,0.046,0.528
+v2first_seed2,tools,pitch_shift 1 ffmpeg,50,0.02,0.0035,0.105,0.02,0.02,0.0467,0.6408
+v2first_seed2,tools,pitch_shift 3 ffmpeg,50,0.16,0.0834,0.2851,0.06,0.16,0.32,0.906
+v2first_seed2,tools,time_stretch 0.8 sox,50,0.1,0.0435,0.2136,0.04,0.1,0.205,0.8496
+v2first_seed2,tools,time_stretch 0.9 sox,50,0.04,0.011,0.1346,0.02,0.04,0.0891,0.7372
+v2first_seed2,tools,time_stretch 1.1 sox,50,0.02,0.0035,0.105,0.0,0.0,0.0467,0.577
+v2first_seed2,tools,time_stretch 1.25 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0525,0.6648
+v2first_seed2,tools,pitch_shift -3 sox,50,0.02,0.0035,0.105,0.0,0.0,0.042,0.618
+v2first_seed2,tools,pitch_shift -1 sox,50,0.02,0.0035,0.105,0.0,0.0,0.06,0.543
+v2first_seed2,tools,pitch_shift 1 sox,50,0.02,0.0035,0.105,0.0,0.0,0.042,0.592
+v2first_seed2,tools,pitch_shift 3 sox,50,0.08,0.0315,0.1884,0.06,0.08,0.192,0.832
+v2first_seed2,strength,time_stretch 0.67 librosa,50,0.98,0.895,0.9965,0.58,0.98,0.9743,0.9984
+v2first_seed2,strength,time_stretch 0.75 librosa,50,0.96,0.8654,0.989,0.6,0.96,0.9646,0.998
+v2first_seed2,strength,time_stretch 0.85 librosa,50,0.94,0.8378,0.9794,0.7,0.94,0.9182,0.9928
+v2first_seed2,strength,time_stretch 0.9 librosa,50,0.86,0.7381,0.9305,0.64,0.86,0.8655,0.9872
+v2first_seed2,strength,time_stretch 0.95 librosa,50,0.78,0.6476,0.8725,0.64,0.78,0.786,0.9796
+v2first_seed2,strength,time_stretch 0.97 librosa,50,0.7,0.5625,0.809,0.58,0.7,0.702,0.9736
+v2first_seed2,strength,time_stretch 0.98 librosa,50,0.66,0.5215,0.7756,0.54,0.66,0.664,0.9688
+v2first_seed2,strength,time_stretch 0.99 librosa,50,0.56,0.4231,0.6884,0.46,0.56,0.624,0.96
+v2first_seed2,strength,time_stretch 1.01 librosa,50,0.42,0.2937,0.5577,0.34,0.42,0.5444,0.9532
+v2first_seed2,strength,time_stretch 1.02 librosa,50,0.58,0.4423,0.7063,0.48,0.58,0.6111,0.9584
+v2first_seed2,strength,time_stretch 1.03 librosa,50,0.62,0.4815,0.7414,0.52,0.62,0.6267,0.9636
+v2first_seed2,strength,time_stretch 1.05 librosa,50,0.64,0.5014,0.7586,0.54,0.64,0.66,0.9656
+v2first_seed2,strength,time_stretch 1.1 librosa,50,0.68,0.5419,0.7924,0.58,0.68,0.7067,0.974
+v2first_seed2,strength,time_stretch 1.15 librosa,50,0.68,0.5419,0.7924,0.58,0.68,0.7325,0.9728
+v2first_seed2,strength,time_stretch 1.25 librosa,50,0.68,0.5419,0.7924,0.58,0.68,0.72,0.9724
+v2first_seed2,strength,time_stretch 1.5 librosa,50,0.74,0.6045,0.8413,0.66,0.74,0.7533,0.976
+v2first_seed2,strength,pitch_shift -6 librosa,50,0.12,0.0562,0.2381,0.06,0.12,0.27,0.8748
+v2first_seed2,strength,pitch_shift -4 librosa,50,0.22,0.1275,0.3524,0.08,0.22,0.366,0.9104
+v2first_seed2,strength,pitch_shift -3 librosa,50,0.34,0.2244,0.4785,0.04,0.34,0.452,0.9444
+v2first_seed2,strength,pitch_shift -2 librosa,50,0.42,0.2937,0.5577,0.1,0.42,0.536,0.954
+v2first_seed2,strength,pitch_shift -1 librosa,50,0.48,0.348,0.6149,0.08,0.48,0.582,0.958
+v2first_seed2,strength,pitch_shift -0.5 librosa,50,0.86,0.7381,0.9305,0.76,0.86,0.83,0.988
+v2first_seed2,strength,pitch_shift -0.25 librosa,50,0.82,0.692,0.9023,0.78,0.82,0.74,0.978
+v2first_seed2,strength,pitch_shift 0.25 librosa,50,0.86,0.7381,0.9305,0.76,0.86,0.798,0.9844
+v2first_seed2,strength,pitch_shift 0.5 librosa,50,0.94,0.8378,0.9794,0.82,0.94,0.876,0.9936
+v2first_seed2,strength,pitch_shift 1 librosa,50,0.78,0.6476,0.8725,0.1,0.78,0.782,0.9764
+v2first_seed2,strength,pitch_shift 2 librosa,50,0.96,0.8654,0.989,0.06,0.96,0.926,0.994
+v2first_seed2,strength,pitch_shift 3 librosa,50,0.94,0.8378,0.9794,0.0,0.94,0.94,0.996
+v2first_seed2,strength,pitch_shift 4 librosa,50,0.98,0.895,0.9965,0.0,0.98,0.958,0.998
+v2first_seed2,strength,pitch_shift 6 librosa,50,1.0,0.9286,1.0,0.0,1.0,0.98,0.9996
+v2first_seed2,combined,stretch 0.8 pitch -3 librosa,50,0.98,0.895,0.9965,0.48,0.98,0.9583,0.998
+v2first_seed2,combined,stretch 0.9 pitch 2 librosa,50,1.0,0.9286,1.0,0.48,1.0,0.9745,0.9988
+v2first_seed2,combined,stretch 1.1 pitch -2 librosa,50,0.96,0.8654,0.989,0.42,0.96,0.9511,0.9968
+v2first_seed2,combined,stretch 1.25 pitch 3 librosa,50,1.0,0.9286,1.0,0.62,1.0,0.9875,0.9992
+v2first_seed2,strength,time_stretch 0.67 sox,50,0.02,0.0035,0.105,0.0,0.02,0.0671,0.52
+v2first_seed2,strength,time_stretch 0.75 sox,50,0.06,0.0206,0.1622,0.02,0.06,0.0985,0.772
+v2first_seed2,strength,time_stretch 0.85 sox,50,0.06,0.0206,0.1622,0.02,0.06,0.1436,0.8068
+v2first_seed2,strength,time_stretch 0.9 sox,50,0.04,0.011,0.1346,0.02,0.04,0.0891,0.7372
+v2first_seed2,strength,time_stretch 0.95 sox,50,0.02,0.0035,0.105,0.0,0.0,0.042,0.616
+v2first_seed2,strength,time_stretch 0.97 sox,50,0.02,0.0035,0.105,0.0,0.0,0.04,0.5682
+v2first_seed2,strength,time_stretch 0.98 sox,50,0.02,0.0035,0.105,0.0,0.0,0.04,0.532
+v2first_seed2,strength,time_stretch 0.99 sox,50,0.02,0.0035,0.105,0.0,0.0,0.048,0.5192
+v2first_seed2,strength,time_stretch 1.01 sox,50,0.02,0.0035,0.105,0.0,0.0,0.0444,0.5254
+v2first_seed2,strength,time_stretch 1.02 sox,50,0.02,0.0035,0.105,0.0,0.0,0.0289,0.5192
+v2first_seed2,strength,time_stretch 1.03 sox,50,0.02,0.0035,0.105,0.0,0.0,0.0422,0.5196
+v2first_seed2,strength,time_stretch 1.05 sox,50,0.02,0.0035,0.105,0.0,0.0,0.0444,0.5412
+v2first_seed2,strength,time_stretch 1.1 sox,50,0.02,0.0035,0.105,0.0,0.0,0.0467,0.577
+v2first_seed2,strength,time_stretch 1.15 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0475,0.6148
+v2first_seed2,strength,time_stretch 1.25 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0525,0.6648
+v2first_seed2,strength,time_stretch 1.5 sox,50,0.02,0.0035,0.105,0.02,0.02,0.05,0.7194
+v2first_seed2,strength,pitch_shift -6 sox,50,0.06,0.0206,0.1622,0.04,0.04,0.072,0.706
+v2first_seed2,strength,pitch_shift -4 sox,50,0.02,0.0035,0.105,0.0,0.0,0.044,0.6368
+v2first_seed2,strength,pitch_shift -3 sox,50,0.02,0.0035,0.105,0.0,0.0,0.042,0.618
+v2first_seed2,strength,pitch_shift -2 sox,50,0.02,0.0035,0.105,0.0,0.0,0.05,0.5468
+v2first_seed2,strength,pitch_shift -1 sox,50,0.02,0.0035,0.105,0.0,0.0,0.06,0.543
+v2first_seed2,strength,pitch_shift -0.5 sox,50,0.14,0.0695,0.2619,0.02,0.12,0.254,0.8852
+v2first_seed2,strength,pitch_shift -0.25 sox,50,0.1,0.0435,0.2136,0.0,0.08,0.244,0.8728
+v2first_seed2,strength,pitch_shift 0.25 sox,50,0.06,0.0206,0.1622,0.02,0.04,0.212,0.864
+v2first_seed2,strength,pitch_shift 0.5 sox,50,0.06,0.0206,0.1622,0.02,0.06,0.224,0.8816
+v2first_seed2,strength,pitch_shift 1 sox,50,0.02,0.0035,0.105,0.0,0.0,0.042,0.592
+v2first_seed2,strength,pitch_shift 2 sox,50,0.06,0.0206,0.1622,0.04,0.06,0.12,0.7584
+v2first_seed2,strength,pitch_shift 3 sox,50,0.08,0.0315,0.1884,0.06,0.08,0.192,0.832
+v2first_seed2,strength,pitch_shift 4 sox,50,0.2,0.1124,0.3304,0.06,0.2,0.338,0.9016
+v2first_seed2,strength,pitch_shift 6 sox,50,0.28,0.1747,0.4167,0.12,0.28,0.434,0.9312
+v2first_seed2,combined,stretch 0.8 pitch -3 sox,50,0.06,0.0206,0.1622,0.0,0.06,0.105,0.7948
+v2first_seed2,combined,stretch 0.9 pitch 2 sox,50,0.2,0.1124,0.3304,0.0,0.2,0.3255,0.9136
+v2first_seed2,combined,stretch 1.1 pitch -2 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0556,0.642
+v2first_seed2,combined,stretch 1.25 pitch 3 sox,50,0.18,0.0977,0.308,0.0,0.18,0.3025,0.9072
+v2first_seed2,resample,resample 0.67 sox,50,0.06,0.0206,0.1622,0.04,0.04,0.1229,0.7424
+v2first_seed2,resample,resample 0.8 sox,50,0.1,0.0435,0.2136,0.08,0.08,0.1967,0.838
+v2first_seed2,resample,resample 0.9 sox,50,0.12,0.0562,0.2381,0.1,0.1,0.1927,0.834
+v2first_seed2,resample,resample 0.95 sox,50,0.02,0.0035,0.105,0.0,0.0,0.098,0.7204
+v2first_seed2,resample,resample 0.99 sox,50,0.06,0.0206,0.1622,0.04,0.04,0.154,0.812
+v2first_seed2,resample,resample 1.01 sox,50,0.04,0.011,0.1346,0.04,0.04,0.1533,0.7856
+v2first_seed2,resample,resample 1.05 sox,50,0.06,0.0206,0.1622,0.04,0.04,0.1644,0.8316
+v2first_seed2,resample,resample 1.1 sox,50,0.18,0.0977,0.308,0.16,0.18,0.3111,0.9124
+v2first_seed2,resample,resample 1.25 sox,50,0.02,0.0035,0.105,0.02,0.02,0.1225,0.8088
+v2first_seed2,resample,resample 1.5 sox,50,0.02,0.0035,0.105,0.02,0.02,0.0567,0.5432
+v2first_seed2,mixing,gain_down,50,0.04,0.011,0.1346,0.96,0.02,0.044,
+v2first_seed2,mixing,eq_bass,50,0.02,0.0035,0.105,0.98,0.0,0.046,
+v2first_seed2,mixing,eq_treble,50,0.02,0.0035,0.105,0.98,0.0,0.048,
+v2first_seed2,mixing,eq_mid,50,0.04,0.011,0.1346,0.96,0.02,0.054,
+v2first_seed2,mixing,compression,50,0.02,0.0035,0.105,0.98,0.0,0.046,
+v2first_seed2,mixing,reverb 0.3,50,0.14,0.0695,0.2619,0.86,0.0,0.224,
+v2first_seed2,mixing,reverb 0.7,50,0.68,0.5419,0.7924,0.32,0.0,0.642,
+v2first_seed2,rooms,auditorium,50,0.06,0.0206,0.1622,0.94,0.04,0.078,
+v2first_seed2,rooms,gym,50,0.12,0.0562,0.2381,0.88,0.06,0.222,
+v2first_seed2,rooms,station,50,0.36,0.2414,0.4986,0.64,0.36,0.476,
+v2first_seed2,rooms,reverb 0.9,50,0.74,0.6045,0.8413,0.26,0.0,0.7,
+v2first_seed2,rooms,auditorium time_stretch 1.1 librosa,50,0.78,0.6476,0.8725,0.54,0.78,0.8111,0.9808
+v2first_seed2,rooms,auditorium time_stretch 1.1 pedalboard,50,0.36,0.2414,0.4986,0.22,0.36,0.4867,0.946
+v2first_seed2,rooms,auditorium time_stretch 1.1 ffmpeg,50,0.12,0.0562,0.2381,0.06,0.12,0.1711,0.8412
+v2first_seed2,rooms,auditorium time_stretch 1.1 sox,50,0.06,0.0206,0.1622,0.02,0.04,0.0956,0.7856
+v2first_seed2,rooms,auditorium pitch_shift 3 librosa,50,1.0,0.9286,1.0,0.1,1.0,0.95,0.9972
+v2first_seed2,rooms,auditorium pitch_shift 3 pedalboard,50,0.92,0.8116,0.9685,0.14,0.92,0.916,0.992
+v2first_seed2,rooms,auditorium pitch_shift 3 ffmpeg,50,0.54,0.404,0.6703,0.28,0.52,0.6289,0.9636
+v2first_seed2,rooms,auditorium pitch_shift 3 sox,50,0.2,0.1124,0.3304,0.12,0.2,0.426,0.9316
+v2first_seed2,rooms,station time_stretch 1.1 librosa,50,0.94,0.8378,0.9794,0.52,0.94,0.8978,0.9932
+v2first_seed2,rooms,station time_stretch 1.1 pedalboard,50,0.9,0.7864,0.9565,0.6,0.9,0.8689,0.9896
+v2first_seed2,rooms,station time_stretch 1.1 ffmpeg,50,0.54,0.404,0.6703,0.34,0.54,0.6556,0.962
+v2first_seed2,rooms,station time_stretch 1.1 sox,50,0.44,0.3116,0.5769,0.28,0.44,0.5733,0.9484
+v2first_seed2,rooms,station pitch_shift 3 librosa,50,1.0,0.9286,1.0,0.08,1.0,0.97,0.998
+v2first_seed2,rooms,station pitch_shift 3 pedalboard,50,1.0,0.9286,1.0,0.06,1.0,0.978,0.9976
+v2first_seed2,rooms,station pitch_shift 3 ffmpeg,50,0.98,0.895,0.9965,0.3,0.98,0.9422,0.992
+v2first_seed2,rooms,station pitch_shift 3 sox,50,0.76,0.6259,0.857,0.3,0.76,0.808,0.9832
+v2first_seed2,originals,original,50,0.04,0.011,0.1346,0.96,0.02,0.044,
+v2first_seed2,originals,mp3 128,50,0.04,0.011,0.1346,0.96,0.02,0.036,
+v2first_seed2,originals,mp3 320,50,0.04,0.011,0.1346,0.96,0.02,0.044,
+v2whole_seed0,indist,original,50,0.0,0.0,0.0714,1.0,0.0,0.024,
+v2whole_seed0,indist,time_stretch 0.8 librosa,50,0.1,0.0435,0.2136,0.08,0.1,0.1817,0.8952
+v2whole_seed0,indist,time_stretch 0.9 librosa,50,0.12,0.0562,0.2381,0.1,0.12,0.2145,0.9064
+v2whole_seed0,indist,time_stretch 1.1 librosa,50,0.14,0.0695,0.2619,0.12,0.14,0.2578,0.916
+v2whole_seed0,indist,time_stretch 1.25 librosa,50,0.14,0.0695,0.2619,0.12,0.14,0.2975,0.9172
+v2whole_seed0,indist,pitch_shift -3 librosa,50,0.02,0.0035,0.105,0.0,0.02,0.084,0.7416
+v2whole_seed0,indist,pitch_shift -1 librosa,50,0.08,0.0315,0.1884,0.02,0.08,0.142,0.8276
+v2whole_seed0,indist,pitch_shift 1 librosa,50,0.12,0.0562,0.2381,0.02,0.12,0.19,0.8732
+v2whole_seed0,indist,pitch_shift 3 librosa,50,0.18,0.0977,0.308,0.0,0.18,0.28,0.908
+v2whole_seed0,tools,time_stretch 0.8 librosa,50,0.98,0.895,0.9965,0.5,0.98,0.97,0.9992
+v2whole_seed0,tools,time_stretch 0.9 librosa,50,0.94,0.8378,0.9794,0.62,0.94,0.8982,0.998
+v2whole_seed0,tools,time_stretch 1.1 librosa,50,0.68,0.5419,0.7924,0.52,0.68,0.6844,0.9896
+v2whole_seed0,tools,time_stretch 1.25 librosa,50,0.74,0.6045,0.8413,0.58,0.74,0.745,0.9904
+v2whole_seed0,tools,pitch_shift -3 librosa,50,0.32,0.2076,0.4581,0.06,0.32,0.46,0.9756
+v2whole_seed0,tools,pitch_shift -1 librosa,50,0.48,0.348,0.6149,0.12,0.48,0.584,0.9808
+v2whole_seed0,tools,pitch_shift 1 librosa,50,0.84,0.7149,0.9166,0.16,0.84,0.79,0.9956
+v2whole_seed0,tools,pitch_shift 3 librosa,50,0.98,0.895,0.9965,0.04,0.98,0.97,0.9992
+v2whole_seed0,tools,time_stretch 0.8 pedalboard,50,0.92,0.8116,0.9685,0.48,0.92,0.86,0.9968
+v2whole_seed0,tools,time_stretch 0.9 pedalboard,50,0.46,0.3297,0.596,0.28,0.46,0.5491,0.9776
+v2whole_seed0,tools,time_stretch 1.1 pedalboard,50,0.14,0.0695,0.2619,0.08,0.14,0.1889,0.9272
+v2whole_seed0,tools,time_stretch 1.25 pedalboard,50,0.16,0.0834,0.2851,0.1,0.16,0.21,0.936
+v2whole_seed0,tools,pitch_shift -3 pedalboard,50,0.5,0.3664,0.6336,0.16,0.5,0.584,0.984
+v2whole_seed0,tools,pitch_shift -1 pedalboard,50,0.54,0.404,0.6703,0.16,0.54,0.654,0.9844
+v2whole_seed0,tools,pitch_shift 1 pedalboard,50,0.78,0.6476,0.8725,0.28,0.78,0.76,0.9928
+v2whole_seed0,tools,pitch_shift 3 pedalboard,50,0.76,0.6259,0.857,0.26,0.76,0.816,0.996
+v2whole_seed0,tools,time_stretch 0.8 ffmpeg,50,0.52,0.3851,0.652,0.36,0.52,0.5717,0.9804
+v2whole_seed0,tools,time_stretch 0.9 ffmpeg,50,0.06,0.0206,0.1622,0.04,0.06,0.1382,0.9148
+v2whole_seed0,tools,time_stretch 1.1 ffmpeg,50,0.0,0.0,0.0714,0.0,0.0,0.0244,0.6836
+v2whole_seed0,tools,time_stretch 1.25 ffmpeg,50,0.02,0.0035,0.105,0.02,0.02,0.0838,0.8452
+v2whole_seed0,tools,pitch_shift -3 ffmpeg,50,0.0,0.0,0.0714,0.0,0.0,0.032,0.7704
+v2whole_seed0,tools,pitch_shift -1 ffmpeg,50,0.0,0.0,0.0714,0.0,0.0,0.022,0.5588
+v2whole_seed0,tools,pitch_shift 1 ffmpeg,50,0.0,0.0,0.0714,0.0,0.0,0.0356,0.7564
+v2whole_seed0,tools,pitch_shift 3 ffmpeg,50,0.14,0.0695,0.2619,0.08,0.14,0.2689,0.9516
+v2whole_seed0,tools,time_stretch 0.8 sox,50,0.04,0.011,0.1346,0.04,0.04,0.1217,0.886
+v2whole_seed0,tools,time_stretch 0.9 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0418,0.8062
+v2whole_seed0,tools,time_stretch 1.1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0267,0.582
+v2whole_seed0,tools,time_stretch 1.25 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0275,0.7088
+v2whole_seed0,tools,pitch_shift -3 sox,50,0.02,0.0035,0.105,0.0,0.0,0.022,0.6428
+v2whole_seed0,tools,pitch_shift -1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.018,0.516
+v2whole_seed0,tools,pitch_shift 1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.03,0.648
+v2whole_seed0,tools,pitch_shift 3 sox,50,0.02,0.0035,0.105,0.02,0.02,0.11,0.8774
+v2whole_seed0,strength,time_stretch 0.67 librosa,50,1.0,0.9286,1.0,0.28,1.0,0.9871,1.0
+v2whole_seed0,strength,time_stretch 0.75 librosa,50,0.98,0.895,0.9965,0.36,0.98,0.9785,0.9996
+v2whole_seed0,strength,time_stretch 0.85 librosa,50,0.96,0.8654,0.989,0.58,0.96,0.9473,0.9992
+v2whole_seed0,strength,time_stretch 0.9 librosa,50,0.94,0.8378,0.9794,0.62,0.94,0.8982,0.998
+v2whole_seed0,strength,time_stretch 0.95 librosa,50,0.76,0.6259,0.857,0.54,0.76,0.776,0.994
+v2whole_seed0,strength,time_stretch 0.97 librosa,50,0.7,0.5625,0.809,0.52,0.7,0.692,0.9904
+v2whole_seed0,strength,time_stretch 0.98 librosa,50,0.64,0.5014,0.7586,0.44,0.64,0.668,0.9876
+v2whole_seed0,strength,time_stretch 0.99 librosa,50,0.52,0.3851,0.652,0.36,0.52,0.594,0.9832
+v2whole_seed0,strength,time_stretch 1.01 librosa,50,0.4,0.2761,0.5382,0.28,0.4,0.5333,0.9776
+v2whole_seed0,strength,time_stretch 1.02 librosa,50,0.54,0.404,0.6703,0.4,0.54,0.6,0.9816
+v2whole_seed0,strength,time_stretch 1.03 librosa,50,0.58,0.4423,0.7063,0.44,0.58,0.66,0.9852
+v2whole_seed0,strength,time_stretch 1.05 librosa,50,0.6,0.4618,0.7239,0.46,0.6,0.6444,0.9876
+v2whole_seed0,strength,time_stretch 1.1 librosa,50,0.68,0.5419,0.7924,0.52,0.68,0.6844,0.9896
+v2whole_seed0,strength,time_stretch 1.15 librosa,50,0.7,0.5625,0.809,0.58,0.7,0.7225,0.992
+v2whole_seed0,strength,time_stretch 1.25 librosa,50,0.74,0.6045,0.8413,0.58,0.74,0.745,0.9904
+v2whole_seed0,strength,time_stretch 1.5 librosa,50,0.78,0.6476,0.8725,0.58,0.78,0.7867,0.9944
+v2whole_seed0,strength,pitch_shift -6 librosa,50,0.1,0.0435,0.2136,0.08,0.1,0.23,0.934
+v2whole_seed0,strength,pitch_shift -4 librosa,50,0.3,0.191,0.4375,0.16,0.3,0.362,0.9584
+v2whole_seed0,strength,pitch_shift -3 librosa,50,0.32,0.2076,0.4581,0.06,0.32,0.46,0.9756
+v2whole_seed0,strength,pitch_shift -2 librosa,50,0.44,0.3116,0.5769,0.14,0.44,0.526,0.9808
+v2whole_seed0,strength,pitch_shift -1 librosa,50,0.48,0.348,0.6149,0.12,0.48,0.584,0.9808
+v2whole_seed0,strength,pitch_shift -0.5 librosa,50,0.68,0.5419,0.7924,0.62,0.68,0.64,0.9876
+v2whole_seed0,strength,pitch_shift -0.25 librosa,50,0.5,0.3664,0.6336,0.44,0.5,0.576,0.984
+v2whole_seed0,strength,pitch_shift 0.25 librosa,50,0.64,0.5014,0.7586,0.58,0.64,0.638,0.9868
+v2whole_seed0,strength,pitch_shift 0.5 librosa,50,0.82,0.692,0.9023,0.7,0.82,0.77,0.9948
+v2whole_seed0,strength,pitch_shift 1 librosa,50,0.84,0.7149,0.9166,0.16,0.84,0.79,0.9956
+v2whole_seed0,strength,pitch_shift 2 librosa,50,0.98,0.895,0.9965,0.04,0.98,0.946,0.9992
+v2whole_seed0,strength,pitch_shift 3 librosa,50,0.98,0.895,0.9965,0.04,0.98,0.97,0.9992
+v2whole_seed0,strength,pitch_shift 4 librosa,50,0.98,0.895,0.9965,0.0,0.98,0.978,1.0
+v2whole_seed0,strength,pitch_shift 6 librosa,50,1.0,0.9286,1.0,0.0,1.0,0.988,1.0
+v2whole_seed0,combined,stretch 0.8 pitch -3 librosa,50,0.98,0.895,0.9965,0.66,0.98,0.9767,1.0
+v2whole_seed0,combined,stretch 0.9 pitch 2 librosa,50,1.0,0.9286,1.0,0.9,1.0,0.9891,1.0
+v2whole_seed0,combined,stretch 1.1 pitch -2 librosa,50,0.98,0.895,0.9965,0.54,0.98,0.9689,0.9992
+v2whole_seed0,combined,stretch 1.25 pitch 3 librosa,50,1.0,0.9286,1.0,1.0,1.0,0.995,1.0
+v2whole_seed0,strength,time_stretch 0.67 sox,50,0.02,0.0035,0.105,0.0,0.02,0.0343,0.454
+v2whole_seed0,strength,time_stretch 0.75 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0369,0.8212
+v2whole_seed0,strength,time_stretch 0.85 sox,50,0.02,0.0035,0.105,0.02,0.02,0.0727,0.845
+v2whole_seed0,strength,time_stretch 0.9 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0418,0.8062
+v2whole_seed0,strength,time_stretch 0.95 sox,50,0.0,0.0,0.0714,0.0,0.0,0.026,0.6696
+v2whole_seed0,strength,time_stretch 0.97 sox,50,0.0,0.0,0.0714,0.0,0.0,0.014,0.6056
+v2whole_seed0,strength,time_stretch 0.98 sox,50,0.0,0.0,0.0714,0.0,0.0,0.022,0.5704
+v2whole_seed0,strength,time_stretch 0.99 sox,50,0.0,0.0,0.0714,0.0,0.0,0.018,0.5464
+v2whole_seed0,strength,time_stretch 1.01 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0244,0.486
+v2whole_seed0,strength,time_stretch 1.02 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0267,0.5108
+v2whole_seed0,strength,time_stretch 1.03 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0222,0.5156
+v2whole_seed0,strength,time_stretch 1.05 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0289,0.544
+v2whole_seed0,strength,time_stretch 1.1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0267,0.582
+v2whole_seed0,strength,time_stretch 1.15 sox,50,0.02,0.0035,0.105,0.0,0.0,0.03,0.642
+v2whole_seed0,strength,time_stretch 1.25 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0275,0.7088
+v2whole_seed0,strength,time_stretch 1.5 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0333,0.8016
+v2whole_seed0,strength,pitch_shift -6 sox,50,0.04,0.011,0.1346,0.02,0.02,0.052,0.726
+v2whole_seed0,strength,pitch_shift -4 sox,50,0.02,0.0035,0.105,0.0,0.0,0.042,0.6956
+v2whole_seed0,strength,pitch_shift -3 sox,50,0.02,0.0035,0.105,0.0,0.0,0.022,0.6428
+v2whole_seed0,strength,pitch_shift -2 sox,50,0.02,0.0035,0.105,0.0,0.0,0.038,0.5656
+v2whole_seed0,strength,pitch_shift -1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.018,0.516
+v2whole_seed0,strength,pitch_shift -0.5 sox,50,0.0,0.0,0.0714,0.0,0.0,0.14,0.8716
+v2whole_seed0,strength,pitch_shift -0.25 sox,50,0.0,0.0,0.0714,0.0,0.0,0.074,0.8372
+v2whole_seed0,strength,pitch_shift 0.25 sox,50,0.0,0.0,0.0714,0.0,0.0,0.046,0.8172
+v2whole_seed0,strength,pitch_shift 0.5 sox,50,0.0,0.0,0.0714,0.0,0.0,0.108,0.8776
+v2whole_seed0,strength,pitch_shift 1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.03,0.648
+v2whole_seed0,strength,pitch_shift 2 sox,50,0.0,0.0,0.0714,0.0,0.0,0.054,0.7872
+v2whole_seed0,strength,pitch_shift 3 sox,50,0.02,0.0035,0.105,0.02,0.02,0.11,0.8774
+v2whole_seed0,strength,pitch_shift 4 sox,50,0.1,0.0435,0.2136,0.04,0.1,0.172,0.9088
+v2whole_seed0,strength,pitch_shift 6 sox,50,0.1,0.0435,0.2136,0.08,0.1,0.272,0.9472
+v2whole_seed0,combined,stretch 0.8 pitch -3 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0583,0.8184
+v2whole_seed0,combined,stretch 0.9 pitch 2 sox,50,0.14,0.0695,0.2619,0.0,0.14,0.2145,0.9324
+v2whole_seed0,combined,stretch 1.1 pitch -2 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0267,0.6924
+v2whole_seed0,combined,stretch 1.25 pitch 3 sox,50,0.06,0.0206,0.1622,0.0,0.06,0.2075,0.934
+v2whole_seed0,resample,resample 0.67 sox,50,0.04,0.011,0.1346,0.02,0.02,0.06,0.6724
+v2whole_seed0,resample,resample 0.8 sox,50,0.04,0.011,0.1346,0.02,0.02,0.0617,0.766
+v2whole_seed0,resample,resample 0.9 sox,50,0.02,0.0035,0.105,0.0,0.0,0.0727,0.7168
+v2whole_seed0,resample,resample 0.95 sox,50,0.02,0.0035,0.105,0.0,0.0,0.032,0.6408
+v2whole_seed0,resample,resample 0.99 sox,50,0.0,0.0,0.0714,0.0,0.0,0.048,0.7464
+v2whole_seed0,resample,resample 1.01 sox,50,0.0,0.0,0.0714,0.0,0.0,0.02,0.6518
+v2whole_seed0,resample,resample 1.05 sox,50,0.0,0.0,0.0714,0.0,0.0,0.06,0.7582
+v2whole_seed0,resample,resample 1.1 sox,50,0.06,0.0206,0.1622,0.06,0.06,0.1822,0.9064
+v2whole_seed0,resample,resample 1.25 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0225,0.7156
+v2whole_seed0,resample,resample 1.5 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0367,0.5798
+v2whole_seed0,mixing,gain_down,50,0.0,0.0,0.0714,1.0,0.0,0.028,
+v2whole_seed0,mixing,eq_bass,50,0.0,0.0,0.0714,1.0,0.0,0.024,
+v2whole_seed0,mixing,eq_treble,50,0.0,0.0,0.0714,1.0,0.0,0.028,
+v2whole_seed0,mixing,eq_mid,50,0.0,0.0,0.0714,1.0,0.0,0.026,
+v2whole_seed0,mixing,compression,50,0.0,0.0,0.0714,1.0,0.0,0.022,
+v2whole_seed0,mixing,reverb 0.3,50,0.1,0.0435,0.2136,0.1,0.0,0.184,0.7924
+v2whole_seed0,mixing,reverb 0.7,50,0.58,0.4423,0.7063,0.58,0.0,0.578,0.962
+v2whole_seed0,originals,original,50,0.0,0.0,0.0714,1.0,0.0,0.028,
+v2whole_seed0,originals,mp3 128,50,0.0,0.0,0.0714,1.0,0.0,0.024,
+v2whole_seed0,originals,mp3 320,50,0.0,0.0,0.0714,1.0,0.0,0.022,
+v2whole_seed1,indist,original,50,0.02,0.0035,0.105,0.98,0.02,0.052,
+v2whole_seed1,indist,time_stretch 0.8 librosa,50,0.22,0.1275,0.3524,0.16,0.22,0.3467,0.8904
+v2whole_seed1,indist,time_stretch 0.9 librosa,50,0.26,0.1587,0.3955,0.2,0.26,0.3655,0.9004
+v2whole_seed1,indist,time_stretch 1.1 librosa,50,0.44,0.3116,0.5769,0.36,0.44,0.4178,0.9136
+v2whole_seed1,indist,time_stretch 1.25 librosa,50,0.42,0.2937,0.5577,0.38,0.42,0.4775,0.9244
+v2whole_seed1,indist,pitch_shift -3 librosa,50,0.08,0.0315,0.1884,0.0,0.08,0.166,0.7104
+v2whole_seed1,indist,pitch_shift -1 librosa,50,0.18,0.0977,0.308,0.0,0.18,0.264,0.836
+v2whole_seed1,indist,pitch_shift 1 librosa,50,0.26,0.1587,0.3955,0.0,0.26,0.346,0.8736
+v2whole_seed1,indist,pitch_shift 3 librosa,50,0.34,0.2244,0.4785,0.02,0.34,0.464,0.9144
+v2whole_seed1,tools,time_stretch 0.8 librosa,50,0.98,0.895,0.9965,0.28,0.98,0.98,0.9992
+v2whole_seed1,tools,time_stretch 0.9 librosa,50,0.98,0.895,0.9965,0.54,0.98,0.9545,0.9976
+v2whole_seed1,tools,time_stretch 1.1 librosa,50,0.88,0.7619,0.9438,0.64,0.88,0.8311,0.9908
+v2whole_seed1,tools,time_stretch 1.25 librosa,50,0.88,0.7619,0.9438,0.64,0.88,0.855,0.9896
+v2whole_seed1,tools,pitch_shift -3 librosa,50,0.62,0.4815,0.7414,0.04,0.62,0.664,0.976
+v2whole_seed1,tools,pitch_shift -1 librosa,50,0.78,0.6476,0.8725,0.12,0.78,0.774,0.9828
+v2whole_seed1,tools,pitch_shift 1 librosa,50,0.94,0.8378,0.9794,0.06,0.94,0.928,0.9948
+v2whole_seed1,tools,pitch_shift 3 librosa,50,0.98,0.895,0.9965,0.0,0.98,0.984,0.9988
+v2whole_seed1,tools,time_stretch 0.8 pedalboard,50,0.98,0.895,0.9965,0.32,0.98,0.9483,0.9972
+v2whole_seed1,tools,time_stretch 0.9 pedalboard,50,0.76,0.6259,0.857,0.58,0.76,0.7436,0.9792
+v2whole_seed1,tools,time_stretch 1.1 pedalboard,50,0.3,0.191,0.4375,0.22,0.3,0.3689,0.9224
+v2whole_seed1,tools,time_stretch 1.25 pedalboard,50,0.3,0.191,0.4375,0.22,0.3,0.37,0.9236
+v2whole_seed1,tools,pitch_shift -3 pedalboard,50,0.72,0.5833,0.8253,0.1,0.72,0.722,0.9812
+v2whole_seed1,tools,pitch_shift -1 pedalboard,50,0.8,0.6696,0.8876,0.14,0.8,0.774,0.9804
+v2whole_seed1,tools,pitch_shift 1 pedalboard,50,0.92,0.8116,0.9685,0.1,0.92,0.882,0.9928
+v2whole_seed1,tools,pitch_shift 3 pedalboard,50,0.92,0.8116,0.9685,0.08,0.92,0.926,0.9956
+v2whole_seed1,tools,time_stretch 0.8 ffmpeg,50,0.62,0.4815,0.7414,0.42,0.62,0.6783,0.9716
+v2whole_seed1,tools,time_stretch 0.9 ffmpeg,50,0.08,0.0315,0.1884,0.04,0.08,0.1945,0.8692
+v2whole_seed1,tools,time_stretch 1.1 ffmpeg,50,0.0,0.0,0.0714,0.0,0.0,0.0556,0.6664
+v2whole_seed1,tools,time_stretch 1.25 ffmpeg,50,0.04,0.011,0.1346,0.04,0.04,0.1117,0.8064
+v2whole_seed1,tools,pitch_shift -3 ffmpeg,50,0.0,0.0,0.0714,0.0,0.0,0.08,0.7164
+v2whole_seed1,tools,pitch_shift -1 ffmpeg,50,0.02,0.0035,0.105,0.0,0.02,0.044,0.6084
+v2whole_seed1,tools,pitch_shift 1 ffmpeg,50,0.02,0.0035,0.105,0.02,0.02,0.0644,0.7328
+v2whole_seed1,tools,pitch_shift 3 ffmpeg,50,0.24,0.143,0.3741,0.06,0.24,0.4756,0.946
+v2whole_seed1,tools,time_stretch 0.8 sox,50,0.06,0.0206,0.1622,0.04,0.06,0.1867,0.856
+v2whole_seed1,tools,time_stretch 0.9 sox,50,0.02,0.0035,0.105,0.02,0.02,0.1,0.8
+v2whole_seed1,tools,time_stretch 1.1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.04,0.6124
+v2whole_seed1,tools,time_stretch 1.25 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0625,0.7188
+v2whole_seed1,tools,pitch_shift -3 sox,50,0.02,0.0035,0.105,0.0,0.0,0.044,0.6456
+v2whole_seed1,tools,pitch_shift -1 sox,50,0.04,0.011,0.1346,0.0,0.02,0.06,0.5788
+v2whole_seed1,tools,pitch_shift 1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.054,0.6808
+v2whole_seed1,tools,pitch_shift 3 sox,50,0.16,0.0834,0.2851,0.02,0.16,0.258,0.8984
+v2whole_seed1,strength,time_stretch 0.67 librosa,50,1.0,0.9286,1.0,0.26,1.0,0.9871,0.9996
+v2whole_seed1,strength,time_stretch 0.75 librosa,50,0.98,0.895,0.9965,0.28,0.98,0.9862,0.9996
+v2whole_seed1,strength,time_stretch 0.85 librosa,50,0.98,0.895,0.9965,0.38,0.98,0.9727,0.9984
+v2whole_seed1,strength,time_stretch 0.9 librosa,50,0.98,0.895,0.9965,0.54,0.98,0.9545,0.9976
+v2whole_seed1,strength,time_stretch 0.95 librosa,50,0.94,0.8378,0.9794,0.58,0.94,0.884,0.9952
+v2whole_seed1,strength,time_stretch 0.97 librosa,50,0.86,0.7381,0.9305,0.52,0.86,0.826,0.9892
+v2whole_seed1,strength,time_stretch 0.98 librosa,50,0.8,0.6696,0.8876,0.52,0.8,0.802,0.988
+v2whole_seed1,strength,time_stretch 0.99 librosa,50,0.76,0.6259,0.857,0.5,0.76,0.738,0.9816
+v2whole_seed1,strength,time_stretch 1.01 librosa,50,0.66,0.5215,0.7756,0.48,0.66,0.6778,0.9736
+v2whole_seed1,strength,time_stretch 1.02 librosa,50,0.76,0.6259,0.857,0.52,0.76,0.7578,0.9844
+v2whole_seed1,strength,time_stretch 1.03 librosa,50,0.84,0.7149,0.9166,0.58,0.84,0.7933,0.986
+v2whole_seed1,strength,time_stretch 1.05 librosa,50,0.82,0.692,0.9023,0.56,0.82,0.8022,0.9888
+v2whole_seed1,strength,time_stretch 1.1 librosa,50,0.88,0.7619,0.9438,0.64,0.88,0.8311,0.9908
+v2whole_seed1,strength,time_stretch 1.15 librosa,50,0.86,0.7381,0.9305,0.62,0.86,0.8525,0.9904
+v2whole_seed1,strength,time_stretch 1.25 librosa,50,0.88,0.7619,0.9438,0.64,0.88,0.855,0.9896
+v2whole_seed1,strength,time_stretch 1.5 librosa,50,0.92,0.8116,0.9685,0.7,0.92,0.9033,0.9924
+v2whole_seed1,strength,pitch_shift -6 librosa,50,0.3,0.191,0.4375,0.1,0.3,0.418,0.9248
+v2whole_seed1,strength,pitch_shift -4 librosa,50,0.44,0.3116,0.5769,0.08,0.44,0.546,0.9552
+v2whole_seed1,strength,pitch_shift -3 librosa,50,0.62,0.4815,0.7414,0.04,0.62,0.664,0.976
+v2whole_seed1,strength,pitch_shift -2 librosa,50,0.74,0.6045,0.8413,0.1,0.74,0.722,0.9772
+v2whole_seed1,strength,pitch_shift -1 librosa,50,0.78,0.6476,0.8725,0.12,0.78,0.774,0.9828
+v2whole_seed1,strength,pitch_shift -0.5 librosa,50,0.8,0.6696,0.8876,0.6,0.8,0.762,0.9876
+v2whole_seed1,strength,pitch_shift -0.25 librosa,50,0.66,0.5215,0.7756,0.5,0.66,0.672,0.9772
+v2whole_seed1,strength,pitch_shift 0.25 librosa,50,0.86,0.7381,0.9305,0.62,0.86,0.776,0.984
+v2whole_seed1,strength,pitch_shift 0.5 librosa,50,0.94,0.8378,0.9794,0.74,0.94,0.87,0.9952
+v2whole_seed1,strength,pitch_shift 1 librosa,50,0.94,0.8378,0.9794,0.06,0.94,0.928,0.9948
+v2whole_seed1,strength,pitch_shift 2 librosa,50,0.98,0.895,0.9965,0.02,0.98,0.976,0.9984
+v2whole_seed1,strength,pitch_shift 3 librosa,50,0.98,0.895,0.9965,0.0,0.98,0.984,0.9988
+v2whole_seed1,strength,pitch_shift 4 librosa,50,1.0,0.9286,1.0,0.0,1.0,0.984,0.9996
+v2whole_seed1,strength,pitch_shift 6 librosa,50,1.0,0.9286,1.0,0.0,1.0,0.992,1.0
+v2whole_seed1,combined,stretch 0.8 pitch -3 librosa,50,1.0,0.9286,1.0,0.86,1.0,0.9833,0.9996
+v2whole_seed1,combined,stretch 0.9 pitch 2 librosa,50,1.0,0.9286,1.0,0.96,1.0,0.9891,1.0
+v2whole_seed1,combined,stretch 1.1 pitch -2 librosa,50,0.98,0.895,0.9965,0.74,0.98,0.9711,0.9988
+v2whole_seed1,combined,stretch 1.25 pitch 3 librosa,50,1.0,0.9286,1.0,1.0,1.0,0.99,1.0
+v2whole_seed1,strength,time_stretch 0.67 sox,50,0.02,0.0035,0.105,0.0,0.02,0.0657,0.5236
+v2whole_seed1,strength,time_stretch 0.75 sox,50,0.04,0.011,0.1346,0.02,0.04,0.0877,0.7432
+v2whole_seed1,strength,time_stretch 0.85 sox,50,0.04,0.011,0.1346,0.04,0.04,0.16,0.8408
+v2whole_seed1,strength,time_stretch 0.9 sox,50,0.02,0.0035,0.105,0.02,0.02,0.1,0.8
+v2whole_seed1,strength,time_stretch 0.95 sox,50,0.02,0.0035,0.105,0.02,0.02,0.042,0.7072
+v2whole_seed1,strength,time_stretch 0.97 sox,50,0.0,0.0,0.0714,0.0,0.0,0.04,0.616
+v2whole_seed1,strength,time_stretch 0.98 sox,50,0.02,0.0035,0.105,0.0,0.0,0.044,0.5752
+v2whole_seed1,strength,time_stretch 0.99 sox,50,0.02,0.0035,0.105,0.0,0.02,0.042,0.5404
+v2whole_seed1,strength,time_stretch 1.01 sox,50,0.02,0.0035,0.105,0.0,0.02,0.0422,0.5276
+v2whole_seed1,strength,time_stretch 1.02 sox,50,0.02,0.0035,0.105,0.0,0.02,0.0356,0.54
+v2whole_seed1,strength,time_stretch 1.03 sox,50,0.02,0.0035,0.105,0.0,0.02,0.0422,0.5468
+v2whole_seed1,strength,time_stretch 1.05 sox,50,0.02,0.0035,0.105,0.0,0.02,0.0444,0.57
+v2whole_seed1,strength,time_stretch 1.1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.04,0.6124
+v2whole_seed1,strength,time_stretch 1.15 sox,50,0.0,0.0,0.0714,0.0,0.0,0.055,0.6564
+v2whole_seed1,strength,time_stretch 1.25 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0625,0.7188
+v2whole_seed1,strength,time_stretch 1.5 sox,50,0.02,0.0035,0.105,0.02,0.02,0.0967,0.8024
+v2whole_seed1,strength,pitch_shift -6 sox,50,0.02,0.0035,0.105,0.02,0.02,0.068,0.7292
+v2whole_seed1,strength,pitch_shift -4 sox,50,0.02,0.0035,0.105,0.0,0.0,0.048,0.662
+v2whole_seed1,strength,pitch_shift -3 sox,50,0.02,0.0035,0.105,0.0,0.0,0.044,0.6456
+v2whole_seed1,strength,pitch_shift -2 sox,50,0.04,0.011,0.1346,0.0,0.02,0.056,0.6088
+v2whole_seed1,strength,pitch_shift -1 sox,50,0.04,0.011,0.1346,0.0,0.02,0.06,0.5788
+v2whole_seed1,strength,pitch_shift -0.5 sox,50,0.1,0.0435,0.2136,0.0,0.1,0.204,0.8744
+v2whole_seed1,strength,pitch_shift -0.25 sox,50,0.02,0.0035,0.105,0.0,0.02,0.14,0.8148
+v2whole_seed1,strength,pitch_shift 0.25 sox,50,0.02,0.0035,0.105,0.0,0.02,0.124,0.8114
+v2whole_seed1,strength,pitch_shift 0.5 sox,50,0.06,0.0206,0.1622,0.0,0.06,0.21,0.866
+v2whole_seed1,strength,pitch_shift 1 sox,50,0.0,0.0,0.0714,0.0,0.0,0.054,0.6808
+v2whole_seed1,strength,pitch_shift 2 sox,50,0.06,0.0206,0.1622,0.0,0.06,0.148,0.8188
+v2whole_seed1,strength,pitch_shift 3 sox,50,0.16,0.0834,0.2851,0.02,0.16,0.258,0.8984
+v2whole_seed1,strength,pitch_shift 4 sox,50,0.3,0.191,0.4375,0.06,0.3,0.414,0.9396
+v2whole_seed1,strength,pitch_shift 6 sox,50,0.34,0.2244,0.4785,0.14,0.34,0.46,0.9484
+v2whole_seed1,combined,stretch 0.8 pitch -3 sox,50,0.0,0.0,0.0714,0.0,0.0,0.08,0.7476
+v2whole_seed1,combined,stretch 0.9 pitch 2 sox,50,0.32,0.2076,0.4581,0.0,0.32,0.4455,0.9448
+v2whole_seed1,combined,stretch 1.1 pitch -2 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0644,0.71
+v2whole_seed1,combined,stretch 1.25 pitch 3 sox,50,0.34,0.2244,0.4785,0.04,0.34,0.4675,0.9524
+v2whole_seed1,resample,resample 0.67 sox,50,0.04,0.011,0.1346,0.04,0.04,0.0914,0.6564
+v2whole_seed1,resample,resample 0.8 sox,50,0.08,0.0315,0.1884,0.06,0.06,0.1183,0.774
+v2whole_seed1,resample,resample 0.9 sox,50,0.06,0.0206,0.1622,0.04,0.04,0.1364,0.7424
+v2whole_seed1,resample,resample 0.95 sox,50,0.04,0.011,0.1346,0.02,0.02,0.074,0.6268
+v2whole_seed1,resample,resample 0.99 sox,50,0.02,0.0035,0.105,0.02,0.02,0.08,0.7136
+v2whole_seed1,resample,resample 1.01 sox,50,0.02,0.0035,0.105,0.02,0.02,0.0822,0.6792
+v2whole_seed1,resample,resample 1.05 sox,50,0.0,0.0,0.0714,0.0,0.0,0.08,0.7272
+v2whole_seed1,resample,resample 1.1 sox,50,0.08,0.0315,0.1884,0.08,0.08,0.2044,0.8832
+v2whole_seed1,resample,resample 1.25 sox,50,0.0,0.0,0.0714,0.0,0.0,0.0425,0.7012
+v2whole_seed1,resample,resample 1.5 sox,50,0.0,0.0,0.0714,0.0,0.0,0.04,0.584
+v2whole_seed1,mixing,gain_down,50,0.02,0.0035,0.105,0.98,0.02,0.048,
+v2whole_seed1,mixing,eq_bass,50,0.02,0.0035,0.105,0.98,0.02,0.05,
+v2whole_seed1,mixing,eq_treble,50,0.02,0.0035,0.105,0.98,0.02,0.05,
+v2whole_seed1,mixing,eq_mid,50,0.02,0.0035,0.105,0.98,0.02,0.046,
+v2whole_seed1,mixing,compression,50,0.0,0.0,0.0714,1.0,0.0,0.048,
+v2whole_seed1,mixing,reverb 0.3,50,0.12,0.0562,0.2381,0.12,0.0,0.188,0.678
+v2whole_seed1,mixing,reverb 0.7,50,0.62,0.4815,0.7414,0.62,0.0,0.608,0.9248
+v2whole_seed1,originals,original,50,0.02,0.0035,0.105,0.98,0.02,0.048,
+v2whole_seed1,originals,mp3 128,50,0.02,0.0035,0.105,0.98,0.02,0.05,
+v2whole_seed1,originals,mp3 320,50,0.04,0.011,0.1346,0.96,0.02,0.044,
+v2whole_seed2,indist,original,50,0.02,0.0035,0.105,0.98,0.0,0.046,
+v2whole_seed2,indist,time_stretch 0.8 librosa,50,0.1,0.0435,0.2136,0.08,0.1,0.24,0.86
+v2whole_seed2,indist,time_stretch 0.9 librosa,50,0.12,0.0562,0.2381,0.1,0.12,0.2764,0.8748
+v2whole_seed2,indist,time_stretch 1.1 librosa,50,0.14,0.0695,0.2619,0.12,0.14,0.3156,0.894
+v2whole_seed2,indist,time_stretch 1.25 librosa,50,0.22,0.1275,0.3524,0.2,0.22,0.335,0.9092
+v2whole_seed2,indist,pitch_shift -3 librosa,50,0.06,0.0206,0.1622,0.0,0.06,0.122,0.722
+v2whole_seed2,indist,pitch_shift -1 librosa,50,0.1,0.0435,0.2136,0.0,0.1,0.212,0.81
+v2whole_seed2,indist,pitch_shift 1 librosa,50,0.18,0.0977,0.308,0.0,0.18,0.27,0.8528
+v2whole_seed2,indist,pitch_shift 3 librosa,50,0.26,0.1587,0.3955,0.0,0.26,0.344,0.8956
+v2whole_seed2,tools,time_stretch 0.8 librosa,50,0.98,0.895,0.9965,0.62,0.98,0.96,0.9968
+v2whole_seed2,tools,time_stretch 0.9 librosa,50,0.92,0.8116,0.9685,0.72,0.92,0.9073,0.9916
+v2whole_seed2,tools,time_stretch 1.1 librosa,50,0.74,0.6045,0.8413,0.6,0.74,0.7711,0.982
+v2whole_seed2,tools,time_stretch 1.25 librosa,50,0.74,0.6045,0.8413,0.62,0.74,0.76,0.9836
+v2whole_seed2,tools,pitch_shift -3 librosa,50,0.52,0.3851,0.652,0.06,0.52,0.508,0.964
+v2whole_seed2,tools,pitch_shift -1 librosa,50,0.6,0.4618,0.7239,0.08,0.6,0.646,0.9748
+v2whole_seed2,tools,pitch_shift 1 librosa,50,0.84,0.7149,0.9166,0.06,0.84,0.826,0.984
+v2whole_seed2,tools,pitch_shift 3 librosa,50,0.98,0.895,0.9965,0.04,0.98,0.964,0.9972
+v2whole_seed2,tools,time_stretch 0.8 pedalboard,50,0.96,0.8654,0.989,0.54,0.96,0.8967,0.99
+v2whole_seed2,tools,time_stretch 0.9 pedalboard,50,0.62,0.4815,0.7414,0.5,0.62,0.6164,0.9708
+v2whole_seed2,tools,time_stretch 1.1 pedalboard,50,0.2,0.1124,0.3304,0.14,0.18,0.2511,0.8968
+v2whole_seed2,tools,time_stretch 1.25 pedalboard,50,0.2,0.1124,0.3304,0.16,0.2,0.27,0.8988
+v2whole_seed2,tools,pitch_shift -3 pedalboard,50,0.58,0.4423,0.7063,0.06,0.58,0.652,0.9696
+v2whole_seed2,tools,pitch_shift -1 pedalboard,50,0.6,0.4618,0.7239,0.06,0.6,0.684,0.9732
+v2whole_seed2,tools,pitch_shift 1 pedalboard,50,0.74,0.6045,0.8413,0.08,0.74,0.76,0.9824
+v2whole_seed2,tools,pitch_shift 3 pedalboard,50,0.94,0.8378,0.9794,0.22,0.94,0.856,0.9876
+v2whole_seed2,tools,time_stretch 0.8 ffmpeg,50,0.54,0.404,0.6703,0.42,0.54,0.5717,0.9608
+v2whole_seed2,tools,time_stretch 0.9 ffmpeg,50,0.04,0.011,0.1346,0.02,0.04,0.1436,0.846
+v2whole_seed2,tools,time_stretch 1.1 ffmpeg,50,0.0,0.0,0.0714,0.0,0.0,0.06,0.674
+v2whole_seed2,tools,time_stretch 1.25 ffmpeg,50,0.06,0.0206,0.1622,0.06,0.06,0.1294,0.788
+v2whole_seed2,tools,pitch_shift -3 ffmpeg,50,0.02,0.0035,0.105,0.0,0.0,0.058,0.7128
+v2whole_seed2,tools,pitch_shift -1 ffmpeg,50,0.02,0.0035,0.105,0.0,0.0,0.044,0.5812
+v2whole_seed2,tools,pitch_shift 1 ffmpeg,50,0.02,0.0035,0.105,0.0,0.0,0.0556,0.6688
+v2whole_seed2,tools,pitch_shift 3 ffmpeg,50,0.22,0.1275,0.3524,0.1,0.22,0.3022,0.9132
+v2whole_seed2,tools,time_stretch 0.8 sox,50,0.04,0.011,0.1346,0.02,0.04,0.165,0.8504
+v2whole_seed2,tools,time_stretch 0.9 sox,50,0.02,0.0035,0.105,0.02,0.02,0.0782,0.7492
+v2whole_seed2,tools,time_stretch 1.1 sox,50,0.02,0.0035,0.105,0.0,0.0,0.0422,0.5992
+v2whole_seed2,tools,time_stretch 1.25 sox,50,0.02,0.0035,0.105,0.02,0.02,0.055,0.6924
+v2whole_seed2,tools,pitch_shift -3 sox,50,0.02,0.0035,0.105,0.0,0.0,0.042,0.6192
+v2whole_seed2,tools,pitch_shift -1 sox,50,0.02,0.0035,0.105,0.0,0.0,0.044,0.5536
+v2whole_seed2,tools,pitch_shift 1 sox,50,0.02,0.0035,0.105,0.0,0.0,0.044,0.5956
+v2whole_seed2,tools,pitch_shift 3 sox,50,0.06,0.0206,0.1622,0.04,0.06,0.15,0.8336
+v2whole_seed2,strength,time_stretch 0.67 librosa,50,0.98,0.895,0.9965,0.48,0.98,0.9771,0.9988
+v2whole_seed2,strength,time_stretch 0.75 librosa,50,0.98,0.895,0.9965,0.54,0.98,0.9754,0.9984
+v2whole_seed2,strength,time_stretch 0.85 librosa,50,0.94,0.8378,0.9794,0.64,0.94,0.9382,0.9952
+v2whole_seed2,strength,time_stretch 0.9 librosa,50,0.92,0.8116,0.9685,0.72,0.92,0.9073,0.9916
+v2whole_seed2,strength,time_stretch 0.95 librosa,50,0.86,0.7381,0.9305,0.68,0.86,0.818,0.9876
+v2whole_seed2,strength,time_stretch 0.97 librosa,50,0.78,0.6476,0.8725,0.62,0.78,0.742,0.9828
+v2whole_seed2,strength,time_stretch 0.98 librosa,50,0.7,0.5625,0.809,0.52,0.7,0.716,0.9788
+v2whole_seed2,strength,time_stretch 0.99 librosa,50,0.68,0.5419,0.7924,0.54,0.68,0.668,0.9756
+v2whole_seed2,strength,time_stretch 1.01 librosa,50,0.56,0.4231,0.6884,0.42,0.56,0.5933,0.968
+v2whole_seed2,strength,time_stretch 1.02 librosa,50,0.64,0.5014,0.7586,0.5,0.64,0.6556,0.9724
+v2whole_seed2,strength,time_stretch 1.03 librosa,50,0.7,0.5625,0.809,0.52,0.7,0.6844,0.9736
+v2whole_seed2,strength,time_stretch 1.05 librosa,50,0.72,0.5833,0.8253,0.56,0.72,0.7133,0.9772
+v2whole_seed2,strength,time_stretch 1.1 librosa,50,0.74,0.6045,0.8413,0.6,0.74,0.7711,0.982
+v2whole_seed2,strength,time_stretch 1.15 librosa,50,0.76,0.6259,0.857,0.62,0.76,0.7525,0.9828
+v2whole_seed2,strength,time_stretch 1.25 librosa,50,0.74,0.6045,0.8413,0.62,0.74,0.76,0.9836
+v2whole_seed2,strength,time_stretch 1.5 librosa,50,0.78,0.6476,0.8725,0.64,0.78,0.8133,0.9848
+v2whole_seed2,strength,pitch_shift -6 librosa,50,0.14,0.0695,0.2619,0.04,0.14,0.242,0.8936
+v2whole_seed2,strength,pitch_shift -4 librosa,50,0.26,0.1587,0.3955,0.08,0.26,0.398,0.9396
+v2whole_seed2,strength,pitch_shift -3 librosa,50,0.52,0.3851,0.652,0.06,0.52,0.508,0.964
+v2whole_seed2,strength,pitch_shift -2 librosa,50,0.58,0.4423,0.7063,0.14,0.58,0.646,0.9716
+v2whole_seed2,strength,pitch_shift -1 librosa,50,0.6,0.4618,0.7239,0.08,0.6,0.646,0.9748
+v2whole_seed2,strength,pitch_shift -0.5 librosa,50,0.7,0.5625,0.809,0.62,0.7,0.672,0.9784
+v2whole_seed2,strength,pitch_shift -0.25 librosa,50,0.56,0.4231,0.6884,0.46,0.56,0.62,0.972
+v2whole_seed2,strength,pitch_shift 0.25 librosa,50,0.68,0.5419,0.7924,0.54,0.68,0.642,0.9716
+v2whole_seed2,strength,pitch_shift 0.5 librosa,50,0.78,0.6476,0.8725,0.68,0.78,0.756,0.9844
+v2whole_seed2,strength,pitch_shift 1 librosa,50,0.84,0.7149,0.9166,0.06,0.84,0.826,0.984
+v2whole_seed2,strength,pitch_shift 2 librosa,50,0.94,0.8378,0.9794,0.02,0.94,0.942,0.996
+v2whole_seed2,strength,pitch_shift 3 librosa,50,0.98,0.895,0.9965,0.04,0.98,0.964,0.9972
+v2whole_seed2,strength,pitch_shift 4 librosa,50,0.98,0.895,0.9965,0.02,0.98,0.976,0.9992
+v2whole_seed2,strength,pitch_shift 6 librosa,50,1.0,0.9286,1.0,0.0,1.0,0.984,0.9996
+v2whole_seed2,combined,stretch 0.8 pitch -3 librosa,50,0.98,0.895,0.9965,0.56,0.98,0.9667,0.998
+v2whole_seed2,combined,stretch 0.9 pitch 2 librosa,50,1.0,0.9286,1.0,0.7,1.0,0.9836,0.9992
+v2whole_seed2,combined,stretch 1.1 pitch -2 librosa,50,0.98,0.895,0.9965,0.5,0.98,0.9622,0.998
+v2whole_seed2,combined,stretch 1.25 pitch 3 librosa,50,1.0,0.9286,1.0,0.94,1.0,0.99,0.9996
+v2whole_seed2,strength,time_stretch 0.67 sox,50,0.02,0.0035,0.105,0.0,0.02,0.0357,0.4384
+v2whole_seed2,strength,time_stretch 0.75 sox,50,0.02,0.0035,0.105,0.02,0.02,0.0723,0.7708
+v2whole_seed2,strength,time_stretch 0.85 sox,50,0.02,0.0035,0.105,0.02,0.02,0.1255,0.8068
+v2whole_seed2,strength,time_stretch 0.9 sox,50,0.02,0.0035,0.105,0.02,0.02,0.0782,0.7492
+v2whole_seed2,strength,time_stretch 0.95 sox,50,0.02,0.0035,0.105,0.0,0.0,0.05,0.6484
+v2whole_seed2,strength,time_stretch 0.97 sox,50,0.02,0.0035,0.105,0.0,0.0,0.044,0.5996
+v2whole_seed2,strength,time_stretch 0.98 sox,50,0.02,0.0035,0.105,0.0,0.0,0.04,0.5612
+v2whole_seed2,strength,time_stretch 0.99 sox,50,0.02,0.0035,0.105,0.0,0.0,0.034,0.5396
+v2whole_seed2,strength,time_stretch 1.01 sox,50,0.02,0.0035,0.105,0.0,0.0,0.0444,0.5176
+v2whole_seed2,strength,time_stretch 1.02 sox,50,0.02,0.0035,0.105,0.0,0.0,0.0533,0.5344
+v2whole_seed2,strength,time_stretch 1.03 sox,50,0.02,0.0035,0.105,0.0,0.0,0.0422,0.5424
+v2whole_seed2,strength,time_stretch 1.05 sox,50,0.02,0.0035,0.105,0.0,0.0,0.04,0.5668
+v2whole_seed2,strength,time_stretch 1.1 sox,50,0.02,0.0035,0.105,0.0,0.0,0.0422,0.5992
+v2whole_seed2,strength,time_stretch 1.15 sox,50,0.02,0.0035,0.105,0.0,0.0,0.0375,0.6596
+v2whole_seed2,strength,time_stretch 1.25 sox,50,0.02,0.0035,0.105,0.02,0.02,0.055,0.6924
+v2whole_seed2,strength,time_stretch 1.5 sox,50,0.04,0.011,0.1346,0.04,0.04,0.09,0.7678
+v2whole_seed2,strength,pitch_shift -6 sox,50,0.04,0.011,0.1346,0.02,0.02,0.084,0.7096
+v2whole_seed2,strength,pitch_shift -4 sox,50,0.02,0.0035,0.105,0.0,0.0,0.05,0.6484
+v2whole_seed2,strength,pitch_shift -3 sox,50,0.02,0.0035,0.105,0.0,0.0,0.042,0.6192
+v2whole_seed2,strength,pitch_shift -2 sox,50,0.02,0.0035,0.105,0.0,0.0,0.044,0.5616
+v2whole_seed2,strength,pitch_shift -1 sox,50,0.02,0.0035,0.105,0.0,0.0,0.044,0.5536
+v2whole_seed2,strength,pitch_shift -0.5 sox,50,0.12,0.0562,0.2381,0.0,0.1,0.194,0.8304
+v2whole_seed2,strength,pitch_shift -0.25 sox,50,0.04,0.011,0.1346,0.0,0.02,0.15,0.7812
+v2whole_seed2,strength,pitch_shift 0.25 sox,50,0.02,0.0035,0.105,0.0,0.0,0.114,0.7676
+v2whole_seed2,strength,pitch_shift 0.5 sox,50,0.0,0.0,0.0714,0.0,0.0,0.166,0.8384
+v2whole_seed2,strength,pitch_shift 1 sox,50,0.02,0.0035,0.105,0.0,0.0,0.044,0.5956
+v2whole_seed2,strength,pitch_shift 2 sox,50,0.02,0.0035,0.105,0.0,0.02,0.096,0.762
+v2whole_seed2,strength,pitch_shift 3 sox,50,0.06,0.0206,0.1622,0.04,0.06,0.15,0.8336
+v2whole_seed2,strength,pitch_shift 4 sox,50,0.18,0.0977,0.308,0.06,0.18,0.25,0.904
+v2whole_seed2,strength,pitch_shift 6 sox,50,0.14,0.0695,0.2619,0.08,0.14,0.332,0.9352
+v2whole_seed2,combined,stretch 0.8 pitch -3 sox,50,0.02,0.0035,0.105,0.0,0.02,0.0983,0.7802
+v2whole_seed2,combined,stretch 0.9 pitch 2 sox,50,0.18,0.0977,0.308,0.0,0.18,0.2855,0.9172
+v2whole_seed2,combined,stretch 1.1 pitch -2 sox,50,0.02,0.0035,0.105,0.0,0.0,0.06,0.6816
+v2whole_seed2,combined,stretch 1.25 pitch 3 sox,50,0.16,0.0834,0.2851,0.0,0.16,0.2775,0.9128
+v2whole_seed2,resample,resample 0.67 sox,50,0.04,0.011,0.1346,0.02,0.02,0.09,0.6484
+v2whole_seed2,resample,resample 0.8 sox,50,0.04,0.011,0.1346,0.02,0.02,0.1133,0.7576
+v2whole_seed2,resample,resample 0.9 sox,50,0.06,0.0206,0.1622,0.04,0.04,0.1236,0.7304
+v2whole_seed2,resample,resample 0.95 sox,50,0.02,0.0035,0.105,0.0,0.0,0.058,0.5764
+v2whole_seed2,resample,resample 0.99 sox,50,0.02,0.0035,0.105,0.0,0.0,0.098,0.6704
+v2whole_seed2,resample,resample 1.01 sox,50,0.02,0.0035,0.105,0.0,0.0,0.0756,0.6588
+v2whole_seed2,resample,resample 1.05 sox,50,0.02,0.0035,0.105,0.0,0.0,0.1044,0.7232
+v2whole_seed2,resample,resample 1.1 sox,50,0.12,0.0562,0.2381,0.1,0.1,0.2333,0.8612
+v2whole_seed2,resample,resample 1.25 sox,50,0.02,0.0035,0.105,0.02,0.02,0.0825,0.6936
+v2whole_seed2,resample,resample 1.5 sox,50,0.02,0.0035,0.105,0.02,0.02,0.0567,0.5316
+v2whole_seed2,mixing,gain_down,50,0.02,0.0035,0.105,0.98,0.0,0.042,
+v2whole_seed2,mixing,eq_bass,50,0.02,0.0035,0.105,0.98,0.0,0.04,
+v2whole_seed2,mixing,eq_treble,50,0.02,0.0035,0.105,0.98,0.0,0.044,
+v2whole_seed2,mixing,eq_mid,50,0.02,0.0035,0.105,0.98,0.0,0.046,
+v2whole_seed2,mixing,compression,50,0.02,0.0035,0.105,0.98,0.0,0.042,
+v2whole_seed2,mixing,reverb 0.3,50,0.14,0.0695,0.2619,0.14,0.0,0.206,0.7152
+v2whole_seed2,mixing,reverb 0.7,50,0.66,0.5215,0.7756,0.66,0.0,0.634,0.944
+v2whole_seed2,originals,original,50,0.02,0.0035,0.105,0.98,0.0,0.042,
+v2whole_seed2,originals,mp3 128,50,0.02,0.0035,0.105,0.98,0.0,0.042,
+v2whole_seed2,originals,mp3 320,50,0.02,0.0035,0.105,0.98,0.0,0.054,

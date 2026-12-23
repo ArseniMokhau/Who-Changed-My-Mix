@@ -1,0 +1,129 @@
+{
+  "model": "v2",
+  "weights": "mixauditor-v2.pt",
+  "sha256": "71cdbec460ddae1ae81bde4b4a34295a259a4c9d9e4dc68b801d88bf0c77709c",
+  "classes": [
+    "original",
+    "time_stretch",
+    "pitch_shift",
+    "resample"
+  ],
+  "output": "one yes/no answer per edit and 3 s segment (sigmoid), moved so that every threshold is 0.5",
+  "thresholds_before_calibration": {
+    "time_stretch": 0.6218459010124207,
+    "pitch_shift": 0.643778920173645,
+    "resample": 0.8945052623748779
+  },
+  "threshold": 0.5,
+  "threshold_rule": "at most 1 % of unedited validation segments flagged",
+  "training_data": {
+    "source": "MUSDB18, for educational use only (DSD100, MedleyDB CC BY-NC-SA and others). https://doi.org/10.5281/zenodo.1117372",
+    "songs": 81,
+    "artists": 54,
+    "validation_songs": 15,
+    "note": "Split by artist."
+  },
+  "edits": {
+    "tools": [
+      "librosa",
+      "pedalboard",
+      "ffmpeg"
+    ],
+    "never_in_training": "sox",
+    "speed_ratio": [
+      0.667,
+      1.5
+    ],
+    "pitch_semitones": [
+      -6.0,
+      6.0
+    ]
+  },
+  "ignored_on_purpose": "reverb (30% of clips, edited or not), EQ, compression, MP3",
+  "training": {
+    "seed": 2,
+    "epochs": 8,
+    "train_pool": "train",
+    "n_mels": 0,
+    "segment_sec": 3.0,
+    "val_loss": 0.3503367456368038
+  },
+  "all_seeds": {
+    "seed0.pt": "f3f2819ade9087aa2f1a3c75956cd5a807c71be9226658cc6997d9b4cfee076c",
+    "seed1.pt": "bda312acdfc83c99d64388e1ff087de5904a30ff1fde85b6f5e9eeed2f5a9c9e",
+    "seed2.pt": "71cdbec460ddae1ae81bde4b4a34295a259a4c9d9e4dc68b801d88bf0c77709c"
+  },
+  "results": {
+    "indist": {
+      "flagged": 0.2775,
+      "right_edits": 0.125,
+      "segments_flagged": 0.4104
+    },
+    "tools": {
+      "flagged": 0.4713,
+      "right_edits": 0.1838,
+      "segments_flagged": 0.5172
+    },
+    "tools: librosa": {
+      "flagged": 0.9125,
+      "right_edits": 0.3375,
+      "segments_flagged": 0.9088
+    },
+    "tools: pedalboard": {
+      "flagged": 0.705,
+      "right_edits": 0.255,
+      "segments_flagged": 0.7317
+    },
+    "tools: ffmpeg": {
+      "flagged": 0.2075,
+      "right_edits": 0.11,
+      "segments_flagged": 0.2787
+    },
+    "tools: sox": {
+      "flagged": 0.06,
+      "right_edits": 0.0325,
+      "segments_flagged": 0.1497
+    },
+    "strength": {
+      "flagged": 0.4883,
+      "right_edits": 0.2367,
+      "segments_flagged": 0.5245
+    },
+    "combined": {
+      "flagged": 0.625,
+      "right_edits": 0.3675,
+      "segments_flagged": 0.6698
+    },
+    "combined: librosa": {
+      "flagged": 0.995,
+      "right_edits": 0.72,
+      "segments_flagged": 0.9857
+    },
+    "combined: sox": {
+      "flagged": 0.255,
+      "right_edits": 0.015,
+      "segments_flagged": 0.3538
+    },
+    "resample": {
+      "flagged": 0.056,
+      "right_edits": 0.044,
+      "segments_flagged": 0.158
+    },
+    "mixing": {
+      "flagged": 0.0057,
+      "right_edits": 0.9943,
+      "segments_flagged": 0.0511
+    },
+    "rooms": {
+      "flagged": 0.651,
+      "right_edits": 0.379,
+      "segments_flagged": 0.6758
+    },
+    "originals": {
+      "flagged": 0.0,
+      "right_edits": 1.0,
+      "segments_flagged": 0.0527
+    }
+  },
+  "results_of_all_seeds": "experiments/results/methods.csv"
+}
