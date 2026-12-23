@@ -7,11 +7,10 @@ const BAR_CLASS: Record<AiLabel, string> = {
   time_stretch: 'bg-bar-stretch',
   pitch_shift: 'bg-bar-pitch',
   resample: 'bg-bar-resample',
-  reverb: 'bg-bar-reverb',
 };
 
 /** A letter under each bar, so the class is readable without colour. */
-const LETTER: Record<AiLabel, string> = { original: 'O', time_stretch: 'T', pitch_shift: 'P', resample: 'S', reverb: 'R' };
+const LETTER: Record<AiLabel, string> = { original: 'O', time_stretch: 'T', pitch_shift: 'P', resample: 'S' };
 
 /** One bar per analysed 3-second segment: colour and letter show the class, height the model's confidence. */
 export function SegmentChart({ segments, score }: { segments: AiSegment[] | null; score: number | null }) {

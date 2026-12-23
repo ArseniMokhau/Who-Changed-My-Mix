@@ -35,7 +35,7 @@ export type BlockchainMatch =
 
 export type AiStatus = 'PENDING' | 'COMPLETED' | 'FAILED';
 
-export type EditLabel = 'time_stretch' | 'pitch_shift' | 'resample' | 'reverb';
+export type EditLabel = 'time_stretch' | 'pitch_shift' | 'resample';
 
 export type AiLabel = 'original' | EditLabel;
 

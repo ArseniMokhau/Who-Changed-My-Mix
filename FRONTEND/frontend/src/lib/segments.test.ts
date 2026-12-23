@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { otherEdits, segmentVerdict } from './segments';
+import { segmentVerdict } from './segments';
 
 const seg = (original: number, time_stretch: number, pitch_shift: number) => ({
   index: 0,
@@ -24,16 +24,7 @@ describe('segmentVerdict', () => {
   });
 
   it('knows the classes of model v2', () => {
-    const segment = { ...seg(0.05, 0.1, 0.2), probs: { original: 0.05, time_stretch: 0.1, pitch_shift: 0.2, resample: 0.95, reverb: 0 } };
+    const segment = { ...seg(0.05, 0.1, 0.2), probs: { original: 0.05, time_stretch: 0.1, pitch_shift: 0.2, resample: 0.95 } };
     expect(segmentVerdict(segment)).toEqual({ label: 'resample', confidence: 0.95 });
-  });
-});
-
-describe('otherEdits', () => {
-  it('lists the further edits whose mean probability is above 0.5', () => {
-    const both = [seg(0.1, 0.9, 0.8), seg(0.2, 0.8, 0.6)];
-    expect(otherEdits(both, 'time_stretch')).toEqual(['pitch_shift']);
-    expect(otherEdits([seg(0.1, 0.9, 0.1)], 'time_stretch')).toEqual([]);
-    expect(otherEdits([], 'time_stretch')).toEqual([]);
   });
 });

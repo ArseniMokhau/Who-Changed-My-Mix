@@ -46,7 +46,7 @@ describe('SegmentChart', () => {
   });
 
   it('lists only the classes the model knows in the legend', () => {
-    const v2 = [segment(0, { original: 0.1, time_stretch: 0, pitch_shift: 0, resample: 0.9, reverb: 0 })];
+    const v2 = [segment(0, { original: 0.1, time_stretch: 0, pitch_shift: 0, resample: 0.9 })];
 
     expect(renderToStaticMarkup(<SegmentChart segments={v2} score={0.9} />)).toContain('S = Speed change');
     expect(renderToStaticMarkup(<SegmentChart segments={SEGMENTS} score={0.6} />)).not.toContain('Speed change');

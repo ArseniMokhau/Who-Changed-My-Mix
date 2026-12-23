@@ -35,13 +35,6 @@ const MATCH_PHRASE: Record<string, string> = {
   null: 'Not checked against the registry',
 };
 
-const EDIT_PHRASE: Record<EditLabel, string> = {
-  time_stretch: 'it was probably sped up or slowed down.',
-  pitch_shift: 'its pitch was probably shifted.',
-  resample: 'it was probably played faster or slower, pitch included.',
-  reverb: 'reverb was probably added.',
-};
-
 const ICON: Record<Tone, IconName> = {
   original: 'check',
   modified: 'alert',
@@ -52,9 +45,9 @@ const ICON: Record<Tone, IconName> = {
 function sentence(matchPhrase: string, match: BlockchainMatch | null, outcome: AiOutcome): string {
   switch (outcome.kind) {
     case 'clean':
-      return `${matchPhrase}. No speed or pitch changes found.`;
+      return `${matchPhrase}. No signs of speed or pitch changes found.`;
     case 'modified':
-      return `${matchPhrase}, ${match === 'REGISTERED' ? 'but' : 'and'} ${EDIT_PHRASE[outcome.label]}`;
+      return `${matchPhrase}, ${match === 'REGISTERED' ? 'but' : 'and'} its speed or pitch was probably changed.`;
     case 'pending':
       return `${matchPhrase}; the model is still listening.`;
     case 'stalled':

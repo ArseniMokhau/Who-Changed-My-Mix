@@ -141,7 +141,7 @@ function Result({ verification }: { verification: Verification }) {
       )}
 
       <p className="rounded-xl bg-surface-muted p-4 text-sm text-muted">
-        The model recognises only time-stretching, pitch-shifting, plain speed changes and added reverb. A clean result does not rule out other edits.
+        The model listens only for changes in speed or pitch. It misses many of them, so “no signs” does not prove that a file is original. A very strong echo can sound like an edit.
       </p>
 
       {verification.blockchain.proof && <Proof proof={verification.blockchain.proof} />}

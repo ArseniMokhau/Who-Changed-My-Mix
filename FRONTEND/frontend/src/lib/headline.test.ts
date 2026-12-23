@@ -19,7 +19,6 @@ const OUTCOMES: AiOutcome[] = [
   { kind: 'modified', label: 'time_stretch' },
   { kind: 'modified', label: 'pitch_shift' },
   { kind: 'modified', label: 'resample' },
-  { kind: 'modified', label: 'reverb' },
 ];
 
 const MATCH_PHRASE: Record<string, string> = {
@@ -35,14 +34,9 @@ const AI_PHRASE: Record<string, string> = {
   pending: 'the model is still listening.',
   stalled: 'the model has not answered yet.',
   failed: 'the AI analysis failed.',
-  clean: 'No speed or pitch changes found.',
-  time_stretch: 'it was probably sped up or slowed down.',
-  pitch_shift: 'its pitch was probably shifted.',
-  resample: 'it was probably played faster or slower, pitch included.',
-  reverb: 'reverb was probably added.',
+  clean: 'No signs of speed or pitch changes found.',
+  modified: 'its speed or pitch was probably changed.',
 };
-
-const key = (o: AiOutcome) => (o.kind === 'modified' ? o.label : o.kind);
 
 describe('headline', () => {
   it.each(MATCHES.flatMap((match) => OUTCOMES.map((outcome) => [match, outcome] as const)))(
@@ -51,23 +45,23 @@ describe('headline', () => {
       const result = headline(match, outcome);
 
       expect(result.text.startsWith(MATCH_PHRASE[String(match)])).toBe(true);
-      expect(result.text.endsWith(AI_PHRASE[key(outcome)])).toBe(true);
+      expect(result.text.endsWith(AI_PHRASE[outcome.kind])).toBe(true);
       expect(result.text).toMatch(/^[A-Z].*\.$/);
     },
   );
 
   it('reads naturally for the examples in the design', () => {
     expect(headline('NOT_REGISTERED', { kind: 'modified', label: 'time_stretch' }).text).toBe(
-      'Not a registered original, and it was probably sped up or slowed down.',
+      'Not a registered original, and its speed or pitch was probably changed.',
     );
     expect(headline('REGISTERED', { kind: 'clean' }).text).toBe(
-      'Registered original. No speed or pitch changes found.',
+      'Registered original. No signs of speed or pitch changes found.',
     );
     expect(headline('NOT_REGISTERED', { kind: 'pending' }).text).toBe(
       'Not a registered original; the model is still listening.',
     );
     expect(headline('REGISTERED', { kind: 'modified', label: 'pitch_shift' }).text).toBe(
-      'Registered original, but its pitch was probably shifted.',
+      'Registered original, but its speed or pitch was probably changed.',
     );
   });
 
