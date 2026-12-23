@@ -5,7 +5,6 @@ export const AI_LABELS = [
   'time_stretch',
   'pitch_shift',
   'resample',
-  'reverb',
 ] as const;
 export type AiLabel = (typeof AI_LABELS)[number];
 

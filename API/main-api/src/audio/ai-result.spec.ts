@@ -58,7 +58,6 @@ describe('parseAiResultBody', () => {
             time_stretch: 0.2,
             pitch_shift: 0.1,
             resample: 0.9,
-            reverb: 0,
           },
         },
       ],
