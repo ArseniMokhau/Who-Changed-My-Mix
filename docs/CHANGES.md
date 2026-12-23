@@ -288,3 +288,17 @@ Branch `feat/model-v2`, not merged. It follows `MODEL_IMPROVEMENTS.md`; P0 and P
 - **New packages (training only):** pedalboard, scikit-learn, matplotlib. On this machine also SoX, used only for tests.
 - **Setup:** weights now belong in `weights/v1/` and `weights/v2/`.
 - **Open:** P2 (methods and CNN variants), P3 to be reviewed, P4 (error analysis, speed). Strong echo causes false alarms.
+
+---
+
+## Milestone 9: model v3 and six experiments (23 December 2026)
+
+Branch `feat/model-v3`, built on `feat/model-v2`, not merged. **The worker still uses v2.** Results: section 13 of [EXPERIMENTS.md](../AI/ai-worker/EXPERIMENTS.md); every version with its code: [experiments/history](../AI/ai-worker/experiments/history/README.md).
+
+- **Final test set:** 12,100 files from 100 songs of another collection (RWC), with other echoes. Listed with checksums in `final.csv`. No model has been run on it.
+- **Audacity:** 650 development files exported from the real program, never used in training.
+- **Training clips:** a second WSOLA tool, five resamplers and strong echoes that must be ignored.
+- **Bench:** `experiments/lab.py` trains one version with one seed, `ranking.py` compares them on validation songs, `development.py` on the development files.
+- **Result:** v3 finds far more edits from unknown tools than v2 (SoX 31.1 against 5.6 %, Audacity 17.8 against 0.8 %) and has fewer false alarms in strong echo, but finds fewer pedalboard edits (50.3 against 71.9 %). v4 to v7 are not better than v3.
+- **New packages (training only):** audiotsm, python-stretch, pylibrb, audiostretchy.
+- **Open:** choose the version, add it to the worker with a model card, open the final test set once.

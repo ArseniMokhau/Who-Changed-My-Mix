@@ -293,7 +293,7 @@ Przy pracy lokalnej wszystkie ustawienia są opcjonalne.
 |---|---|---|
 | Blockchain | `cd BLOCKCHAIN` · `npm test` · `npm run typecheck` | 7 testów kontraktu |
 | API | `cd API/main-api` · `npx jest` · `npm run build` | 59 testów jednostkowych |
-| Worker AI | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `pip install -r requirements-train.txt` · `python -m pytest` · `python -m ruff check --line-length 125 analysis_result.py settings.py webhook.py detector.py edits.py dataset.py make_pool.py compare.py experiments tests` | 54 testy (treść webhooka, podsumowanie fragmentów, ustawienia, detektor, generator zmian, zbiory testowe, progi, porównywanie plików). Testy zmian wymagają FFmpeg i SoX. |
+| Worker AI | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `pip install -r requirements-train.txt` · `python -m pytest` · `python -m ruff check --line-length 125 analysis_result.py settings.py webhook.py detector.py edits.py dataset.py make_pool.py compare.py experiments tests` | 89 testów (treść webhooka, podsumowanie fragmentów, ustawienia, detektor, generator zmian, zbiory testowe, progi, porównywanie plików, ranking eksperymentów). Testy zmian wymagają FFmpeg i SoX. |
 | Frontend | `cd FRONTEND/frontend` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build` | 87 testów (nagłówek wyniku, wykres fragmentów, kroki wyniku, lista kroków rejestracji, formatowanie) |
 
 Testy frontendu uruchamiaj z PowerShella lub cmd. W Git Bash mała litera dysku w ścieżce sprawia, że Vitest wczytuje się dwa razy i testy się nie uruchamiają.

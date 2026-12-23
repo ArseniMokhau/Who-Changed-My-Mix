@@ -293,7 +293,7 @@ All settings are optional for local use.
 |---|---|---|
 | Blockchain | `cd BLOCKCHAIN` · `npm test` · `npm run typecheck` | 7 contract tests |
 | API | `cd API/main-api` · `npx jest` · `npm run build` | 59 unit tests |
-| AI worker | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `pip install -r requirements-train.txt` · `python -m pytest` · `python -m ruff check --line-length 125 analysis_result.py settings.py webhook.py detector.py edits.py dataset.py make_pool.py compare.py experiments tests` | 54 tests (webhook payload, segment summary, settings, detector, edit generator, test sets, thresholds, comparison). The edit tests need FFmpeg and SoX. |
+| AI worker | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `pip install -r requirements-train.txt` · `python -m pytest` · `python -m ruff check --line-length 125 analysis_result.py settings.py webhook.py detector.py edits.py dataset.py make_pool.py compare.py experiments tests` | 89 tests (webhook payload, segment summary, settings, detector, edit generator, test sets, thresholds, comparison, ranking of experiments). The edit tests need FFmpeg and SoX. |
 | Frontend | `cd FRONTEND/frontend` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build` | 87 tests (headline, segment chart, result steps, stepper, formatting) |
 
 Run the frontend tests from PowerShell or cmd. From Git Bash the lower-case drive letter in the path makes Vitest load itself twice and fail.

@@ -112,9 +112,67 @@ torch.manual_seed(a.seed)                  # same seed, same "random" numbers</c
 </table>
 <p>In normal rooms the model does well. In the station the echo is much stronger than the sound that arrives directly, and the model takes the smeared sound for an edit. This is still unsolved.</p>
 
-<h2>Where the model stands now</h2>
+<h2>Change 8: A second exam that nobody has seen</h2>
+<p><b>The problem.</b> We looked at the results of the 50 test songs many times. Every look can influence the next decision, so slowly the exam turns into homework.</p>
+<p><b>What we did.</b> Before training v3 we built a new exam from 100 songs of another collection, with echoes from other buildings. It has 12,100 files. Then we put it away. The program allows each model one try and refuses a second.</p>
+<pre><code>if final and file.exists():
+    raise SystemExit("... has already been tested on the final set.")</code></pre>
+<p>We also edited the 50 old songs with <b>Audacity</b>, a free editor that many people use. The model never trains on Audacity, so these files show how it copes with a stranger.</p>
+<div class="idea"><b>Three groups of songs.</b> <b>Validation</b> songs are for choosing, the 50 old test songs (now called <b>development</b> songs) are for checking, and the <b>final</b> songs are for the one honest exam at the end.</div>
+
+<h2>Change 9: Model v3</h2>
+<p><b>The problem.</b> v2 did well with the programs it knew and badly with all others. It found 6% of the SoX edits and 1% of the tempo and pitch edits made in Audacity.</p>
+<p><b>What we did.</b> We made one change at a time, and each got its own folder in <code>experiments/history</code>.</p>
+<table>
+<tr><th>Step</th><th>What it means</th><th class="n">Score, unknown program</th></tr>
+<tr><td>v2</td><td>Where we started</td><td class="n">0.763</td></tr>
+<tr><td>v3a</td><td>New practice clips: one more editing program that cuts sound into small overlapping pieces, five ways to change the speed, and strong echoes to ignore</td><td class="n">0.833</td></tr>
+<tr><td>v3b</td><td>Calmer training: smaller steps, and we keep a running average of the weights</td><td class="n">0.839</td></tr>
+<tr><td>v3c</td><td>A third picture, made for pitch</td><td class="n">0.898</td></tr>
+<tr><td>v3d</td><td>Train twice as long</td><td class="n">0.910</td></tr>
+<tr><td><b>v3</b></td><td>All of it, but with the normal training time (average of three models)</td><td class="n"><b>0.898</b></td></tr>
+</table>
+<p><b>How to read the score.</b> Take one edited and one unedited clip at random. The score is the chance that the model is more suspicious of the edited one. 0.5 is a coin toss, 1.0 is perfect. The steps v3a to v3d were trained only once, so small differences between them mean little.</p>
+<h3>The picture made for pitch</h3>
+<p>The normal picture has rows that are 43 Hz apart. In the bass, that is wider than several piano keys, so a small shift is invisible. The new picture has 36 rows per octave, three for each piano key. It gets its own small network, and both networks together give the answer.</p>
+<h3>Why longer training was not kept</h3>
+<p>After round 9 the error on the training songs kept falling while the error on the validation songs rose. The model was learning its 81 songs by heart. The score above did not get worse, but it did not get clearly better either, so we kept the shorter training.</p>
+<h3>Did it work?</h3>
+<table>
+<tr><th>Development files flagged</th><th class="n">v2</th><th class="n">v3</th></tr>
+<tr><td>SoX (never heard in training)</td><td class="n">5.6%</td><td class="n"><b>31.1%</b></td></tr>
+<tr><td>Audacity, tempo or pitch (never heard in training)</td><td class="n">0.8%</td><td class="n"><b>17.8%</b></td></tr>
+<tr><td>ffmpeg</td><td class="n">19.6%</td><td class="n"><b>33.3%</b></td></tr>
+<tr><td>librosa</td><td class="n"><b>90.8%</b></td><td class="n">85.8%</td></tr>
+<tr><td>pedalboard</td><td class="n"><b>71.9%</b></td><td class="n">50.3%</td></tr>
+<tr><td>Plain speed change</td><td class="n">3.1%</td><td class="n">6.3%</td></tr>
+<tr><td>Unedited, played in a train station (false alarms)</td><td class="n">53.3%</td><td class="n"><b>5.3%</b></td></tr>
+<tr><td>Unedited songs and copies (false alarms)</td><td class="n"><b>0%</b></td><td class="n">2.7%</td></tr>
+</table>
+<p>v3 copes much better with strangers and with echo, and pays for it with the programs v2 knew best. It still misses most edits made in Audacity.</p>
+<div class="warn"><b>One song, many alarms.</b> Almost all false alarms on ordinary files come from a single song. It is in the exam 14 times, as a copy, an MP3, a version with more bass and so on. Always ask how many <i>songs</i> are behind a percentage.</div>
+
+<h2>Change 10: Four more ideas that did not win</h2>
+<ul>
+<li><b>v4: looking at phase.</b> A sound wave has a loudness and a position in its swing, called <i>phase</i>. Our pictures only show loudness. Editing programs glue pieces together, and the glue can disturb the phase, so we added two pictures of it.</li>
+<li><b>v5: more programs.</b> Practice clips from two more editing engines.</li>
+<li><b>v6: both together.</b></li>
+<li><b>v7: v6 with whole piano keys.</b> Half of the pitch shifts were whole semitones, the kind v3 calls by the wrong name.</li>
+</ul>
+<table>
+<tr><th>Score on validation songs</th><th class="n">Edited clips</th><th class="n">Unknown program</th><th class="n">Whole semitones</th></tr>
+<tr><td><b>v3</b></td><td class="n">0.917</td><td class="n">0.898</td><td class="n">0.933</td></tr>
+<tr><td>v4</td><td class="n">0.922</td><td class="n">0.905</td><td class="n">0.933</td></tr>
+<tr><td>v5</td><td class="n">0.921</td><td class="n">0.900</td><td class="n">0.911</td></tr>
+<tr><td>v6</td><td class="n">0.917</td><td class="n">0.897</td><td class="n">0.906</td></tr>
+<tr><td>v7</td><td class="n">0.897</td><td class="n">0.881</td><td class="n">0.916</td></tr>
+</table>
+<p>v4 is a tiny bit ahead, but not on the development files. When two models are about equal, the simpler one is the better choice, so we recommend v3.</p>
+<div class="idea"><b>We first picked the wrong winner, twice.</b> Counting alarms made v5 look worse, but it was only more careful. Then we allowed every model 1% false alarms, and v5 looked best. But that 1% was decided by one or two songs. The score above needs no limit. We also drew the songs again 500 times to see whether a lead survives with other songs.</div>
+
+<h2>Where the model stands in the app</h2>
 <figure><img src="strength.png" alt="Share of files flagged against the size of the edit"><figcaption>How many files are flagged (up) for small and large edits (sideways). Orange is v2, grey is v1. The coloured band shows the best and the worst of the three models. The dashed line marks 90%.</figcaption></figure>
-<p>With librosa, v2 hears a song that is only 3% slower or a quarter of a semitone higher in at least 90% of the files. With SoX (bottom row) it hears almost nothing.</p>
+<p>This section is about v2, the model the app uses today. With librosa, v2 hears a song that is only 3% slower or a quarter of a semitone higher in at least 90% of the files. With SoX (bottom row) it hears almost nothing.</p>
 <figure><img src="confusion_v2.png" style="max-width: 105mm" alt="Table of true edits against the answers of v2"><figcaption>Each row is what we really did, each column what v2 answered. A perfect model would have 100% on the diagonal.</figcaption></figure>
 <p>The table shows the two weak points. About half of the edits are missed (first column), and most pitch shifts it finds are called time-stretches. That is why the website now says "speed or pitch probably changed" and names the exact type only as the closest match.</p>
 <figure><img src="training_v2.png" alt="Loss and accuracy per epoch"><figcaption>Training of the three models. The validation curve jumps at first, because the learning rate is high, and calms down when it falls.</figcaption></figure>
