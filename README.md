@@ -93,6 +93,8 @@ Każdy przesłany plik przechodzi jednocześnie dwie ścieżki.
 │   └── frontend/            # Panel w Next.js (src/app, src/api, src/components, src/lib)
 ├── docs/
 │   ├── blockchain.pdf       # Jak działa część blockchain, z objaśnieniem kodu
+│   ├── system-guide.pdf     # Jak działa cały system i dlaczego tak, dla początkujących (po angielsku)
+│   ├── model-guide.pdf      # To samo dla modelu audio
 │   ├── design-b-verdict-first.png  # Projekt panelu
 │   └── CHANGES.md           # Wszystkie zmiany z 20–29 listopada 2026 (po angielsku)
 ├── docker-compose.yml       # Cały projekt jednym poleceniem (dołącza API/docker-compose.yml)
@@ -353,6 +355,7 @@ Testy frontendu uruchamiaj z PowerShella lub cmd. W Git Bash mała litera dysku 
 
 ## Dalsza dokumentacja
 
+- [docs/system-guide.pdf](docs/system-guide.pdf): jak działa cały system (kontrakt, API, magazyn plików, podpisy, panel, worker), a potem każda zmiana z uzasadnieniem, dla osób początkujących (po angielsku).
 - [docs/blockchain.pdf](docs/blockchain.pdf): jak działa część blockchain, z objaśnieniem kodu, pomiarami gazu i przypadkami awarii (po angielsku). Opisuje stan sprzed dodania endpointów dla panelu.
 - [docs/design-b-verdict-first.png](docs/design-b-verdict-first.png): projekt, według którego zbudowany jest panel.
 - [docs/CHANGES.md](docs/CHANGES.md): wszystkie zmiany z 20–29 listopada 2026, z powodami, testami i otwartymi sprawami (po angielsku).

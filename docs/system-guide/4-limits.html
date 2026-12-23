@@ -1,0 +1,29 @@
+<h2>How we test it</h2>
+<table>
+<tr><th>Part</th><th class="n">Tests</th><th>Examples</th></tr>
+<tr><td>Contract</td><td class="n">17</td><td>Foreign signature, unknown parent, one bad version among good ones</td></tr>
+<tr><td>API</td><td class="n">91</td><td>Rules, batches, signatures, standard copies, integrity check</td></tr>
+<tr><td>Dashboard</td><td class="n">102</td><td>Texts for every state, checks before signing</td></tr>
+<tr><td>Worker</td><td class="n">93</td><td>Edits, model, comparison</td></tr>
+</table>
+<p>These tests check single parts. We also ran the whole path once with real signatures: upload, sign, wait for the chain, check, then break things and check again.</p>
+<p>Business rules are plain functions without database or network. <code>pickBatch</code>, for example, gets a list and returns a list. That is why they are easy to test.</p>
+
+<h2>What the system cannot do</h2>
+<ul>
+<li><b>First come, first served.</b> Whoever signs a file first is its author for the system. The chain proves the time, not the truth.</li>
+<li><b>No accounts.</b> Everybody who reaches the API can upload. Uploads that are never signed are not cleaned up.</li>
+<li><b>The test chain forgets.</b> It lives in memory. After a restart everything shows <code>CHAIN_MISMATCH</code> until it is registered again.</li>
+<li><b>Public test key.</b> The server uses a key that every Hardhat user knows. That is fine on a laptop and nowhere else.</li>
+<li><b>Not tested yet:</b> the real MetaMask, and the Docker image of the API with FFmpeg inside.</li>
+</ul>
+
+<h2>Try it yourself</h2>
+<pre><code>docker compose up -d --build</code></pre>
+<ol>
+<li>Open <code>http://localhost:3001</code>. The badge at the top right should say "Chain online".</li>
+<li>Register a file as an original and wait about half a minute.</li>
+<li>Check the same file. It should be a registered original.</li>
+<li>Go to <i>Versions</i>, create a track, upload a version and sign it with a wallet.</li>
+</ol>
+<p>The model needs its weights in <code>AI/ai-worker/weights/v3/</code>. They are not in Git. Without them the check of the chain still works, and the analysis ends as "failed" with the reason.</p>

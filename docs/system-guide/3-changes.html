@@ -1,0 +1,76 @@
+<h2>What was built first</h2>
+<p>The first seven milestones (20 to 29 November 2026) made the part that checks single files. Every detail is in <code>docs/CHANGES.md</code>. In short:</p>
+<table>
+<tr><th style="width:24%">What</th><th>Why</th></tr>
+<tr><td>Contract with songs</td><td>Before, the project had the word "blockchain" in its description but no chain.</td></tr>
+<tr><td>Background batches</td><td>A chain write takes many seconds. No page should wait for it.</td></tr>
+<tr><td>Failures are reported</td><td>A failed analysis used to stay "pending" forever.</td></tr>
+<tr><td>Dashboard</td><td>Before, there was only an upload form.</td></tr>
+<tr><td>Results per 3-second part</td><td>People want to see <i>where</i> the model heard something.</td></tr>
+<tr><td>One start command</td><td>Seven programs by hand is too much for a new team member.</td></tr>
+</table>
+<p>Then the focus changed. The model can only guess, and often misses edits made with unknown programs. If the earlier version exists, comparing is far more exact. So the project moved from "is this file an original?" to "who changed what, from which version?". The changes below follow from that.</p>
+
+<h2>Change 1: The contract learns about versions</h2>
+<p><b>The problem.</b> The contract knew only "this hash was registered at this time by our server". That says nothing about the real author or about which version came from which.</p>
+<p><b>What we did.</b> A new function, <code>registerVersions</code>, stores parents, author and the fingerprint of the description, and checks the author's signature.</p>
+<h3>The logic behind it</h3>
+<table>
+<tr><th style="width:30%">Decision</th><th>Why</th></tr>
+<tr><td>Extend the old contract, do not write a second one</td><td>One address, one deployment, and the song functions keep working as they were.</td></tr>
+<tr><td>The author signs, the server pays</td><td>Musicians should not have to buy coins. The signature still proves who agreed.</td></tr>
+<tr><td>A bad version is left out, not the whole group</td><td>Normally a contract cancels everything after one error. Then one bad version would block 49 good ones again and again.</td></tr>
+<tr><td>Parents must exist first</td><td>Nobody can claim a parent that was never registered, and the tree can have no circles.</td></tr>
+<tr><td>A ready-made library checks signatures (OpenZeppelin)</td><td>Writing your own signature check is a classic way to make a security hole.</td></tr>
+</table>
+<div class="warn"><b>What it cost.</b> A version is more expensive than a song (82,688 against 47,113 gas), mostly because more is stored. The contract also had to be deployed again.</div>
+
+<h2>Change 2: One batcher for songs and versions</h2>
+<p><b>The problem.</b> Versions need the same waiting, sending and checking as songs. Copying that code would mean fixing every bug twice.</p>
+<p><b>What we did.</b> The common part became <code>RegistrationBatcher</code>. Songs and versions only answer three questions: which entries are next, how are they sent, and what does the chain say about one?</p>
+<pre><code>protected abstract nextBatch(): Promise&lt;T[]&gt;;
+protected abstract submit(batch: T[]): Promise&lt;string&gt;;
+protected abstract readRecord(entry: T): Promise&lt;Partial&lt;T&gt; | null&gt;;</code></pre>
+<p><b>A trap we had to avoid.</b> Every transaction of an account has a running number, the <i>nonce</i>. Songs and versions use the same account. Sent at the same moment, both would get the same number and one would be lost. So sending now takes turns:</p>
+<pre><code>const sent = this.lastSent
+  .catch(() =&gt; undefined)               // an old error must not stop the next one
+  .then(() =&gt; this.sendNow(method, args));
+this.lastSent = sent;</code></pre>
+
+<h2>Change 3: A place for the files</h2>
+<p><b>The problem.</b> The system kept only hashes of originals. Without the sound, nothing can be compared later.</p>
+<p><b>What we did.</b> We added a storage server that speaks S3, the common language for file storage, and named every object after its hash.</p>
+<table>
+<tr><th style="width:30%">Decision</th><th>Why</th></tr>
+<tr><td>SeaweedFS, not MinIO</td><td>The plan named MinIO, but it is no longer maintained. Both speak S3, so our code does not depend on this choice.</td></tr>
+<tr><td>Usage statistics switched off</td><td>SeaweedFS sends some home by default. We do not want that.</td></tr>
+<tr><td>Keep the original <i>and</i> a standard copy</td><td>The original is the evidence. The copy is what we compare: always the same format.</td></tr>
+<tr><td>24 bit, not 16</td><td>16 bit rounds more. Very small changes could disappear.</td></tr>
+<tr><td>Only plain audio formats are accepted</td><td>FFmpeg also reads playlists, which can point to other files on the server. A harmful "song" could use that.</td></tr>
+</table>
+<div class="warn"><b>Know the limit.</b> Decoding an MP3 can differ in the last bit between FFmpeg versions. Then the same sound gets another hash. The system can miss a match this way, but it cannot invent one. The description says which FFmpeg version was used.</div>
+
+<h2>Change 4: Signing with a browser wallet</h2>
+<p><b>The problem.</b> If the server signed for everybody, it could also sign <i>as</i> anybody.</p>
+<p><b>What we did.</b> The key stays in the author's wallet. The server prepares the text and only receives the signature.</p>
+<table>
+<tr><th style="width:30%">Decision</th><th>Why</th></tr>
+<tr><td>A wallet in the browser, no keys on the server</td><td>What we do not have, nobody can steal from us.</td></tr>
+<tr><td>Readable signature format (EIP-712)</td><td>The wallet shows named fields and not one long number. The signature is also valid for our contract only.</td></tr>
+<tr><td>Upload first, sign second</td><td>The description contains facts only the server knows, such as the hash of the standard copy. They must exist before anyone can sign them.</td></tr>
+<tr><td>The browser calculates the hashes again</td><td>Otherwise the author would have to trust the server blindly.</td></tr>
+<tr><td>Unsigned versions block nothing</td><td>Otherwise anyone could reserve somebody else's file by uploading it. Only signed files are unique.</td></tr>
+<tr><td>"Only labels changed" is checked at once</td><td>It is the one claim we can prove immediately: the sound hash must equal a parent's.</td></tr>
+</table>
+<div class="warn"><b>Know the limit.</b> A signature proves an account, not a person. The name next to it is only text. We tested the page with a stand-in wallet in a real browser, not yet with MetaMask itself.</div>
+
+<h2>Change 5: The integrity check</h2>
+<p><b>The problem.</b> Registering is useless if nobody can ask later.</p>
+<p><b>What we did.</b> One address, <code>POST /api/integrity-checks</code>, answers "which version is this?" and checks chain and storage again each time.</p>
+<p><b>Why it does not trust our own database.</b> The database is the easiest thing to change quietly. The check compares author, parents and description with the chain. Any difference gives <code>CHAIN_MISMATCH</code>.</p>
+<p><b>Why it says "unavailable" and not "missing".</b> A storage that is switched off has not lost your file. Mixing the two up would raise a false alarm.</p>
+
+<h2>Change 6: This guide</h2>
+<p><b>The problem.</b> <code>docs/blockchain.pdf</code> describes the first contract only, and the reasons behind later decisions were spread over commit messages.</p>
+<p><b>What we did.</b> This guide covers the whole system. Each later change gets its own section here, or in the model guide if it is about sound. Both PDFs are built by one script:</p>
+<pre><code>python docs/build_guide.py model-guide system-guide</code></pre>

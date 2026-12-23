@@ -321,4 +321,4 @@ Branch `feat/version-registry`, built on `feat/model-v3`, not merged. It is P1 o
 - **Cost, measured on the test chain:** 82,688 gas for one version without parents, 60,603 each in a batch of 50, 128,322 with one parent and 205,408 with four. A song costs 47,113.
 - **New packages:** `@openzeppelin/contracts` (audited signature check), `@aws-sdk/client-s3` (S3 access). FFmpeg is now needed by the API.
 - **Tested:** the whole path with real signatures, a changed database entry, changed and missing files and a stopped storage; the page in Edge with a stand-in wallet. **Not tested:** a real MetaMask, and the Docker image of the API with FFmpeg.
-- **Open:** comparing versions (P2), the history and integrity views in the dashboard (P6). `blockchain.pdf` does not describe versions yet.
+- **Open:** comparing versions (P2), the history and integrity views in the dashboard (P6). `blockchain.pdf` does not describe versions; [system-guide.pdf](system-guide.pdf) does.

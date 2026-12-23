@@ -93,6 +93,8 @@ The **dashboard** shows the chain status, totals, both forms and the latest resu
 │   └── frontend/            # Next.js dashboard (src/app, src/api, src/components, src/lib)
 ├── docs/
 │   ├── blockchain.pdf       # How the blockchain part works, with the code explained
+│   ├── system-guide.pdf     # How the whole system works and why, for beginners
+│   ├── model-guide.pdf      # The same for the audio model
 │   ├── design-b-verdict-first.png  # The dashboard design
 │   └── CHANGES.md           # Every change made between 20 and 29 November 2026
 ├── docker-compose.yml       # The whole project in one command (includes API/docker-compose.yml)
@@ -353,6 +355,7 @@ Run the frontend tests from PowerShell or cmd. From Git Bash the lower-case driv
 
 ## Further documentation
 
+- [docs/system-guide.pdf](docs/system-guide.pdf): how the whole system works (contract, API, storage, signatures, dashboard, worker), then every change with the reasons, for beginners.
 - [docs/blockchain.pdf](docs/blockchain.pdf): how the blockchain part works, with the code explained, gas measurements and failure cases. It describes the state before the dashboard endpoints were added.
 - [docs/design-b-verdict-first.png](docs/design-b-verdict-first.png): the design the dashboard follows.
 - [docs/CHANGES.md](docs/CHANGES.md): every change made between 20 and 29 November 2026, with the reasons, tests and open items.
