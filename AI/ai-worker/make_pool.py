@@ -15,7 +15,7 @@ import numpy as np
 import pedalboard
 import soundfile as sf
 
-from dataset import draw_edits, list_audio, split_by_artist
+from dataset import draw_edits, list_audio, maybe_reverb, split_by_artist
 from edits import SOURCE_SR, TRAIN_TOOLS, Step, apply_steps, to_model_rate
 from model import SR
 
@@ -53,7 +53,7 @@ def make_clips(job: tuple[str, int, tuple[str, ...]]) -> tuple[np.ndarray, list[
     if tools:
         steps = draw_edits(rng, tools)
     else:  # calibration: unedited songs only, every third one as MP3
-        steps = [Step("mp3", rng.choice([128, 320]), "ffmpeg")] if rng.random() < 1 / 3 else []
+        steps = maybe_reverb(rng, [Step("mp3", rng.choice([128, 320]), "ffmpeg")] if rng.random() < 1 / 3 else [])
     faster = np.prod([float(s.amount) for s in steps if s.kind in ("time_stretch", "resample")])
     frames = int((JOB_SEC + 2 * MARGIN_SEC) * max(float(faster), 0.7) * SOURCE_SR)
     info = sf.info(path)

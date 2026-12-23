@@ -19,15 +19,13 @@ MAX_STEPS = 6.0  # semitones
 SMALL_SHARE = 0.35  # share of edits that are hard to hear
 # What happens to a clip, and how often
 RECIPES = {
-    (): 0.28,
-    ("time_stretch",): 0.17,
-    ("pitch_shift",): 0.17,
-    ("resample",): 0.17,
-    ("time_stretch", "pitch_shift"): 0.11,
-    ("reverb",): 0.05,
-    ("time_stretch", "reverb"): 0.025,
-    ("pitch_shift", "reverb"): 0.025,
+    (): 0.31,
+    ("time_stretch",): 0.19,
+    ("pitch_shift",): 0.19,
+    ("resample",): 0.19,
+    ("time_stretch", "pitch_shift"): 0.12,
 }
+REVERB_SHARE = 0.3  # share of clips with reverb, edited or not, so that it says nothing about the answer
 
 
 def list_audio(root: str | Path) -> list[str]:
@@ -71,10 +69,16 @@ def draw_semitones(rng: random.Random) -> float:
 def draw_edits(rng: random.Random, tools: Sequence[str] = TRAIN_TOOLS) -> list[Step]:
     """The edits of one training clip. Each edit picks its own tool."""
     recipe = rng.choices(list(RECIPES), weights=list(RECIPES.values()))[0]
-    draw = {"time_stretch": draw_ratio, "resample": draw_ratio, "pitch_shift": draw_semitones,
-            "reverb": lambda r: r.uniform(0.2, 0.8)}
-    return [Step(kind, draw[kind](rng), "pedalboard" if kind == "reverb" else rng.choice(list(tools)))
-            for kind in recipe]
+    draw = {"time_stretch": draw_ratio, "resample": draw_ratio, "pitch_shift": draw_semitones}
+    return maybe_reverb(rng, [Step(kind, draw[kind](rng), rng.choice(list(tools))) for kind in recipe])
+
+
+def maybe_reverb(rng: random.Random, steps: list[Step]) -> list[Step]:
+    """Reverb before the edits, as in an edited live recording, or after them, as in a new mix."""
+    if rng.random() >= REVERB_SHARE:
+        return steps
+    reverb = Step("reverb", rng.uniform(0.1, 0.95), "pedalboard")
+    return [reverb, *steps] if rng.random() < 0.5 else [*steps, reverb]
 
 
 def targets(kinds: Sequence[str]) -> list[float]:

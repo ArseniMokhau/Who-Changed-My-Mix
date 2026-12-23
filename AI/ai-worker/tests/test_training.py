@@ -3,11 +3,12 @@
 import random
 
 import numpy as np
+import torch
 
 from dataset import MAX_RATIO, MAX_STEPS, artist, draw_edits, split_by_artist, targets
 from detector import calibrate
 from edits import HELD_OUT_TOOL, TRAIN_TOOLS
-from train import choose_thresholds
+from train import choose_thresholds, hide_parts
 
 SONGS = [f"Artist {i // 2} - Song {i}.wav" for i in range(40)]
 
@@ -32,8 +33,19 @@ def test_drawn_edits_stay_in_range_and_never_use_the_held_out_tool() -> None:
 
 
 def test_combined_edits_have_two_yes_answers() -> None:
-    assert targets(["time_stretch", "pitch_shift"]) == [1, 1, 0, 0]
-    assert targets(["mp3"]) == [0, 0, 0, 0]
+    assert targets(["time_stretch", "pitch_shift"]) == [1, 1, 0]
+    assert targets(["mp3"]) == [0, 0, 0]
+
+
+def test_reverb_comes_before_or_after_an_edit_and_is_never_an_answer() -> None:
+    rng = random.Random(1)
+    clips = [[s.kind for s in draw_edits(rng)] for _ in range(4000)]
+
+    for edited in (True, False):
+        group = [k for k in clips if (len(set(k) - {"reverb"}) > 0) == edited]
+        assert 0.26 < sum("reverb" in k for k in group) / len(group) < 0.34
+    assert ["reverb", "time_stretch"] in clips and ["time_stretch", "reverb"] in clips
+    assert targets(["reverb"]) == [0, 0, 0]
 
 
 def test_thresholds_flag_at_most_one_percent_of_unedited_segments() -> None:
@@ -51,3 +63,10 @@ def test_calibration_puts_each_threshold_on_one_half() -> None:
 
     assert np.allclose(calibrate(logits[None], thresholds), 0.5)
     assert calibrate(logits[None] + 0.1, thresholds).min() > 0.5
+
+
+def test_hidden_parts_are_blank_and_most_of_the_picture_stays() -> None:
+    x = hide_parts(torch.ones(2, 2, 60, 80), torch.Generator().manual_seed(3))
+
+    assert 0 < (x == 0).float().mean() < 0.6
+    assert torch.equal(x[0], x[1])

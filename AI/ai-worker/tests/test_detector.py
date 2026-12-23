@@ -7,7 +7,7 @@ import pytest
 import torch
 
 from detector import MAX_SEGMENTS, Detector, segment_starts
-from model import CLASSES, EDITS, SEGMENT_LEN, MixAuditorModel
+from model import CLASSES, EDITS, SEGMENT_LEN, MixAuditorModel, MixAuditorModelV2
 
 NOISE = np.random.default_rng(0).standard_normal(4 * SEGMENT_LEN).astype(np.float32) * 0.1
 
@@ -20,8 +20,8 @@ def v1(tmp_path: Path) -> Detector:
 
 @pytest.fixture
 def v2(tmp_path: Path) -> Detector:
-    torch.save({"state_dict": MixAuditorModel(len(EDITS)).state_dict(), "classes": ["original", *EDITS],
-                "multi_label": True, "thresholds": [0.5, 0.6, 0.7, 0.8]}, tmp_path / "v2.pt")
+    torch.save({"state_dict": MixAuditorModelV2().state_dict(), "classes": ["original", *EDITS],
+                "multi_label": True, "thresholds": [0.5] * len(EDITS), "n_mels": 0}, tmp_path / "v2.pt")
     return Detector(tmp_path / "v2.pt")
 
 

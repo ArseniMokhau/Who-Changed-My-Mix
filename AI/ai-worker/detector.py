@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from model import CLASSES, SR, MixAuditorModel, waveform_to_features
+from model import CLASSES, SR, MixAuditorModel, MixAuditorModelV2, waveform_to_features, waveform_to_views
 
 MAX_SEGMENTS = 20
 THRESHOLD = 0.5
@@ -32,10 +32,11 @@ class Detector:
         self.multi_label: bool = ckpt.get("multi_label", False)
         self.thresholds = np.array(ckpt.get("thresholds", []))
         self.n_mels: int = ckpt.get("n_mels", 128)
+        self.to_features = waveform_to_views if self.multi_label else waveform_to_features
         self.segment_len = int(SR * ckpt.get("segment_sec", 3.0))
         self.device = device
-        n_out = len(self.classes) - 1 if self.multi_label else len(self.classes)
-        self.model = MixAuditorModel(n_out).to(device)
+        model = MixAuditorModelV2(len(self.classes) - 1) if self.multi_label else MixAuditorModel(len(self.classes))
+        self.model = model.to(device)
         self.model.load_state_dict(ckpt["state_dict"])
         self.model.eval()
 
@@ -46,7 +47,7 @@ class Detector:
         starts = segment_starts(len(y), self.segment_len)
         batch = np.stack([y[s:s + self.segment_len] for s in starts]).astype(np.float32)
         with torch.no_grad():
-            features = waveform_to_features(torch.from_numpy(batch).to(self.device), self.n_mels)
+            features = self.to_features(torch.from_numpy(batch).to(self.device), self.n_mels)
             logits = self.model(features).cpu()
         if not self.multi_label:
             return starts, torch.softmax(logits, dim=1).numpy()
