@@ -60,6 +60,7 @@ def train(version: ModuleType, seed: int, folder: Path) -> nn.Module:
         model, multi_avg_fn=torch.optim.swa_utils.get_ema_multi_avg_fn(version.AVERAGE or 0.0), use_buffers=True)
     kept = average.module if version.AVERAGE else model
     loss_fn = nn.BCEWithLogitsLoss()
+    best, best_state = float("inf"), None
     with (folder / f"training_seed{seed}.csv").open("w", newline="") as f:
         log = csv.writer(f)
         log.writerow(["epoch", "train_loss", "val_loss", "val_loss_without_averaging", "seconds"])
@@ -82,7 +83,10 @@ def train(version: ModuleType, seed: int, folder: Path) -> nn.Module:
             row = [epoch, total / len(clips.y), val_loss, plain, time.monotonic() - start]
             log.writerow([round(v, 4) for v in row])
             f.flush()
+            if val_loss < best:
+                best, best_state = val_loss, {k: v.detach().clone() for k, v in kept.state_dict().items()}
             print("epoch {:02d} | train {:.3f} | val {:.3f} | without averaging {:.3f} | {:.0f} s".format(*row), flush=True)
+    kept.load_state_dict(best_state)
     return kept
 
 

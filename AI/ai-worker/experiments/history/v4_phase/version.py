@@ -3,7 +3,7 @@
 import torch
 from torch import nn
 
-from experiments.history.v3_final.version import AVERAGE, EPOCHS, MAX_GRADIENT, MAX_LR, TRAIN_CLIPS, WARM_UP
+from experiments.history.v3.version import AVERAGE, EPOCHS, MAX_GRADIENT, MAX_LR, TRAIN_CLIPS, WARM_UP
 from experiments.history.v3c_pitch.version import PitchNetwork, pitch_view
 from experiments.history.v4_phase.phase import phase_views
 from model import waveform_to_views
