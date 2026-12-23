@@ -6,11 +6,11 @@ import numpy as np
 import pytest
 import soundfile as sf
 
-from edits import HELD_OUT_TOOL, SOURCE_SR, TRAIN_TOOLS, Step
+from edits import HELD_OUT_TOOL, SOURCE_SR, TRAIN_TOOLS, Step, in_room, load_echo
 from experiments import evaluate
 from experiments.audacity import TOOL as AUDACITY
 from experiments.audacity import effect
-from experiments.build_testsets import DEVELOPMENT, FINAL, conditions, in_room, load_echo
+from experiments.build_testsets import DEVELOPMENT, FINAL, conditions
 from model import EDITS
 
 

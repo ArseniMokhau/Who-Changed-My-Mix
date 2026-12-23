@@ -8,16 +8,25 @@ import shutil
 import subprocess
 from collections.abc import Sequence
 from dataclasses import dataclass
+from fractions import Fraction
 from pathlib import Path
 
 import librosa
 import numpy as np
 import pedalboard
+import soundfile as sf
+from audiotsm import wsola
+from audiotsm.io.array import ArrayReader, ArrayWriter
+from pedalboard.io import StreamResampler
+from scipy.signal import butter, fftconvolve, resample_poly, sosfiltfilt
 
 from model import SR
 
 SOURCE_SR = 44100
-TRAIN_TOOLS = ("librosa", "pedalboard", "ffmpeg")
+TRAIN_TOOLS = ("librosa", "pedalboard", "ffmpeg", "audiotsm", "audiotsm_long")
+WSOLA = {"audiotsm": (1024, 512), "audiotsm_long": (3072, 1920)}  # window and step in samples; the step must stay
+# below 2/3 of the window, or speeds near 1.5 come out wrong
+RESAMPLERS = ("librosa", "ffmpeg", "pedalboard", "polyphase", "soxr_mq")
 HELD_OUT_TOOL = "sox"
 HEADROOM = 0.5  # external tools clip above 1.0, so they get a quieter signal
 MIXES = {
@@ -27,11 +36,12 @@ MIXES = {
     "eq_mid": lambda: [pedalboard.PeakFilter(1500, gain_db=5, q=1.0)],
     "compression": lambda: [pedalboard.Compressor(threshold_db=-24, ratio=4, attack_ms=5, release_ms=100)],
 }
+ECHO_BANDS = ((20, 500, 1.1), (500, 2000, 1.0), (2000, 6000, 0.7), (6000, 16000, 0.4))  # Hz, and how long each rings
 
 
 @dataclass(frozen=True)
 class Step:
-    """One edit. `amount` is a speed ratio, semitones, a mix name, a reverb size or kbit/s."""
+    """One edit. `amount` is a speed ratio, semitones, a mix name, a reverb size, an echo's seed, a rate or kbit/s."""
 
     kind: str
     amount: float | str
@@ -67,6 +77,30 @@ def _sox(y: np.ndarray, sr: int, *effect: str) -> np.ndarray:
     return _pipe([_find_sox(), "-V1", *raw, "-", *raw, "-", *effect], y)
 
 
+def _wsola(y: np.ndarray, rate: float, tool: str) -> np.ndarray:
+    window, step = WSOLA[tool]
+    out = ArrayWriter(channels=1)
+    padded = np.pad(y, (0, 3 * window))  # audiotsm drops the last moments
+    wsola(1, speed=rate, frame_length=window, synthesis_hop=step).run(ArrayReader(padded[None]), out)
+    return out.data[0, :round(len(y) / rate)]
+
+
+def resample(y: np.ndarray, sr: int, new_sr: int, resampler: str = "librosa") -> np.ndarray:
+    if resampler == "librosa":
+        return librosa.resample(y, orig_sr=sr, target_sr=new_sr)
+    if resampler == "soxr_mq":
+        return librosa.resample(y, orig_sr=sr, target_sr=new_sr, res_type="soxr_mq")
+    if resampler == "pedalboard":
+        stream = StreamResampler(sr, new_sr, 1)
+        return np.concatenate([stream.process(y[None]), stream.process(None)], axis=1)[0]
+    if resampler == "polyphase":
+        ratio = Fraction(new_sr, sr).limit_denominator(1000)
+        return resample_poly(y, ratio.numerator, ratio.denominator).astype(np.float32)
+    if resampler == "ffmpeg":
+        return _ffmpeg(y, sr, "anull", out_sr=new_sr)
+    raise ValueError(f"Unknown resampler {resampler!r}.")
+
+
 def time_stretch(y: np.ndarray, sr: int, rate: float, tool: str) -> np.ndarray:
     """`rate` > 1 is faster. The pitch stays."""
     if tool == "librosa":
@@ -75,6 +109,8 @@ def time_stretch(y: np.ndarray, sr: int, rate: float, tool: str) -> np.ndarray:
         return pedalboard.time_stretch(y, sr, stretch_factor=rate)[0]
     if tool == "ffmpeg":
         return _ffmpeg(y, sr, f"atempo={rate}")
+    if tool in WSOLA:
+        return _wsola(y, rate, tool)
     if tool == "sox":
         return _sox(y, sr, "tempo", "-m", str(rate))
     raise ValueError(f"Unknown tool {tool!r}.")
@@ -92,24 +128,52 @@ def pitch_shift(y: np.ndarray, sr: int, steps: float, tool: str) -> np.ndarray:
         return _ffmpeg(y, sr, f"asetrate={played},aresample={sr},atempo={sr / played}")
     if tool == "sox":
         return _sox(y, sr, "pitch", str(100 * steps))
+    if tool in WSOLA:
+        played = round(sr * 2 ** (steps / 12))  # make it longer or shorter, then play it back at the old length
+        return resample(_wsola(y, sr / played, tool), played, sr)
     raise ValueError(f"Unknown tool {tool!r}.")
 
 
 def change_speed(y: np.ndarray, sr: int, factor: float, tool: str) -> np.ndarray:
     """Plays `factor` times faster with the pitch moving along, like a turntable."""
     played = round(sr * factor)
-    if tool in ("librosa", "pedalboard"):  # pedalboard has no such effect
-        return librosa.resample(y, orig_sr=played, target_sr=sr)
-    if tool == "ffmpeg":
-        return _ffmpeg(y, sr, f"asetrate={played},aresample={sr}")
     if tool == "sox":
         return _sox(y, sr, "speed", str(factor), "rate", "-h", str(sr))
-    raise ValueError(f"Unknown tool {tool!r}.")
+    return resample(y, played, sr, tool)
 
 
 def add_reverb(y: np.ndarray, sr: int, room: float) -> np.ndarray:
     effect = pedalboard.Reverb(room_size=room, wet_level=0.33 * room + 0.1, dry_level=0.6)
     return pedalboard.Pedalboard([effect])(y, sr)
+
+
+def load_echo(path: Path) -> np.ndarray:
+    """A recorded echo. The first channel hears all directions alike in recordings with several."""
+    echo, sr = sf.read(path, dtype="float32", always_2d=True)
+    return librosa.resample(echo[:, 0], orig_sr=sr, target_sr=SOURCE_SR)
+
+
+def make_echo(seed: int, sr: int = SOURCE_SR) -> np.ndarray:
+    """The echo of an invented room: the direct sound, then fading noise that loses its treble first.
+
+    It rings for 0.5 to 6 s, from 5 dB quieter than the direct sound to 20 dB louder, as far away in a church."""
+    rng = np.random.default_rng(seed)
+    seconds, loudness = np.exp(rng.uniform(np.log(0.5), np.log(6))), rng.uniform(-5, 20)
+    t = np.arange(int(seconds * sr)) / sr
+    echo = np.zeros(len(t))
+    for low, high, part in ECHO_BANDS:
+        band = sosfiltfilt(butter(2, (low, high), "bandpass", fs=sr, output="sos"), rng.normal(size=len(t)))
+        echo += band * 10 ** (-3 * t / (seconds * part * rng.uniform(0.8, 1.2)))  # 60 dB quieter at the end
+    echo[:int(rng.uniform(0.002, 0.03) * sr)] = 0
+    echo *= np.sqrt(10 ** (loudness / 10) / np.sum(echo ** 2))
+    echo[0] = 1
+    return echo.astype(np.float32)
+
+
+def in_room(y: np.ndarray, echo: np.ndarray) -> np.ndarray:
+    """The song as heard in a room, as loud as before."""
+    out = fftconvolve(y, echo)[:len(y)]
+    return (out * y.std() / (out.std() + 1e-9)).astype(np.float32)
 
 
 def encode_mp3(y: np.ndarray, sr: int, kbps: int) -> np.ndarray:
@@ -133,6 +197,10 @@ def apply_steps(y: np.ndarray, sr: int, steps: Sequence[Step]) -> np.ndarray:
             y = change_speed(y, sr, float(step.amount), step.tool)
         elif step.kind == "reverb":
             y = add_reverb(y, sr, float(step.amount))
+        elif step.kind == "echo":
+            y = in_room(y, make_echo(int(step.amount), sr))
+        elif step.kind == "convert":  # to another sample rate and back, as between programs
+            y = resample(resample(y, sr, int(step.amount), step.tool), int(step.amount), sr, step.tool)
         elif step.kind == "mix":
             y = pedalboard.Pedalboard(MIXES[str(step.amount)]())(y, sr)
         elif step.kind == "mp3":

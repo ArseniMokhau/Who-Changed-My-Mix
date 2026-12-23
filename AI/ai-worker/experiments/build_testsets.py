@@ -17,10 +17,8 @@ from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-import librosa
 import numpy as np
 import soundfile as sf
-from scipy.signal import fftconvolve
 
 from edits import (
     HEADROOM,
@@ -30,6 +28,8 @@ from edits import (
     Step,
     apply_steps,
     ffmpeg_to_model_rate,
+    in_room,
+    load_echo,
     to_model_rate,
 )
 from experiments.audacity import TOOL as AUDACITY
@@ -112,18 +112,6 @@ def excerpt(path: Path) -> np.ndarray:
     start = random.Random(f"{SEED}:{path.stem}").randint(0, info.frames - n)
     y, _ = sf.read(path, start=start, frames=n, dtype="float32")
     return y
-
-
-def load_echo(path: Path) -> np.ndarray:
-    """The first channel, which hears all directions alike in recordings with several."""
-    echo, sr = sf.read(path, dtype="float32", always_2d=True)
-    return librosa.resample(echo[:, 0], orig_sr=sr, target_sr=SOURCE_SR)
-
-
-def in_room(y: np.ndarray, echo: np.ndarray) -> np.ndarray:
-    """The song as heard in a room, as loud as before."""
-    out = fftconvolve(y, echo)[:len(y)]
-    return (out * y.std() / (out.std() + 1e-9)).astype(np.float32)
 
 
 def make(collection: Collection, test_set: str, steps: list[Step], y: np.ndarray) -> np.ndarray:
