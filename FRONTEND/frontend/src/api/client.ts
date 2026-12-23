@@ -44,6 +44,20 @@ export async function getJson<T>(path: string): Promise<T> {
   return (await request<T>(path)).data;
 }
 
+/** The text exactly as the server sent it, for hashing. */
+export async function getText(path: string): Promise<string> {
+  const response = await fetch(`${API_URL}${path}`).catch(() => null);
+  if (!response?.ok) {
+    throw new ApiError(`Could not load ${path}.`, response?.status ?? 0);
+  }
+  return response.text();
+}
+
+export async function sendJson<T>(method: 'POST' | 'PUT', path: string, body: unknown): Promise<T> {
+  const headers = { 'Content-Type': 'application/json' };
+  return (await request<T>(path, { method, headers, body: JSON.stringify(body) })).data;
+}
+
 export function postForm<T>(path: string, form: FormData): Promise<{ data: T; status: number }> {
   return request<T>(path, { method: 'POST', body: form });
 }
