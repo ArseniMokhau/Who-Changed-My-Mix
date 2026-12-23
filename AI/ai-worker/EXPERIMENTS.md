@@ -4,7 +4,7 @@ What was tested, how, and what came out, for the research article. Every number 
 
 ## Summary
 
-As of 23 December 2026. P1 is finished; the comparison of methods (P2) and the error analysis and speed (P4) are still missing.
+As of 23 December 2026. P1 is finished; the comparison of methods (P2) and the error analysis and speed (P4) are still missing. The table is about v2, the model the worker uses. **v3 is trained and compared in [section 13](#13-v3-and-the-versions-after-it)**, but not yet used by the worker and not yet run on the final test set.
 
 | Question | Result |
 |---|---|
@@ -31,6 +31,7 @@ As of 23 December 2026. P1 is finished; the comparison of methods (P2) and the e
 10. [Reproducing everything](#10-reproducing-everything)
 11. [Checklist for the article](#11-checklist-for-the-article)
 12. [All results](#12-all-results)
+13. [v3 and the versions after it](#13-v3-and-the-versions-after-it)
 
 ## 1. Data and method
 
@@ -261,6 +262,9 @@ Test: 50 songs × 28 conditions plus 50 songs in which 5 s were replaced with an
 - **The reverb answer was a mistake.** The first v2 reported reverb as an edit. Its replacement treats reverb as something to ignore and is better on the same files: 47.0 against 37.5 % of `tools` files flagged as a speed or pitch change, with every new seed above every old one. The cause is not isolated, because the training mix and the number of answers changed as well. `versions.csv` has both (`v2first`). The exception is the train station, where false alarms rose from 42.0 to 53.3 %.
 - **Unequal audio broke the classical methods at first.** Training clips were rounded to 16 bits and test files were not. That shifted some spectral features by up to 2.5 standard deviations and gave the SVM 15 % false alarms. After giving both the same rounding the false alarms fell to 0 %. The results above are from the corrected run.
 - **The loudness floor of v1 depended on the batch.** The worker computed it over all segments of a file together, while training used one segment at a time. It is now per segment. On 60 files this moved v1's score by at most 0.056 and changed no verdict.
+- **Phase, more edit engines and their combination brought nothing that matters over v3** (section 13).
+- **Whole semitones failed a second time.** Trained on v6's clips with half of the pitch shifts in whole semitones, v7 is worse than v3 everywhere (section 13).
+- **Two ways of ranking the versions gave wrong winners**: own thresholds favoured v3, a shared limit of 1 % false alarms favoured v5. Both followed from a few songs and thresholds, see the [experiment log](experiments/history/README.md).
 
 ## 9. Limitations
 
@@ -297,6 +301,15 @@ python -m experiments.summarise     # one row per method and condition, with 95 
 python -m experiments.figures
 python -m experiments.model_cards
 python -m experiments.tables        # section 12 of this file
+
+# section 13: v3 and later versions. v3's clips; v5 and v7 have a build_clips.py in their folder
+python make_pool.py $MIXAUDITOR_DATA/sources $MIXAUDITOR_DATA/pools-v3 --echoes $MIXAUDITOR_DATA/echoes/aachen
+python -m experiments.unseen_clips unseen && python -m experiments.unseen_clips whole
+for v in v3 v4_phase v5_engines v6_phase_engines; do for s in 0 1 2; do
+  python -m experiments.lab $v --seed $s && python -m experiments.lab $v --seed $s --test
+done; done
+python -m experiments.ranking
+python -m experiments.development v2 v3 v4_phase v5_engines v6_phase_engines
 ```
 
 One training run took about 10 minutes and one evaluation about 2. The same seed gives the same model on this machine: two runs of the first v2 gave identical logs. The final v2 was not run twice. The first v2 can be rebuilt from commit `712fd2b` plus the network in `model.py`; its weights are kept outside Git.
@@ -558,3 +571,86 @@ Accuracy: segments with every answer right.
 | 2 | 6 | 0.354 | 59.7 % | 0.706 | 30.9 % |
 | 2 | 7 | 0.335 | 62.1 % | 0.354 | 61.4 % |
 | 2 | 8 | 0.317 | 64.2 % | 0.350 | 61.4 % |
+
+## 13. v3 and the versions after it
+
+v3 was planned before it was trained: clips from a second WSOLA tool (audiotsm), five resamplers, strong generated echoes that must be ignored, a steadier training, and a picture made for pitch. v4 to v7 then tried the two most promising further ideas (phase as an input, more edit engines) and combinations. Every version has three seeds. The code, training curves and validation results of each are in [experiments/history](experiments/history/README.md), with what each step taught.
+
+### Choosing a version
+
+Only the 15 validation songs were used. The rank score is the chance that an edited excerpt scores higher than an unedited one. The brackets hold 95 % of 500 repeated draws of the songs (`history/difference.csv`).
+
+| Difference to v3 | Edited | In a church | Unknown tool | Whole semitones |
+|---|---|---|---|---|
+| v2 | -0.062 [-0.080, -0.042] | -0.042 [-0.059, -0.025] | -0.135 [-0.174, -0.103] | -0.106 [-0.134, -0.075] |
+| v4 (phase) | +0.005 [0.001, 0.010] | +0.005 [0.001, 0.011] | +0.007 [-0.001, 0.018] | 0.000 [-0.005, 0.006] |
+| v5 (more engines) | +0.004 [-0.004, 0.013] | +0.008 [0.000, 0.018] | +0.002 [-0.010, 0.017] | -0.022 [-0.035, -0.012] |
+| v6 (both) | +0.001 [-0.009, 0.011] | +0.006 [-0.003, 0.019] | -0.002 [-0.015, 0.014] | -0.027 [-0.042, -0.014] |
+| v7 (v6, whole semitones) | -0.020 [-0.029, -0.009] | -0.012 [-0.023, -0.001] | -0.018 [-0.029, -0.002] | -0.017 [-0.032, -0.004] |
+
+v3 is clearly better than v2. No later version is better than v3 by an amount that matters, so the simplest one is recommended.
+
+### Development test files
+
+`python -m experiments.development`, means of three seeds. These songs were seen during the work on v2; the untouched final set has not been used. SoX and Audacity are never used in training.
+
+**Files flagged, with each model's own thresholds** (for unedited files these are false alarms):
+
+| Files | v2 | v3 | v4 | v5 | v6 | v3, lowest–highest seed |
+|---|---|---|---|---|---|---|
+| tools, librosa | 90.8 % | 85.8 % | 84.8 % | 89.2 % | 88.5 % | 84.5–88.0 % |
+| tools, pedalboard | 71.9 % | 50.3 % | 47.0 % | 51.5 % | 50.2 % | 48.5–51.5 % |
+| tools, ffmpeg | 19.6 % | 33.3 % | 32.6 % | 24.4 % | 23.2 % | 31.2–36.2 % |
+| tools, sox | 5.6 % | 31.1 % | 29.7 % | 25.5 % | 24.8 % | 29.8–32.2 % |
+| Audacity, tempo or pitch | 0.8 % | 17.8 % | 17.1 % | 16.4 % | 15.1 % | 16.2–20.0 % |
+| Audacity, speed change | 5.2 % | 6.3 % | 9.3 % | 10.2 % | 7.7 % | 5.5–8.0 % |
+| SoX, speed change | 3.1 % | 6.3 % | 8.4 % | 8.8 % | 7.4 % | 5.6–7.2 % |
+| two edits, librosa | 99.5 % | 99.3 % | 99.5 % | 99.7 % | 99.5 % | 99.0–99.5 % |
+| two edits, sox | 23.0 % | 74.7 % | 73.0 % | 67.0 % | 63.7 % | 73.5–76.0 % |
+| edited, auditorium | 57.8 % | 58.7 % | 55.2 % | 50.7 % | 49.7 % | 51.7–63.2 % |
+| edited, station | 91.8 % | 85.7 % | 82.9 % | 88.2 % | 87.0 % | 83.8–87.8 % |
+| unedited, originals and exports | 0.0 % | 2.7 % | 2.7 % | 2.7 % | 2.7 % | 2.0–4.0 % |
+| unedited, mixing | 0.3 % | 2.3 % | 2.4 % | 2.4 % | 2.4 % | 2.0–2.9 % |
+| unedited, auditorium | 2.0 % | 0.0 % | 2.0 % | 1.3 % | 0.7 % | 0.0–0.0 % |
+| unedited, gym | 3.3 % | 2.0 % | 2.0 % | 3.3 % | 2.0 % | 2.0–2.0 % |
+| unedited, reverb 0.9 | 2.0 % | 2.0 % | 2.0 % | 1.3 % | 2.0 % | 2.0–2.0 % |
+| unedited, station | 53.3 % | 5.3 % | 3.3 % | 9.3 % | 8.7 % | 4.0–6.0 % |
+
+**Rank score**, which does not depend on the thresholds:
+
+| Files | v2 | v3 | v4 | v5 | v6 |
+|---|---|---|---|---|---|
+| tools, librosa | 0.997 | 0.991 | 0.987 | 0.992 | 0.993 |
+| tools, pedalboard | 0.978 | 0.958 | 0.951 | 0.957 | 0.956 |
+| tools, ffmpeg | 0.781 | 0.912 | 0.908 | 0.874 | 0.873 |
+| tools, sox | 0.688 | 0.891 | 0.888 | 0.866 | 0.862 |
+| Audacity, tempo or pitch | 0.557 | 0.839 | 0.835 | 0.821 | 0.819 |
+| Audacity, speed change | 0.793 | 0.884 | 0.890 | 0.886 | 0.888 |
+| SoX, speed change | 0.711 | 0.818 | 0.822 | 0.820 | 0.822 |
+| two edits, librosa | 1.000 | 1.000 | 0.999 | 0.999 | 0.999 |
+| two edits, sox | 0.837 | 0.979 | 0.977 | 0.970 | 0.969 |
+| edited, auditorium | 0.940 | 0.962 | 0.955 | 0.948 | 0.951 |
+| edited, station | 0.996 | 0.990 | 0.987 | 0.992 | 0.993 |
+
+**Exactly the right edits:**
+
+| Files | v2 | v3 |
+|---|---|---|
+| tools, librosa | 33.3 % | 27.6 % |
+| tools, pedalboard | 28.7 % | 21.2 % |
+| tools, ffmpeg | 11.7 % | 16.3 % |
+| tools, sox | 3.1 % | 15.8 % |
+| Audacity, tempo or pitch | 0.5 % | 9.2 % |
+| Audacity, speed change | 4.2 % | 5.8 % |
+| SoX, speed change | 2.5 % | 5.8 % |
+| two edits, librosa | 70.3 % | 81.0 % |
+| two edits, sox | 0.8 % | 33.2 % |
+| edited, auditorium | 20.2 % | 18.8 % |
+| edited, station | 28.3 % | 21.0 % |
+
+- **Better than v2:** the tools never used in training (SoX 5.6 to 31.1 %, Audacity tempo and pitch 0.8 to 17.8 %), ffmpeg, and two SoX edits at once (23.0 to 74.7 %). The train station's false alarms fell from 53.3 to 5.3 %.
+- **Worse than v2:** pedalboard fell from 71.9 to 50.3 % and librosa from 90.8 to 85.8 %. With librosa, tempo changes of 1 % are found in about half of the files (v2: 75–82 %). The rank scores fell much less (pedalboard 0.978 to 0.958), so a good part of this is a stricter threshold.
+- **Unchanged:** plain speed changes are almost never found (6.3 %), and pitch shifts are still mostly called tempo changes: 7.2 % of single pitch shifts are named correctly.
+- **One song causes most false alarms.** "The Easton Ellises – Falcon 69" is called a speed change by v3 to v6 with every seed. Because it appears in 14 unedited files, the 2.7 % false alarms on originals are 1 to 2 songs of 50 for v3 (v2: 2 to 3 songs). It was not removed. Whether the published recording itself was sped up is not known.
+- With 50 songs a false alarm rate of 1 % cannot be measured. The final set has 100 songs, which is better but still coarse.
+- SoX works by overlapping short pieces of sound, as audiotsm does. Part of the gain on SoX may come from the similar method.
