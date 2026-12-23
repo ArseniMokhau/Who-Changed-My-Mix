@@ -226,6 +226,38 @@ const found = exact.length &gt; 0
 <p>The author signs each version with a <b>wallet</b>, a small program in the browser that keeps a secret key. Anybody can check the signature, but only the owner of the key can make it. The fingerprints, the parents and the author go to the blockchain, where nobody can change them afterwards. The music itself is stored elsewhere.</p>
 <div class="warn"><b>What a signature does not say.</b> It proves which key signed, not which person. And it does not prove that the person really played the drums.</div>
 
+<h2>Change 15: Songs with a known past</h2>
+<p><b>The problem.</b> We wanted a program that says "somebody made the vocals louder". To test that, we need songs of which we know every step. Nobody publishes such a thing.</p>
+<p><b>What we did.</b> We made them. MUSDB18 has the drums, bass, vocals and the rest of each song as separate tracks. <code>experiments/histories.py</code> plays studio with them:</p>
+<div class="flow">
+<div><b>v1</b>drums, bass</div><span>â†’</span><div><b>v2, v3</b>two more stems</div><span>â†’</span><div><b>v4, v5</b>one stem louder, then an effect</div><span>â†’</span><div><b>v6</b>master</div><span>â†’</span><div><b>v7, v8</b>a cut, a new tempo</div>
+</div>
+<p>From the full mix we also made 15 branches, most of them with exactly one change. Next to the files lies a list with the truth:</p>
+<pre><code>{"id": "v4", "parent": "v3",
+ "changes": [{"type": "stem_gain", "amount": -5.2, "stem": "drums", "scope": "mix"}]}</code></pre>
+<p><b>The logic behind it.</b> 20 songs are for practice and 20 other songs for the test. The effects of the test songs come from a different program (SoX), because v1 taught us what happens otherwise. Another 25 songs stay closed until the very end.</p>
+
+<h2>Change 16: A cut is not a tempo change</h2>
+<p><b>The problem.</b> We cut 5 seconds out of a song, and the old comparison said: "20% faster". It lined up the songs like two rubber bands. To bridge the missing part, it simply pulled the band.</p>
+<p><b>What we did.</b> The new alignment uses one tempo for the whole song and allows jumps, which cost points.</p>
+<p><b>A mistake on the way.</b> At first jumps were too cheap. When loud vocals were added to a quiet beginning, the program jumped 17 seconds ahead and straight back again. Two false cuts! Now a jump costs more, and a jump that is undone by the next one counts as a replaced part.</p>
+<p><b>Did it work?</b> All 53 cuts of the practice and test songs were found, never more than 0.02 seconds off. The 1,450 older test pairs are as exact as before.</p>
+
+<h2>Change 17: Saying what was done</h2>
+<p><b>The problem.</b> The old comparison gave numbers. "Band 4000 Hz: +1.5 dB" does not help a musician much.</p>
+<p><b>What we did.</b> We split both versions into stems, measure each one and let small rules name the change. The next chapter explains how.</p>
+<h3>The logic behind it</h3>
+<table>
+<tr><th style="width:36%">Decision</th><th>Why</th></tr>
+<tr><td>Split into stems first</td><td>A louder voice and an equaliser look alike in the finished mix. In the stems they do not.</td></tr>
+<tr><td>This version of Demucs</td><td>The bigger one practised with our test songs. This one did not, so the test is fair.</td></tr>
+<tr><td>Small readable rules</td><td>In a first try, a random forest got 84% exactly right and the rules 87%. The simpler one won.</td></tr>
+<tr><td>A probability with each answer</td><td>"Probably" and "surely" are different things to somebody in a dispute.</td></tr>
+<tr><td>The rules were saved before the test</td><td>So nobody can say we adjusted them until the test looked good.</td></tr>
+</table>
+<h3>What did not help</h3>
+<p>We also tried <b>embeddings</b>. A large trained network (CLAP) describes 10 seconds of music with 512 numbers. We hoped it would notice changes that our measures miss. With it, 86.4% of the practice pairs were right, and without it 86.8%. So we left it out. Such networks learn what music is about, "sad piano", and not whether it became 2 dB louder.</p>
+
 <h2>Where the model stands in the app</h2>
 <p>The app uses <b>v3</b>. The pictures in this section were made with v2, but the weak points are the same.</p>
 <figure><img src="strength.png" alt="Share of files flagged against the size of the edit"><figcaption>How many files are flagged (up) for small and large edits (sideways). Orange is v2, grey is v1. The coloured band shows the best and the worst of the three models. The dashed line marks 90%.</figcaption></figure>

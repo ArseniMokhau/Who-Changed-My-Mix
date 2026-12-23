@@ -1,31 +1,62 @@
-<h2>Comparing a file with its original</h2>
-<p>The model listens to one file and guesses. If you also have the original, you can do much better, because you can measure the difference. <code>compare.py</code> does that. It has no trained model and no weights. It only calculates.</p>
-<pre><code>python compare.py original.wav suspect.wav</code></pre>
-<h3>The five steps</h3>
-<ol>
-<li><b>Find the pitch change.</b> Both files become a picture in which every semitone has the same height. A pitch shift then moves the whole picture up or down. We slide one over the other until they fit best.</li>
-<li><b>Line up the time.</b> Imagine two people reading the same text aloud at different speeds. You could still draw a line from each word of one to the same word of the other. <i>Dynamic time warping</i> does this for sound.</li>
-<li><b>Read the tempo.</b> If the matching moments run at 1.1 seconds of the original per second of the suspect, the suspect is 10% faster.</li>
-<li><b>Compare matching moments.</b> In eight frequency bands we measure how much louder or quieter the suspect is. This gives the volume, the equaliser curve and the dynamics.</li>
-<li><b>Mark what does not fit.</b> Parts that do not match for at least one second are listed, for example a replaced verse.</li>
-</ol>
-<h3>What you get back</h3>
-<pre><code>class Comparison:
-    tempo_ratio: float       # above 1: the suspect is faster
-    pitch_semitones: float
-    gain_db: float           # change in volume
-    eq_db: dict[int, float]  # change per frequency band, on top of the volume
-    dynamics_ratio: float    # below 1: loud and quiet parts are closer together
-    different: list          # (start, end) in seconds of parts that do not match
-    similarity: float</code></pre>
-<h3>How exact is it?</h3>
-<p>We tested 1,450 pairs made from the 50 test songs. The edits were made with SoX.</p>
+<h2>Comparing two versions</h2>
+<p>The model listens to one file and guesses. If an earlier version exists, we can do much better: we measure the difference and then say what was done. This is the main way our project works now.</p>
+<pre><code>python report.py original.wav suspect.wav</code></pre>
+<div class="flow">
+<div><b>1. Line up</b><code>alignment.py</code> finds the matching moments.</div><span>→</span>
+<div><b>2. Split</b><code>stems.py</code> separates drums, bass, vocals and the rest.</div><span>→</span>
+<div><b>3. Measure</b><code>measures.py</code> compares each of them.</div><span>→</span>
+<div><b>4. Name</b><code>classify.py</code> says what was done, and how sure it is.</div>
+</div>
+<h3>1. Line up</h3>
+<p>Think of two people reading the same text aloud. One may read faster, skip a paragraph or repeat one. First we ask how fast the second reader is. Then we follow the text with a finger. Moving on at the same speed is free, but every jump costs points. So the finger jumps only where something really is missing.</p>
+<pre><code>best = int(total.argmax())
+jump = total[best] - JUMP_COST &gt; total      # is it worth jumping there?</code></pre>
+<p>A jump forwards is a <b>cut</b>. A jump back is a <b>repeat</b>. If two matching moments have hardly any sound in common, that part was <b>replaced</b>.</p>
+<p>A pitch change is found first: both files become a picture in which every semitone has the same height, and we slide one over the other until they fit.</p>
+<h3>2. Split</h3>
+<p>A finished mix is like a cake: you cannot simply take the eggs out again. A trained network called Hybrid Demucs can guess the ingredients quite well. We did not train it. It comes with our audio library.</p>
+<h3>3. Measure</h3>
+<p>For the mix and each stem we make a table: how loud is each semitone at each moment? Then we subtract the tables of the two versions. Each kind of change leaves its own pattern:</p>
 <table>
-<tr><th>What we measured</th><th class="n">Average error</th></tr>
-<tr><td>Tempo</td><td class="n">0.04% or less for every kind of edit</td></tr>
-<tr><td>Pitch</td><td class="n">0.01 semitone or less for every kind of edit</td></tr>
-<tr><td>Volume, when only the volume changed</td><td class="n">0.05 dB</td></tr>
-<tr><td>Equaliser</td><td class="n">0.09 to 0.15 dB</td></tr>
-<tr><td>Replaced 5-second part</td><td class="n">97.5% of it found, 0.1% of the file wrongly marked</td></tr>
+<tr><th style="width:24%">Change</th><th>Pattern in the difference</th></tr>
+<tr><td>Volume</td><td>The same everywhere</td></tr>
+<tr><td>Equaliser</td><td>The same at all times, but not at all pitches</td></tr>
+<tr><td>Compression</td><td>Loud moments go down more than quiet ones</td></tr>
+<tr><td>Reverb</td><td>The quiet moments right after a loud one get filled</td></tr>
 </table>
-<div class="warn"><b>Know the limits.</b> Compression and reverb change the volume too, so the volume result then also contains their effect (about 6 and 3 dB in our test). The dynamics number says <i>that</i> the dynamics changed, not which compressor setting was used. And our system stores only a fingerprint (hash) of each registered song, not the sound, so you have to supply both files yourself. That is why this is a separate program and not a button in the panel.</div>
+<p>Real numbers from one song, change in level per stem:</p>
+<table>
+<tr><th>What we did</th><th class="n">Drums</th><th class="n">Bass</th><th class="n">Other</th><th class="n">Vocals</th></tr>
+<tr><td>Whole mix 2.6 dB louder</td><td class="n">+2.6</td><td class="n">+2.6</td><td class="n">+2.6</td><td class="n">+2.6</td></tr>
+<tr><td>Drums 5.2 dB quieter</td><td class="n"><b>-6.2</b></td><td class="n">0.0</td><td class="n">+0.1</td><td class="n">+0.1</td></tr>
+<tr><td>Vocals added</td><td class="n">0.0</td><td class="n">0.0</td><td class="n">-0.2</td><td class="n"><b>+53.8</b></td></tr>
+</table>
+<div class="idea"><b>This is the whole trick.</b> If all stems changed alike, somebody worked on the finished song: <b>mastering</b>. If one stem stands out, somebody went back to the <b>mix</b>. Cuts, tempo and pitch are <b>edits</b>.</div>
+<h3>4. Name</h3>
+<p>For each kind of change there is one small rule. It multiplies every measure by a weight, adds them up and turns the sum into a probability:</p>
+<pre><code>total = rule["start"] + sum(weight * clues[name] for name, weight in rule["weights"].items())
+return float(1 / (1 + np.exp(-np.clip(total, -30, 30))))</code></pre>
+<p>The weights were found with example songs. They are in <code>change_rules.json</code>, and you can read them. A neural network would hide them.</p>
+<h3>What you get back</h3>
+<pre><code>"changes": [
+  { "type": "stem_gain", "scope": "mix", "stem": "vocals",
+    "amount": 3.3, "confidence": 0.836 }
+]</code></pre>
+<p>In words: probably the vocals were made 3.3 dB louder. The report also has all measures, the loudness in LUFS (the unit of radio and streaming) and the places that differ.</p>
+<h3>How good is it?</h3>
+<p>We tested 440 pairs from 20 songs, with effects from another program than the one used to find the weights.</p>
+<table>
+<tr><th>Question</th><th class="n">Result</th></tr>
+<tr><td>Cuts, replaced parts, tempo and pitch found</td><td class="n">160 of 160, none invented</td></tr>
+<tr><td>List of changes exactly right</td><td class="n">83.6%</td></tr>
+<tr><td>The same without splitting into stems</td><td class="n">75.7%</td></tr>
+<tr><td>The same with one simple limit per change</td><td class="n">12.3%</td></tr>
+<tr><td>Unchanged files that were accused</td><td class="n">0 of 40</td></tr>
+<tr><td>Equaliser on one stem found</td><td class="n">48.3%</td></tr>
+<tr><td>Reverb on one stem found</td><td class="n">51.6%</td></tr>
+</table>
+<p>The amounts are close: half of the volume changes of a stem are within 0.2 dB, half of the cuts within 0.01 seconds. The confidence can be trusted: of the answers between 70 and 90%, 89% were right.</p>
+<div class="warn"><b>Know the limits.</b> Our test versions were made on a computer from the same recordings. Real studio work is messier, and we have not tested it. Changes between left and right are not seen, because we work in mono. And "nothing found" does not prove that the files are the same.</div>
+<h3>Is this stem in that mix?</h3>
+<pre><code>python find_stem.py mix.wav drums.wav vocals.wav</code></pre>
+<p>If somebody has the single tracks, we can ask directly. The program slides the stem along the mix. If it is inside, everything matches at one exact position, like a key in a lock. In our test it found 99.5% of the stems that were inside and never one that was not. After a tempo or pitch change the key no longer fits, and then "not found" means nothing.</p>

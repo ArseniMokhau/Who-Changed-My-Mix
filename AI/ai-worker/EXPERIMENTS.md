@@ -18,6 +18,7 @@ As of 23 December 2026. The worker uses **v3**. All methods have answered the un
 | Is the gain only due to a similar training tool? | No, but partly: about three fifths of it remain without that tool ([section 13](#13-v3-and-the-versions-after-it)) |
 | How fast is it? | 0.4 s for a whole song on a laptop CPU, comparing two files 2.6 s ([section 7](#7-error-analysis-and-speed)) |
 | Can the change be measured if the original is available? | Yes: tempo within 0.04 % and pitch within 0.01 semitones on average ([section 6](#6-comparing-two-versions-of-a-recording)) |
+| Can the kind of change be named? | On synthetic histories of 20 songs: every cut, replaced part, tempo and pitch change, and for 83.6 % of the pairs exactly the right list of changes. Weak for EQ and reverb on one stem ([section 15](#15-naming-the-changes-between-two-versions)) |
 
 Sections 2 to 4, 8 and 12 are about v1 and v2 on the 50 development songs.
 
@@ -37,6 +38,7 @@ Sections 2 to 4, 8 and 12 are about v1 and v2 on the 50 development songs.
 12. [All results](#12-all-results)
 13. [v3 and the versions after it](#13-v3-and-the-versions-after-it)
 14. [Final test](#14-final-test)
+15. [Naming the changes between two versions](#15-naming-the-changes-between-two-versions)
 
 ## 1. Data and method
 
@@ -209,9 +211,9 @@ Rank score, 0.5 is guessing (`final_summary.csv`, `development.csv`):
 
 ## 6. Comparing two versions of a recording
 
-`compare.py` gets the original and the suspect. It finds the pitch shift by sliding the average semitone spectrum, undoes it, aligns both files with dynamic time warping, fits a line for the tempo, and compares the matching moments in eight frequency bands. No training is involved.
+`compare.py` gets the original and the suspect. It finds the pitch shift by sliding the average semitone spectrum, undoes it, lines both files up with one tempo and as few jumps as possible (`alignment.py`), and compares the matching moments in eight frequency bands. No training is involved. The table was made again with this alignment. Before, dynamic time warping was used, which was as exact here but took cuts for tempo changes.
 
-Test: 50 songs × 28 conditions plus 50 songs in which 5 s were replaced with another song (1,450 pairs). The original is the 30 s excerpt and the suspect the edited middle 24 s, so the two do not start together. Stretches, pitch shifts and speed changes were made with SoX. The one cut-off (`DIFFERENT_BELOW`) was checked on the validation songs. Full table: `compare_summary.csv`, all pairs: `compare_pairs.csv`.
+Test: 50 songs × 28 conditions plus 50 songs in which 5 s were replaced with another song (1,450 pairs). The original is the 30 s excerpt and the suspect the edited middle 24 s, so the two do not start together. Stretches, pitch shifts and speed changes were made with SoX. The cut-off for replaced parts (`DIFFERENT_BELOW`) comes from three tuning songs of section 15. Full table: `compare_summary.csv`, all pairs: `compare_pairs.csv`.
 
 | Edit | Tempo error (%) | Pitch error (semitones) | Volume error (dB) | EQ error (dB) |
 |---|---|---|---|---|
@@ -219,24 +221,24 @@ Test: 50 songs × 28 conditions plus 50 songs in which 5 s were replaced with an
 | mp3 128 | 0.009 | 0.001 | 0.47 | – |
 | stretch 0.67 | 0.020 | 0.006 | 0.11 | – |
 | stretch 0.9 | 0.014 | 0.005 | 0.07 | – |
-| stretch 0.99 | 0.011 | 0.007 | 0.02 | – |
+| stretch 0.99 | 0.017 | 0.007 | 0.02 | – |
 | stretch 1.01 | 0.014 | 0.007 | 0.02 | – |
-| stretch 1.1 | 0.015 | 0.006 | 0.06 | – |
-| stretch 1.5 | 0.036 | 0.008 | 0.13 | – |
-| pitch -6 | 0.024 | 0.004 | 0.13 | – |
+| stretch 1.1 | 0.013 | 0.006 | 0.06 | – |
+| stretch 1.5 | 0.034 | 0.008 | 0.13 | – |
+| pitch -6 | 0.024 | 0.004 | 0.14 | – |
 | pitch -1 | 0.016 | 0.003 | 0.03 | – |
 | pitch -0.25 | 0.010 | 0.007 | 0.01 | – |
 | pitch 0.25 | 0.014 | 0.009 | 0.09 | – |
 | pitch 1 | 0.014 | 0.005 | 0.13 | – |
-| pitch 6 | 0.021 | 0.007 | 0.11 | – |
-| speed 0.67 | 0.015 | 0.006 | 0.04 | – |
-| speed 0.9 | 0.009 | 0.004 | 0.02 | – |
-| speed 0.99 | 0.011 | 0.005 | 0.01 | – |
-| speed 1.01 | 0.010 | 0.005 | 0.02 | – |
-| speed 1.1 | 0.010 | 0.004 | 0.02 | – |
-| speed 1.5 | 0.014 | 0.003 | 0.05 | – |
-| stretch 0.8 + pitch -3 | 0.021 | 0.005 | 0.21 | – |
-| stretch 1.25 + pitch 3 | 0.032 | 0.008 | 0.27 | – |
+| pitch 6 | 0.020 | 0.007 | 0.11 | – |
+| speed 0.67 | 0.012 | 0.006 | 0.04 | – |
+| speed 0.9 | 0.010 | 0.004 | 0.02 | – |
+| speed 0.99 | 0.014 | 0.005 | 0.01 | – |
+| speed 1.01 | 0.012 | 0.005 | 0.02 | – |
+| speed 1.1 | 0.012 | 0.004 | 0.02 | – |
+| speed 1.5 | 0.015 | 0.003 | 0.05 | – |
+| stretch 0.8 + pitch -3 | 0.022 | 0.005 | 0.21 | – |
+| stretch 1.25 + pitch 3 | 0.033 | 0.008 | 0.27 | – |
 | gain_down | 0.011 | 0.001 | 0.05 | – |
 | eq_bass | 0.010 | 0.002 | 0.03 | 0.09 |
 | eq_treble | 0.011 | 0.001 | 0.07 | 0.12 |
@@ -246,11 +248,11 @@ Test: 50 songs × 28 conditions plus 50 songs in which 5 s were replaced with an
 | replaced part | 0.019 | 0.006 | 0.05 | – |
 
 - **Tempo and pitch** are found almost exactly, also for 1 % speed changes and 0.25 semitones, which the detector cannot hear. Plain speed changes, which are hard for the detector, are easy here.
-- **Replaced parts:** 97.5 % of the replaced 5 s is marked, and 0.12 % of the file wrongly.
+- **Replaced parts:** 99.7 % of the replaced 5 s is marked, and 0.20 % of the file wrongly.
 - **Volume** is measured per band and reported as the median. Compression and reverb really change the level, so there the "error" (5.8 and 2.6 dB) is the level change caused by the effect. MP3 at 128 kbit/s shows 0.47 dB, which fits the small volume reduction we expect from the LAME encoder; this was not checked further.
 - **Compression** shows as a dynamics ratio of 0.86 on average (1.0 = unchanged). The ratio tells that the dynamics changed. It does not give the compressor's setting of 4:1.
 - **Limits:** the shift must be within ±8 semitones and the tempo ratio between about 0.5 and 2. All pairs come from the same digital master. Live versions, remasters and phone recordings were not tested.
-- **Not in the panel:** the plan assumed that the system stores the registered originals. It stores only their SHA-256 hash, so the user has to supply both files. Connecting this needs a decision about storing audio.
+- **Not in the panel yet:** versions are now stored with their audio, so the panel can compare them. That is planned with the history view. Songs registered the old way have only a hash.
 
 ## 7. Error analysis and speed
 
@@ -806,3 +808,109 @@ For edited files in a room the rank score compares with unedited files in the sa
 
 The final set is now used up. A later model needs a new one.
 
+## 15. Naming the changes between two versions
+
+Section 6 measures tempo, pitch and tone. This section answers "what was done?": an edit, a mixing change or mastering, which type, which stem, how much and how sure.
+
+### Version histories
+
+`experiments/histories.py` makes histories from the MUSDB18 stems, 40 s per song. Every song has a chain of eight versions (drums and bass, two more stems, a balance change, an effect on one stem, a master with EQ, compression and gain, a cut or a replaced part, a tempo or pitch change) and 15 branches from the full mix: 12 with exactly one change, one speed change (tempo and pitch together), one MP3 copy and one identical file. The true changes of every step are saved as `history.json`. MUSDB18 has no guitar stem, so the plan's "reverb on the guitar" became a reverb on drums, vocals or "other".
+
+| Part | Songs | Pairs | Effects made with | Used for |
+|---|---|---|---|---|
+| tune | 20 MUSDB18 training songs | 440 | pedalboard, speed changes librosa | choosing measures, fitting the rules |
+| check | 20 MUSDB18 test songs | 440 | SoX | the results below |
+| final | the other 25 test songs | not made | – | kept for the evaluation at the end |
+
+The measures were chosen on the tuning songs. The rules were committed (0eebf71) before the check songs were scored for the first time, and nothing was changed after that. The check songs are not new to the project: the detector and section 6 used them too, with other questions.
+
+### Method
+
+1. `alignment.py` finds one tempo for the whole song and then the cheapest path through it, in which every jump costs something. A jump is a cut or a repeat. The earlier version bent the time axis instead and called a 5 s cut a tempo change of about 20 %.
+2. A part is *replaced* when the two sounds share less than 45 % at the matching place. On three tuning songs replaced parts shared at most 39 %, everything else, also with a stem added or removed, at least 52 %.
+3. `stems.py` splits both versions with Hybrid Demucs (`HDEMUCS_HIGH_MUSDB` from torchaudio). It was trained on the MUSDB18 training songs only, so the check songs are new to it. The tuning songs are not, which can make the tuning results look better.
+4. `measures.py` measures gain, tone curve, compression and reverb for the mix and every stem.
+5. `classify.py` has one logistic regression per type. The weights are readable in `change_rules.json`. A random forest on nearly the same measures was worse in a first test (84 against 87 % exactly right, 19 tuning songs); this test is not kept as a script.
+
+Compared methods: with stems, the same without separation (*mix only*), and one threshold on one measure per type (*one threshold*). All get the same pairs.
+
+### Results
+
+Share of pairs, with a 95 % range from resampling the songs. The tuning column is cross-validated by song.
+
+| | Tuning songs, stems | **Check songs, stems** | Check songs, mix only | Check songs, one threshold |
+|---|---|---|---|---|
+| all types exactly right | 86.8 % (83.2–90.2) | 83.6 % (79.8–87.5) | 75.7 % (71.1–79.8) | 12.3 % (10.2–14.1) |
+| and the right stem named | 86.8 % (83.2–90.2) | 82.5 % (78.6–86.1) | – | – |
+| edit, mix, master exactly right | 89.1 % (85.9–92.0) | 86.1 % (82.7–89.3) | 82.0 % (78.2–85.9) | 25.0 % (21.4–28.4) |
+| nothing said about unchanged files (40) | 100.0 % | 100.0 % | 100.0 % | 50.0 % |
+
+| Change | Pairs with it | Found, stems | Wrongly said | Found, mix only | Wrongly said |
+|---|---|---|---|---|---|
+| cut | 27 | 100.0 % | 0 | 100.0 % | 0 |
+| part_replaced | 33 | 100.0 % | 0 | 100.0 % | 0 |
+| tempo | 50 | 100.0 % | 0 | 100.0 % | 0 |
+| pitch | 50 | 100.0 % | 0 | 100.0 % | 0 |
+| gain | 40 | 97.5 % | 1 | 95.0 % | 2 |
+| eq | 40 | 95.0 % | 4 | 85.0 % | 1 |
+| compression | 40 | 82.5 % | 1 | 80.0 % | 1 |
+| reverb | 20 | 85.0 % | 7 | 45.0 % | 3 |
+| stem_added | 40 | 77.5 % | 2 | 62.5 % | 6 |
+| stem_removed | 20 | 85.0 % | 1 | 85.0 % | 1 |
+| stem_gain | 40 | 82.5 % | 4 | 55.0 % | 8 |
+| stem_eq | 29 | 48.3 % | 3 | 17.2 % | 4 |
+| stem_reverb | 31 | 51.6 % | 6 | 74.2 % | 5 |
+
+- **Edits are solved on this material:** all 160 cuts, replaced parts, tempo and pitch changes are found and none is invented.
+- **Separation helps** with naming the stem (impossible without it) and gives 8 points more pairs that are exactly right. For the coarse answer edit, mix or master the gain is 4 points, which is within the uncertainty.
+- **One threshold per type is not enough.** A single number cannot tell a changed stem from an equaliser on the whole mix.
+- **Weak spots:** an equaliser or reverb on a single stem is found in about half of the cases. More often than not nothing is said, instead of something wrong. Without separation, reverb on a stem is noticed more often (74 %), but not on which stem.
+- **Separation makes mistakes:** in three of the 20 songs an added "other" stem was reported as added vocals, alone or as well.
+
+| Amount | Changes | Median error | 90 % are within |
+|---|---|---|---|
+| stem_gain | 33 | 0.2 dB | 0.58 dB |
+| stem_eq | 14 | 3.4 dB | 6.24 dB |
+| eq | 38 | 0.85 dB | 2.16 dB |
+| gain | 39 | 0.0 dB | 1.6 dB |
+| part_replaced | 33 | 0.03 seconds | 0.1 seconds |
+| pitch | 50 | 0.0 semitones | 0.01 semitones |
+| cut | 27 | 0.01 seconds | 0.01 seconds |
+| tempo | 50 | 0.009 percent | 0.012 percent |
+
+| Confidence | Claims | Mean confidence | True |
+|---|---|---|---|
+| 0.5–0.7 | 48 | 0.593 | 75.0 % |
+| 0.7–0.9 | 85 | 0.824 | 89.4 % |
+| 0.9–0.99 | 143 | 0.957 | 93.7 % |
+| 0.99–1.0 | 154 | 0.997 | 96.8 % |
+
+Compression and reverb are reported without an amount, because our measures do not give the setting of the effect.
+
+### Is a stem in the mix?
+
+`find_stem.py` looks for the one time offset at which a stem and the mix move together (GCC-PHAT). On the check songs it says yes for 99.5 % of 1,308 questions about stems that are inside and never for 774 stems that are not. After a tempo or pitch change it finds only 8.6 %, so there "not found" means nothing.
+
+### Learned embeddings did not help
+
+The plan names embeddings such as MERT or CLAP. We tested CLAP (`larger_clap_music`, Apache-2.0) on the tuning songs, cross-validated. As an extra clue it gives 86.4 % exactly right against 86.8 % without, and 77.7 against 77.3 % without separation. Alone it gives 17.5 %. It is not used. MERT was not tested; its licence forbids commercial use. Numbers: `history_embeddings.csv`.
+
+### Limits
+
+- The histories are synthetic. Versions of one song come from the same files, sample for sample. Real sessions change several things at once and were not tested.
+- At most three changes happen in one step, and parts of a real mastering chain are missing (limiter, saturation, stereo).
+- Everything is mono. A change of the stereo image is not seen.
+- One tempo per file: a version played live is not lined up.
+- Songs were chosen so that all four stems are audible.
+- When nothing is named, the files can still differ. The metrics in the report show it.
+
+Files: `history_summary.csv`, `history_pairs.csv` (every pair with truth and answer), `history_amounts.csv`, `history_confidence.csv`, `history_stem_checks.csv`, `history_embeddings.csv`. To repeat:
+
+```bash
+python -m experiments.histories path/to/musdb18
+python -m experiments.compare_histories path/to/musdb18 separate   # graphics card, about 35 minutes
+python -m experiments.compare_histories path/to/musdb18 measure
+python -m experiments.compare_histories path/to/musdb18 fit
+python -m experiments.compare_histories path/to/musdb18 score
+python -m experiments.stem_checks path/to/musdb18
+```

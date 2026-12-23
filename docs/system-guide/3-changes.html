@@ -70,7 +70,22 @@ this.lastSent = sent;</code></pre>
 <p><b>Why it does not trust our own database.</b> The database is the easiest thing to change quietly. The check compares author, parents and description with the chain. Any difference gives <code>CHAIN_MISMATCH</code>.</p>
 <p><b>Why it says "unavailable" and not "missing".</b> A storage that is switched off has not lost your file. Mixing the two up would raise a false alarm.</p>
 
-<h2>Change 6: This guide</h2>
+<h2>Change 6: Comparing two versions</h2>
+<p><b>The problem.</b> The registry knows <i>who</i> made a version and <i>from which one</i>. What was changed is only what the author wrote. That may be wrong, or empty.</p>
+<p><b>What we did.</b> A new part of the worker compares two files and lists the changes: cuts, tempo, pitch, single stems, mastering. Each has a type, an amount and a confidence, in a fixed JSON form. How it listens is explained in the model guide. Here is how it fits into the system.</p>
+<pre><code>python report.py parent.wav child.wav      # what changed?
+python find_stem.py mix.wav drums.wav      # is this stem really in the mix?</code></pre>
+<table>
+<tr><th style="width:30%">Decision</th><th>Why</th></tr>
+<tr><td>The same words as the registry: <code>edit</code>, <code>mix</code>, <code>master</code></td><td>Later the claim of the author and the measurement can be put side by side.</td></tr>
+<tr><td>Separate steps in separate files</td><td>Lining up, splitting, measuring and naming can each be tested and replaced alone.</td></tr>
+<tr><td>JSON with every measure, not only the answer</td><td>A text written later by a language model must be able to point to a number for each sentence.</td></tr>
+<tr><td>A confidence with every change</td><td>Unlike a hash, a measurement can be wrong. The reader should see how sure it is.</td></tr>
+<tr><td>Splitting can be switched off (<code>--no-stems</code>)</td><td>It needs a 320 MB model and, without a graphics card, most of the time. Without it the report is much faster but cannot name the stem.</td></tr>
+</table>
+<div class="warn"><b>Not connected yet.</b> Today these are programs for the command line. The API and the dashboard will use them in a later step. The worker may not open the file storage itself, so the API will have to hand over both files.</div>
+
+<h2>Change 7: This guide</h2>
 <p><b>The problem.</b> <code>docs/blockchain.pdf</code> describes the first contract only, and the reasons behind later decisions were spread over commit messages.</p>
 <p><b>What we did.</b> This guide covers the whole system. Each later change gets its own section here, or in the model guide if it is about sound. Both PDFs are built by one script:</p>
 <pre><code>python docs/build_guide.py model-guide system-guide</code></pre>

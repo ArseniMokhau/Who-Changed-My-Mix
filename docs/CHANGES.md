@@ -322,3 +322,18 @@ Branch `feat/version-registry`, built on `feat/model-v3`, not merged. It is P1 o
 - **New packages:** `@openzeppelin/contracts` (audited signature check), `@aws-sdk/client-s3` (S3 access). FFmpeg is now needed by the API.
 - **Tested:** the whole path with real signatures, a changed database entry, changed and missing files and a stopped storage; the page in Edge with a stand-in wallet. **Not tested:** a real MetaMask, and the Docker image of the API with FFmpeg.
 - **Open:** comparing versions (P2), the history and integrity views in the dashboard (P6). `blockchain.pdf` does not describe versions; [system-guide.pdf](system-guide.pdf) does.
+
+---
+
+## Milestone 11: what changed between two versions (23 December 2026)
+
+Branch `feat/version-comparison`, built on `feat/version-registry`, not merged. It is P2 of the project plan with a first part of P4. Results: section 15 of [EXPERIMENTS.md](../AI/ai-worker/EXPERIMENTS.md).
+
+- **System guide:** [system-guide.pdf](system-guide.pdf) explains the whole system and the reason for every change. Both guides are built with `docs/build_guide.py`.
+- **Version histories:** 40 songs with 23 versions each and a list of the true changes. 20 songs for tuning, 20 for checking, 25 more are reserved for the final evaluation.
+- **Fixed:** `compare.py` reported a cut of 5 s as a tempo change of about 20 %. The new `alignment.py` allows jumps. The 1,450 older test pairs are as exact as before.
+- **New in the worker:** loudness in LUFS (`loudness.py`), separation into stems (`stems.py`), measures per stem (`measures.py`), names and confidence for changes (`classify.py`, `change_rules.json`), the JSON report (`report.py`) and the check whether a stem is in a mix (`find_stem.py`).
+- **Result on the check songs:** all 160 cuts, replaced parts, tempo and pitch changes found, none invented. For 83.6 % of the pairs the list of changes is exactly right, against 75.7 % without separation and 12.3 % with one threshold per type. EQ and reverb on a single stem are found in about half of the cases.
+- **Tried and not used:** CLAP embeddings (no gain).
+- **New package (experiments only):** transformers, for the embeddings. The separation model comes with torchaudio and is downloaded on first use (320 MB).
+- **Open:** the API and the dashboard do not use the report yet (P6), nor does a language model explain it (P3). Real studio versions were not tested.
