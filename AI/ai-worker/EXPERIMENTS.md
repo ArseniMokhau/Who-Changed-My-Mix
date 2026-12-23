@@ -32,6 +32,7 @@ As of 23 December 2026. P1 is finished; the comparison of methods (P2) and the e
 11. [Checklist for the article](#11-checklist-for-the-article)
 12. [All results](#12-all-results)
 13. [v3 and the versions after it](#13-v3-and-the-versions-after-it)
+14. [Final test](#14-final-test)
 
 ## 1. Data and method
 
@@ -654,3 +655,20 @@ v3 is clearly better than v2. No later version is better than v3 by an amount th
 - **One song causes most false alarms.** "The Easton Ellises – Falcon 69" is called a speed change by v3 to v6 with every seed. Because it appears in 14 unedited files, the 2.7 % false alarms on originals are 1 to 2 songs of 50 for v3 (v2: 2 to 3 songs). It was not removed. Whether the published recording itself was sped up is not known.
 - With 50 songs a false alarm rate of 1 % cannot be measured. The final set has 100 songs, which is better but still coarse.
 - SoX works by overlapping short pieces of sound, as audiotsm does. Part of the gain on SoX may come from the similar method.
+
+## 14. Final test
+
+### Fixed before the final set was opened
+
+Written and committed on 23 December 2026, before any method answered a file of the final set.
+
+- **Models.** v3 is frozen: `v3` in [experiments/history](experiments/history/README.md), seeds 0, 1 and 2. The worker uses seed 0, which has the lowest validation loss (0.364, 0.372, 0.375). v2 has three seeds, v1 one.
+- **Other methods.** Rules, SVM and random forest, fitted on v3's training clips. They are fitted and checked on the development files first and not changed afterwards.
+- **Threshold.** The rule stays as it was: each model's limits let at most 1 % of the unedited validation segments through, and a file is flagged when its mean passes 0.5. A finer choice was considered and rejected: 15 validation songs cannot support it, and section 8 shows that a limit for whole files only moved the balance.
+- **Primary measures**, on tempo and pitch edits by the tools no model trained on (SoX and Audacity, 16 conditions, 1,600 files):
+  1. the rank score against the unedited files without rooms (1,100 files),
+  2. the share flagged with the fixed threshold,
+  3. the share of the 100 unedited originals that is flagged.
+- **Main question.** Does v3 generalise better than v2? Yes, if the 95 % range of the difference in measure 1 lies above zero, with the 100 songs drawn again 1,000 times.
+- **Everything else is secondary:** single tools, speed changes, two edits, rooms, right edits. It is reported whatever it is.
+- Each method answers once. For v2 and v3 the numbers are means over three seeds.
