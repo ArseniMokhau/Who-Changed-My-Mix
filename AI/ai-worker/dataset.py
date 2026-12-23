@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from edits import TRAIN_TOOLS, Step
+from edits import RESAMPLERS, TRAIN_TOOLS, Step
 from model import EDITS
 
 EXTS = {".wav", ".mp3", ".flac", ".ogg"}
@@ -25,7 +25,8 @@ RECIPES = {
     ("resample",): 0.19,
     ("time_stretch", "pitch_shift"): 0.12,
 }
-REVERB_SHARE = 0.3  # share of clips with reverb, edited or not, so that it says nothing about the answer
+REVERB_SHARE = 0.3  # share of clips with reverb or a strong echo, edited or not, so that it says nothing about the answer
+CONVERT_SHARE = 0.2  # share of clips that were at another sample rate for a while, edited or not
 
 
 def list_audio(root: str | Path) -> list[str]:
@@ -70,15 +71,21 @@ def draw_edits(rng: random.Random, tools: Sequence[str] = TRAIN_TOOLS) -> list[S
     """The edits of one training clip. Each edit picks its own tool."""
     recipe = rng.choices(list(RECIPES), weights=list(RECIPES.values()))[0]
     draw = {"time_stretch": draw_ratio, "resample": draw_ratio, "pitch_shift": draw_semitones}
-    return maybe_reverb(rng, [Step(kind, draw[kind](rng), rng.choice(list(tools))) for kind in recipe])
+    return add_noise_steps(rng, [Step(kind, draw[kind](rng), rng.choice(RESAMPLERS if kind == "resample" else tools))
+                                 for kind in recipe])
 
 
-def maybe_reverb(rng: random.Random, steps: list[Step]) -> list[Step]:
-    """Reverb before the edits, as in an edited live recording, or after them, as in a new mix."""
-    if rng.random() >= REVERB_SHARE:
-        return steps
-    reverb = Step("reverb", rng.uniform(0.1, 0.95), "pedalboard")
-    return [reverb, *steps] if rng.random() < 0.5 else [*steps, reverb]
+def add_noise_steps(rng: random.Random, steps: list[Step]) -> list[Step]:
+    """Sometimes a reverb, an echo or a new sample rate: before the edits, as in an edited live recording, or after them."""
+    extra = []
+    if rng.random() < REVERB_SHARE:
+        extra.append(Step("reverb", rng.uniform(0.1, 0.95), "pedalboard") if rng.random() < 0.5
+                     else Step("echo", rng.randrange(2**31), "generated"))
+    if rng.random() < CONVERT_SHARE:
+        extra.append(Step("convert", rng.choice([22050, 32000, 48000]), rng.choice(RESAMPLERS)))
+    for step in extra:
+        steps = [step, *steps] if rng.random() < 0.5 else [*steps, step]
+    return steps
 
 
 def targets(kinds: Sequence[str]) -> list[float]:

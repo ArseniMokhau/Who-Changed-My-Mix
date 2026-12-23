@@ -148,6 +148,19 @@ rooms,station pitch_shift 3 sox,Al James - Schoolboy Facination,pitch_shift,0.60
 originals,original,Al James - Schoolboy Facination,,0.05823,,10,0,0.94177,0.05823,0.00132,0.00527
 originals,mp3 128,Al James - Schoolboy Facination,,0.08268,,10,0,0.91732,0.08268,0.00209,0.00487
 originals,mp3 320,Al James - Schoolboy Facination,,0.05951,,10,0,0.94049,0.05951,0.00144,0.00642
+audacity,time_stretch 0.8 audacity,Al James - Schoolboy Facination,time_stretch,0.05565,,12,0,0.94435,0.05565,0.00111,0.00655
+audacity,time_stretch 0.9 audacity,Al James - Schoolboy Facination,time_stretch,0.16219,,11,0,0.83781,0.16219,0.00525,0.00354
+audacity,time_stretch 1.1 audacity,Al James - Schoolboy Facination,time_stretch,0.08587,,9,0,0.91413,0.08587,0.00271,0.00467
+audacity,time_stretch 1.25 audacity,Al James - Schoolboy Facination,time_stretch,0.16573,,7,0,0.83427,0.16573,0.01095,0.00253
+audacity,pitch_shift -3 audacity,Al James - Schoolboy Facination,pitch_shift,0.0933,,10,0,0.9067,0.0933,0.00608,0.00337
+audacity,pitch_shift -1 audacity,Al James - Schoolboy Facination,pitch_shift,0.04065,,10,0,0.95935,0.04065,0.01941,0.01434
+audacity,pitch_shift 1 audacity,Al James - Schoolboy Facination,pitch_shift,0.08632,,10,0,0.91368,0.08632,0.01597,0.01344
+audacity,pitch_shift 3 audacity,Al James - Schoolboy Facination,pitch_shift,0.14828,,10,0,0.85172,0.14828,0.06311,0.03854
+audacity,resample 0.8 audacity,Al James - Schoolboy Facination,resample,0.18479,,12,0,0.81521,0.00791,0.01904,0.18479
+audacity,resample 0.9 audacity,Al James - Schoolboy Facination,resample,0.16455,,11,0,0.83545,0.01121,0.02339,0.16455
+audacity,resample 1.1 audacity,Al James - Schoolboy Facination,resample,0.37769,,9,1,0.62231,0.00585,0.09808,0.37769
+audacity,resample 1.25 audacity,Al James - Schoolboy Facination,resample,0.20947,,8,0,0.79053,0.02569,0.08413,0.20947
+audacity,export,Al James - Schoolboy Facination,,0.05822,,10,0,0.94178,0.05822,0.00132,0.00527
 indist,original,AM Contra - Heart Peripheral,,0.08792,,10,0,0.91208,0.08792,0.02369,0.03319
 indist,time_stretch 0.8 librosa,AM Contra - Heart Peripheral,time_stretch,0.39414,,12,5,0.60586,0.39414,0.19848,0.00252
 indist,time_stretch 0.9 librosa,AM Contra - Heart Peripheral,time_stretch,0.4417,,11,5,0.5583,0.4417,0.24998,0.00396
@@ -297,6 +310,19 @@ rooms,station pitch_shift 3 sox,AM Contra - Heart Peripheral,pitch_shift,0.77919
 originals,original,AM Contra - Heart Peripheral,,0.07872,,10,0,0.92128,0.07872,0.01853,0.03516
 originals,mp3 128,AM Contra - Heart Peripheral,,0.10012,,10,0,0.89988,0.10012,0.02832,0.02667
 originals,mp3 320,AM Contra - Heart Peripheral,,0.0715,,10,0,0.9285,0.0715,0.01938,0.03334
+audacity,time_stretch 0.8 audacity,AM Contra - Heart Peripheral,time_stretch,0.08592,,12,0,0.91408,0.08592,0.0213,0.02872
+audacity,time_stretch 0.9 audacity,AM Contra - Heart Peripheral,time_stretch,0.14711,,11,0,0.85289,0.14711,0.03954,0.02228
+audacity,time_stretch 1.1 audacity,AM Contra - Heart Peripheral,time_stretch,0.12096,,9,0,0.87904,0.12096,0.02977,0.02786
+audacity,time_stretch 1.25 audacity,AM Contra - Heart Peripheral,time_stretch,0.13544,,7,0,0.86456,0.13544,0.04596,0.02524
+audacity,pitch_shift -3 audacity,AM Contra - Heart Peripheral,pitch_shift,0.10748,,10,0,0.89252,0.05291,0.0673,0.10748
+audacity,pitch_shift -1 audacity,AM Contra - Heart Peripheral,pitch_shift,0.06813,,10,0,0.93187,0.06813,0.03814,0.06583
+audacity,pitch_shift 1 audacity,AM Contra - Heart Peripheral,pitch_shift,0.11274,,10,0,0.88726,0.11274,0.03744,0.0392
+audacity,pitch_shift 3 audacity,AM Contra - Heart Peripheral,pitch_shift,0.36001,,10,2,0.63999,0.36001,0.01668,0.00286
+audacity,resample 0.8 audacity,AM Contra - Heart Peripheral,resample,0.06578,,12,0,0.93422,0.06578,0.02532,0.05993
+audacity,resample 0.9 audacity,AM Contra - Heart Peripheral,resample,0.07732,,11,0,0.92268,0.07732,0.01479,0.04221
+audacity,resample 1.1 audacity,AM Contra - Heart Peripheral,resample,0.23539,,9,0,0.76461,0.03187,0.09405,0.23539
+audacity,resample 1.25 audacity,AM Contra - Heart Peripheral,resample,0.19704,,8,0,0.80296,0.02184,0.05306,0.19704
+audacity,export,AM Contra - Heart Peripheral,,0.07869,,10,0,0.92131,0.07869,0.01851,0.03516
 indist,original,Angels In Amplifiers - I'm Alright,,0.08375,,10,0,0.91625,0.08375,0.0168,0.01788
 indist,time_stretch 0.8 librosa,Angels In Amplifiers - I'm Alright,time_stretch,0.52547,time_stretch,12,6,0.47453,0.52547,0.24348,0.00056
 indist,time_stretch 0.9 librosa,Angels In Amplifiers - I'm Alright,time_stretch,0.54276,time_stretch,11,6,0.45724,0.54276,0.18141,0.00045
@@ -446,6 +472,19 @@ rooms,station pitch_shift 3 sox,Angels In Amplifiers - I'm Alright,pitch_shift,0
 originals,original,Angels In Amplifiers - I'm Alright,,0.06023,,10,0,0.93977,0.06023,0.01025,0.01941
 originals,mp3 128,Angels In Amplifiers - I'm Alright,,0.08935,,10,0,0.91065,0.08935,0.01663,0.01765
 originals,mp3 320,Angels In Amplifiers - I'm Alright,,0.05792,,10,0,0.94208,0.05792,0.00993,0.02157
+audacity,time_stretch 0.8 audacity,Angels In Amplifiers - I'm Alright,time_stretch,0.06305,,12,0,0.93695,0.06305,0.00914,0.03527
+audacity,time_stretch 0.9 audacity,Angels In Amplifiers - I'm Alright,time_stretch,0.14097,,11,0,0.85903,0.14097,0.02485,0.00813
+audacity,time_stretch 1.1 audacity,Angels In Amplifiers - I'm Alright,time_stretch,0.08319,,9,0,0.91681,0.08319,0.01302,0.01421
+audacity,time_stretch 1.25 audacity,Angels In Amplifiers - I'm Alright,time_stretch,0.10701,,7,0,0.89299,0.10701,0.02545,0.01355
+audacity,pitch_shift -3 audacity,Angels In Amplifiers - I'm Alright,pitch_shift,0.09941,,10,0,0.90059,0.09941,0.01184,0.00889
+audacity,pitch_shift -1 audacity,Angels In Amplifiers - I'm Alright,pitch_shift,0.06263,,10,0,0.93737,0.06263,0.00848,0.01084
+audacity,pitch_shift 1 audacity,Angels In Amplifiers - I'm Alright,pitch_shift,0.15857,,10,0,0.84143,0.15857,0.01979,0.0075
+audacity,pitch_shift 3 audacity,Angels In Amplifiers - I'm Alright,pitch_shift,0.17087,,10,0,0.82913,0.17087,0.06232,0.03063
+audacity,resample 0.8 audacity,Angels In Amplifiers - I'm Alright,resample,0.16629,,12,0,0.83371,0.02193,0.08836,0.16629
+audacity,resample 0.9 audacity,Angels In Amplifiers - I'm Alright,resample,0.17753,,11,1,0.82247,0.01698,0.06827,0.17753
+audacity,resample 1.1 audacity,Angels In Amplifiers - I'm Alright,resample,0.18119,,9,0,0.81881,0.0234,0.14403,0.18119
+audacity,resample 1.25 audacity,Angels In Amplifiers - I'm Alright,resample,0.0617,,8,0,0.9383,0.0617,0.00902,0.01882
+audacity,export,Angels In Amplifiers - I'm Alright,,0.0602,,10,0,0.9398,0.0602,0.01025,0.01942
 indist,original,Arise - Run Run Run,,0.09678,,10,0,0.90322,0.09678,0.05052,0.0548
 indist,time_stretch 0.8 librosa,Arise - Run Run Run,time_stretch,0.76447,time_stretch|pitch_shift,12,11,0.23553,0.76447,0.50442,0.00022
 indist,time_stretch 0.9 librosa,Arise - Run Run Run,time_stretch,0.74335,time_stretch|pitch_shift,11,11,0.25665,0.74335,0.5075,0.00013
@@ -595,6 +634,19 @@ rooms,station pitch_shift 3 sox,Arise - Run Run Run,pitch_shift,0.83411,pitch_sh
 originals,original,Arise - Run Run Run,,0.09347,,10,0,0.90653,0.09347,0.04763,0.05724
 originals,mp3 128,Arise - Run Run Run,,0.10649,,10,0,0.89351,0.10649,0.0562,0.04149
 originals,mp3 320,Arise - Run Run Run,,0.08284,,10,0,0.91716,0.08284,0.04412,0.04774
+audacity,time_stretch 0.8 audacity,Arise - Run Run Run,time_stretch,0.11999,,12,0,0.88001,0.11999,0.07723,0.05106
+audacity,time_stretch 0.9 audacity,Arise - Run Run Run,time_stretch,0.1953,,11,0,0.8047,0.1953,0.07999,0.03705
+audacity,time_stretch 1.1 audacity,Arise - Run Run Run,time_stretch,0.09428,,9,0,0.90572,0.09428,0.05113,0.04409
+audacity,time_stretch 1.25 audacity,Arise - Run Run Run,time_stretch,0.10544,,7,0,0.89456,0.10544,0.05608,0.02936
+audacity,pitch_shift -3 audacity,Arise - Run Run Run,pitch_shift,0.15828,,10,0,0.84172,0.15828,0.11734,0.03819
+audacity,pitch_shift -1 audacity,Arise - Run Run Run,pitch_shift,0.13714,,10,0,0.86286,0.08513,0.13714,0.09286
+audacity,pitch_shift 1 audacity,Arise - Run Run Run,pitch_shift,0.16103,,10,1,0.83897,0.11102,0.16103,0.10078
+audacity,pitch_shift 3 audacity,Arise - Run Run Run,pitch_shift,0.15242,,10,0,0.84758,0.15242,0.0924,0.05388
+audacity,resample 0.8 audacity,Arise - Run Run Run,resample,0.12542,,12,0,0.87458,0.08212,0.12542,0.10447
+audacity,resample 0.9 audacity,Arise - Run Run Run,resample,0.10616,,11,0,0.89384,0.08941,0.10616,0.09032
+audacity,resample 1.1 audacity,Arise - Run Run Run,resample,0.21227,,9,0,0.78773,0.03414,0.0795,0.21227
+audacity,resample 1.25 audacity,Arise - Run Run Run,resample,0.12306,,8,0,0.87694,0.05779,0.03773,0.12306
+audacity,export,Arise - Run Run Run,,0.09337,,10,0,0.90663,0.09337,0.04767,0.05718
 indist,original,Ben Carrigan - We'll Talk About It All Tonight,,0.05408,,10,0,0.94592,0.05408,0.00094,0.00591
 indist,time_stretch 0.8 librosa,Ben Carrigan - We'll Talk About It All Tonight,time_stretch,0.42932,,12,7,0.57068,0.42932,0.04035,0.00071
 indist,time_stretch 0.9 librosa,Ben Carrigan - We'll Talk About It All Tonight,time_stretch,0.41227,,11,5,0.58773,0.41227,0.02343,0.00033
@@ -744,6 +796,19 @@ rooms,station pitch_shift 3 sox,Ben Carrigan - We'll Talk About It All Tonight,p
 originals,original,Ben Carrigan - We'll Talk About It All Tonight,,0.04639,,10,0,0.95361,0.04639,0.00074,0.00653
 originals,mp3 128,Ben Carrigan - We'll Talk About It All Tonight,,0.08367,,10,0,0.91633,0.08367,0.00164,0.00397
 originals,mp3 320,Ben Carrigan - We'll Talk About It All Tonight,,0.05496,,10,0,0.94504,0.05496,0.00095,0.00467
+audacity,time_stretch 0.8 audacity,Ben Carrigan - We'll Talk About It All Tonight,time_stretch,0.02302,,12,0,0.97698,0.02302,0.00031,0.00806
+audacity,time_stretch 0.9 audacity,Ben Carrigan - We'll Talk About It All Tonight,time_stretch,0.14104,,11,0,0.85896,0.14104,0.00316,0.00196
+audacity,time_stretch 1.1 audacity,Ben Carrigan - We'll Talk About It All Tonight,time_stretch,0.06492,,9,0,0.93508,0.06492,0.00084,0.0025
+audacity,time_stretch 1.25 audacity,Ben Carrigan - We'll Talk About It All Tonight,time_stretch,0.14872,,7,0,0.85128,0.14872,0.00193,0.00239
+audacity,pitch_shift -3 audacity,Ben Carrigan - We'll Talk About It All Tonight,pitch_shift,0.03148,,10,0,0.96852,0.03148,0.01026,0.0303
+audacity,pitch_shift -1 audacity,Ben Carrigan - We'll Talk About It All Tonight,pitch_shift,0.09223,,10,0,0.90777,0.02827,0.00453,0.09223
+audacity,pitch_shift 1 audacity,Ben Carrigan - We'll Talk About It All Tonight,pitch_shift,0.09585,,10,0,0.90415,0.09585,0.00909,0.0136
+audacity,pitch_shift 3 audacity,Ben Carrigan - We'll Talk About It All Tonight,pitch_shift,0.1862,,10,1,0.8138,0.1862,0.00774,0.01637
+audacity,resample 0.8 audacity,Ben Carrigan - We'll Talk About It All Tonight,resample,0.33543,,12,3,0.66457,0.00429,0.00883,0.33543
+audacity,resample 0.9 audacity,Ben Carrigan - We'll Talk About It All Tonight,resample,0.3078,,11,2,0.6922,0.00602,0.02603,0.3078
+audacity,resample 1.1 audacity,Ben Carrigan - We'll Talk About It All Tonight,resample,0.37593,,9,2,0.62407,0.01437,0.11943,0.37593
+audacity,resample 1.25 audacity,Ben Carrigan - We'll Talk About It All Tonight,resample,0.1515,,8,0,0.8485,0.02662,0.0627,0.1515
+audacity,export,Ben Carrigan - We'll Talk About It All Tonight,,0.04632,,10,0,0.95368,0.04632,0.00074,0.00653
 indist,original,BKS - Bulldozer,,0.40447,,10,4,0.59553,0.40447,0.07767,0.003
 indist,time_stretch 0.8 librosa,BKS - Bulldozer,time_stretch,0.71086,time_stretch,12,10,0.28914,0.71086,0.26991,0.00015
 indist,time_stretch 0.9 librosa,BKS - Bulldozer,time_stretch,0.77832,time_stretch,11,11,0.22168,0.77832,0.30712,5e-05
@@ -893,6 +958,19 @@ rooms,station pitch_shift 3 sox,BKS - Bulldozer,pitch_shift,0.8402,pitch_shift|t
 originals,original,BKS - Bulldozer,,0.38415,,10,4,0.61585,0.38415,0.06925,0.00317
 originals,mp3 128,BKS - Bulldozer,,0.4328,,10,5,0.5672,0.4328,0.0866,0.00329
 originals,mp3 320,BKS - Bulldozer,,0.37589,,10,4,0.62411,0.37589,0.06301,0.00401
+audacity,time_stretch 0.8 audacity,BKS - Bulldozer,time_stretch,0.32501,,12,1,0.67499,0.32501,0.04986,0.00299
+audacity,time_stretch 0.9 audacity,BKS - Bulldozer,time_stretch,0.55749,time_stretch,11,6,0.44251,0.55749,0.10824,0.0008
+audacity,time_stretch 1.1 audacity,BKS - Bulldozer,time_stretch,0.41642,,9,4,0.58358,0.41642,0.0733,0.00313
+audacity,time_stretch 1.25 audacity,BKS - Bulldozer,time_stretch,0.45586,,7,2,0.54414,0.45586,0.07743,0.00158
+audacity,pitch_shift -3 audacity,BKS - Bulldozer,pitch_shift,0.44424,,10,3,0.55576,0.44424,0.13207,0.00147
+audacity,pitch_shift -1 audacity,BKS - Bulldozer,pitch_shift,0.34999,,10,1,0.65001,0.34999,0.12686,0.00381
+audacity,pitch_shift 1 audacity,BKS - Bulldozer,pitch_shift,0.40389,,10,3,0.59611,0.40389,0.23584,0.00464
+audacity,pitch_shift 3 audacity,BKS - Bulldozer,pitch_shift,0.50844,time_stretch,10,4,0.49156,0.50844,0.36933,0.00242
+audacity,resample 0.8 audacity,BKS - Bulldozer,resample,0.36859,,12,2,0.63141,0.14182,0.36859,0.0218
+audacity,resample 0.9 audacity,BKS - Bulldozer,resample,0.30792,,11,2,0.69208,0.17216,0.30792,0.02495
+audacity,resample 1.1 audacity,BKS - Bulldozer,resample,0.59303,pitch_shift,9,7,0.40697,0.11789,0.59303,0.07585
+audacity,resample 1.25 audacity,BKS - Bulldozer,resample,0.40834,,8,1,0.59166,0.2422,0.40834,0.03034
+audacity,export,BKS - Bulldozer,,0.38412,,10,4,0.61588,0.38412,0.0693,0.00317
 indist,original,BKS - Too Much,,0.0383,,10,0,0.9617,0.0383,0.00204,0.01117
 indist,time_stretch 0.8 librosa,BKS - Too Much,time_stretch,0.28497,,12,2,0.71503,0.28497,0.05327,0.00108
 indist,time_stretch 0.9 librosa,BKS - Too Much,time_stretch,0.33844,,11,2,0.66156,0.33844,0.04386,0.00087
@@ -1042,6 +1120,19 @@ rooms,station pitch_shift 3 sox,BKS - Too Much,pitch_shift,0.64523,time_stretch|
 originals,original,BKS - Too Much,,0.03109,,10,0,0.96891,0.03109,0.00154,0.01263
 originals,mp3 128,BKS - Too Much,,0.05567,,10,0,0.94433,0.05567,0.00321,0.01233
 originals,mp3 320,BKS - Too Much,,0.03913,,10,0,0.96087,0.03913,0.00179,0.01454
+audacity,time_stretch 0.8 audacity,BKS - Too Much,time_stretch,0.03943,,12,0,0.96057,0.03943,0.00218,0.01493
+audacity,time_stretch 0.9 audacity,BKS - Too Much,time_stretch,0.108,,11,0,0.892,0.108,0.00674,0.00396
+audacity,time_stretch 1.1 audacity,BKS - Too Much,time_stretch,0.06709,,9,0,0.93291,0.06709,0.00294,0.0092
+audacity,time_stretch 1.25 audacity,BKS - Too Much,time_stretch,0.12429,,7,0,0.87571,0.12429,0.00752,0.00385
+audacity,pitch_shift -3 audacity,BKS - Too Much,pitch_shift,0.07415,,10,0,0.92585,0.07415,0.04236,0.01509
+audacity,pitch_shift -1 audacity,BKS - Too Much,pitch_shift,0.03922,,10,0,0.96078,0.03922,0.01133,0.03789
+audacity,pitch_shift 1 audacity,BKS - Too Much,pitch_shift,0.05382,,10,0,0.94618,0.05382,0.02614,0.02214
+audacity,pitch_shift 3 audacity,BKS - Too Much,pitch_shift,0.10829,,10,0,0.89171,0.10829,0.00726,0.00598
+audacity,resample 0.8 audacity,BKS - Too Much,resample,0.16659,,12,0,0.83341,0.02313,0.04934,0.16659
+audacity,resample 0.9 audacity,BKS - Too Much,resample,0.15161,,11,0,0.84839,0.02248,0.03516,0.15161
+audacity,resample 1.1 audacity,BKS - Too Much,resample,0.25002,,9,2,0.74998,0.01186,0.08755,0.25002
+audacity,resample 1.25 audacity,BKS - Too Much,resample,0.1393,,8,0,0.8607,0.01428,0.03018,0.1393
+audacity,export,BKS - Too Much,,0.03108,,10,0,0.96892,0.03108,0.00154,0.01261
 indist,original,Bobby Nobody - Stitch Up,,0.07079,,10,0,0.92921,0.07079,0.02528,0.03027
 indist,time_stretch 0.8 librosa,Bobby Nobody - Stitch Up,time_stretch,0.45449,,12,7,0.54551,0.45449,0.31187,0.00119
 indist,time_stretch 0.9 librosa,Bobby Nobody - Stitch Up,time_stretch,0.48103,,11,7,0.51897,0.48103,0.27694,0.00103
@@ -1191,6 +1282,19 @@ rooms,station pitch_shift 3 sox,Bobby Nobody - Stitch Up,pitch_shift,0.76437,pit
 originals,original,Bobby Nobody - Stitch Up,,0.06097,,10,0,0.93903,0.06097,0.01885,0.03171
 originals,mp3 128,Bobby Nobody - Stitch Up,,0.08087,,10,0,0.91913,0.08087,0.03961,0.02488
 originals,mp3 320,Bobby Nobody - Stitch Up,,0.05959,,10,0,0.94041,0.05959,0.03088,0.02899
+audacity,time_stretch 0.8 audacity,Bobby Nobody - Stitch Up,time_stretch,0.0598,,12,0,0.9402,0.0598,0.01381,0.0336
+audacity,time_stretch 0.9 audacity,Bobby Nobody - Stitch Up,time_stretch,0.09113,,11,0,0.90887,0.09113,0.03415,0.0156
+audacity,time_stretch 1.1 audacity,Bobby Nobody - Stitch Up,time_stretch,0.10207,,9,0,0.89793,0.10207,0.04197,0.02733
+audacity,time_stretch 1.25 audacity,Bobby Nobody - Stitch Up,time_stretch,0.17255,,7,0,0.82745,0.17255,0.04928,0.01162
+audacity,pitch_shift -3 audacity,Bobby Nobody - Stitch Up,pitch_shift,0.06375,,10,0,0.93625,0.05905,0.05628,0.06375
+audacity,pitch_shift -1 audacity,Bobby Nobody - Stitch Up,pitch_shift,0.06692,,10,0,0.93308,0.05237,0.06079,0.06692
+audacity,pitch_shift 1 audacity,Bobby Nobody - Stitch Up,pitch_shift,0.10204,,10,1,0.89796,0.10204,0.08251,0.02268
+audacity,pitch_shift 3 audacity,Bobby Nobody - Stitch Up,pitch_shift,0.16714,,10,0,0.83286,0.16714,0.07742,0.01159
+audacity,resample 0.8 audacity,Bobby Nobody - Stitch Up,resample,0.10744,,12,0,0.89256,0.02601,0.03751,0.10744
+audacity,resample 0.9 audacity,Bobby Nobody - Stitch Up,resample,0.10888,,11,0,0.89112,0.02594,0.02188,0.10888
+audacity,resample 1.1 audacity,Bobby Nobody - Stitch Up,resample,0.2006,,9,0,0.7994,0.03684,0.08737,0.2006
+audacity,resample 1.25 audacity,Bobby Nobody - Stitch Up,resample,0.07677,,8,0,0.92323,0.05319,0.04644,0.07677
+audacity,export,Bobby Nobody - Stitch Up,,0.06094,,10,0,0.93906,0.06094,0.01886,0.03172
 indist,original,Buitraker - Revo X,,0.11057,,10,0,0.88943,0.07833,0.11057,0.03829
 indist,time_stretch 0.8 librosa,Buitraker - Revo X,time_stretch,0.52729,pitch_shift,12,7,0.47271,0.40024,0.52729,0.00262
 indist,time_stretch 0.9 librosa,Buitraker - Revo X,time_stretch,0.54422,pitch_shift,11,6,0.45578,0.4085,0.54422,0.00505
@@ -1340,6 +1444,19 @@ rooms,station pitch_shift 3 sox,Buitraker - Revo X,pitch_shift,0.77993,time_stre
 originals,original,Buitraker - Revo X,,0.09797,,10,0,0.90203,0.07112,0.09797,0.04183
 originals,mp3 128,Buitraker - Revo X,,0.1286,,10,0,0.8714,0.10049,0.1286,0.0323
 originals,mp3 320,Buitraker - Revo X,,0.09317,,10,0,0.90683,0.07695,0.09317,0.03754
+audacity,time_stretch 0.8 audacity,Buitraker - Revo X,time_stretch,0.05974,,12,0,0.94026,0.04801,0.04341,0.05974
+audacity,time_stretch 0.9 audacity,Buitraker - Revo X,time_stretch,0.23207,,11,2,0.76793,0.1546,0.23207,0.02573
+audacity,time_stretch 1.1 audacity,Buitraker - Revo X,time_stretch,0.09435,,9,0,0.90565,0.06839,0.09435,0.0391
+audacity,time_stretch 1.25 audacity,Buitraker - Revo X,time_stretch,0.18886,,7,0,0.81114,0.10877,0.18886,0.02361
+audacity,pitch_shift -3 audacity,Buitraker - Revo X,pitch_shift,0.08592,,10,0,0.91408,0.07329,0.08592,0.04645
+audacity,pitch_shift -1 audacity,Buitraker - Revo X,pitch_shift,0.09787,,10,0,0.90213,0.09787,0.03446,0.01351
+audacity,pitch_shift 1 audacity,Buitraker - Revo X,pitch_shift,0.27448,,10,1,0.72552,0.27448,0.02464,0.00095
+audacity,pitch_shift 3 audacity,Buitraker - Revo X,pitch_shift,0.41042,,10,2,0.58958,0.41042,0.07479,0.00086
+audacity,resample 0.8 audacity,Buitraker - Revo X,resample,0.12749,,12,1,0.87251,0.08292,0.04821,0.12749
+audacity,resample 0.9 audacity,Buitraker - Revo X,resample,0.0688,,11,0,0.9312,0.05825,0.0688,0.05882
+audacity,resample 1.1 audacity,Buitraker - Revo X,resample,0.24285,,9,1,0.75715,0.03262,0.24285,0.08166
+audacity,resample 1.25 audacity,Buitraker - Revo X,resample,0.19249,,8,1,0.80751,0.12726,0.19249,0.00939
+audacity,export,Buitraker - Revo X,,0.0979,,10,0,0.9021,0.07106,0.0979,0.04185
 indist,original,Carlos Gonzalez - A Place For Us,,0.1006,,10,0,0.8994,0.1006,0.00588,0.00479
 indist,time_stretch 0.8 librosa,Carlos Gonzalez - A Place For Us,time_stretch,0.35239,,12,2,0.64761,0.35239,0.04204,0.00113
 indist,time_stretch 0.9 librosa,Carlos Gonzalez - A Place For Us,time_stretch,0.33627,,11,2,0.66373,0.33627,0.03127,0.00073
@@ -1489,6 +1606,19 @@ rooms,station pitch_shift 3 sox,Carlos Gonzalez - A Place For Us,pitch_shift,0.6
 originals,original,Carlos Gonzalez - A Place For Us,,0.08699,,10,0,0.91301,0.08699,0.00436,0.0049
 originals,mp3 128,Carlos Gonzalez - A Place For Us,,0.08982,,10,0,0.91018,0.08982,0.00502,0.00578
 originals,mp3 320,Carlos Gonzalez - A Place For Us,,0.07525,,10,0,0.92475,0.07525,0.004,0.00691
+audacity,time_stretch 0.8 audacity,Carlos Gonzalez - A Place For Us,time_stretch,0.05748,,12,0,0.94252,0.05748,0.00355,0.00884
+audacity,time_stretch 0.9 audacity,Carlos Gonzalez - A Place For Us,time_stretch,0.18311,,11,0,0.81689,0.18311,0.00791,0.00299
+audacity,time_stretch 1.1 audacity,Carlos Gonzalez - A Place For Us,time_stretch,0.11654,,9,0,0.88346,0.11654,0.00595,0.00493
+audacity,time_stretch 1.25 audacity,Carlos Gonzalez - A Place For Us,time_stretch,0.16748,,7,0,0.83252,0.16748,0.01163,0.00296
+audacity,pitch_shift -3 audacity,Carlos Gonzalez - A Place For Us,pitch_shift,0.10219,,10,0,0.89781,0.10219,0.00214,0.00303
+audacity,pitch_shift -1 audacity,Carlos Gonzalez - A Place For Us,pitch_shift,0.05641,,10,0,0.94359,0.05641,0.00231,0.00732
+audacity,pitch_shift 1 audacity,Carlos Gonzalez - A Place For Us,pitch_shift,0.17131,,10,1,0.82869,0.17131,0.02134,0.00568
+audacity,pitch_shift 3 audacity,Carlos Gonzalez - A Place For Us,pitch_shift,0.29478,,10,3,0.70522,0.29478,0.11926,0.00418
+audacity,resample 0.8 audacity,Carlos Gonzalez - A Place For Us,resample,0.26404,,12,0,0.73596,0.00622,0.04186,0.26404
+audacity,resample 0.9 audacity,Carlos Gonzalez - A Place For Us,resample,0.23893,,11,0,0.76107,0.00902,0.06287,0.23893
+audacity,resample 1.1 audacity,Carlos Gonzalez - A Place For Us,resample,0.31544,,9,4,0.68456,0.02253,0.22309,0.31544
+audacity,resample 1.25 audacity,Carlos Gonzalez - A Place For Us,resample,0.13315,,8,1,0.86685,0.13315,0.06544,0.03214
+audacity,export,Carlos Gonzalez - A Place For Us,,0.08691,,10,0,0.91309,0.08691,0.00436,0.0049
 indist,original,Cristina Vane - So Easy,,0.09699,,10,0,0.90301,0.09699,0.00307,0.00381
 indist,time_stretch 0.8 librosa,Cristina Vane - So Easy,time_stretch,0.41044,,12,6,0.58956,0.41044,0.03571,0.00172
 indist,time_stretch 0.9 librosa,Cristina Vane - So Easy,time_stretch,0.4012,,11,4,0.5988,0.4012,0.03429,0.00247
@@ -1638,6 +1768,19 @@ rooms,station pitch_shift 3 sox,Cristina Vane - So Easy,pitch_shift,0.5794,time_
 originals,original,Cristina Vane - So Easy,,0.08229,,10,0,0.91771,0.08229,0.00262,0.00412
 originals,mp3 128,Cristina Vane - So Easy,,0.10453,,10,0,0.89547,0.10453,0.00499,0.00322
 originals,mp3 320,Cristina Vane - So Easy,,0.08181,,10,0,0.91819,0.08181,0.00342,0.00433
+audacity,time_stretch 0.8 audacity,Cristina Vane - So Easy,time_stretch,0.08827,,12,0,0.91173,0.08827,0.00164,0.00919
+audacity,time_stretch 0.9 audacity,Cristina Vane - So Easy,time_stretch,0.15889,,11,0,0.84111,0.15889,0.00883,0.00566
+audacity,time_stretch 1.1 audacity,Cristina Vane - So Easy,time_stretch,0.16165,,9,1,0.83835,0.16165,0.008,0.00333
+audacity,time_stretch 1.25 audacity,Cristina Vane - So Easy,time_stretch,0.17812,,7,0,0.82188,0.17812,0.00675,0.00198
+audacity,pitch_shift -3 audacity,Cristina Vane - So Easy,pitch_shift,0.15802,,10,0,0.84198,0.15802,0.01992,0.00867
+audacity,pitch_shift -1 audacity,Cristina Vane - So Easy,pitch_shift,0.11172,,10,0,0.88828,0.11172,0.03677,0.02436
+audacity,pitch_shift 1 audacity,Cristina Vane - So Easy,pitch_shift,0.04887,,10,0,0.95113,0.04451,0.01684,0.04887
+audacity,pitch_shift 3 audacity,Cristina Vane - So Easy,pitch_shift,0.10407,,10,0,0.89593,0.10407,0.01908,0.02627
+audacity,resample 0.8 audacity,Cristina Vane - So Easy,resample,0.18873,,12,0,0.81127,0.01397,0.07578,0.18873
+audacity,resample 0.9 audacity,Cristina Vane - So Easy,resample,0.22336,,11,0,0.77664,0.01366,0.06701,0.22336
+audacity,resample 1.1 audacity,Cristina Vane - So Easy,resample,0.43179,,9,3,0.56821,0.00685,0.11619,0.43179
+audacity,resample 1.25 audacity,Cristina Vane - So Easy,resample,0.14434,,8,0,0.85566,0.01143,0.02552,0.14434
+audacity,export,Cristina Vane - So Easy,,0.0823,,10,0,0.9177,0.0823,0.00262,0.00413
 indist,original,Detsky Sad - Walkie Talkie,,0.08112,,10,0,0.91888,0.02999,0.01933,0.08112
 indist,time_stretch 0.8 librosa,Detsky Sad - Walkie Talkie,time_stretch,0.24192,,12,2,0.75808,0.24192,0.21654,0.02757
 indist,time_stretch 0.9 librosa,Detsky Sad - Walkie Talkie,time_stretch,0.24427,,11,2,0.75573,0.24427,0.21469,0.01922
@@ -1787,6 +1930,19 @@ rooms,station pitch_shift 3 sox,Detsky Sad - Walkie Talkie,pitch_shift,0.79873,p
 originals,original,Detsky Sad - Walkie Talkie,,0.09029,,10,0,0.90971,0.02193,0.01278,0.09029
 originals,mp3 128,Detsky Sad - Walkie Talkie,,0.085,,10,0,0.915,0.0275,0.01556,0.085
 originals,mp3 320,Detsky Sad - Walkie Talkie,,0.09321,,10,0,0.90679,0.02168,0.01236,0.09321
+audacity,time_stretch 0.8 audacity,Detsky Sad - Walkie Talkie,time_stretch,0.10906,,12,0,0.89094,0.0253,0.013,0.10906
+audacity,time_stretch 0.9 audacity,Detsky Sad - Walkie Talkie,time_stretch,0.06132,,11,0,0.93868,0.05359,0.03085,0.06132
+audacity,time_stretch 1.1 audacity,Detsky Sad - Walkie Talkie,time_stretch,0.06592,,9,0,0.93408,0.02739,0.01463,0.06592
+audacity,time_stretch 1.25 audacity,Detsky Sad - Walkie Talkie,time_stretch,0.08503,,7,0,0.91497,0.02535,0.01985,0.08503
+audacity,pitch_shift -3 audacity,Detsky Sad - Walkie Talkie,pitch_shift,0.1249,,10,0,0.8751,0.03042,0.05246,0.1249
+audacity,pitch_shift -1 audacity,Detsky Sad - Walkie Talkie,pitch_shift,0.1361,,10,0,0.8639,0.02267,0.02601,0.1361
+audacity,pitch_shift 1 audacity,Detsky Sad - Walkie Talkie,pitch_shift,0.07923,,10,0,0.92077,0.04785,0.04684,0.07923
+audacity,pitch_shift 3 audacity,Detsky Sad - Walkie Talkie,pitch_shift,0.15271,,10,1,0.84729,0.15271,0.06064,0.04154
+audacity,resample 0.8 audacity,Detsky Sad - Walkie Talkie,resample,0.18556,,12,0,0.81444,0.01172,0.01845,0.18556
+audacity,resample 0.9 audacity,Detsky Sad - Walkie Talkie,resample,0.17098,,11,0,0.82902,0.01465,0.02668,0.17098
+audacity,resample 1.1 audacity,Detsky Sad - Walkie Talkie,resample,0.14179,,9,0,0.85821,0.02063,0.02471,0.14179
+audacity,resample 1.25 audacity,Detsky Sad - Walkie Talkie,resample,0.11716,,8,0,0.88284,0.02512,0.02269,0.11716
+audacity,export,Detsky Sad - Walkie Talkie,,0.09029,,10,0,0.90971,0.02192,0.01277,0.09029
 indist,original,Enda Reilly - Cur An Long Ag Seol,,0.10246,,10,0,0.89754,0.10246,0.0037,0.00474
 indist,time_stretch 0.8 librosa,Enda Reilly - Cur An Long Ag Seol,time_stretch,0.7722,time_stretch,12,12,0.2278,0.7722,0.15555,2e-05
 indist,time_stretch 0.9 librosa,Enda Reilly - Cur An Long Ag Seol,time_stretch,0.82716,time_stretch,11,11,0.17284,0.82716,0.19383,1e-05
@@ -1936,6 +2092,19 @@ rooms,station pitch_shift 3 sox,Enda Reilly - Cur An Long Ag Seol,pitch_shift,0.
 originals,original,Enda Reilly - Cur An Long Ag Seol,,0.0866,,10,0,0.9134,0.0866,0.00301,0.00522
 originals,mp3 128,Enda Reilly - Cur An Long Ag Seol,,0.13495,,10,0,0.86505,0.13495,0.00536,0.00335
 originals,mp3 320,Enda Reilly - Cur An Long Ag Seol,,0.09763,,10,0,0.90237,0.09763,0.00415,0.00383
+audacity,time_stretch 0.8 audacity,Enda Reilly - Cur An Long Ag Seol,time_stretch,0.10642,,12,0,0.89358,0.10642,0.00312,0.00735
+audacity,time_stretch 0.9 audacity,Enda Reilly - Cur An Long Ag Seol,time_stretch,0.22285,,11,0,0.77715,0.22285,0.00866,0.00284
+audacity,time_stretch 1.1 audacity,Enda Reilly - Cur An Long Ag Seol,time_stretch,0.10788,,9,0,0.89212,0.10788,0.0026,0.00441
+audacity,time_stretch 1.25 audacity,Enda Reilly - Cur An Long Ag Seol,time_stretch,0.22675,,7,0,0.77325,0.22675,0.00646,0.00315
+audacity,pitch_shift -3 audacity,Enda Reilly - Cur An Long Ag Seol,pitch_shift,0.10061,,10,0,0.89939,0.10061,0.01891,0.01861
+audacity,pitch_shift -1 audacity,Enda Reilly - Cur An Long Ag Seol,pitch_shift,0.07025,,10,0,0.92975,0.07025,0.01488,0.0338
+audacity,pitch_shift 1 audacity,Enda Reilly - Cur An Long Ag Seol,pitch_shift,0.12697,,10,0,0.87303,0.12697,0.01834,0.01223
+audacity,pitch_shift 3 audacity,Enda Reilly - Cur An Long Ag Seol,pitch_shift,0.13388,,10,0,0.86612,0.13388,0.03972,0.01064
+audacity,resample 0.8 audacity,Enda Reilly - Cur An Long Ag Seol,resample,0.12241,,12,0,0.87759,0.02564,0.05781,0.12241
+audacity,resample 0.9 audacity,Enda Reilly - Cur An Long Ag Seol,resample,0.07525,,11,0,0.92475,0.02972,0.02347,0.07525
+audacity,resample 1.1 audacity,Enda Reilly - Cur An Long Ag Seol,resample,0.27013,,9,0,0.72987,0.0189,0.11683,0.27013
+audacity,resample 1.25 audacity,Enda Reilly - Cur An Long Ag Seol,resample,0.16436,,8,0,0.83564,0.02898,0.07718,0.16436
+audacity,export,Enda Reilly - Cur An Long Ag Seol,,0.0866,,10,0,0.9134,0.0866,0.003,0.00522
 indist,original,Forkupines - Semantics,,0.07331,,10,0,0.92669,0.07331,0.02681,0.03702
 indist,time_stretch 0.8 librosa,Forkupines - Semantics,time_stretch,0.22538,,12,0,0.77462,0.22538,0.11366,0.01537
 indist,time_stretch 0.9 librosa,Forkupines - Semantics,time_stretch,0.24714,,11,2,0.75286,0.24714,0.1078,0.00649
@@ -2085,6 +2254,19 @@ rooms,station pitch_shift 3 sox,Forkupines - Semantics,pitch_shift,0.58176,pitch
 originals,original,Forkupines - Semantics,,0.0597,,10,0,0.9403,0.0597,0.01856,0.03778
 originals,mp3 128,Forkupines - Semantics,,0.08513,,10,0,0.91487,0.08513,0.02504,0.03559
 originals,mp3 320,Forkupines - Semantics,,0.06996,,10,0,0.93004,0.06996,0.01877,0.0414
+audacity,time_stretch 0.8 audacity,Forkupines - Semantics,time_stretch,0.08516,,12,0,0.91484,0.08516,0.01552,0.02721
+audacity,time_stretch 0.9 audacity,Forkupines - Semantics,time_stretch,0.1003,,11,0,0.8997,0.1003,0.03337,0.02485
+audacity,time_stretch 1.1 audacity,Forkupines - Semantics,time_stretch,0.13769,,9,0,0.86231,0.13769,0.03569,0.01989
+audacity,time_stretch 1.25 audacity,Forkupines - Semantics,time_stretch,0.15857,,7,0,0.84143,0.15857,0.05261,0.01684
+audacity,pitch_shift -3 audacity,Forkupines - Semantics,pitch_shift,0.16071,,10,0,0.83929,0.16071,0.04099,0.03804
+audacity,pitch_shift -1 audacity,Forkupines - Semantics,pitch_shift,0.15362,,10,0,0.84638,0.15362,0.00757,0.00723
+audacity,pitch_shift 1 audacity,Forkupines - Semantics,pitch_shift,0.19616,,10,1,0.80384,0.19616,0.01041,0.00636
+audacity,pitch_shift 3 audacity,Forkupines - Semantics,pitch_shift,0.13108,,10,0,0.86892,0.13108,0.02824,0.01339
+audacity,resample 0.8 audacity,Forkupines - Semantics,resample,0.07064,,12,0,0.92936,0.03988,0.02017,0.07064
+audacity,resample 0.9 audacity,Forkupines - Semantics,resample,0.10788,,11,0,0.89212,0.05131,0.04343,0.10788
+audacity,resample 1.1 audacity,Forkupines - Semantics,resample,0.30653,,9,2,0.69347,0.01752,0.13455,0.30653
+audacity,resample 1.25 audacity,Forkupines - Semantics,resample,0.14203,,8,0,0.85797,0.03081,0.02639,0.14203
+audacity,export,Forkupines - Semantics,,0.05971,,10,0,0.94029,0.05971,0.01856,0.03778
 indist,original,Georgia Wonder - Siren,,0.06455,,10,0,0.93545,0.05111,0.06455,0.06034
 indist,time_stretch 0.8 librosa,Georgia Wonder - Siren,time_stretch,0.55473,time_stretch|pitch_shift,12,10,0.44527,0.55473,0.50892,0.00029
 indist,time_stretch 0.9 librosa,Georgia Wonder - Siren,time_stretch,0.55804,time_stretch|pitch_shift,11,10,0.44196,0.55804,0.51189,0.00035
@@ -2234,6 +2416,19 @@ rooms,station pitch_shift 3 sox,Georgia Wonder - Siren,pitch_shift,0.81459,pitch
 originals,original,Georgia Wonder - Siren,,0.06116,,10,0,0.93884,0.04294,0.04826,0.06116
 originals,mp3 128,Georgia Wonder - Siren,,0.06708,,10,0,0.93292,0.05437,0.04974,0.06708
 originals,mp3 320,Georgia Wonder - Siren,,0.06825,,10,0,0.93175,0.04124,0.0395,0.06825
+audacity,time_stretch 0.8 audacity,Georgia Wonder - Siren,time_stretch,0.07462,,12,0,0.92538,0.03259,0.03355,0.07462
+audacity,time_stretch 0.9 audacity,Georgia Wonder - Siren,time_stretch,0.1091,,11,0,0.8909,0.08542,0.1091,0.04401
+audacity,time_stretch 1.1 audacity,Georgia Wonder - Siren,time_stretch,0.0741,,9,0,0.9259,0.0741,0.07294,0.04983
+audacity,time_stretch 1.25 audacity,Georgia Wonder - Siren,time_stretch,0.12115,,7,0,0.87885,0.12115,0.11378,0.04928
+audacity,pitch_shift -3 audacity,Georgia Wonder - Siren,pitch_shift,0.18855,,10,0,0.81145,0.18855,0.00953,0.00489
+audacity,pitch_shift -1 audacity,Georgia Wonder - Siren,pitch_shift,0.15724,,10,0,0.84276,0.15724,0.00412,0.00269
+audacity,pitch_shift 1 audacity,Georgia Wonder - Siren,pitch_shift,0.16585,,10,0,0.83415,0.16585,0.02384,0.00968
+audacity,pitch_shift 3 audacity,Georgia Wonder - Siren,pitch_shift,0.20987,,10,0,0.79013,0.20987,0.03152,0.00696
+audacity,resample 0.8 audacity,Georgia Wonder - Siren,resample,0.14364,,12,0,0.85636,0.01858,0.03593,0.14364
+audacity,resample 0.9 audacity,Georgia Wonder - Siren,resample,0.2463,,11,0,0.7537,0.01528,0.07081,0.2463
+audacity,resample 1.1 audacity,Georgia Wonder - Siren,resample,0.27802,,9,0,0.72198,0.02145,0.27802,0.21523
+audacity,resample 1.25 audacity,Georgia Wonder - Siren,resample,0.11349,,8,0,0.88651,0.11236,0.11349,0.04827
+audacity,export,Georgia Wonder - Siren,,0.06116,,10,0,0.93884,0.04293,0.04821,0.06116
 indist,original,Girls Under Glass - We Feel Alright,,0.21346,,10,1,0.78654,0.21346,0.03428,0.00861
 indist,time_stretch 0.8 librosa,Girls Under Glass - We Feel Alright,time_stretch,0.58165,time_stretch,12,8,0.41835,0.58165,0.12434,0.00054
 indist,time_stretch 0.9 librosa,Girls Under Glass - We Feel Alright,time_stretch,0.57703,time_stretch,11,7,0.42297,0.57703,0.11687,0.00035
@@ -2383,6 +2578,19 @@ rooms,station pitch_shift 3 sox,Girls Under Glass - We Feel Alright,pitch_shift,
 originals,original,Girls Under Glass - We Feel Alright,,0.19801,,10,1,0.80199,0.19801,0.02878,0.00893
 originals,mp3 128,Girls Under Glass - We Feel Alright,,0.23965,,10,0,0.76035,0.23965,0.03036,0.00807
 originals,mp3 320,Girls Under Glass - We Feel Alright,,0.20076,,10,0,0.79924,0.20076,0.02276,0.00882
+audacity,time_stretch 0.8 audacity,Girls Under Glass - We Feel Alright,time_stretch,0.15513,,12,1,0.84487,0.15513,0.0172,0.0162
+audacity,time_stretch 0.9 audacity,Girls Under Glass - We Feel Alright,time_stretch,0.24017,,11,1,0.75983,0.24017,0.03285,0.00887
+audacity,time_stretch 1.1 audacity,Girls Under Glass - We Feel Alright,time_stretch,0.21324,,9,0,0.78676,0.21324,0.05348,0.00689
+audacity,time_stretch 1.25 audacity,Girls Under Glass - We Feel Alright,time_stretch,0.34511,,7,2,0.65489,0.34511,0.0502,0.00775
+audacity,pitch_shift -3 audacity,Girls Under Glass - We Feel Alright,pitch_shift,0.24942,,10,1,0.75058,0.24942,0.02763,0.00679
+audacity,pitch_shift -1 audacity,Girls Under Glass - We Feel Alright,pitch_shift,0.19761,,10,0,0.80239,0.19761,0.04249,0.00606
+audacity,pitch_shift 1 audacity,Girls Under Glass - We Feel Alright,pitch_shift,0.26798,,10,1,0.73202,0.26798,0.13417,0.00695
+audacity,pitch_shift 3 audacity,Girls Under Glass - We Feel Alright,pitch_shift,0.41161,,10,3,0.58839,0.41161,0.19834,0.00621
+audacity,resample 0.8 audacity,Girls Under Glass - We Feel Alright,resample,0.10428,,12,0,0.89572,0.06116,0.10428,0.0692
+audacity,resample 0.9 audacity,Girls Under Glass - We Feel Alright,resample,0.10634,,11,0,0.89366,0.10634,0.06855,0.03141
+audacity,resample 1.1 audacity,Girls Under Glass - We Feel Alright,resample,0.4524,,9,4,0.5476,0.05317,0.4524,0.12509
+audacity,resample 1.25 audacity,Girls Under Glass - We Feel Alright,resample,0.19545,,8,1,0.80455,0.1042,0.19545,0.03868
+audacity,export,Girls Under Glass - We Feel Alright,,0.19797,,10,1,0.80203,0.19797,0.02877,0.00893
 indist,original,Hollow Ground - Ill Fate,,0.04873,,10,0,0.95127,0.01867,0.02792,0.04873
 indist,time_stretch 0.8 librosa,Hollow Ground - Ill Fate,time_stretch,0.09719,,12,0,0.90281,0.07987,0.09719,0.03407
 indist,time_stretch 0.9 librosa,Hollow Ground - Ill Fate,time_stretch,0.09151,,11,0,0.90849,0.07433,0.09151,0.03139
@@ -2532,6 +2740,19 @@ rooms,station pitch_shift 3 sox,Hollow Ground - Ill Fate,pitch_shift,0.73273,pit
 originals,original,Hollow Ground - Ill Fate,,0.05224,,10,0,0.94776,0.01353,0.02034,0.05224
 originals,mp3 128,Hollow Ground - Ill Fate,,0.0443,,10,0,0.9557,0.02669,0.03676,0.0443
 originals,mp3 320,Hollow Ground - Ill Fate,,0.05161,,10,0,0.94839,0.0177,0.02675,0.05161
+audacity,time_stretch 0.8 audacity,Hollow Ground - Ill Fate,time_stretch,0.03782,,12,0,0.96218,0.02805,0.02448,0.03782
+audacity,time_stretch 0.9 audacity,Hollow Ground - Ill Fate,time_stretch,0.09557,,11,0,0.90443,0.08066,0.09557,0.02096
+audacity,time_stretch 1.1 audacity,Hollow Ground - Ill Fate,time_stretch,0.0379,,9,0,0.9621,0.02257,0.03084,0.0379
+audacity,time_stretch 1.25 audacity,Hollow Ground - Ill Fate,time_stretch,0.03878,,7,0,0.96122,0.03878,0.03822,0.02921
+audacity,pitch_shift -3 audacity,Hollow Ground - Ill Fate,pitch_shift,0.08038,,10,0,0.91962,0.01851,0.05857,0.08038
+audacity,pitch_shift -1 audacity,Hollow Ground - Ill Fate,pitch_shift,0.02701,,10,0,0.97299,0.02323,0.01652,0.02701
+audacity,pitch_shift 1 audacity,Hollow Ground - Ill Fate,pitch_shift,0.05912,,10,0,0.94088,0.05912,0.04544,0.0346
+audacity,pitch_shift 3 audacity,Hollow Ground - Ill Fate,pitch_shift,0.10476,,10,0,0.89524,0.09664,0.10476,0.02755
+audacity,resample 0.8 audacity,Hollow Ground - Ill Fate,resample,0.09527,,12,0,0.90473,0.01568,0.0525,0.09527
+audacity,resample 0.9 audacity,Hollow Ground - Ill Fate,resample,0.03885,,11,0,0.96115,0.02236,0.02037,0.03885
+audacity,resample 1.1 audacity,Hollow Ground - Ill Fate,resample,0.11634,,9,0,0.88366,0.00721,0.02063,0.11634
+audacity,resample 1.25 audacity,Hollow Ground - Ill Fate,resample,0.16333,,8,0,0.83667,0.00685,0.01856,0.16333
+audacity,export,Hollow Ground - Ill Fate,,0.05223,,10,0,0.94777,0.01354,0.02035,0.05223
 indist,original,James Elder & Mark M Thompson - The English Actor,,0.0665,,10,0,0.9335,0.0665,0.00324,0.02025
 indist,time_stretch 0.8 librosa,James Elder & Mark M Thompson - The English Actor,time_stretch,0.27293,,12,3,0.72707,0.27293,0.12461,0.0041
 indist,time_stretch 0.9 librosa,James Elder & Mark M Thompson - The English Actor,time_stretch,0.27325,,11,2,0.72675,0.27325,0.06019,0.00333
@@ -2681,6 +2902,19 @@ rooms,station pitch_shift 3 sox,James Elder & Mark M Thompson - The English Acto
 originals,original,James Elder & Mark M Thompson - The English Actor,,0.06239,,10,0,0.93761,0.06239,0.00263,0.02245
 originals,mp3 128,James Elder & Mark M Thompson - The English Actor,,0.10206,,10,0,0.89794,0.10206,0.00499,0.01597
 originals,mp3 320,James Elder & Mark M Thompson - The English Actor,,0.07622,,10,0,0.92378,0.07622,0.00347,0.01841
+audacity,time_stretch 0.8 audacity,James Elder & Mark M Thompson - The English Actor,time_stretch,0.07577,,12,0,0.92423,0.07577,0.00728,0.01813
+audacity,time_stretch 0.9 audacity,James Elder & Mark M Thompson - The English Actor,time_stretch,0.12332,,11,1,0.87668,0.12332,0.01099,0.01425
+audacity,time_stretch 1.1 audacity,James Elder & Mark M Thompson - The English Actor,time_stretch,0.11885,,9,1,0.88115,0.11885,0.00627,0.01331
+audacity,time_stretch 1.25 audacity,James Elder & Mark M Thompson - The English Actor,time_stretch,0.10142,,7,0,0.89858,0.10142,0.00626,0.00686
+audacity,pitch_shift -3 audacity,James Elder & Mark M Thompson - The English Actor,pitch_shift,0.06754,,10,0,0.93246,0.06014,0.03013,0.06754
+audacity,pitch_shift -1 audacity,James Elder & Mark M Thompson - The English Actor,pitch_shift,0.05704,,10,0,0.94296,0.05704,0.03097,0.04381
+audacity,pitch_shift 1 audacity,James Elder & Mark M Thompson - The English Actor,pitch_shift,0.11612,,10,0,0.88388,0.11612,0.07417,0.08124
+audacity,pitch_shift 3 audacity,James Elder & Mark M Thompson - The English Actor,pitch_shift,0.23141,,10,2,0.76859,0.23141,0.04129,0.02613
+audacity,resample 0.8 audacity,James Elder & Mark M Thompson - The English Actor,resample,0.11179,,12,0,0.88821,0.02784,0.01877,0.11179
+audacity,resample 0.9 audacity,James Elder & Mark M Thompson - The English Actor,resample,0.06241,,11,0,0.93759,0.03488,0.02641,0.06241
+audacity,resample 1.1 audacity,James Elder & Mark M Thompson - The English Actor,resample,0.32822,,9,3,0.67178,0.01541,0.15396,0.32822
+audacity,resample 1.25 audacity,James Elder & Mark M Thompson - The English Actor,resample,0.18337,,8,1,0.81663,0.04969,0.15228,0.18337
+audacity,export,James Elder & Mark M Thompson - The English Actor,,0.06236,,10,0,0.93764,0.06236,0.00263,0.02246
 indist,original,Juliet's Rescue - Heartbeats,,0.09046,,10,0,0.90954,0.09046,0.00117,0.00453
 indist,time_stretch 0.8 librosa,Juliet's Rescue - Heartbeats,time_stretch,0.31502,,12,3,0.68498,0.31502,0.05647,0.0013
 indist,time_stretch 0.9 librosa,Juliet's Rescue - Heartbeats,time_stretch,0.22317,,11,1,0.77683,0.22317,0.02875,0.00394
@@ -2830,6 +3064,19 @@ rooms,station pitch_shift 3 sox,Juliet's Rescue - Heartbeats,pitch_shift,0.62301
 originals,original,Juliet's Rescue - Heartbeats,,0.07616,,10,0,0.92384,0.07616,0.00095,0.0047
 originals,mp3 128,Juliet's Rescue - Heartbeats,,0.10981,,10,0,0.89019,0.10981,0.00135,0.00381
 originals,mp3 320,Juliet's Rescue - Heartbeats,,0.10142,,10,0,0.89858,0.10142,0.00109,0.00424
+audacity,time_stretch 0.8 audacity,Juliet's Rescue - Heartbeats,time_stretch,0.09324,,12,0,0.90676,0.09324,0.00234,0.00523
+audacity,time_stretch 0.9 audacity,Juliet's Rescue - Heartbeats,time_stretch,0.24851,,11,1,0.75149,0.24851,0.00938,0.00281
+audacity,time_stretch 1.1 audacity,Juliet's Rescue - Heartbeats,time_stretch,0.1017,,9,0,0.8983,0.1017,0.00209,0.00469
+audacity,time_stretch 1.25 audacity,Juliet's Rescue - Heartbeats,time_stretch,0.1369,,7,0,0.8631,0.1369,0.00446,0.00217
+audacity,pitch_shift -3 audacity,Juliet's Rescue - Heartbeats,pitch_shift,0.06676,,10,0,0.93324,0.06676,0.00699,0.02564
+audacity,pitch_shift -1 audacity,Juliet's Rescue - Heartbeats,pitch_shift,0.05756,,10,0,0.94244,0.0406,0.01178,0.05756
+audacity,pitch_shift 1 audacity,Juliet's Rescue - Heartbeats,pitch_shift,0.12749,,10,0,0.87251,0.12749,0.02605,0.03849
+audacity,pitch_shift 3 audacity,Juliet's Rescue - Heartbeats,pitch_shift,0.16272,,10,0,0.83728,0.16272,0.03784,0.01704
+audacity,resample 0.8 audacity,Juliet's Rescue - Heartbeats,resample,0.23025,,12,0,0.76975,0.01109,0.0462,0.23025
+audacity,resample 0.9 audacity,Juliet's Rescue - Heartbeats,resample,0.14817,,11,0,0.85183,0.0141,0.03376,0.14817
+audacity,resample 1.1 audacity,Juliet's Rescue - Heartbeats,resample,0.37316,,9,2,0.62684,0.00675,0.11636,0.37316
+audacity,resample 1.25 audacity,Juliet's Rescue - Heartbeats,resample,0.11035,,8,0,0.88965,0.03172,0.06157,0.11035
+audacity,export,Juliet's Rescue - Heartbeats,,0.0762,,10,0,0.9238,0.0762,0.00095,0.00471
 indist,original,Little Chicago's Finest - My Own,,0.23808,,10,0,0.76192,0.23808,0.01208,0.00394
 indist,time_stretch 0.8 librosa,Little Chicago's Finest - My Own,time_stretch,0.55428,time_stretch,12,6,0.44572,0.55428,0.20904,0.00068
 indist,time_stretch 0.9 librosa,Little Chicago's Finest - My Own,time_stretch,0.57374,time_stretch,11,8,0.42626,0.57374,0.22918,0.00107
@@ -2979,6 +3226,19 @@ rooms,station pitch_shift 3 sox,Little Chicago's Finest - My Own,pitch_shift,0.8
 originals,original,Little Chicago's Finest - My Own,,0.23015,,10,0,0.76985,0.23015,0.01043,0.00407
 originals,mp3 128,Little Chicago's Finest - My Own,,0.28541,,10,1,0.71459,0.28541,0.01316,0.00338
 originals,mp3 320,Little Chicago's Finest - My Own,,0.24125,,10,1,0.75875,0.24125,0.00968,0.00412
+audacity,time_stretch 0.8 audacity,Little Chicago's Finest - My Own,time_stretch,0.16217,,12,1,0.83783,0.16217,0.0078,0.00824
+audacity,time_stretch 0.9 audacity,Little Chicago's Finest - My Own,time_stretch,0.35794,,11,3,0.64206,0.35794,0.0201,0.00294
+audacity,time_stretch 1.1 audacity,Little Chicago's Finest - My Own,time_stretch,0.26449,,9,1,0.73551,0.26449,0.01351,0.00367
+audacity,time_stretch 1.25 audacity,Little Chicago's Finest - My Own,time_stretch,0.31466,,7,1,0.68534,0.31466,0.0155,0.00239
+audacity,pitch_shift -3 audacity,Little Chicago's Finest - My Own,pitch_shift,0.21144,,10,0,0.78856,0.21144,0.02452,0.01003
+audacity,pitch_shift -1 audacity,Little Chicago's Finest - My Own,pitch_shift,0.2188,,10,0,0.7812,0.2188,0.05126,0.01235
+audacity,pitch_shift 1 audacity,Little Chicago's Finest - My Own,pitch_shift,0.34973,,10,4,0.65027,0.34973,0.02532,0.00405
+audacity,pitch_shift 3 audacity,Little Chicago's Finest - My Own,pitch_shift,0.39582,,10,2,0.60418,0.39582,0.06863,0.00432
+audacity,resample 0.8 audacity,Little Chicago's Finest - My Own,resample,0.16468,,12,0,0.83532,0.03485,0.16468,0.14307
+audacity,resample 0.9 audacity,Little Chicago's Finest - My Own,resample,0.1802,,11,0,0.8198,0.03657,0.17465,0.1802
+audacity,resample 1.1 audacity,Little Chicago's Finest - My Own,resample,0.31633,,9,1,0.68367,0.09758,0.31633,0.09378
+audacity,resample 1.25 audacity,Little Chicago's Finest - My Own,resample,0.21717,,8,0,0.78283,0.21717,0.0285,0.02394
+audacity,export,Little Chicago's Finest - My Own,,0.23085,,10,0,0.76915,0.23085,0.01047,0.00407
 indist,original,Louis Cressy Band - Good Time,,0.0668,,10,0,0.9332,0.0668,0.0057,0.01233
 indist,time_stretch 0.8 librosa,Louis Cressy Band - Good Time,time_stretch,0.25489,,12,1,0.74511,0.25489,0.03451,0.00346
 indist,time_stretch 0.9 librosa,Louis Cressy Band - Good Time,time_stretch,0.276,,11,2,0.724,0.276,0.03245,0.00146
@@ -3128,6 +3388,19 @@ rooms,station pitch_shift 3 sox,Louis Cressy Band - Good Time,pitch_shift,0.5193
 originals,original,Louis Cressy Band - Good Time,,0.05252,,10,0,0.94748,0.05252,0.0039,0.01392
 originals,mp3 128,Louis Cressy Band - Good Time,,0.06258,,10,0,0.93742,0.06258,0.00533,0.01253
 originals,mp3 320,Louis Cressy Band - Good Time,,0.05133,,10,0,0.94867,0.05133,0.00353,0.01419
+audacity,time_stretch 0.8 audacity,Louis Cressy Band - Good Time,time_stretch,0.03761,,12,0,0.96239,0.03761,0.00295,0.01268
+audacity,time_stretch 0.9 audacity,Louis Cressy Band - Good Time,time_stretch,0.17859,,11,1,0.82141,0.17859,0.00919,0.0083
+audacity,time_stretch 1.1 audacity,Louis Cressy Band - Good Time,time_stretch,0.06154,,9,0,0.93846,0.06154,0.00718,0.00981
+audacity,time_stretch 1.25 audacity,Louis Cressy Band - Good Time,time_stretch,0.09319,,7,0,0.90681,0.09319,0.00729,0.00598
+audacity,pitch_shift -3 audacity,Louis Cressy Band - Good Time,pitch_shift,0.05644,,10,0,0.94356,0.04456,0.04004,0.05644
+audacity,pitch_shift -1 audacity,Louis Cressy Band - Good Time,pitch_shift,0.05875,,10,0,0.94125,0.04562,0.03512,0.05875
+audacity,pitch_shift 1 audacity,Louis Cressy Band - Good Time,pitch_shift,0.06743,,10,0,0.93257,0.06743,0.05425,0.05718
+audacity,pitch_shift 3 audacity,Louis Cressy Band - Good Time,pitch_shift,0.14468,,10,1,0.85532,0.14468,0.03662,0.01173
+audacity,resample 0.8 audacity,Louis Cressy Band - Good Time,resample,0.11397,,12,0,0.88603,0.02927,0.03917,0.11397
+audacity,resample 0.9 audacity,Louis Cressy Band - Good Time,resample,0.14442,,11,0,0.85558,0.0292,0.06884,0.14442
+audacity,resample 1.1 audacity,Louis Cressy Band - Good Time,resample,0.2475,,9,1,0.7525,0.01086,0.11034,0.2475
+audacity,resample 1.25 audacity,Louis Cressy Band - Good Time,resample,0.09772,,8,0,0.90228,0.01529,0.02413,0.09772
+audacity,export,Louis Cressy Band - Good Time,,0.05264,,10,0,0.94736,0.05264,0.0039,0.01393
 indist,original,Lyndsey Ollard - Catching Up,,0.26049,,10,2,0.73951,0.26049,0.03101,0.00378
 indist,time_stretch 0.8 librosa,Lyndsey Ollard - Catching Up,time_stretch,0.29629,,12,2,0.70371,0.29629,0.08376,0.00225
 indist,time_stretch 0.9 librosa,Lyndsey Ollard - Catching Up,time_stretch,0.39585,,11,3,0.60415,0.39585,0.04438,0.00185
@@ -3277,6 +3550,19 @@ rooms,station pitch_shift 3 sox,Lyndsey Ollard - Catching Up,pitch_shift,0.52031
 originals,original,Lyndsey Ollard - Catching Up,,0.25485,,10,2,0.74515,0.25485,0.0289,0.00418
 originals,mp3 128,Lyndsey Ollard - Catching Up,,0.26555,,10,1,0.73445,0.26555,0.02985,0.00359
 originals,mp3 320,Lyndsey Ollard - Catching Up,,0.22908,,10,1,0.77092,0.22908,0.02265,0.00471
+audacity,time_stretch 0.8 audacity,Lyndsey Ollard - Catching Up,time_stretch,0.1632,,12,0,0.8368,0.1632,0.00986,0.00951
+audacity,time_stretch 0.9 audacity,Lyndsey Ollard - Catching Up,time_stretch,0.28473,,11,1,0.71527,0.28473,0.04451,0.00199
+audacity,time_stretch 1.1 audacity,Lyndsey Ollard - Catching Up,time_stretch,0.29366,,9,2,0.70634,0.29366,0.02101,0.00575
+audacity,time_stretch 1.25 audacity,Lyndsey Ollard - Catching Up,time_stretch,0.40059,,7,1,0.59941,0.40059,0.05487,0.00071
+audacity,pitch_shift -3 audacity,Lyndsey Ollard - Catching Up,pitch_shift,0.20496,,10,0,0.79504,0.20496,0.09585,0.00832
+audacity,pitch_shift -1 audacity,Lyndsey Ollard - Catching Up,pitch_shift,0.14286,,10,0,0.85714,0.14286,0.09274,0.03497
+audacity,pitch_shift 1 audacity,Lyndsey Ollard - Catching Up,pitch_shift,0.1732,,10,1,0.8268,0.1732,0.14169,0.03239
+audacity,pitch_shift 3 audacity,Lyndsey Ollard - Catching Up,pitch_shift,0.24082,,10,1,0.75918,0.24082,0.12293,0.00395
+audacity,resample 0.8 audacity,Lyndsey Ollard - Catching Up,resample,0.16197,,12,1,0.83803,0.08018,0.16197,0.08314
+audacity,resample 0.9 audacity,Lyndsey Ollard - Catching Up,resample,0.20922,,11,2,0.79078,0.07951,0.20922,0.08919
+audacity,resample 1.1 audacity,Lyndsey Ollard - Catching Up,resample,0.4484,,9,4,0.5516,0.04945,0.4484,0.1495
+audacity,resample 1.25 audacity,Lyndsey Ollard - Catching Up,resample,0.27379,,8,2,0.72621,0.11043,0.27379,0.05367
+audacity,export,Lyndsey Ollard - Catching Up,,0.25426,,10,2,0.74574,0.25426,0.02851,0.00419
 indist,original,M.E.R.C. Music - Knockout,,0.09608,,10,0,0.90392,0.09608,0.03644,0.02884
 indist,time_stretch 0.8 librosa,M.E.R.C. Music - Knockout,time_stretch,0.62921,time_stretch,12,10,0.37079,0.62921,0.43094,0.00042
 indist,time_stretch 0.9 librosa,M.E.R.C. Music - Knockout,time_stretch,0.63142,time_stretch,11,9,0.36858,0.63142,0.42581,0.00027
@@ -3426,6 +3712,19 @@ rooms,station pitch_shift 3 sox,M.E.R.C. Music - Knockout,pitch_shift,0.74687,ti
 originals,original,M.E.R.C. Music - Knockout,,0.08777,,10,0,0.91223,0.08777,0.03032,0.03046
 originals,mp3 128,M.E.R.C. Music - Knockout,,0.09546,,10,0,0.90454,0.09546,0.04173,0.03264
 originals,mp3 320,M.E.R.C. Music - Knockout,,0.08829,,10,0,0.91171,0.08829,0.03647,0.03281
+audacity,time_stretch 0.8 audacity,M.E.R.C. Music - Knockout,time_stretch,0.13028,,12,0,0.86972,0.13028,0.03722,0.02275
+audacity,time_stretch 0.9 audacity,M.E.R.C. Music - Knockout,time_stretch,0.19757,,11,0,0.80243,0.19757,0.06994,0.01971
+audacity,time_stretch 1.1 audacity,M.E.R.C. Music - Knockout,time_stretch,0.1045,,9,0,0.8955,0.1045,0.03601,0.0388
+audacity,time_stretch 1.25 audacity,M.E.R.C. Music - Knockout,time_stretch,0.16664,,7,0,0.83336,0.16664,0.0533,0.01634
+audacity,pitch_shift -3 audacity,M.E.R.C. Music - Knockout,pitch_shift,0.11971,,10,0,0.88029,0.11971,0.06613,0.0343
+audacity,pitch_shift -1 audacity,M.E.R.C. Music - Knockout,pitch_shift,0.11566,,10,0,0.88434,0.11566,0.02344,0.01474
+audacity,pitch_shift 1 audacity,M.E.R.C. Music - Knockout,pitch_shift,0.23867,,10,0,0.76133,0.23867,0.02367,0.00894
+audacity,pitch_shift 3 audacity,M.E.R.C. Music - Knockout,pitch_shift,0.44717,,10,4,0.55283,0.44717,0.04717,0.00784
+audacity,resample 0.8 audacity,M.E.R.C. Music - Knockout,resample,0.07762,,12,0,0.92238,0.07762,0.02739,0.0259
+audacity,resample 0.9 audacity,M.E.R.C. Music - Knockout,resample,0.07681,,11,0,0.92319,0.04595,0.07681,0.07494
+audacity,resample 1.1 audacity,M.E.R.C. Music - Knockout,resample,0.14974,,9,0,0.85026,0.05195,0.14974,0.11926
+audacity,resample 1.25 audacity,M.E.R.C. Music - Knockout,resample,0.13831,,8,0,0.86169,0.13831,0.08806,0.05294
+audacity,export,M.E.R.C. Music - Knockout,,0.08779,,10,0,0.91221,0.08779,0.03029,0.03047
 indist,original,Moosmusic - Big Dummy Shake,,0.1455,,10,0,0.8545,0.01016,0.00708,0.1455
 indist,time_stretch 0.8 librosa,Moosmusic - Big Dummy Shake,time_stretch,0.26759,,12,4,0.73241,0.22783,0.26759,0.01934
 indist,time_stretch 0.9 librosa,Moosmusic - Big Dummy Shake,time_stretch,0.20735,,11,1,0.79265,0.19175,0.20735,0.0066
@@ -3575,6 +3874,19 @@ rooms,station pitch_shift 3 sox,Moosmusic - Big Dummy Shake,pitch_shift,0.73678,
 originals,original,Moosmusic - Big Dummy Shake,,0.1722,,10,1,0.8278,0.00686,0.00405,0.1722
 originals,mp3 128,Moosmusic - Big Dummy Shake,,0.11227,,10,0,0.88773,0.01004,0.00907,0.11227
 originals,mp3 320,Moosmusic - Big Dummy Shake,,0.14455,,10,0,0.85545,0.00712,0.00464,0.14455
+audacity,time_stretch 0.8 audacity,Moosmusic - Big Dummy Shake,time_stretch,0.13879,,12,0,0.86121,0.00898,0.00817,0.13879
+audacity,time_stretch 0.9 audacity,Moosmusic - Big Dummy Shake,time_stretch,0.09655,,11,0,0.90345,0.03684,0.03431,0.09655
+audacity,time_stretch 1.1 audacity,Moosmusic - Big Dummy Shake,time_stretch,0.12427,,9,0,0.87573,0.02821,0.00845,0.12427
+audacity,time_stretch 1.25 audacity,Moosmusic - Big Dummy Shake,time_stretch,0.07486,,7,0,0.92514,0.03733,0.01683,0.07486
+audacity,pitch_shift -3 audacity,Moosmusic - Big Dummy Shake,pitch_shift,0.14674,,10,0,0.85326,0.01301,0.07469,0.14674
+audacity,pitch_shift -1 audacity,Moosmusic - Big Dummy Shake,pitch_shift,0.1483,,10,0,0.8517,0.01463,0.04824,0.1483
+audacity,pitch_shift 1 audacity,Moosmusic - Big Dummy Shake,pitch_shift,0.10138,,10,0,0.89862,0.01745,0.01886,0.10138
+audacity,pitch_shift 3 audacity,Moosmusic - Big Dummy Shake,pitch_shift,0.08827,,10,0,0.91173,0.05046,0.07311,0.08827
+audacity,resample 0.8 audacity,Moosmusic - Big Dummy Shake,resample,0.28363,,12,0,0.71637,0.00394,0.04868,0.28363
+audacity,resample 0.9 audacity,Moosmusic - Big Dummy Shake,resample,0.37158,,11,2,0.62842,0.00235,0.02578,0.37158
+audacity,resample 1.1 audacity,Moosmusic - Big Dummy Shake,resample,0.25841,,9,1,0.74159,0.00571,0.02554,0.25841
+audacity,resample 1.25 audacity,Moosmusic - Big Dummy Shake,resample,0.16444,,8,0,0.83556,0.01111,0.01435,0.16444
+audacity,export,Moosmusic - Big Dummy Shake,,0.17221,,10,1,0.82779,0.00686,0.00405,0.17221
 indist,original,Motor Tapes - Shore,,0.06478,,10,0,0.93522,0.03331,0.03307,0.06478
 indist,time_stretch 0.8 librosa,Motor Tapes - Shore,time_stretch,0.11565,,12,0,0.88435,0.11314,0.11565,0.01327
 indist,time_stretch 0.9 librosa,Motor Tapes - Shore,time_stretch,0.11759,,11,0,0.88241,0.11759,0.08679,0.01279
@@ -3724,6 +4036,19 @@ rooms,station pitch_shift 3 sox,Motor Tapes - Shore,pitch_shift,0.43235,,10,5,0.
 originals,original,Motor Tapes - Shore,,0.06999,,10,0,0.93001,0.02806,0.02739,0.06999
 originals,mp3 128,Motor Tapes - Shore,,0.04087,,10,0,0.95913,0.03462,0.04087,0.03969
 originals,mp3 320,Motor Tapes - Shore,,0.06558,,10,0,0.93442,0.01986,0.02538,0.06558
+audacity,time_stretch 0.8 audacity,Motor Tapes - Shore,time_stretch,0.07079,,12,0,0.92921,0.03004,0.00899,0.07079
+audacity,time_stretch 0.9 audacity,Motor Tapes - Shore,time_stretch,0.06549,,11,0,0.93451,0.06549,0.05512,0.03151
+audacity,time_stretch 1.1 audacity,Motor Tapes - Shore,time_stretch,0.0583,,9,0,0.9417,0.0509,0.02457,0.0583
+audacity,time_stretch 1.25 audacity,Motor Tapes - Shore,time_stretch,0.08123,,7,0,0.91877,0.04992,0.01606,0.08123
+audacity,pitch_shift -3 audacity,Motor Tapes - Shore,pitch_shift,0.13094,,10,0,0.86906,0.05025,0.13094,0.06338
+audacity,pitch_shift -1 audacity,Motor Tapes - Shore,pitch_shift,0.05902,,10,0,0.94098,0.05902,0.0425,0.0251
+audacity,pitch_shift 1 audacity,Motor Tapes - Shore,pitch_shift,0.08372,,10,0,0.91628,0.04595,0.07688,0.08372
+audacity,pitch_shift 3 audacity,Motor Tapes - Shore,pitch_shift,0.10568,,10,0,0.89432,0.10568,0.05663,0.02699
+audacity,resample 0.8 audacity,Motor Tapes - Shore,resample,0.25664,,12,2,0.74336,0.01615,0.17397,0.25664
+audacity,resample 0.9 audacity,Motor Tapes - Shore,resample,0.43527,,11,6,0.56473,0.00601,0.1561,0.43527
+audacity,resample 1.1 audacity,Motor Tapes - Shore,resample,0.35803,,9,2,0.64197,0.00782,0.11456,0.35803
+audacity,resample 1.25 audacity,Motor Tapes - Shore,resample,0.08539,,8,0,0.91461,0.02668,0.01616,0.08539
+audacity,export,Motor Tapes - Shore,,0.06985,,10,0,0.93015,0.02807,0.02747,0.06985
 indist,original,Mu - Too Bright,,0.03538,,10,0,0.96462,0.02668,0.00124,0.03538
 indist,time_stretch 0.8 librosa,Mu - Too Bright,time_stretch,0.2005,,12,1,0.7995,0.2005,0.03455,0.0247
 indist,time_stretch 0.9 librosa,Mu - Too Bright,time_stretch,0.17925,,11,1,0.82075,0.17925,0.07162,0.00777
@@ -3873,6 +4198,19 @@ rooms,station pitch_shift 3 sox,Mu - Too Bright,pitch_shift,0.33484,,10,4,0.6651
 originals,original,Mu - Too Bright,,0.03702,,10,0,0.96298,0.02286,0.00102,0.03702
 originals,mp3 128,Mu - Too Bright,,0.03623,,10,0,0.96377,0.03467,0.00197,0.03623
 originals,mp3 320,Mu - Too Bright,,0.04092,,10,0,0.95908,0.02837,0.00166,0.04092
+audacity,time_stretch 0.8 audacity,Mu - Too Bright,time_stretch,0.06775,,12,0,0.93225,0.01278,0.00059,0.06775
+audacity,time_stretch 0.9 audacity,Mu - Too Bright,time_stretch,0.0491,,11,0,0.9509,0.04744,0.00244,0.0491
+audacity,time_stretch 1.1 audacity,Mu - Too Bright,time_stretch,0.03293,,9,0,0.96707,0.03293,0.00255,0.0235
+audacity,time_stretch 1.25 audacity,Mu - Too Bright,time_stretch,0.07549,,7,0,0.92451,0.07549,0.00529,0.01275
+audacity,pitch_shift -3 audacity,Mu - Too Bright,pitch_shift,0.05208,,10,0,0.94792,0.0423,0.01202,0.05208
+audacity,pitch_shift -1 audacity,Mu - Too Bright,pitch_shift,0.0931,,10,0,0.9069,0.01257,0.00647,0.0931
+audacity,pitch_shift 1 audacity,Mu - Too Bright,pitch_shift,0.10115,,10,0,0.89885,0.05212,0.01366,0.10115
+audacity,pitch_shift 3 audacity,Mu - Too Bright,pitch_shift,0.06704,,10,0,0.93296,0.04794,0.00998,0.06704
+audacity,resample 0.8 audacity,Mu - Too Bright,resample,0.20126,,12,0,0.79874,0.01167,0.02513,0.20126
+audacity,resample 0.9 audacity,Mu - Too Bright,resample,0.23554,,11,1,0.76446,0.00964,0.01758,0.23554
+audacity,resample 1.1 audacity,Mu - Too Bright,resample,0.42553,,9,3,0.57447,0.00444,0.05357,0.42553
+audacity,resample 1.25 audacity,Mu - Too Bright,resample,0.17768,,8,1,0.82232,0.02002,0.01419,0.17768
+audacity,export,Mu - Too Bright,,0.03701,,10,0,0.96299,0.02293,0.00102,0.03701
 indist,original,Nerve 9 - Pray For The Rain,,0.06769,,10,0,0.93231,0.06769,0.01138,0.0374
 indist,time_stretch 0.8 librosa,Nerve 9 - Pray For The Rain,time_stretch,0.36655,,12,1,0.63345,0.36655,0.09955,0.00225
 indist,time_stretch 0.9 librosa,Nerve 9 - Pray For The Rain,time_stretch,0.43551,,11,3,0.56449,0.43551,0.13705,0.00345
@@ -4022,6 +4360,19 @@ rooms,station pitch_shift 3 sox,Nerve 9 - Pray For The Rain,pitch_shift,0.61603,
 originals,original,Nerve 9 - Pray For The Rain,,0.05113,,10,0,0.94887,0.05113,0.00829,0.04144
 originals,mp3 128,Nerve 9 - Pray For The Rain,,0.07998,,10,0,0.92002,0.07998,0.0105,0.0314
 originals,mp3 320,Nerve 9 - Pray For The Rain,,0.06203,,10,0,0.93797,0.06203,0.0086,0.0383
+audacity,time_stretch 0.8 audacity,Nerve 9 - Pray For The Rain,time_stretch,0.04928,,12,0,0.95072,0.04928,0.0055,0.03233
+audacity,time_stretch 0.9 audacity,Nerve 9 - Pray For The Rain,time_stretch,0.10103,,11,0,0.89897,0.10103,0.01086,0.03785
+audacity,time_stretch 1.1 audacity,Nerve 9 - Pray For The Rain,time_stretch,0.05793,,9,0,0.94207,0.05793,0.006,0.04849
+audacity,time_stretch 1.25 audacity,Nerve 9 - Pray For The Rain,time_stretch,0.09908,,7,0,0.90092,0.09908,0.01915,0.03265
+audacity,pitch_shift -3 audacity,Nerve 9 - Pray For The Rain,pitch_shift,0.09373,,10,0,0.90627,0.09373,0.04981,0.03461
+audacity,pitch_shift -1 audacity,Nerve 9 - Pray For The Rain,pitch_shift,0.07501,,10,0,0.92499,0.07501,0.04752,0.03778
+audacity,pitch_shift 1 audacity,Nerve 9 - Pray For The Rain,pitch_shift,0.09538,,10,0,0.90462,0.08998,0.02527,0.09538
+audacity,pitch_shift 3 audacity,Nerve 9 - Pray For The Rain,pitch_shift,0.0924,,10,0,0.9076,0.06208,0.05269,0.0924
+audacity,resample 0.8 audacity,Nerve 9 - Pray For The Rain,resample,0.22818,,12,0,0.77182,0.01926,0.06421,0.22818
+audacity,resample 0.9 audacity,Nerve 9 - Pray For The Rain,resample,0.1817,,11,0,0.8183,0.02165,0.04111,0.1817
+audacity,resample 1.1 audacity,Nerve 9 - Pray For The Rain,resample,0.32702,,9,0,0.67298,0.00859,0.06919,0.32702
+audacity,resample 1.25 audacity,Nerve 9 - Pray For The Rain,resample,0.18288,,8,0,0.81712,0.01932,0.03737,0.18288
+audacity,export,Nerve 9 - Pray For The Rain,,0.05135,,10,0,0.94865,0.05135,0.00829,0.04144
 indist,original,PR - Happy Daze,,0.11433,,10,0,0.88567,0.10238,0.11433,0.067
 indist,time_stretch 0.8 librosa,PR - Happy Daze,time_stretch,0.28898,,12,1,0.71102,0.28824,0.28898,0.01135
 indist,time_stretch 0.9 librosa,PR - Happy Daze,time_stretch,0.41356,,11,5,0.58644,0.39246,0.41356,0.00757
@@ -4171,6 +4522,19 @@ rooms,station pitch_shift 3 sox,PR - Happy Daze,pitch_shift,0.95655,pitch_shift|
 originals,original,PR - Happy Daze,,0.09554,,10,0,0.90446,0.09251,0.09554,0.07172
 originals,mp3 128,PR - Happy Daze,,0.12681,,10,0,0.87319,0.12626,0.12681,0.05813
 originals,mp3 320,PR - Happy Daze,,0.10863,,10,0,0.89137,0.10863,0.10662,0.06321
+audacity,time_stretch 0.8 audacity,PR - Happy Daze,time_stretch,0.09666,,12,0,0.90334,0.09666,0.06801,0.06279
+audacity,time_stretch 0.9 audacity,PR - Happy Daze,time_stretch,0.17929,,11,0,0.82071,0.17929,0.16114,0.04503
+audacity,time_stretch 1.1 audacity,PR - Happy Daze,time_stretch,0.14718,,9,0,0.85282,0.14718,0.12596,0.04892
+audacity,time_stretch 1.25 audacity,PR - Happy Daze,time_stretch,0.18221,,7,0,0.81779,0.18221,0.16663,0.04205
+audacity,pitch_shift -3 audacity,PR - Happy Daze,pitch_shift,0.18396,,10,0,0.81604,0.18396,0.08603,0.02906
+audacity,pitch_shift -1 audacity,PR - Happy Daze,pitch_shift,0.14385,,10,0,0.85615,0.14385,0.09926,0.0468
+audacity,pitch_shift 1 audacity,PR - Happy Daze,pitch_shift,0.20354,,10,0,0.79646,0.11127,0.20354,0.08537
+audacity,pitch_shift 3 audacity,PR - Happy Daze,pitch_shift,0.24168,,10,0,0.75832,0.21555,0.24168,0.04863
+audacity,resample 0.8 audacity,PR - Happy Daze,resample,0.09813,,12,0,0.90187,0.05558,0.07133,0.09813
+audacity,resample 0.9 audacity,PR - Happy Daze,resample,0.09813,,11,0,0.90187,0.09813,0.08351,0.0526
+audacity,resample 1.1 audacity,PR - Happy Daze,resample,0.16353,,9,0,0.83647,0.16353,0.0288,0.01767
+audacity,resample 1.25 audacity,PR - Happy Daze,resample,0.12087,,8,0,0.87913,0.12087,0.05497,0.03518
+audacity,export,PR - Happy Daze,,0.09553,,10,0,0.90447,0.0925,0.09553,0.07172
 indist,original,PR - Oh No,,0.07129,,10,0,0.92871,0.07129,0.0226,0.04625
 indist,time_stretch 0.8 librosa,PR - Oh No,time_stretch,0.52531,time_stretch,12,7,0.47469,0.52531,0.18323,0.01222
 indist,time_stretch 0.9 librosa,PR - Oh No,time_stretch,0.59761,time_stretch,11,9,0.40239,0.59761,0.29534,0.00815
@@ -4320,6 +4684,19 @@ rooms,station pitch_shift 3 sox,PR - Oh No,pitch_shift,0.87612,pitch_shift|time_
 originals,original,PR - Oh No,,0.07416,,10,0,0.92584,0.07416,0.01898,0.04402
 originals,mp3 128,PR - Oh No,,0.08431,,10,0,0.91569,0.08431,0.0266,0.04487
 originals,mp3 320,PR - Oh No,,0.072,,10,0,0.928,0.072,0.02258,0.04515
+audacity,time_stretch 0.8 audacity,PR - Oh No,time_stretch,0.09845,,12,0,0.90155,0.09845,0.02862,0.04374
+audacity,time_stretch 0.9 audacity,PR - Oh No,time_stretch,0.15522,,11,0,0.84478,0.15522,0.04317,0.03422
+audacity,time_stretch 1.1 audacity,PR - Oh No,time_stretch,0.10236,,9,0,0.89764,0.10236,0.03217,0.04141
+audacity,time_stretch 1.25 audacity,PR - Oh No,time_stretch,0.19529,,7,0,0.80471,0.19529,0.05483,0.02397
+audacity,pitch_shift -3 audacity,PR - Oh No,pitch_shift,0.10642,,10,0,0.89358,0.10642,0.02999,0.03205
+audacity,pitch_shift -1 audacity,PR - Oh No,pitch_shift,0.07833,,10,0,0.92167,0.07833,0.017,0.03501
+audacity,pitch_shift 1 audacity,PR - Oh No,pitch_shift,0.07678,,10,0,0.92322,0.07678,0.0388,0.04437
+audacity,pitch_shift 3 audacity,PR - Oh No,pitch_shift,0.11294,,10,0,0.88706,0.11294,0.04068,0.05038
+audacity,resample 0.8 audacity,PR - Oh No,resample,0.14467,,12,0,0.85533,0.02931,0.03263,0.14467
+audacity,resample 0.9 audacity,PR - Oh No,resample,0.16656,,11,0,0.83344,0.02623,0.03202,0.16656
+audacity,resample 1.1 audacity,PR - Oh No,resample,0.21633,,9,0,0.78367,0.01876,0.04907,0.21633
+audacity,resample 1.25 audacity,PR - Oh No,resample,0.12125,,8,0,0.87875,0.12125,0.0201,0.03683
+audacity,export,PR - Oh No,,0.07414,,10,0,0.92586,0.07414,0.01897,0.04404
 indist,original,Punkdisco - Oral Hygiene,,0.17443,,10,1,0.82557,0.00918,0.00396,0.17443
 indist,time_stretch 0.8 librosa,Punkdisco - Oral Hygiene,time_stretch,0.20125,,12,4,0.79875,0.17374,0.04398,0.20125
 indist,time_stretch 0.9 librosa,Punkdisco - Oral Hygiene,time_stretch,0.20369,,11,2,0.79631,0.17122,0.03086,0.20369
@@ -4469,6 +4846,19 @@ rooms,station pitch_shift 3 sox,Punkdisco - Oral Hygiene,pitch_shift,0.40536,,10
 originals,original,Punkdisco - Oral Hygiene,,0.18404,,10,1,0.81596,0.00748,0.00311,0.18404
 originals,mp3 128,Punkdisco - Oral Hygiene,,0.16842,,10,1,0.83158,0.00931,0.00406,0.16842
 originals,mp3 320,Punkdisco - Oral Hygiene,,0.18415,,10,1,0.81585,0.00775,0.00322,0.18415
+audacity,time_stretch 0.8 audacity,Punkdisco - Oral Hygiene,time_stretch,0.19809,,12,2,0.80191,0.008,0.0044,0.19809
+audacity,time_stretch 0.9 audacity,Punkdisco - Oral Hygiene,time_stretch,0.19267,,11,2,0.80733,0.01558,0.00571,0.19267
+audacity,time_stretch 1.1 audacity,Punkdisco - Oral Hygiene,time_stretch,0.18257,,9,2,0.81743,0.00791,0.00422,0.18257
+audacity,time_stretch 1.25 audacity,Punkdisco - Oral Hygiene,time_stretch,0.16212,,7,1,0.83788,0.01524,0.0053,0.16212
+audacity,pitch_shift -3 audacity,Punkdisco - Oral Hygiene,pitch_shift,0.08816,,10,0,0.91184,0.0213,0.01874,0.08816
+audacity,pitch_shift -1 audacity,Punkdisco - Oral Hygiene,pitch_shift,0.16607,,10,0,0.83393,0.01399,0.00839,0.16607
+audacity,pitch_shift 1 audacity,Punkdisco - Oral Hygiene,pitch_shift,0.18566,,10,1,0.81434,0.0176,0.00728,0.18566
+audacity,pitch_shift 3 audacity,Punkdisco - Oral Hygiene,pitch_shift,0.21996,,10,3,0.78004,0.06187,0.01185,0.21996
+audacity,resample 0.8 audacity,Punkdisco - Oral Hygiene,resample,0.15885,,12,0,0.84115,0.01953,0.038,0.15885
+audacity,resample 0.9 audacity,Punkdisco - Oral Hygiene,resample,0.27284,,11,0,0.72716,0.00596,0.013,0.27284
+audacity,resample 1.1 audacity,Punkdisco - Oral Hygiene,resample,0.48689,,9,5,0.51311,0.00157,0.00906,0.48689
+audacity,resample 1.25 audacity,Punkdisco - Oral Hygiene,resample,0.35826,,8,3,0.64174,0.00629,0.00753,0.35826
+audacity,export,Punkdisco - Oral Hygiene,,0.18404,,10,1,0.81596,0.00747,0.00311,0.18404
 indist,original,Raft Monk - Tiring,,0.24853,,10,2,0.75147,0.24853,0.03296,0.00484
 indist,time_stretch 0.8 librosa,Raft Monk - Tiring,time_stretch,0.3526,,12,3,0.6474,0.3526,0.07672,0.00132
 indist,time_stretch 0.9 librosa,Raft Monk - Tiring,time_stretch,0.39345,,11,1,0.60655,0.39345,0.06046,0.00104
@@ -4618,6 +5008,19 @@ rooms,station pitch_shift 3 sox,Raft Monk - Tiring,pitch_shift,0.69248,time_stre
 originals,original,Raft Monk - Tiring,,0.23459,,10,2,0.76541,0.23459,0.02946,0.00485
 originals,mp3 128,Raft Monk - Tiring,,0.24833,,10,2,0.75167,0.24833,0.02792,0.00366
 originals,mp3 320,Raft Monk - Tiring,,0.22524,,10,2,0.77476,0.22524,0.02564,0.00408
+audacity,time_stretch 0.8 audacity,Raft Monk - Tiring,time_stretch,0.20549,,12,1,0.79451,0.20549,0.01317,0.00643
+audacity,time_stretch 0.9 audacity,Raft Monk - Tiring,time_stretch,0.36851,,11,3,0.63149,0.36851,0.04994,0.00214
+audacity,time_stretch 1.1 audacity,Raft Monk - Tiring,time_stretch,0.25903,,9,1,0.74097,0.25903,0.04367,0.00437
+audacity,time_stretch 1.25 audacity,Raft Monk - Tiring,time_stretch,0.34742,,7,1,0.65258,0.34742,0.05118,0.00234
+audacity,pitch_shift -3 audacity,Raft Monk - Tiring,pitch_shift,0.19676,,10,0,0.80324,0.19676,0.10221,0.01153
+audacity,pitch_shift -1 audacity,Raft Monk - Tiring,pitch_shift,0.16928,,10,1,0.83072,0.16928,0.07561,0.01409
+audacity,pitch_shift 1 audacity,Raft Monk - Tiring,pitch_shift,0.33395,,10,1,0.66605,0.33395,0.02315,0.0018
+audacity,pitch_shift 3 audacity,Raft Monk - Tiring,pitch_shift,0.44654,,10,3,0.55346,0.44654,0.02706,0.00135
+audacity,resample 0.8 audacity,Raft Monk - Tiring,resample,0.13819,,12,1,0.86181,0.13819,0.06148,0.03288
+audacity,resample 0.9 audacity,Raft Monk - Tiring,resample,0.16806,,11,2,0.83194,0.16806,0.03584,0.01502
+audacity,resample 1.1 audacity,Raft Monk - Tiring,resample,0.34244,,9,2,0.65756,0.0738,0.34244,0.08898
+audacity,resample 1.25 audacity,Raft Monk - Tiring,resample,0.13309,,8,0,0.86691,0.09377,0.13309,0.05894
+audacity,export,Raft Monk - Tiring,,0.23466,,10,2,0.76534,0.23466,0.02947,0.00485
 indist,original,Sambasevam Shanmugam - Kaathaadi,,0.05692,,10,0,0.94308,0.0241,0.01181,0.05692
 indist,time_stretch 0.8 librosa,Sambasevam Shanmugam - Kaathaadi,time_stretch,0.50274,time_stretch,12,6,0.49726,0.50274,0.26013,0.00535
 indist,time_stretch 0.9 librosa,Sambasevam Shanmugam - Kaathaadi,time_stretch,0.50045,time_stretch,11,7,0.49955,0.50045,0.2834,0.00145
@@ -4767,6 +5170,19 @@ rooms,station pitch_shift 3 sox,Sambasevam Shanmugam - Kaathaadi,pitch_shift,0.5
 originals,original,Sambasevam Shanmugam - Kaathaadi,,0.06278,,10,0,0.93722,0.01927,0.00935,0.06278
 originals,mp3 128,Sambasevam Shanmugam - Kaathaadi,,0.04282,,10,0,0.95718,0.02847,0.01657,0.04282
 originals,mp3 320,Sambasevam Shanmugam - Kaathaadi,,0.05604,,10,0,0.94396,0.02029,0.01122,0.05604
+audacity,time_stretch 0.8 audacity,Sambasevam Shanmugam - Kaathaadi,time_stretch,0.05103,,12,0,0.94897,0.02758,0.0094,0.05103
+audacity,time_stretch 0.9 audacity,Sambasevam Shanmugam - Kaathaadi,time_stretch,0.08977,,11,0,0.91023,0.08977,0.03845,0.02736
+audacity,time_stretch 1.1 audacity,Sambasevam Shanmugam - Kaathaadi,time_stretch,0.04406,,9,0,0.95594,0.02813,0.02333,0.04406
+audacity,time_stretch 1.25 audacity,Sambasevam Shanmugam - Kaathaadi,time_stretch,0.07765,,7,0,0.92235,0.07765,0.02878,0.02917
+audacity,pitch_shift -3 audacity,Sambasevam Shanmugam - Kaathaadi,pitch_shift,0.0664,,10,0,0.9336,0.0664,0.01145,0.01387
+audacity,pitch_shift -1 audacity,Sambasevam Shanmugam - Kaathaadi,pitch_shift,0.04643,,10,0,0.95357,0.04643,0.00301,0.01205
+audacity,pitch_shift 1 audacity,Sambasevam Shanmugam - Kaathaadi,pitch_shift,0.06482,,10,0,0.93518,0.06482,0.01831,0.02716
+audacity,pitch_shift 3 audacity,Sambasevam Shanmugam - Kaathaadi,pitch_shift,0.10421,,10,0,0.89579,0.08993,0.10421,0.04256
+audacity,resample 0.8 audacity,Sambasevam Shanmugam - Kaathaadi,resample,0.24281,,12,0,0.75719,0.01124,0.08079,0.24281
+audacity,resample 0.9 audacity,Sambasevam Shanmugam - Kaathaadi,resample,0.33478,,11,0,0.66522,0.00761,0.08468,0.33478
+audacity,resample 1.1 audacity,Sambasevam Shanmugam - Kaathaadi,resample,0.44711,,9,4,0.55289,0.00686,0.06693,0.44711
+audacity,resample 1.25 audacity,Sambasevam Shanmugam - Kaathaadi,resample,0.10262,,8,0,0.89738,0.0283,0.00249,0.10262
+audacity,export,Sambasevam Shanmugam - Kaathaadi,,0.06284,,10,0,0.93716,0.01923,0.00935,0.06284
 indist,original,Secretariat - Borderline,,0.27994,,10,1,0.72006,0.27994,0.00132,0.00106
 indist,time_stretch 0.8 librosa,Secretariat - Borderline,time_stretch,0.37687,,12,3,0.62313,0.37687,0.00685,0.0005
 indist,time_stretch 0.9 librosa,Secretariat - Borderline,time_stretch,0.36279,,11,2,0.63721,0.36279,0.00401,0.0003
@@ -4916,6 +5332,19 @@ rooms,station pitch_shift 3 sox,Secretariat - Borderline,pitch_shift,0.52924,tim
 originals,original,Secretariat - Borderline,,0.23005,,10,1,0.76995,0.23005,0.00091,0.00129
 originals,mp3 128,Secretariat - Borderline,,0.28825,,10,2,0.71175,0.28825,0.00148,0.00132
 originals,mp3 320,Secretariat - Borderline,,0.19696,,10,1,0.80304,0.19696,0.00085,0.00199
+audacity,time_stretch 0.8 audacity,Secretariat - Borderline,time_stretch,0.16162,,12,0,0.83838,0.16162,0.00079,0.00191
+audacity,time_stretch 0.9 audacity,Secretariat - Borderline,time_stretch,0.31485,,11,1,0.68515,0.31485,0.00299,0.00033
+audacity,time_stretch 1.1 audacity,Secretariat - Borderline,time_stretch,0.33548,,9,2,0.66452,0.33548,0.00202,0.00097
+audacity,time_stretch 1.25 audacity,Secretariat - Borderline,time_stretch,0.40978,,7,2,0.59022,0.40978,0.00342,0.00036
+audacity,pitch_shift -3 audacity,Secretariat - Borderline,pitch_shift,0.1497,,10,0,0.8503,0.1497,0.02392,0.01051
+audacity,pitch_shift -1 audacity,Secretariat - Borderline,pitch_shift,0.13136,,10,0,0.86864,0.13136,0.06248,0.01881
+audacity,pitch_shift 1 audacity,Secretariat - Borderline,pitch_shift,0.17786,,10,0,0.82214,0.17786,0.04026,0.01091
+audacity,pitch_shift 3 audacity,Secretariat - Borderline,pitch_shift,0.17865,,10,1,0.82135,0.17865,0.09602,0.01497
+audacity,resample 0.8 audacity,Secretariat - Borderline,resample,0.13993,,12,0,0.86007,0.04173,0.05953,0.13993
+audacity,resample 0.9 audacity,Secretariat - Borderline,resample,0.14051,,11,0,0.85949,0.04028,0.14051,0.10732
+audacity,resample 1.1 audacity,Secretariat - Borderline,resample,0.3978,,9,4,0.6022,0.02934,0.3978,0.19469
+audacity,resample 1.25 audacity,Secretariat - Borderline,resample,0.16239,,8,0,0.83761,0.08186,0.16239,0.0909
+audacity,export,Secretariat - Borderline,,0.23007,,10,1,0.76993,0.23007,0.00091,0.00129
 indist,original,Secretariat - Over The Top,,0.06903,,10,0,0.93097,0.06903,0.00234,0.0071
 indist,time_stretch 0.8 librosa,Secretariat - Over The Top,time_stretch,0.40837,,12,4,0.59163,0.40837,0.08396,0.00093
 indist,time_stretch 0.9 librosa,Secretariat - Over The Top,time_stretch,0.38843,,11,3,0.61157,0.38843,0.03242,0.00043
@@ -5065,6 +5494,19 @@ rooms,station pitch_shift 3 sox,Secretariat - Over The Top,pitch_shift,0.64584,t
 originals,original,Secretariat - Over The Top,,0.05765,,10,0,0.94235,0.05765,0.00159,0.00857
 originals,mp3 128,Secretariat - Over The Top,,0.06817,,10,0,0.93183,0.06817,0.00217,0.00784
 originals,mp3 320,Secretariat - Over The Top,,0.04186,,10,0,0.95814,0.04186,0.00123,0.009
+audacity,time_stretch 0.8 audacity,Secretariat - Over The Top,time_stretch,0.06223,,12,0,0.93777,0.06223,0.00267,0.01564
+audacity,time_stretch 0.9 audacity,Secretariat - Over The Top,time_stretch,0.10573,,11,0,0.89427,0.10573,0.00394,0.00963
+audacity,time_stretch 1.1 audacity,Secretariat - Over The Top,time_stretch,0.12451,,9,0,0.87549,0.12451,0.00402,0.00633
+audacity,time_stretch 1.25 audacity,Secretariat - Over The Top,time_stretch,0.14377,,7,0,0.85623,0.14377,0.00571,0.00317
+audacity,pitch_shift -3 audacity,Secretariat - Over The Top,pitch_shift,0.10268,,10,0,0.89732,0.03804,0.03534,0.10268
+audacity,pitch_shift -1 audacity,Secretariat - Over The Top,pitch_shift,0.10232,,10,0,0.89768,0.03261,0.02469,0.10232
+audacity,pitch_shift 1 audacity,Secretariat - Over The Top,pitch_shift,0.10469,,10,0,0.89531,0.10469,0.00759,0.02394
+audacity,pitch_shift 3 audacity,Secretariat - Over The Top,pitch_shift,0.14397,,10,0,0.85603,0.14397,0.00957,0.02418
+audacity,resample 0.8 audacity,Secretariat - Over The Top,resample,0.17259,,12,0,0.82741,0.00746,0.01715,0.17259
+audacity,resample 0.9 audacity,Secretariat - Over The Top,resample,0.16012,,11,0,0.83988,0.02762,0.03967,0.16012
+audacity,resample 1.1 audacity,Secretariat - Over The Top,resample,0.28724,,9,1,0.71276,0.0116,0.16749,0.28724
+audacity,resample 1.25 audacity,Secretariat - Over The Top,resample,0.21002,,8,1,0.78998,0.01729,0.03138,0.21002
+audacity,export,Secretariat - Over The Top,,0.05769,,10,0,0.94231,0.05769,0.00159,0.00858
 indist,original,Side Effects Project - Sing With Me,,0.10231,,10,0,0.89769,0.02614,0.03984,0.10231
 indist,time_stretch 0.8 librosa,Side Effects Project - Sing With Me,time_stretch,0.35684,,12,3,0.64316,0.23599,0.35684,0.00775
 indist,time_stretch 0.9 librosa,Side Effects Project - Sing With Me,time_stretch,0.36745,,11,4,0.63255,0.28183,0.36745,0.00715
@@ -5214,6 +5656,19 @@ rooms,station pitch_shift 3 sox,Side Effects Project - Sing With Me,pitch_shift,
 originals,original,Side Effects Project - Sing With Me,,0.1096,,10,0,0.8904,0.02388,0.03569,0.1096
 originals,mp3 128,Side Effects Project - Sing With Me,,0.08639,,10,0,0.91361,0.0384,0.06653,0.08639
 originals,mp3 320,Side Effects Project - Sing With Me,,0.10061,,10,0,0.89939,0.02962,0.05404,0.10061
+audacity,time_stretch 0.8 audacity,Side Effects Project - Sing With Me,time_stretch,0.08467,,12,0,0.91533,0.03797,0.03827,0.08467
+audacity,time_stretch 0.9 audacity,Side Effects Project - Sing With Me,time_stretch,0.08097,,11,0,0.91903,0.05045,0.06759,0.08097
+audacity,time_stretch 1.1 audacity,Side Effects Project - Sing With Me,time_stretch,0.08501,,9,0,0.91499,0.04619,0.08501,0.06614
+audacity,time_stretch 1.25 audacity,Side Effects Project - Sing With Me,time_stretch,0.07683,,7,0,0.92317,0.05025,0.0715,0.07683
+audacity,pitch_shift -3 audacity,Side Effects Project - Sing With Me,pitch_shift,0.06767,,10,0,0.93233,0.04896,0.06547,0.06767
+audacity,pitch_shift -1 audacity,Side Effects Project - Sing With Me,pitch_shift,0.06223,,10,0,0.93777,0.05334,0.03418,0.06223
+audacity,pitch_shift 1 audacity,Side Effects Project - Sing With Me,pitch_shift,0.09211,,10,0,0.90789,0.04763,0.08195,0.09211
+audacity,pitch_shift 3 audacity,Side Effects Project - Sing With Me,pitch_shift,0.15176,,10,0,0.84824,0.15176,0.14427,0.0264
+audacity,resample 0.8 audacity,Side Effects Project - Sing With Me,resample,0.11941,,12,0,0.88059,0.01639,0.02094,0.11941
+audacity,resample 0.9 audacity,Side Effects Project - Sing With Me,resample,0.06261,,11,0,0.93739,0.02555,0.0147,0.06261
+audacity,resample 1.1 audacity,Side Effects Project - Sing With Me,resample,0.20052,,9,0,0.79948,0.02802,0.04053,0.20052
+audacity,resample 1.25 audacity,Side Effects Project - Sing With Me,resample,0.16297,,8,0,0.83703,0.02731,0.05133,0.16297
+audacity,export,Side Effects Project - Sing With Me,,0.10954,,10,0,0.89046,0.0239,0.03576,0.10954
 indist,original,Signe Jakobsen - What Have You Done To Me,,0.04253,,10,0,0.95747,0.04253,0.0048,0.02241
 indist,time_stretch 0.8 librosa,Signe Jakobsen - What Have You Done To Me,time_stretch,0.36677,,12,4,0.63323,0.36677,0.13378,0.00238
 indist,time_stretch 0.9 librosa,Signe Jakobsen - What Have You Done To Me,time_stretch,0.40084,,11,3,0.59916,0.40084,0.13694,0.00126
@@ -5363,6 +5818,19 @@ rooms,station pitch_shift 3 sox,Signe Jakobsen - What Have You Done To Me,pitch_
 originals,original,Signe Jakobsen - What Have You Done To Me,,0.03376,,10,0,0.96624,0.03376,0.00322,0.02509
 originals,mp3 128,Signe Jakobsen - What Have You Done To Me,,0.04832,,10,0,0.95168,0.04832,0.0054,0.02069
 originals,mp3 320,Signe Jakobsen - What Have You Done To Me,,0.03588,,10,0,0.96412,0.03588,0.00415,0.02526
+audacity,time_stretch 0.8 audacity,Signe Jakobsen - What Have You Done To Me,time_stretch,0.03738,,12,0,0.96262,0.03738,0.00354,0.02335
+audacity,time_stretch 0.9 audacity,Signe Jakobsen - What Have You Done To Me,time_stretch,0.0785,,11,0,0.9215,0.0785,0.01004,0.02275
+audacity,time_stretch 1.1 audacity,Signe Jakobsen - What Have You Done To Me,time_stretch,0.04323,,9,0,0.95677,0.04323,0.00384,0.02503
+audacity,time_stretch 1.25 audacity,Signe Jakobsen - What Have You Done To Me,time_stretch,0.08319,,7,0,0.91681,0.08319,0.00887,0.01521
+audacity,pitch_shift -3 audacity,Signe Jakobsen - What Have You Done To Me,pitch_shift,0.05371,,10,0,0.94629,0.05371,0.00741,0.0232
+audacity,pitch_shift -1 audacity,Signe Jakobsen - What Have You Done To Me,pitch_shift,0.04642,,10,0,0.95358,0.04642,0.00886,0.02002
+audacity,pitch_shift 1 audacity,Signe Jakobsen - What Have You Done To Me,pitch_shift,0.05153,,10,0,0.94847,0.05153,0.01743,0.04087
+audacity,pitch_shift 3 audacity,Signe Jakobsen - What Have You Done To Me,pitch_shift,0.12026,,10,0,0.87974,0.12026,0.07637,0.0464
+audacity,resample 0.8 audacity,Signe Jakobsen - What Have You Done To Me,resample,0.19959,,12,0,0.80041,0.01887,0.02433,0.19959
+audacity,resample 0.9 audacity,Signe Jakobsen - What Have You Done To Me,resample,0.19,,11,0,0.81,0.01297,0.03839,0.19
+audacity,resample 1.1 audacity,Signe Jakobsen - What Have You Done To Me,resample,0.34111,,9,1,0.65889,0.00666,0.03931,0.34111
+audacity,resample 1.25 audacity,Signe Jakobsen - What Have You Done To Me,resample,0.05274,,8,0,0.94726,0.02064,0.00391,0.05274
+audacity,export,Signe Jakobsen - What Have You Done To Me,,0.03383,,10,0,0.96617,0.03383,0.00323,0.02509
 indist,original,Skelpolu - Resurrection,,0.07305,,10,0,0.92695,0.07305,0.02106,0.02116
 indist,time_stretch 0.8 librosa,Skelpolu - Resurrection,time_stretch,0.323,,12,3,0.677,0.323,0.13604,0.00152
 indist,time_stretch 0.9 librosa,Skelpolu - Resurrection,time_stretch,0.45989,,11,4,0.54011,0.45989,0.10597,0.00261
@@ -5512,6 +5980,19 @@ rooms,station pitch_shift 3 sox,Skelpolu - Resurrection,pitch_shift,0.43088,,10,
 originals,original,Skelpolu - Resurrection,,0.03485,,10,0,0.96515,0.02734,0.00739,0.03485
 originals,mp3 128,Skelpolu - Resurrection,,0.03514,,10,0,0.96486,0.03514,0.01191,0.02946
 originals,mp3 320,Skelpolu - Resurrection,,0.03336,,10,0,0.96664,0.0253,0.00875,0.03336
+audacity,time_stretch 0.8 audacity,Skelpolu - Resurrection,time_stretch,0.05731,,12,0,0.94269,0.01897,0.00661,0.05731
+audacity,time_stretch 0.9 audacity,Skelpolu - Resurrection,time_stretch,0.05131,,11,0,0.94869,0.05131,0.01215,0.0215
+audacity,time_stretch 1.1 audacity,Skelpolu - Resurrection,time_stretch,0.03208,,9,0,0.96792,0.03208,0.01068,0.02755
+audacity,time_stretch 1.25 audacity,Skelpolu - Resurrection,time_stretch,0.0449,,7,0,0.9551,0.0449,0.01474,0.0307
+audacity,pitch_shift -3 audacity,Skelpolu - Resurrection,pitch_shift,0.03674,,10,0,0.96326,0.03674,0.00421,0.03056
+audacity,pitch_shift -1 audacity,Skelpolu - Resurrection,pitch_shift,0.05928,,10,0,0.94072,0.05928,0.0015,0.00633
+audacity,pitch_shift 1 audacity,Skelpolu - Resurrection,pitch_shift,0.08091,,10,0,0.91909,0.08091,0.00436,0.0058
+audacity,pitch_shift 3 audacity,Skelpolu - Resurrection,pitch_shift,0.08567,,10,0,0.91433,0.08567,0.00405,0.01572
+audacity,resample 0.8 audacity,Skelpolu - Resurrection,resample,0.05394,,12,0,0.94606,0.01826,0.00798,0.05394
+audacity,resample 0.9 audacity,Skelpolu - Resurrection,resample,0.20471,,11,1,0.79529,0.00926,0.06451,0.20471
+audacity,resample 1.1 audacity,Skelpolu - Resurrection,resample,0.39705,,9,4,0.60295,0.00552,0.13693,0.39705
+audacity,resample 1.25 audacity,Skelpolu - Resurrection,resample,0.2164,,8,1,0.7836,0.01118,0.06994,0.2164
+audacity,export,Skelpolu - Resurrection,,0.03484,,10,0,0.96516,0.02735,0.0074,0.03484
 indist,original,Speak Softly - Broken Man,,0.09628,,10,0,0.90372,0.09628,0.02113,0.02784
 indist,time_stretch 0.8 librosa,Speak Softly - Broken Man,time_stretch,0.58388,time_stretch,12,9,0.41612,0.58388,0.23844,0.00142
 indist,time_stretch 0.9 librosa,Speak Softly - Broken Man,time_stretch,0.60118,time_stretch,11,7,0.39882,0.60118,0.16688,0.00021
@@ -5661,6 +6142,19 @@ rooms,station pitch_shift 3 sox,Speak Softly - Broken Man,pitch_shift,0.76204,pi
 originals,original,Speak Softly - Broken Man,,0.09692,,10,0,0.90308,0.09692,0.02118,0.0276
 originals,mp3 128,Speak Softly - Broken Man,,0.12987,,10,0,0.87013,0.12987,0.02753,0.02271
 originals,mp3 320,Speak Softly - Broken Man,,0.10876,,10,0,0.89124,0.10876,0.02214,0.02747
+audacity,time_stretch 0.8 audacity,Speak Softly - Broken Man,time_stretch,0.10755,,12,0,0.89245,0.10755,0.02436,0.03304
+audacity,time_stretch 0.9 audacity,Speak Softly - Broken Man,time_stretch,0.17416,,11,0,0.82584,0.17416,0.05209,0.01924
+audacity,time_stretch 1.1 audacity,Speak Softly - Broken Man,time_stretch,0.12412,,9,0,0.87588,0.12412,0.02225,0.01947
+audacity,time_stretch 1.25 audacity,Speak Softly - Broken Man,time_stretch,0.12495,,7,0,0.87505,0.12495,0.03832,0.01643
+audacity,pitch_shift -3 audacity,Speak Softly - Broken Man,pitch_shift,0.13684,,10,0,0.86316,0.13684,0.01849,0.0268
+audacity,pitch_shift -1 audacity,Speak Softly - Broken Man,pitch_shift,0.11151,,10,0,0.88849,0.11151,0.02541,0.02158
+audacity,pitch_shift 1 audacity,Speak Softly - Broken Man,pitch_shift,0.13932,,10,0,0.86068,0.13932,0.11892,0.05056
+audacity,pitch_shift 3 audacity,Speak Softly - Broken Man,pitch_shift,0.20574,,10,1,0.79426,0.20574,0.10976,0.03234
+audacity,resample 0.8 audacity,Speak Softly - Broken Man,resample,0.16292,,12,0,0.83708,0.0327,0.07007,0.16292
+audacity,resample 0.9 audacity,Speak Softly - Broken Man,resample,0.12479,,11,0,0.87521,0.03106,0.07,0.12479
+audacity,resample 1.1 audacity,Speak Softly - Broken Man,resample,0.28476,,9,1,0.71524,0.01877,0.15725,0.28476
+audacity,resample 1.25 audacity,Speak Softly - Broken Man,resample,0.10188,,8,0,0.89812,0.03603,0.04344,0.10188
+audacity,export,Speak Softly - Broken Man,,0.09698,,10,0,0.90302,0.09698,0.02108,0.02759
 indist,original,Speak Softly - Like Horses,,0.31293,,10,0,0.68707,0.00117,0.00349,0.31293
 indist,time_stretch 0.8 librosa,Speak Softly - Like Horses,time_stretch,0.3382,,12,3,0.6618,0.16734,0.3382,0.00747
 indist,time_stretch 0.9 librosa,Speak Softly - Like Horses,time_stretch,0.30159,,11,3,0.69841,0.14279,0.30159,0.0115
@@ -5810,6 +6304,19 @@ rooms,station pitch_shift 3 sox,Speak Softly - Like Horses,pitch_shift,0.45917,,
 originals,original,Speak Softly - Like Horses,,0.35668,,10,1,0.64332,0.00072,0.0023,0.35668
 originals,mp3 128,Speak Softly - Like Horses,,0.31047,,10,0,0.68953,0.00162,0.00442,0.31047
 originals,mp3 320,Speak Softly - Like Horses,,0.33839,,10,0,0.66161,0.00088,0.00258,0.33839
+audacity,time_stretch 0.8 audacity,Speak Softly - Like Horses,time_stretch,0.33818,,12,1,0.66182,0.00264,0.00802,0.33818
+audacity,time_stretch 0.9 audacity,Speak Softly - Like Horses,time_stretch,0.21802,,11,0,0.78198,0.01256,0.03043,0.21802
+audacity,time_stretch 1.1 audacity,Speak Softly - Like Horses,time_stretch,0.26816,,9,0,0.73184,0.00202,0.00653,0.26816
+audacity,time_stretch 1.25 audacity,Speak Softly - Like Horses,time_stretch,0.16374,,7,0,0.83626,0.00651,0.01392,0.16374
+audacity,pitch_shift -3 audacity,Speak Softly - Like Horses,pitch_shift,0.04873,,10,0,0.95127,0.00944,0.00226,0.04873
+audacity,pitch_shift -1 audacity,Speak Softly - Like Horses,pitch_shift,0.01682,,10,0,0.98318,0.00696,0.00026,0.01682
+audacity,pitch_shift 1 audacity,Speak Softly - Like Horses,pitch_shift,0.03334,,10,0,0.96666,0.01693,0.00244,0.03334
+audacity,pitch_shift 3 audacity,Speak Softly - Like Horses,pitch_shift,0.05388,,10,0,0.94612,0.05388,0.01373,0.0217
+audacity,resample 0.8 audacity,Speak Softly - Like Horses,resample,0.43669,,12,5,0.56331,0.0004,0.00134,0.43669
+audacity,resample 0.9 audacity,Speak Softly - Like Horses,resample,0.49981,,11,5,0.50019,0.00079,0.0051,0.49981
+audacity,resample 1.1 audacity,Speak Softly - Like Horses,resample,0.44878,,9,1,0.55122,0.00075,0.00507,0.44878
+audacity,resample 1.25 audacity,Speak Softly - Like Horses,resample,0.13222,,8,0,0.86778,0.00577,0.00481,0.13222
+audacity,export,Speak Softly - Like Horses,,0.35657,,10,1,0.64343,0.00072,0.00231,0.35657
 indist,original,The Doppler Shift - Atrophy,,0.05452,,10,0,0.94548,0.05452,0.01022,0.0392
 indist,time_stretch 0.8 librosa,The Doppler Shift - Atrophy,time_stretch,0.42672,,12,5,0.57328,0.42672,0.14886,0.01457
 indist,time_stretch 0.9 librosa,The Doppler Shift - Atrophy,time_stretch,0.51121,time_stretch,11,6,0.48879,0.51121,0.16285,0.00355
@@ -5959,6 +6466,19 @@ rooms,station pitch_shift 3 sox,The Doppler Shift - Atrophy,pitch_shift,0.6936,t
 originals,original,The Doppler Shift - Atrophy,,0.0426,,10,0,0.9574,0.0426,0.00551,0.03866
 originals,mp3 128,The Doppler Shift - Atrophy,,0.05339,,10,0,0.94661,0.05339,0.0062,0.03874
 originals,mp3 320,The Doppler Shift - Atrophy,,0.04523,,10,0,0.95477,0.04523,0.00568,0.04136
+audacity,time_stretch 0.8 audacity,The Doppler Shift - Atrophy,time_stretch,0.03784,,12,0,0.96216,0.03665,0.0081,0.03784
+audacity,time_stretch 0.9 audacity,The Doppler Shift - Atrophy,time_stretch,0.11243,,11,1,0.88757,0.11243,0.02317,0.02369
+audacity,time_stretch 1.1 audacity,The Doppler Shift - Atrophy,time_stretch,0.04013,,9,0,0.95987,0.04013,0.01244,0.03162
+audacity,time_stretch 1.25 audacity,The Doppler Shift - Atrophy,time_stretch,0.05996,,7,0,0.94004,0.05996,0.02269,0.03045
+audacity,pitch_shift -3 audacity,The Doppler Shift - Atrophy,pitch_shift,0.0664,,10,0,0.9336,0.0664,0.03289,0.02493
+audacity,pitch_shift -1 audacity,The Doppler Shift - Atrophy,pitch_shift,0.08455,,10,0,0.91545,0.03955,0.02198,0.08455
+audacity,pitch_shift 1 audacity,The Doppler Shift - Atrophy,pitch_shift,0.12981,,10,0,0.87019,0.05879,0.04966,0.12981
+audacity,pitch_shift 3 audacity,The Doppler Shift - Atrophy,pitch_shift,0.21014,,10,0,0.78986,0.21014,0.04284,0.01666
+audacity,resample 0.8 audacity,The Doppler Shift - Atrophy,resample,0.25499,,12,0,0.74501,0.01127,0.04319,0.25499
+audacity,resample 0.9 audacity,The Doppler Shift - Atrophy,resample,0.3167,,11,1,0.6833,0.01131,0.05825,0.3167
+audacity,resample 1.1 audacity,The Doppler Shift - Atrophy,resample,0.32238,,9,0,0.67762,0.00855,0.08724,0.32238
+audacity,resample 1.25 audacity,The Doppler Shift - Atrophy,resample,0.12292,,8,0,0.87708,0.04714,0.02626,0.12292
+audacity,export,The Doppler Shift - Atrophy,,0.0425,,10,0,0.9575,0.0425,0.0055,0.03866
 indist,original,The Easton Ellises (Baumi) - SDRNR,,0.18174,,10,0,0.81826,0.02734,0.13064,0.18174
 indist,time_stretch 0.8 librosa,The Easton Ellises (Baumi) - SDRNR,time_stretch,0.61694,pitch_shift,12,8,0.38306,0.24042,0.61694,0.0062
 indist,time_stretch 0.9 librosa,The Easton Ellises (Baumi) - SDRNR,time_stretch,0.6885,pitch_shift,11,7,0.3115,0.28314,0.6885,0.0052
@@ -6108,6 +6628,19 @@ rooms,station pitch_shift 3 sox,The Easton Ellises (Baumi) - SDRNR,pitch_shift,0
 originals,original,The Easton Ellises (Baumi) - SDRNR,,0.18949,,10,0,0.81051,0.02453,0.11526,0.18949
 originals,mp3 128,The Easton Ellises (Baumi) - SDRNR,,0.15986,,10,0,0.84014,0.03175,0.14654,0.15986
 originals,mp3 320,The Easton Ellises (Baumi) - SDRNR,,0.16909,,10,0,0.83091,0.02839,0.13649,0.16909
+audacity,time_stretch 0.8 audacity,The Easton Ellises (Baumi) - SDRNR,time_stretch,0.19123,,12,0,0.80877,0.05153,0.19123,0.1213
+audacity,time_stretch 0.9 audacity,The Easton Ellises (Baumi) - SDRNR,time_stretch,0.31974,,11,3,0.68026,0.07541,0.31974,0.07087
+audacity,time_stretch 1.1 audacity,The Easton Ellises (Baumi) - SDRNR,time_stretch,0.16988,,9,0,0.83012,0.04407,0.16988,0.13218
+audacity,time_stretch 1.25 audacity,The Easton Ellises (Baumi) - SDRNR,time_stretch,0.25316,,7,0,0.74684,0.06681,0.25316,0.11406
+audacity,pitch_shift -3 audacity,The Easton Ellises (Baumi) - SDRNR,pitch_shift,0.22403,,10,0,0.77597,0.07511,0.22403,0.13002
+audacity,pitch_shift -1 audacity,The Easton Ellises (Baumi) - SDRNR,pitch_shift,0.18305,,10,0,0.81695,0.04086,0.18305,0.17556
+audacity,pitch_shift 1 audacity,The Easton Ellises (Baumi) - SDRNR,pitch_shift,0.35902,,10,3,0.64098,0.03667,0.35902,0.13523
+audacity,pitch_shift 3 audacity,The Easton Ellises (Baumi) - SDRNR,pitch_shift,0.40536,,10,4,0.59464,0.06214,0.40536,0.1108
+audacity,resample 0.8 audacity,The Easton Ellises (Baumi) - SDRNR,resample,0.198,,12,1,0.802,0.08447,0.198,0.12601
+audacity,resample 0.9 audacity,The Easton Ellises (Baumi) - SDRNR,resample,0.17611,,11,0,0.82389,0.04882,0.17611,0.15453
+audacity,resample 1.1 audacity,The Easton Ellises (Baumi) - SDRNR,resample,0.1493,,9,0,0.8507,0.03259,0.05482,0.1493
+audacity,resample 1.25 audacity,The Easton Ellises (Baumi) - SDRNR,resample,0.23891,,8,0,0.76109,0.02159,0.12197,0.23891
+audacity,export,The Easton Ellises (Baumi) - SDRNR,,0.18939,,10,0,0.81061,0.02455,0.11536,0.18939
 indist,original,The Easton Ellises - Falcon 69,,0.37244,,10,3,0.62756,0.00553,0.15517,0.37244
 indist,time_stretch 0.8 librosa,The Easton Ellises - Falcon 69,time_stretch,0.78357,pitch_shift,12,12,0.21643,0.1481,0.78357,0.00669
 indist,time_stretch 0.9 librosa,The Easton Ellises - Falcon 69,time_stretch,0.78397,pitch_shift,11,10,0.21603,0.17218,0.78397,0.00748
@@ -6257,6 +6790,19 @@ rooms,station pitch_shift 3 sox,The Easton Ellises - Falcon 69,pitch_shift,0.957
 originals,original,The Easton Ellises - Falcon 69,,0.42949,,10,3,0.57051,0.00385,0.11814,0.42949
 originals,mp3 128,The Easton Ellises - Falcon 69,,0.39684,,10,3,0.60316,0.00545,0.14655,0.39684
 originals,mp3 320,The Easton Ellises - Falcon 69,,0.41883,,10,4,0.58117,0.00444,0.12217,0.41883
+audacity,time_stretch 0.8 audacity,The Easton Ellises - Falcon 69,time_stretch,0.38809,,12,2,0.61191,0.00453,0.12248,0.38809
+audacity,time_stretch 0.9 audacity,The Easton Ellises - Falcon 69,time_stretch,0.33833,,11,3,0.66167,0.01673,0.33833,0.24991
+audacity,time_stretch 1.1 audacity,The Easton Ellises - Falcon 69,time_stretch,0.39346,,9,3,0.60654,0.00606,0.15202,0.39346
+audacity,time_stretch 1.25 audacity,The Easton Ellises - Falcon 69,time_stretch,0.31869,,7,0,0.68131,0.00844,0.18708,0.31869
+audacity,pitch_shift -3 audacity,The Easton Ellises - Falcon 69,pitch_shift,0.33575,,10,2,0.66425,0.00849,0.16295,0.33575
+audacity,pitch_shift -1 audacity,The Easton Ellises - Falcon 69,pitch_shift,0.38509,,10,3,0.61491,0.01025,0.12381,0.38509
+audacity,pitch_shift 1 audacity,The Easton Ellises - Falcon 69,pitch_shift,0.32754,,10,1,0.67246,0.01837,0.32754,0.25359
+audacity,pitch_shift 3 audacity,The Easton Ellises - Falcon 69,pitch_shift,0.46732,,10,4,0.53268,0.03748,0.46732,0.15049
+audacity,resample 0.8 audacity,The Easton Ellises - Falcon 69,resample,0.45553,,12,4,0.54447,0.00329,0.09287,0.45553
+audacity,resample 0.9 audacity,The Easton Ellises - Falcon 69,resample,0.41715,,11,2,0.58285,0.00311,0.08888,0.41715
+audacity,resample 1.1 audacity,The Easton Ellises - Falcon 69,resample,0.08215,,9,0,0.91785,0.01436,0.03404,0.08215
+audacity,resample 1.25 audacity,The Easton Ellises - Falcon 69,resample,0.34309,,8,1,0.65691,0.00951,0.11768,0.34309
+audacity,export,The Easton Ellises - Falcon 69,,0.42953,,10,3,0.57047,0.00384,0.11804,0.42953
 indist,original,The Long Wait - Dark Horses,,0.16103,,10,0,0.83897,0.16103,0.01347,0.00326
 indist,time_stretch 0.8 librosa,The Long Wait - Dark Horses,time_stretch,0.48673,,12,6,0.51327,0.48673,0.08366,0.00027
 indist,time_stretch 0.9 librosa,The Long Wait - Dark Horses,time_stretch,0.61368,time_stretch,11,9,0.38632,0.61368,0.08559,0.00017
@@ -6406,6 +6952,19 @@ rooms,station pitch_shift 3 sox,The Long Wait - Dark Horses,pitch_shift,0.71127,
 originals,original,The Long Wait - Dark Horses,,0.14131,,10,0,0.85869,0.14131,0.01009,0.00341
 originals,mp3 128,The Long Wait - Dark Horses,,0.20757,,10,0,0.79243,0.20757,0.01478,0.00268
 originals,mp3 320,The Long Wait - Dark Horses,,0.15079,,10,0,0.84921,0.15079,0.0097,0.00367
+audacity,time_stretch 0.8 audacity,The Long Wait - Dark Horses,time_stretch,0.22355,,12,0,0.77645,0.22355,0.02312,0.00402
+audacity,time_stretch 0.9 audacity,The Long Wait - Dark Horses,time_stretch,0.33612,,11,3,0.66388,0.33612,0.03253,0.00379
+audacity,time_stretch 1.1 audacity,The Long Wait - Dark Horses,time_stretch,0.21166,,9,0,0.78834,0.21166,0.01079,0.00345
+audacity,time_stretch 1.25 audacity,The Long Wait - Dark Horses,time_stretch,0.30937,,7,1,0.69063,0.30937,0.01749,0.00377
+audacity,pitch_shift -3 audacity,The Long Wait - Dark Horses,pitch_shift,0.19381,,10,0,0.80619,0.19381,0.07497,0.00625
+audacity,pitch_shift -1 audacity,The Long Wait - Dark Horses,pitch_shift,0.15706,,10,0,0.84294,0.10679,0.15706,0.03022
+audacity,pitch_shift 1 audacity,The Long Wait - Dark Horses,pitch_shift,0.24683,,10,0,0.75317,0.24683,0.11657,0.00499
+audacity,pitch_shift 3 audacity,The Long Wait - Dark Horses,pitch_shift,0.36203,,10,2,0.63797,0.36203,0.05343,0.00182
+audacity,resample 0.8 audacity,The Long Wait - Dark Horses,resample,0.07939,,12,0,0.92061,0.04037,0.04695,0.07939
+audacity,resample 0.9 audacity,The Long Wait - Dark Horses,resample,0.09811,,11,0,0.90189,0.05897,0.09811,0.05743
+audacity,resample 1.1 audacity,The Long Wait - Dark Horses,resample,0.39546,,9,2,0.60454,0.05328,0.39546,0.13506
+audacity,resample 1.25 audacity,The Long Wait - Dark Horses,resample,0.27142,,8,0,0.72858,0.04666,0.27142,0.12119
+audacity,export,The Long Wait - Dark Horses,,0.14135,,10,0,0.85865,0.14135,0.01012,0.00342
 indist,original,The Mountaineering Club - Mallory,,0.06635,,10,0,0.93365,0.02787,0.02372,0.06635
 indist,time_stretch 0.8 librosa,The Mountaineering Club - Mallory,time_stretch,0.12371,,12,1,0.87629,0.12371,0.05602,0.06766
 indist,time_stretch 0.9 librosa,The Mountaineering Club - Mallory,time_stretch,0.10574,,11,0,0.89426,0.10574,0.06105,0.05448
@@ -6555,6 +7114,19 @@ rooms,station pitch_shift 3 sox,The Mountaineering Club - Mallory,pitch_shift,0.
 originals,original,The Mountaineering Club - Mallory,,0.07148,,10,0,0.92852,0.02515,0.02004,0.07148
 originals,mp3 128,The Mountaineering Club - Mallory,,0.07283,,10,0,0.92717,0.03332,0.0246,0.07283
 originals,mp3 320,The Mountaineering Club - Mallory,,0.08336,,10,0,0.91664,0.02443,0.0162,0.08336
+audacity,time_stretch 0.8 audacity,The Mountaineering Club - Mallory,time_stretch,0.08559,,12,0,0.91441,0.05922,0.02316,0.08559
+audacity,time_stretch 0.9 audacity,The Mountaineering Club - Mallory,time_stretch,0.08161,,11,0,0.91839,0.08161,0.05573,0.04267
+audacity,time_stretch 1.1 audacity,The Mountaineering Club - Mallory,time_stretch,0.06919,,9,0,0.93081,0.02768,0.01909,0.06919
+audacity,time_stretch 1.25 audacity,The Mountaineering Club - Mallory,time_stretch,0.07563,,7,0,0.92437,0.02918,0.03089,0.07563
+audacity,pitch_shift -3 audacity,The Mountaineering Club - Mallory,pitch_shift,0.09082,,10,0,0.90918,0.09082,0.01318,0.02795
+audacity,pitch_shift -1 audacity,The Mountaineering Club - Mallory,pitch_shift,0.04453,,10,0,0.95547,0.04453,0.01308,0.03448
+audacity,pitch_shift 1 audacity,The Mountaineering Club - Mallory,pitch_shift,0.0867,,10,0,0.9133,0.0867,0.02421,0.02998
+audacity,pitch_shift 3 audacity,The Mountaineering Club - Mallory,pitch_shift,0.12647,,10,0,0.87353,0.12647,0.0777,0.04208
+audacity,resample 0.8 audacity,The Mountaineering Club - Mallory,resample,0.25092,,12,1,0.74908,0.0173,0.10887,0.25092
+audacity,resample 0.9 audacity,The Mountaineering Club - Mallory,resample,0.22951,,11,0,0.77049,0.01406,0.08243,0.22951
+audacity,resample 1.1 audacity,The Mountaineering Club - Mallory,resample,0.37796,,9,3,0.62204,0.00655,0.06484,0.37796
+audacity,resample 1.25 audacity,The Mountaineering Club - Mallory,resample,0.2839,,8,0,0.7161,0.00608,0.02192,0.2839
+audacity,export,The Mountaineering Club - Mallory,,0.07129,,10,0,0.92871,0.02509,0.02007,0.07129
 indist,original,The Sunshine Garcia Band - For I Am The Moon,,0.28084,,10,0,0.71916,0.1278,0.28084,0.04289
 indist,time_stretch 0.8 librosa,The Sunshine Garcia Band - For I Am The Moon,time_stretch,0.77677,pitch_shift|time_stretch,12,12,0.22323,0.74879,0.77677,3e-05
 indist,time_stretch 0.9 librosa,The Sunshine Garcia Band - For I Am The Moon,time_stretch,0.8239,pitch_shift|time_stretch,11,11,0.1761,0.71697,0.8239,2e-05
@@ -6704,6 +7276,19 @@ rooms,station pitch_shift 3 sox,The Sunshine Garcia Band - For I Am The Moon,pit
 originals,original,The Sunshine Garcia Band - For I Am The Moon,,0.25148,,10,0,0.74852,0.11828,0.25148,0.05019
 originals,mp3 128,The Sunshine Garcia Band - For I Am The Moon,,0.28883,,10,1,0.71117,0.14497,0.28883,0.03856
 originals,mp3 320,The Sunshine Garcia Band - For I Am The Moon,,0.23562,,10,1,0.76438,0.12227,0.23562,0.04997
+audacity,time_stretch 0.8 audacity,The Sunshine Garcia Band - For I Am The Moon,time_stretch,0.22182,,12,1,0.77818,0.13598,0.22182,0.03276
+audacity,time_stretch 0.9 audacity,The Sunshine Garcia Band - For I Am The Moon,time_stretch,0.35127,,11,3,0.64873,0.19115,0.35127,0.02388
+audacity,time_stretch 1.1 audacity,The Sunshine Garcia Band - For I Am The Moon,time_stretch,0.30715,,9,2,0.69285,0.17162,0.30715,0.04008
+audacity,time_stretch 1.25 audacity,The Sunshine Garcia Band - For I Am The Moon,time_stretch,0.32495,,7,2,0.67505,0.18727,0.32495,0.03257
+audacity,pitch_shift -3 audacity,The Sunshine Garcia Band - For I Am The Moon,pitch_shift,0.22746,,10,0,0.77254,0.22746,0.14953,0.02774
+audacity,pitch_shift -1 audacity,The Sunshine Garcia Band - For I Am The Moon,pitch_shift,0.25671,,10,0,0.74329,0.25671,0.03943,0.01473
+audacity,pitch_shift 1 audacity,The Sunshine Garcia Band - For I Am The Moon,pitch_shift,0.27368,,10,1,0.72632,0.27368,0.09193,0.01473
+audacity,pitch_shift 3 audacity,The Sunshine Garcia Band - For I Am The Moon,pitch_shift,0.41535,,10,3,0.58465,0.41535,0.09687,0.00655
+audacity,resample 0.8 audacity,The Sunshine Garcia Band - For I Am The Moon,resample,0.17753,,12,0,0.82247,0.08763,0.17753,0.07925
+audacity,resample 0.9 audacity,The Sunshine Garcia Band - For I Am The Moon,resample,0.31343,,11,2,0.68657,0.07238,0.31343,0.07931
+audacity,resample 1.1 audacity,The Sunshine Garcia Band - For I Am The Moon,resample,0.40157,,9,3,0.59843,0.06665,0.40157,0.10977
+audacity,resample 1.25 audacity,The Sunshine Garcia Band - For I Am The Moon,resample,0.15083,,8,0,0.84917,0.15083,0.07966,0.03531
+audacity,export,The Sunshine Garcia Band - For I Am The Moon,,0.25151,,10,0,0.74849,0.11838,0.25151,0.05015
 indist,original,Timboz - Pony,,0.05102,,10,0,0.94898,0.05102,0.02855,0.03509
 indist,time_stretch 0.8 librosa,Timboz - Pony,time_stretch,0.09223,,12,0,0.90777,0.09223,0.04361,0.01792
 indist,time_stretch 0.9 librosa,Timboz - Pony,time_stretch,0.09671,,11,0,0.90329,0.09671,0.04642,0.02375
@@ -6853,6 +7438,19 @@ rooms,station pitch_shift 3 sox,Timboz - Pony,pitch_shift,0.53097,pitch_shift,10
 originals,original,Timboz - Pony,,0.03908,,10,0,0.96092,0.03908,0.02181,0.03689
 originals,mp3 128,Timboz - Pony,,0.05358,,10,0,0.94642,0.05358,0.02519,0.03218
 originals,mp3 320,Timboz - Pony,,0.04148,,10,0,0.95852,0.04148,0.01962,0.0372
+audacity,time_stretch 0.8 audacity,Timboz - Pony,time_stretch,0.03929,,12,0,0.96071,0.03929,0.01481,0.03814
+audacity,time_stretch 0.9 audacity,Timboz - Pony,time_stretch,0.13552,,11,0,0.86448,0.13552,0.07148,0.01753
+audacity,time_stretch 1.1 audacity,Timboz - Pony,time_stretch,0.045,,9,0,0.955,0.04044,0.02473,0.045
+audacity,time_stretch 1.25 audacity,Timboz - Pony,time_stretch,0.04966,,7,0,0.95034,0.04966,0.03851,0.03253
+audacity,pitch_shift -3 audacity,Timboz - Pony,pitch_shift,0.06307,,10,0,0.93693,0.06307,0.04127,0.03703
+audacity,pitch_shift -1 audacity,Timboz - Pony,pitch_shift,0.05609,,10,0,0.94391,0.05609,0.0351,0.03807
+audacity,pitch_shift 1 audacity,Timboz - Pony,pitch_shift,0.08329,,10,0,0.91671,0.08329,0.07502,0.04199
+audacity,pitch_shift 3 audacity,Timboz - Pony,pitch_shift,0.07483,,10,0,0.92517,0.07114,0.07483,0.04708
+audacity,resample 0.8 audacity,Timboz - Pony,resample,0.09436,,12,0,0.90564,0.03187,0.06383,0.09436
+audacity,resample 0.9 audacity,Timboz - Pony,resample,0.10457,,11,0,0.89543,0.031,0.06081,0.10457
+audacity,resample 1.1 audacity,Timboz - Pony,resample,0.12347,,9,0,0.87653,0.019,0.04646,0.12347
+audacity,resample 1.25 audacity,Timboz - Pony,resample,0.07551,,8,0,0.92449,0.01913,0.01285,0.07551
+audacity,export,Timboz - Pony,,0.03909,,10,0,0.96091,0.03909,0.02181,0.03689
 indist,original,Tom McKenzie - Directions,,0.03686,,10,0,0.96314,0.03686,0.00687,0.01772
 indist,time_stretch 0.8 librosa,Tom McKenzie - Directions,time_stretch,0.80436,time_stretch,12,12,0.19564,0.80436,0.46165,5e-05
 indist,time_stretch 0.9 librosa,Tom McKenzie - Directions,time_stretch,0.78764,time_stretch,11,10,0.21236,0.78764,0.34953,6e-05
@@ -7002,6 +7600,19 @@ rooms,station pitch_shift 3 sox,Tom McKenzie - Directions,pitch_shift,0.82294,pi
 originals,original,Tom McKenzie - Directions,,0.03531,,10,0,0.96469,0.03531,0.00608,0.01903
 originals,mp3 128,Tom McKenzie - Directions,,0.05176,,10,0,0.94824,0.05176,0.00803,0.01634
 originals,mp3 320,Tom McKenzie - Directions,,0.04054,,10,0,0.95946,0.04054,0.00484,0.02215
+audacity,time_stretch 0.8 audacity,Tom McKenzie - Directions,time_stretch,0.079,,12,0,0.921,0.079,0.01098,0.02636
+audacity,time_stretch 0.9 audacity,Tom McKenzie - Directions,time_stretch,0.11327,,11,0,0.88673,0.11327,0.01619,0.01057
+audacity,time_stretch 1.1 audacity,Tom McKenzie - Directions,time_stretch,0.08952,,9,0,0.91048,0.08952,0.00766,0.01112
+audacity,time_stretch 1.25 audacity,Tom McKenzie - Directions,time_stretch,0.1881,,7,0,0.8119,0.1881,0.03143,0.01107
+audacity,pitch_shift -3 audacity,Tom McKenzie - Directions,pitch_shift,0.07181,,10,0,0.92819,0.07181,0.00739,0.01664
+audacity,pitch_shift -1 audacity,Tom McKenzie - Directions,pitch_shift,0.03953,,10,0,0.96047,0.03953,0.01167,0.02897
+audacity,pitch_shift 1 audacity,Tom McKenzie - Directions,pitch_shift,0.06116,,10,0,0.93884,0.06116,0.04155,0.0295
+audacity,pitch_shift 3 audacity,Tom McKenzie - Directions,pitch_shift,0.12143,,10,0,0.87857,0.12143,0.04864,0.02794
+audacity,resample 0.8 audacity,Tom McKenzie - Directions,resample,0.18037,,12,0,0.81963,0.01275,0.04879,0.18037
+audacity,resample 0.9 audacity,Tom McKenzie - Directions,resample,0.20827,,11,0,0.79173,0.01139,0.07616,0.20827
+audacity,resample 1.1 audacity,Tom McKenzie - Directions,resample,0.22787,,9,0,0.77213,0.01144,0.07348,0.22787
+audacity,resample 1.25 audacity,Tom McKenzie - Directions,resample,0.04823,,8,0,0.95177,0.04823,0.01239,0.0444
+audacity,export,Tom McKenzie - Directions,,0.03535,,10,0,0.96465,0.03535,0.00607,0.01904
 indist,original,Triviul feat. The Fiend - Widow,,0.08715,,10,0,0.91285,0.0304,0.02938,0.08715
 indist,time_stretch 0.8 librosa,Triviul feat. The Fiend - Widow,time_stretch,0.42831,,12,9,0.57169,0.42831,0.41876,0.00242
 indist,time_stretch 0.9 librosa,Triviul feat. The Fiend - Widow,time_stretch,0.3776,,11,7,0.6224,0.3776,0.35397,0.00264
@@ -7151,6 +7762,19 @@ rooms,station pitch_shift 3 sox,Triviul feat. The Fiend - Widow,pitch_shift,0.46
 originals,original,Triviul feat. The Fiend - Widow,,0.10264,,10,1,0.89736,0.02135,0.01578,0.10264
 originals,mp3 128,Triviul feat. The Fiend - Widow,,0.08364,,10,0,0.91636,0.03005,0.02282,0.08364
 originals,mp3 320,Triviul feat. The Fiend - Widow,,0.09573,,10,1,0.90427,0.02239,0.01747,0.09573
+audacity,time_stretch 0.8 audacity,Triviul feat. The Fiend - Widow,time_stretch,0.13654,,12,1,0.86346,0.01499,0.00964,0.13654
+audacity,time_stretch 0.9 audacity,Triviul feat. The Fiend - Widow,time_stretch,0.09607,,11,0,0.90393,0.03214,0.01597,0.09607
+audacity,time_stretch 1.1 audacity,Triviul feat. The Fiend - Widow,time_stretch,0.08049,,9,0,0.91951,0.02436,0.01604,0.08049
+audacity,time_stretch 1.25 audacity,Triviul feat. The Fiend - Widow,time_stretch,0.04436,,7,0,0.95564,0.04436,0.01804,0.04344
+audacity,pitch_shift -3 audacity,Triviul feat. The Fiend - Widow,pitch_shift,0.05695,,10,0,0.94305,0.04065,0.03311,0.05695
+audacity,pitch_shift -1 audacity,Triviul feat. The Fiend - Widow,pitch_shift,0.08506,,10,0,0.91494,0.02393,0.01862,0.08506
+audacity,pitch_shift 1 audacity,Triviul feat. The Fiend - Widow,pitch_shift,0.03883,,10,0,0.96117,0.03427,0.00541,0.03883
+audacity,pitch_shift 3 audacity,Triviul feat. The Fiend - Widow,pitch_shift,0.05388,,10,0,0.94612,0.05105,0.01371,0.05388
+audacity,resample 0.8 audacity,Triviul feat. The Fiend - Widow,resample,0.18307,,12,0,0.81693,0.01122,0.01314,0.18307
+audacity,resample 0.9 audacity,Triviul feat. The Fiend - Widow,resample,0.24435,,11,1,0.75565,0.00976,0.02143,0.24435
+audacity,resample 1.1 audacity,Triviul feat. The Fiend - Widow,resample,0.40604,,9,1,0.59396,0.00367,0.03604,0.40604
+audacity,resample 1.25 audacity,Triviul feat. The Fiend - Widow,resample,0.2374,,8,0,0.7626,0.00296,0.0062,0.2374
+audacity,export,Triviul feat. The Fiend - Widow,,0.10262,,10,1,0.89738,0.02132,0.0158,0.10262
 indist,original,We Fell From The Sky - Not You,,0.08326,,10,0,0.91674,0.08326,0.00575,0.00523
 indist,time_stretch 0.8 librosa,We Fell From The Sky - Not You,time_stretch,0.26175,,12,0,0.73825,0.26175,0.00786,0.00132
 indist,time_stretch 0.9 librosa,We Fell From The Sky - Not You,time_stretch,0.35263,,11,3,0.64737,0.35263,0.0147,0.00088
@@ -7300,6 +7924,19 @@ rooms,station pitch_shift 3 sox,We Fell From The Sky - Not You,pitch_shift,0.524
 originals,original,We Fell From The Sky - Not You,,0.07561,,10,0,0.92439,0.07561,0.00491,0.00526
 originals,mp3 128,We Fell From The Sky - Not You,,0.0974,,10,0,0.9026,0.0974,0.00663,0.00411
 originals,mp3 320,We Fell From The Sky - Not You,,0.07936,,10,0,0.92064,0.07936,0.00516,0.00503
+audacity,time_stretch 0.8 audacity,We Fell From The Sky - Not You,time_stretch,0.05846,,12,0,0.94154,0.05846,0.00253,0.00453
+audacity,time_stretch 0.9 audacity,We Fell From The Sky - Not You,time_stretch,0.14239,,11,0,0.85761,0.14239,0.00774,0.00362
+audacity,time_stretch 1.1 audacity,We Fell From The Sky - Not You,time_stretch,0.08066,,9,0,0.91934,0.08066,0.00353,0.00401
+audacity,time_stretch 1.25 audacity,We Fell From The Sky - Not You,time_stretch,0.12653,,7,0,0.87347,0.12653,0.00785,0.00359
+audacity,pitch_shift -3 audacity,We Fell From The Sky - Not You,pitch_shift,0.0797,,10,0,0.9203,0.0797,0.0201,0.01934
+audacity,pitch_shift -1 audacity,We Fell From The Sky - Not You,pitch_shift,0.11419,,10,0,0.88581,0.02699,0.05316,0.11419
+audacity,pitch_shift 1 audacity,We Fell From The Sky - Not You,pitch_shift,0.10274,,10,0,0.89726,0.10274,0.06758,0.04044
+audacity,pitch_shift 3 audacity,We Fell From The Sky - Not You,pitch_shift,0.16124,,10,1,0.83876,0.16124,0.08185,0.01206
+audacity,resample 0.8 audacity,We Fell From The Sky - Not You,resample,0.1306,,12,0,0.8694,0.02109,0.05995,0.1306
+audacity,resample 0.9 audacity,We Fell From The Sky - Not You,resample,0.19837,,11,0,0.80163,0.01454,0.07392,0.19837
+audacity,resample 1.1 audacity,We Fell From The Sky - Not You,resample,0.2985,,9,1,0.7015,0.01459,0.11132,0.2985
+audacity,resample 1.25 audacity,We Fell From The Sky - Not You,resample,0.0619,,8,0,0.9381,0.03682,0.01014,0.0619
+audacity,export,We Fell From The Sky - Not You,,0.07549,,10,0,0.92451,0.07549,0.00491,0.00527
 indist,original,Zeno - Signs,,0.05335,,10,0,0.94665,0.02753,0.01656,0.05335
 indist,time_stretch 0.8 librosa,Zeno - Signs,time_stretch,0.17139,,12,0,0.82861,0.17139,0.14212,0.01282
 indist,time_stretch 0.9 librosa,Zeno - Signs,time_stretch,0.19691,,11,0,0.80309,0.19691,0.18883,0.00655
@@ -7449,3 +8086,16 @@ rooms,station pitch_shift 3 sox,Zeno - Signs,pitch_shift,0.54307,pitch_shift,10,
 originals,original,Zeno - Signs,,0.05872,,10,0,0.94128,0.01785,0.00954,0.05872
 originals,mp3 128,Zeno - Signs,,0.05363,,10,0,0.94637,0.02661,0.01205,0.05363
 originals,mp3 320,Zeno - Signs,,0.05857,,10,0,0.94143,0.02017,0.00956,0.05857
+audacity,time_stretch 0.8 audacity,Zeno - Signs,time_stretch,0.04475,,12,0,0.95525,0.03032,0.01182,0.04475
+audacity,time_stretch 0.9 audacity,Zeno - Signs,time_stretch,0.05076,,11,0,0.94924,0.05076,0.0254,0.03675
+audacity,time_stretch 1.1 audacity,Zeno - Signs,time_stretch,0.05344,,9,0,0.94656,0.02303,0.01373,0.05344
+audacity,time_stretch 1.25 audacity,Zeno - Signs,time_stretch,0.03797,,7,0,0.96203,0.03627,0.0118,0.03797
+audacity,pitch_shift -3 audacity,Zeno - Signs,pitch_shift,0.0511,,10,0,0.9489,0.0511,0.00428,0.01945
+audacity,pitch_shift -1 audacity,Zeno - Signs,pitch_shift,0.04451,,10,0,0.95549,0.04451,0.00392,0.01064
+audacity,pitch_shift 1 audacity,Zeno - Signs,pitch_shift,0.04871,,10,0,0.95129,0.04871,0.01932,0.02649
+audacity,pitch_shift 3 audacity,Zeno - Signs,pitch_shift,0.08001,,10,0,0.91999,0.0739,0.08001,0.07945
+audacity,resample 0.8 audacity,Zeno - Signs,resample,0.18776,,12,1,0.81224,0.00757,0.01299,0.18776
+audacity,resample 0.9 audacity,Zeno - Signs,resample,0.28543,,11,1,0.71457,0.00906,0.02656,0.28543
+audacity,resample 1.1 audacity,Zeno - Signs,resample,0.47683,,9,4,0.52317,0.00404,0.05492,0.47683
+audacity,resample 1.25 audacity,Zeno - Signs,resample,0.10316,,8,0,0.89684,0.00891,0.02351,0.10316
+audacity,export,Zeno - Signs,,0.05869,,10,0,0.94131,0.01787,0.00955,0.05869

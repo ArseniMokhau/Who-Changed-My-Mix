@@ -6,7 +6,11 @@ from dataclasses import dataclass
 from pathlib import Path
 
 WEIGHTS_DIR = Path(__file__).parent / "weights"
-MODELS = {"v1": WEIGHTS_DIR / "v1" / "mixauditor.pt", "v2": WEIGHTS_DIR / "v2" / "mixauditor-v2.pt"}
+MODELS = {
+    "v1": WEIGHTS_DIR / "v1" / "mixauditor.pt",
+    "v2": WEIGHTS_DIR / "v2" / "mixauditor-v2.pt",
+    "v3": WEIGHTS_DIR / "v3" / "mixauditor-v3.pt",
+}
 
 
 @dataclass(frozen=True)
@@ -21,7 +25,7 @@ def load_settings(env: Mapping[str, str] = os.environ) -> Settings:
     raw_port = env.get("REDIS_PORT") or "6379"
     if not raw_port.isdigit() or not 1 <= int(raw_port) <= 65535:
         raise ValueError(f"REDIS_PORT must be a whole number from 1 to 65535, got {raw_port!r}.")
-    model = env.get("MODEL_VERSION") or "v2"
+    model = env.get("MODEL_VERSION") or "v3"
     if model not in MODELS:
         raise ValueError(f"MODEL_VERSION must be one of {', '.join(MODELS)}, got {model!r}.")
     api_url = (env.get("API_URL") or "http://localhost:3000").rstrip("/")

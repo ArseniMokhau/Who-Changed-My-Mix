@@ -1,11 +1,20 @@
-"""Loads a trained checkpoint and scores audio. Used by the worker and by the experiments, for v1 and v2."""
+"""Loads a trained checkpoint and scores audio. Used by the worker and by the experiments, for every model version."""
 
 from pathlib import Path
 
 import numpy as np
 import torch
 
-from model import CLASSES, SR, MixAuditorModel, MixAuditorModelV2, waveform_to_features, waveform_to_views
+from model import (
+    CLASSES,
+    SR,
+    MixAuditorModel,
+    MixAuditorModelV2,
+    MixAuditorModelV3,
+    waveform_to_features,
+    waveform_to_pitch_view,
+    waveform_to_views,
+)
 
 MAX_SEGMENTS = 20
 THRESHOLD = 0.5
@@ -23,7 +32,7 @@ def calibrate(logits: np.ndarray, thresholds: np.ndarray) -> np.ndarray:
 
 
 class Detector:
-    """v1 checkpoints hold one class per segment, v2 checkpoints one yes/no answer per edit type."""
+    """v1 checkpoints hold one class per segment, v2 and v3 one yes/no answer per edit type. v3 also sees the pitch picture."""
 
     def __init__(self, weights: Path, device: str = "cpu") -> None:
         ckpt = torch.load(weights, map_location=device)
@@ -32,13 +41,22 @@ class Detector:
         self.multi_label: bool = ckpt.get("multi_label", False)
         self.thresholds = np.array(ckpt.get("thresholds", []))
         self.n_mels: int = ckpt.get("n_mels", 128)
-        self.to_features = waveform_to_views if self.multi_label else waveform_to_features
+        self.pitch_view: bool = ckpt.get("pitch_view", False)
         self.segment_len = int(SR * ckpt.get("segment_sec", 3.0))
         self.device = device
-        model = MixAuditorModelV2(len(self.classes) - 1) if self.multi_label else MixAuditorModel(len(self.classes))
+        if self.multi_label:
+            model = (MixAuditorModelV3 if self.pitch_view else MixAuditorModelV2)(len(self.classes) - 1)
+        else:
+            model = MixAuditorModel(len(self.classes))
         self.model = model.to(device)
         self.model.load_state_dict(ckpt["state_dict"])
         self.model.eval()
+
+    def _pictures(self, waves: torch.Tensor) -> tuple[torch.Tensor, ...]:
+        if not self.multi_label:
+            return (waveform_to_features(waves, self.n_mels),)
+        views = waveform_to_views(waves, self.n_mels)
+        return (views, waveform_to_pitch_view(waves)) if self.pitch_view else (views,)
 
     def segment_probs(self, y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         """`y` is mono at the model's rate. Returns the starts and one row per segment, `original` first."""
@@ -47,8 +65,7 @@ class Detector:
         starts = segment_starts(len(y), self.segment_len)
         batch = np.stack([y[s:s + self.segment_len] for s in starts]).astype(np.float32)
         with torch.no_grad():
-            features = self.to_features(torch.from_numpy(batch).to(self.device), self.n_mels)
-            logits = self.model(features).cpu()
+            logits = self.model(*self._pictures(torch.from_numpy(batch).to(self.device))).cpu()
         if not self.multi_label:
             return starts, torch.softmax(logits, dim=1).numpy()
         edits = calibrate(logits.numpy(), self.thresholds)

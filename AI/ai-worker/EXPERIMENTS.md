@@ -2,6 +2,21 @@
 
 What was tested, how, and what came out, for the research article. Every number comes from a run on 22–23 December 2026 and can be found in `experiments/results/`. A gentler introduction is in [docs/model-guide.pdf](../../docs/model-guide.pdf).
 
+## Summary
+
+As of 23 December 2026. P1 is finished; the comparison of methods (P2) and the error analysis and speed (P4) are still missing. The table is about v2, the model the worker uses. **v3 is trained and compared in [section 13](#13-v3-and-the-versions-after-it)**, but not yet used by the worker and not yet run on the final test set.
+
+| Question | Result |
+|---|---|
+| Does v2 find more edits than v1? | Yes: 47.0 % of the files edited with four tools, v1 11.4 % |
+| Does it accuse unedited songs? | 0 of 150 unedited or MP3 files, with every seed |
+| Does it work for a tool it never heard? | No: 5.6 % of SoX edits |
+| Does it find plain speed changes? | No: 3.1 % |
+| Does it name the edit correctly? | Rarely: 19.2 % of the files edited with four tools |
+| Smallest change found in at least 90 % of files (librosa) | 3 % slower, 10 % faster, 0.25 semitones up; shifts down not reliably |
+| Does room echo disturb it? | Little in an auditorium (2.0 % false alarms) and a gym (3.3 %), badly in a train station (53.3 %) |
+| Can the change be measured if the original is available? | Yes: tempo within 0.04 % and pitch within 0.01 semitones on average |
+
 ## Contents
 
 1. [Data and method](#1-data-and-method)
@@ -15,6 +30,9 @@ What was tested, how, and what came out, for the research article. Every number 
 9. [Limitations](#9-limitations)
 10. [Reproducing everything](#10-reproducing-everything)
 11. [Checklist for the article](#11-checklist-for-the-article)
+12. [All results](#12-all-results)
+13. [v3 and the versions after it](#13-v3-and-the-versions-after-it)
+14. [Final test](#14-final-test)
 
 ## 1. Data and method
 
@@ -69,7 +87,30 @@ Each of the 50 test songs gives one 30 s excerpt (position drawn with seed 2026)
 | `rooms` | 20 | the song played in an auditorium, a gym and a train station; heavy digital reverb; and songs edited after being played in the auditorium or the station |
 | `originals` | 3 | unedited, MP3 128 and 320 kbit/s |
 
-The rooms are echoes recorded in real places, from the MIT IR Survey (Traer and McDermott, PNAS 2016; two mirrors of the data name CC-BY 4.0 as the licence). They are never used in training.
+The rooms are echoes recorded in real places, from the MIT IR Survey (Traer and McDermott, PNAS 2016). They are never used in training. **Licence:** the authors' page states none, and the one mirror whose terms were read says "unknown". The recordings are therefore only used locally for this test and are not passed on. (An earlier version of this file named CC-BY 4.0. That came from a search summary and could not be confirmed at the source.)
+
+The set `audacity` was added for v3. It has 13 more conditions (650 files): Change Tempo ×0.8–1.25, Change Pitch ±1 and ±3 semitones, Change Speed and Pitch ×0.8–1.25, and a file that was only opened and exported. All were made in the real Audacity 3.7.9 with its default settings and exported as 16-bit WAV. Audacity is held out, like SoX.
+
+### Final test set
+
+The 50 songs above were looked at many times while v2 was made, so they are now a **development set**. A second, untouched set decides how good v3 really is:
+
+| | Development set | Final set |
+|---|---|---|
+| Songs | 50 from MUSDB18 | 100 from the RWC Music Database (50 of RWC-P, pop; 50 of RWC-G, mixed genres) |
+| Echoes | MIT IR Survey | York Minster chapter house (two positions), Ely Cathedral Lady Chapel |
+| Tools never used in training | SoX, Audacity | SoX, Audacity |
+| Files | 8,100 | 12,100 |
+| List | `testsets.csv` | `final.csv`, with the SHA-256 of every file |
+
+Rules, written down before v3 was trained:
+
+1. The final set was built before the training of v3 and no model has been run on it.
+2. Every choice (settings, epochs, seed, threshold) is made on validation songs.
+3. `evaluate.py --final` answers once per model. It refuses a second run and stops if a file has changed.
+4. The result is reported whatever it is. Nothing is tuned afterwards.
+
+Licences: RWC (Goto et al., 2002 and 2003, [Zenodo 18656623](https://zenodo.org/records/18656623)) CC BY-NC 4.0; [York](https://zenodo.org/records/4040994) and [Ely](https://zenodo.org/records/5150020) echoes CC BY-NC-SA 4.0 according to the licence file inside the data; the [Aachen Cathedral chapel](https://zenodo.org/records/23312556) echoes used for validation CC BY 4.0. None of the audio is in this repository.
 
 ### Metrics
 
@@ -222,6 +263,9 @@ Test: 50 songs × 28 conditions plus 50 songs in which 5 s were replaced with an
 - **The reverb answer was a mistake.** The first v2 reported reverb as an edit. Its replacement treats reverb as something to ignore and is better on the same files: 47.0 against 37.5 % of `tools` files flagged as a speed or pitch change, with every new seed above every old one. The cause is not isolated, because the training mix and the number of answers changed as well. `versions.csv` has both (`v2first`). The exception is the train station, where false alarms rose from 42.0 to 53.3 %.
 - **Unequal audio broke the classical methods at first.** Training clips were rounded to 16 bits and test files were not. That shifted some spectral features by up to 2.5 standard deviations and gave the SVM 15 % false alarms. After giving both the same rounding the false alarms fell to 0 %. The results above are from the corrected run.
 - **The loudness floor of v1 depended on the batch.** The worker computed it over all segments of a file together, while training used one segment at a time. It is now per segment. On 60 files this moved v1's score by at most 0.056 and changed no verdict.
+- **Phase, more edit engines and their combination brought nothing that matters over v3** (section 13).
+- **Whole semitones failed a second time.** Trained on v6's clips with half of the pitch shifts in whole semitones, v7 is worse than v3 everywhere (section 13).
+- **Two ways of ranking the versions gave wrong winners**: own thresholds favoured v3, a shared limit of 1 % false alarms favoured v5. Both followed from a few songs and thresholds, see the [experiment log](experiments/history/README.md).
 
 ## 9. Limitations
 
@@ -257,6 +301,16 @@ python -m experiments.versions      # v1, first v2 and v2 on every test set
 python -m experiments.summarise     # one row per method and condition, with 95 % intervals
 python -m experiments.figures
 python -m experiments.model_cards
+python -m experiments.tables        # section 12 of this file
+
+# section 13: v3 and later versions. v3's clips; v5 and v7 have a build_clips.py in their folder
+python make_pool.py $MIXAUDITOR_DATA/sources $MIXAUDITOR_DATA/pools-v3 --echoes $MIXAUDITOR_DATA/echoes/aachen
+python -m experiments.unseen_clips unseen && python -m experiments.unseen_clips whole
+for v in v3 v4_phase v5_engines v6_phase_engines; do for s in 0 1 2; do
+  python -m experiments.lab $v --seed $s && python -m experiments.lab $v --seed $s --test
+done; done
+python -m experiments.ranking
+python -m experiments.development v2 v3 v4_phase v5_engines v6_phase_engines
 ```
 
 One training run took about 10 minutes and one evaluation about 2. The same seed gives the same model on this machine: two runs of the first v2 gave identical logs. The final v2 was not run twice. The first v2 can be rebuilt from commit `712fd2b` plus the network in `model.py`; its weights are kept outside Git.
@@ -277,3 +331,344 @@ One training run took about 10 minutes and one evaluation about 2. The same seed
 | Negative results | done (section 8), P2 may add some |
 | Reproducibility, model cards | done |
 | MUSDB18-HQ | not on this machine, so the compressed version was used |
+
+## 12. All results
+
+Generated by `python -m experiments.tables`. Do not edit by hand.
+
+- **Flagged:** share of files in which the model reports any edit. For unedited files these are false alarms.
+- **Right edits:** share of files with exactly the true set of edits reported.
+- **AUC:** how well the score separates these files from the 50 unedited test songs. 0.5 is chance, 1.0 is perfect.
+  Those songs were not played in a room, so in `rooms` the echo alone raises the AUC. Compare with the unedited rows there.
+- v1 is one model, with the 95 % Wilson interval of its share. v2 is the mean of three seeds, with the lowest and highest seed.
+
+### `indist`: v1's own setup
+
+| Condition | Files | v1 flagged | v2 flagged | v1 right edits | v2 right edits | v1 AUC | v2 AUC |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| original | 50 | 0.0 % (0.0 %–7.1 %) | 0.0 % (0.0 %–0.0 %) | 100.0 % | 100.0 % | – | – |
+| time_stretch 0.8 librosa | 50 | 100.0 % (92.9 %–100.0 %) | 31.3 % (26.0 %–34.0 %) | 100.0 % | 19.3 % | 1.000 | 0.929 |
+| time_stretch 0.9 librosa | 50 | 100.0 % (92.9 %–100.0 %) | 34.7 % (24.0 %–42.0 %) | 100.0 % | 23.3 % | 1.000 | 0.931 |
+| time_stretch 1.1 librosa | 50 | 100.0 % (92.9 %–100.0 %) | 43.3 % (34.0 %–52.0 %) | 100.0 % | 32.7 % | 1.000 | 0.937 |
+| time_stretch 1.25 librosa | 50 | 100.0 % (92.9 %–100.0 %) | 48.0 % (34.0 %–62.0 %) | 100.0 % | 37.3 % | 1.000 | 0.941 |
+| pitch_shift -3 librosa | 50 | 100.0 % (92.9 %–100.0 %) | 7.3 % (4.0 %–14.0 %) | 100.0 % | 3.3 % | 1.000 | 0.731 |
+| pitch_shift -1 librosa | 50 | 100.0 % (92.9 %–100.0 %) | 23.3 % (20.0 %–26.0 %) | 100.0 % | 6.0 % | 1.000 | 0.821 |
+| pitch_shift 1 librosa | 50 | 100.0 % (92.9 %–100.0 %) | 30.7 % (28.0 %–34.0 %) | 100.0 % | 5.3 % | 1.000 | 0.907 |
+| pitch_shift 3 librosa | 50 | 100.0 % (92.9 %–100.0 %) | 38.0 % (34.0 %–44.0 %) | 100.0 % | 5.3 % | 1.000 | 0.941 |
+
+### `tools`: four editing tools
+
+| Condition | Files | v1 flagged | v2 flagged | v1 right edits | v2 right edits | v1 AUC | v2 AUC |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| time_stretch 0.8 librosa | 50 | 72.0 % (58.3 %–82.5 %) | 98.0 % (98.0 %–98.0 %) | 0.0 % | 53.3 % | 0.986 | 1.000 |
+| time_stretch 0.9 librosa | 50 | 58.0 % (44.2 %–70.6 %) | 95.3 % (94.0 %–96.0 %) | 0.0 % | 56.7 % | 0.969 | 0.999 |
+| time_stretch 1.1 librosa | 50 | 28.0 % (17.5 %–41.7 %) | 90.7 % (88.0 %–92.0 %) | 0.0 % | 64.0 % | 0.913 | 0.998 |
+| time_stretch 1.25 librosa | 50 | 14.0 % (7.0 %–26.2 %) | 90.7 % (88.0 %–92.0 %) | 0.0 % | 67.3 % | 0.862 | 0.998 |
+| pitch_shift -3 librosa | 50 | 62.0 % (48.1 %–74.1 %) | 72.0 % (68.0 %–78.0 %) | 62.0 % | 11.3 % | 0.972 | 0.995 |
+| pitch_shift -1 librosa | 50 | 48.0 % (34.8 %–61.5 %) | 86.0 % (82.0 %–90.0 %) | 48.0 % | 10.7 % | 0.939 | 0.997 |
+| pitch_shift 1 librosa | 50 | 38.0 % (25.9 %–51.8 %) | 94.0 % (92.0 %–96.0 %) | 38.0 % | 3.3 % | 0.926 | 0.998 |
+| pitch_shift 3 librosa | 50 | 30.0 % (19.1 %–43.8 %) | 99.3 % (98.0 %–100.0 %) | 30.0 % | 0.0 % | 0.913 | 1.000 |
+| time_stretch 0.8 pedalboard | 50 | 4.0 % (1.1 %–13.5 %) | 98.0 % (98.0 %–98.0 %) | 0.0 % | 60.7 % | 0.714 | 0.999 |
+| time_stretch 0.9 pedalboard | 50 | 2.0 % (0.4 %–10.5 %) | 78.0 % (76.0 %–80.0 %) | 0.0 % | 60.7 % | 0.636 | 0.993 |
+| time_stretch 1.1 pedalboard | 50 | 0.0 % (0.0 %–7.1 %) | 33.3 % (30.0 %–40.0 %) | 0.0 % | 24.7 % | 0.546 | 0.945 |
+| time_stretch 1.25 pedalboard | 50 | 0.0 % (0.0 %–7.1 %) | 34.7 % (26.0 %–44.0 %) | 0.0 % | 26.7 % | 0.527 | 0.948 |
+| pitch_shift -3 pedalboard | 50 | 2.0 % (0.4 %–10.5 %) | 74.0 % (72.0 %–76.0 %) | 2.0 % | 17.3 % | 0.592 | 0.992 |
+| pitch_shift -1 pedalboard | 50 | 0.0 % (0.0 %–7.1 %) | 78.0 % (76.0 %–82.0 %) | 0.0 % | 16.0 % | 0.562 | 0.994 |
+| pitch_shift 1 pedalboard | 50 | 2.0 % (0.4 %–10.5 %) | 91.3 % (90.0 %–92.0 %) | 2.0 % | 13.3 % | 0.595 | 0.998 |
+| pitch_shift 3 pedalboard | 50 | 2.0 % (0.4 %–10.5 %) | 88.0 % (84.0 %–90.0 %) | 2.0 % | 10.7 % | 0.655 | 0.999 |
+| time_stretch 0.8 ffmpeg | 50 | 2.0 % (0.4 %–10.5 %) | 81.3 % (78.0 %–86.0 %) | 0.0 % | 61.3 % | 0.586 | 0.993 |
+| time_stretch 0.9 ffmpeg | 50 | 0.0 % (0.0 %–7.1 %) | 22.0 % (16.0 %–26.0 %) | 0.0 % | 14.7 % | 0.526 | 0.927 |
+| time_stretch 1.1 ffmpeg | 50 | 0.0 % (0.0 %–7.1 %) | 0.7 % (0.0 %–2.0 %) | 0.0 % | 0.0 % | 0.480 | 0.695 |
+| time_stretch 1.25 ffmpeg | 50 | 0.0 % (0.0 %–7.1 %) | 7.3 % (4.0 %–10.0 %) | 0.0 % | 5.3 % | 0.460 | 0.841 |
+| pitch_shift -3 ffmpeg | 50 | 0.0 % (0.0 %–7.1 %) | 2.7 % (2.0 %–4.0 %) | 0.0 % | 2.0 % | 0.535 | 0.747 |
+| pitch_shift -1 ffmpeg | 50 | 0.0 % (0.0 %–7.1 %) | 0.0 % (0.0 %–0.0 %) | 0.0 % | 0.0 % | 0.525 | 0.576 |
+| pitch_shift 1 ffmpeg | 50 | 0.0 % (0.0 %–7.1 %) | 2.0 % (0.0 %–4.0 %) | 0.0 % | 2.0 % | 0.497 | 0.744 |
+| pitch_shift 3 ffmpeg | 50 | 0.0 % (0.0 %–7.1 %) | 40.7 % (36.0 %–46.0 %) | 0.0 % | 8.0 % | 0.487 | 0.975 |
+| time_stretch 0.8 sox | 50 | 0.0 % (0.0 %–7.1 %) | 18.0 % (16.0 %–20.0 %) | 0.0 % | 12.0 % | 0.585 | 0.915 |
+| time_stretch 0.9 sox | 50 | 0.0 % (0.0 %–7.1 %) | 4.7 % (4.0 %–6.0 %) | 0.0 % | 3.3 % | 0.523 | 0.839 |
+| time_stretch 1.1 sox | 50 | 0.0 % (0.0 %–7.1 %) | 0.0 % (0.0 %–0.0 %) | 0.0 % | 0.0 % | 0.477 | 0.614 |
+| time_stretch 1.25 sox | 50 | 0.0 % (0.0 %–7.1 %) | 2.7 % (2.0 %–4.0 %) | 0.0 % | 2.7 % | 0.457 | 0.713 |
+| pitch_shift -3 sox | 50 | 0.0 % (0.0 %–7.1 %) | 0.0 % (0.0 %–0.0 %) | 0.0 % | 0.0 % | 0.526 | 0.620 |
+| pitch_shift -1 sox | 50 | 0.0 % (0.0 %–7.1 %) | 0.0 % (0.0 %–0.0 %) | 0.0 % | 0.0 % | 0.507 | 0.534 |
+| pitch_shift 1 sox | 50 | 0.0 % (0.0 %–7.1 %) | 0.7 % (0.0 %–2.0 %) | 0.0 % | 0.7 % | 0.500 | 0.676 |
+| pitch_shift 3 sox | 50 | 0.0 % (0.0 %–7.1 %) | 18.7 % (16.0 %–22.0 %) | 0.0 % | 6.0 % | 0.505 | 0.908 |
+
+### `strength`: small and large edits
+
+| Condition | Files | v1 flagged | v2 flagged | v1 right edits | v2 right edits | v1 AUC | v2 AUC |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| time_stretch 0.67 librosa | 50 | 94.0 % (83.8 %–97.9 %) | 100.0 % (100.0 %–100.0 %) | 0.0 % | 45.3 % | 1.000 | 1.000 |
+| time_stretch 0.75 librosa | 50 | 76.0 % (62.6 %–85.7 %) | 99.3 % (98.0 %–100.0 %) | 0.0 % | 49.3 % | 0.991 | 1.000 |
+| time_stretch 0.85 librosa | 50 | 72.0 % (58.3 %–82.5 %) | 96.7 % (96.0 %–98.0 %) | 0.0 % | 53.3 % | 0.977 | 1.000 |
+| time_stretch 0.9 librosa | 50 | 58.0 % (44.2 %–70.6 %) | 95.3 % (94.0 %–96.0 %) | 0.0 % | 56.7 % | 0.969 | 0.999 |
+| time_stretch 0.95 librosa | 50 | 50.0 % (36.6 %–63.4 %) | 96.0 % (96.0 %–96.0 %) | 0.0 % | 64.0 % | 0.954 | 0.999 |
+| time_stretch 0.97 librosa | 50 | 46.0 % (33.0 %–59.6 %) | 90.7 % (88.0 %–94.0 %) | 0.0 % | 62.0 % | 0.944 | 0.998 |
+| time_stretch 0.98 librosa | 50 | 44.0 % (31.2 %–57.7 %) | 88.7 % (86.0 %–92.0 %) | 0.0 % | 60.0 % | 0.943 | 0.997 |
+| time_stretch 0.99 librosa | 50 | 40.0 % (27.6 %–53.8 %) | 82.0 % (80.0 %–84.0 %) | 0.0 % | 56.7 % | 0.938 | 0.994 |
+| time_stretch 1.01 librosa | 50 | 36.0 % (24.1 %–49.9 %) | 75.3 % (72.0 %–78.0 %) | 0.0 % | 55.3 % | 0.930 | 0.992 |
+| time_stretch 1.02 librosa | 50 | 32.0 % (20.8 %–45.8 %) | 83.3 % (82.0 %–84.0 %) | 0.0 % | 58.7 % | 0.931 | 0.995 |
+| time_stretch 1.03 librosa | 50 | 38.0 % (25.9 %–51.8 %) | 88.0 % (86.0 %–90.0 %) | 0.0 % | 61.3 % | 0.926 | 0.996 |
+| time_stretch 1.05 librosa | 50 | 32.0 % (20.8 %–45.8 %) | 89.3 % (88.0 %–92.0 %) | 0.0 % | 64.7 % | 0.920 | 0.997 |
+| time_stretch 1.1 librosa | 50 | 28.0 % (17.5 %–41.7 %) | 90.7 % (88.0 %–92.0 %) | 0.0 % | 64.0 % | 0.913 | 0.998 |
+| time_stretch 1.15 librosa | 50 | 22.0 % (12.8 %–35.2 %) | 91.3 % (90.0 %–92.0 %) | 0.0 % | 65.3 % | 0.888 | 0.998 |
+| time_stretch 1.25 librosa | 50 | 14.0 % (7.0 %–26.2 %) | 90.7 % (88.0 %–92.0 %) | 0.0 % | 67.3 % | 0.862 | 0.998 |
+| time_stretch 1.5 librosa | 50 | 2.0 % (0.4 %–10.5 %) | 93.3 % (90.0 %–96.0 %) | 0.0 % | 72.7 % | 0.784 | 0.997 |
+| pitch_shift -6 librosa | 50 | 78.0 % (64.8 %–87.2 %) | 39.3 % (32.0 %–48.0 %) | 78.0 % | 18.7 % | 0.990 | 0.952 |
+| pitch_shift -4 librosa | 50 | 64.0 % (50.1 %–75.9 %) | 55.3 % (50.0 %–64.0 %) | 64.0 % | 15.3 % | 0.978 | 0.984 |
+| pitch_shift -3 librosa | 50 | 62.0 % (48.1 %–74.1 %) | 72.0 % (68.0 %–78.0 %) | 62.0 % | 11.3 % | 0.972 | 0.995 |
+| pitch_shift -2 librosa | 50 | 50.0 % (36.6 %–63.4 %) | 82.7 % (80.0 %–86.0 %) | 50.0 % | 8.0 % | 0.963 | 0.995 |
+| pitch_shift -1 librosa | 50 | 48.0 % (34.8 %–61.5 %) | 86.0 % (82.0 %–90.0 %) | 48.0 % | 10.7 % | 0.939 | 0.997 |
+| pitch_shift -0.5 librosa | 50 | 48.0 % (34.8 %–61.5 %) | 94.0 % (90.0 %–98.0 %) | 48.0 % | 72.0 % | 0.936 | 1.000 |
+| pitch_shift -0.25 librosa | 50 | 44.0 % (31.2 %–57.7 %) | 90.0 % (86.0 %–96.0 %) | 44.0 % | 64.0 % | 0.938 | 0.999 |
+| pitch_shift 0.25 librosa | 50 | 38.0 % (25.9 %–51.8 %) | 94.0 % (90.0 %–96.0 %) | 38.0 % | 62.0 % | 0.932 | 0.999 |
+| pitch_shift 0.5 librosa | 50 | 44.0 % (31.2 %–57.7 %) | 97.3 % (96.0 %–98.0 %) | 44.0 % | 63.3 % | 0.936 | 1.000 |
+| pitch_shift 1 librosa | 50 | 38.0 % (25.9 %–51.8 %) | 94.0 % (92.0 %–96.0 %) | 38.0 % | 3.3 % | 0.926 | 0.998 |
+| pitch_shift 2 librosa | 50 | 38.0 % (25.9 %–51.8 %) | 98.0 % (96.0 %–100.0 %) | 38.0 % | 1.3 % | 0.926 | 1.000 |
+| pitch_shift 3 librosa | 50 | 30.0 % (19.1 %–43.8 %) | 99.3 % (98.0 %–100.0 %) | 30.0 % | 0.0 % | 0.913 | 1.000 |
+| pitch_shift 4 librosa | 50 | 34.0 % (22.4 %–47.9 %) | 100.0 % (100.0 %–100.0 %) | 34.0 % | 0.0 % | 0.901 | 1.000 |
+| pitch_shift 6 librosa | 50 | 18.0 % (9.8 %–30.8 %) | 100.0 % (100.0 %–100.0 %) | 18.0 % | 0.0 % | 0.886 | 1.000 |
+| time_stretch 0.67 sox | 50 | 2.0 % (0.4 %–10.5 %) | 3.3 % (2.0 %–4.0 %) | 0.0 % | 0.0 % | 0.689 | 0.505 |
+| time_stretch 0.75 sox | 50 | 2.0 % (0.4 %–10.5 %) | 5.3 % (4.0 %–6.0 %) | 0.0 % | 2.7 % | 0.627 | 0.826 |
+| time_stretch 0.85 sox | 50 | 0.0 % (0.0 %–7.1 %) | 12.0 % (10.0 %–16.0 %) | 0.0 % | 8.0 % | 0.559 | 0.882 |
+| time_stretch 0.9 sox | 50 | 0.0 % (0.0 %–7.1 %) | 4.7 % (4.0 %–6.0 %) | 0.0 % | 3.3 % | 0.523 | 0.839 |
+| time_stretch 0.95 sox | 50 | 0.0 % (0.0 %–7.1 %) | 2.0 % (2.0 %–2.0 %) | 0.0 % | 2.0 % | 0.525 | 0.704 |
+| time_stretch 0.97 sox | 50 | 0.0 % (0.0 %–7.1 %) | 0.0 % (0.0 %–0.0 %) | 0.0 % | 0.0 % | 0.533 | 0.622 |
+| time_stretch 0.98 sox | 50 | 0.0 % (0.0 %–7.1 %) | 0.0 % (0.0 %–0.0 %) | 0.0 % | 0.0 % | 0.510 | 0.580 |
+| time_stretch 0.99 sox | 50 | 0.0 % (0.0 %–7.1 %) | 0.0 % (0.0 %–0.0 %) | 0.0 % | 0.0 % | 0.523 | 0.556 |
+| time_stretch 1.01 sox | 50 | 0.0 % (0.0 %–7.1 %) | 0.0 % (0.0 %–0.0 %) | 0.0 % | 0.0 % | 0.491 | 0.526 |
+| time_stretch 1.02 sox | 50 | 0.0 % (0.0 %–7.1 %) | 0.0 % (0.0 %–0.0 %) | 0.0 % | 0.0 % | 0.494 | 0.543 |
+| time_stretch 1.03 sox | 50 | 0.0 % (0.0 %–7.1 %) | 0.0 % (0.0 %–0.0 %) | 0.0 % | 0.0 % | 0.489 | 0.540 |
+| time_stretch 1.05 sox | 50 | 0.0 % (0.0 %–7.1 %) | 0.0 % (0.0 %–0.0 %) | 0.0 % | 0.0 % | 0.502 | 0.561 |
+| time_stretch 1.1 sox | 50 | 0.0 % (0.0 %–7.1 %) | 0.0 % (0.0 %–0.0 %) | 0.0 % | 0.0 % | 0.477 | 0.614 |
+| time_stretch 1.15 sox | 50 | 0.0 % (0.0 %–7.1 %) | 0.7 % (0.0 %–2.0 %) | 0.0 % | 0.7 % | 0.464 | 0.644 |
+| time_stretch 1.25 sox | 50 | 0.0 % (0.0 %–7.1 %) | 2.7 % (2.0 %–4.0 %) | 0.0 % | 2.7 % | 0.457 | 0.713 |
+| time_stretch 1.5 sox | 50 | 0.0 % (0.0 %–7.1 %) | 5.3 % (4.0 %–8.0 %) | 0.0 % | 5.3 % | 0.445 | 0.806 |
+| pitch_shift -6 sox | 50 | 0.0 % (0.0 %–7.1 %) | 2.7 % (2.0 %–4.0 %) | 0.0 % | 2.7 % | 0.569 | 0.700 |
+| pitch_shift -4 sox | 50 | 0.0 % (0.0 %–7.1 %) | 2.0 % (0.0 %–4.0 %) | 0.0 % | 2.0 % | 0.555 | 0.647 |
+| pitch_shift -3 sox | 50 | 0.0 % (0.0 %–7.1 %) | 0.0 % (0.0 %–0.0 %) | 0.0 % | 0.0 % | 0.526 | 0.620 |
+| pitch_shift -2 sox | 50 | 0.0 % (0.0 %–7.1 %) | 0.7 % (0.0 %–2.0 %) | 0.0 % | 0.7 % | 0.515 | 0.588 |
+| pitch_shift -1 sox | 50 | 0.0 % (0.0 %–7.1 %) | 0.0 % (0.0 %–0.0 %) | 0.0 % | 0.0 % | 0.507 | 0.534 |
+| pitch_shift -0.5 sox | 50 | 0.0 % (0.0 %–7.1 %) | 10.0 % (4.0 %–18.0 %) | 0.0 % | 3.3 % | 0.528 | 0.893 |
+| pitch_shift -0.25 sox | 50 | 0.0 % (0.0 %–7.1 %) | 7.3 % (2.0 %–14.0 %) | 0.0 % | 3.3 % | 0.527 | 0.870 |
+| pitch_shift 0.25 sox | 50 | 0.0 % (0.0 %–7.1 %) | 4.7 % (2.0 %–6.0 %) | 0.0 % | 2.0 % | 0.508 | 0.877 |
+| pitch_shift 0.5 sox | 50 | 0.0 % (0.0 %–7.1 %) | 10.0 % (4.0 %–18.0 %) | 0.0 % | 6.0 % | 0.528 | 0.897 |
+| pitch_shift 1 sox | 50 | 0.0 % (0.0 %–7.1 %) | 0.7 % (0.0 %–2.0 %) | 0.0 % | 0.7 % | 0.500 | 0.676 |
+| pitch_shift 2 sox | 50 | 0.0 % (0.0 %–7.1 %) | 13.3 % (10.0 %–16.0 %) | 0.0 % | 2.0 % | 0.504 | 0.861 |
+| pitch_shift 3 sox | 50 | 0.0 % (0.0 %–7.1 %) | 18.7 % (16.0 %–22.0 %) | 0.0 % | 6.0 % | 0.505 | 0.908 |
+| pitch_shift 4 sox | 50 | 0.0 % (0.0 %–7.1 %) | 42.7 % (36.0 %–50.0 %) | 0.0 % | 10.0 % | 0.560 | 0.966 |
+| pitch_shift 6 sox | 50 | 0.0 % (0.0 %–7.1 %) | 48.7 % (36.0 %–62.0 %) | 0.0 % | 13.3 % | 0.603 | 0.976 |
+
+### `resample`: plain speed changes
+
+| Condition | Files | v1 flagged | v2 flagged | v1 right edits | v2 right edits | v1 AUC | v2 AUC |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| resample 0.67 sox | 50 | 2.0 % (0.4 %–10.5 %) | 4.0 % (2.0 %–6.0 %) | 0.0 % | 3.3 % | 0.640 | 0.659 |
+| resample 0.8 sox | 50 | 2.0 % (0.4 %–10.5 %) | 1.3 % (0.0 %–2.0 %) | 0.0 % | 0.7 % | 0.577 | 0.810 |
+| resample 0.9 sox | 50 | 0.0 % (0.0 %–7.1 %) | 4.7 % (0.0 %–8.0 %) | 0.0 % | 4.7 % | 0.544 | 0.818 |
+| resample 0.95 sox | 50 | 0.0 % (0.0 %–7.1 %) | 0.0 % (0.0 %–0.0 %) | 0.0 % | 0.0 % | 0.534 | 0.671 |
+| resample 0.99 sox | 50 | 0.0 % (0.0 %–7.1 %) | 2.7 % (0.0 %–6.0 %) | 0.0 % | 2.7 % | 0.521 | 0.787 |
+| resample 1.01 sox | 50 | 0.0 % (0.0 %–7.1 %) | 1.3 % (0.0 %–2.0 %) | 0.0 % | 1.3 % | 0.491 | 0.767 |
+| resample 1.05 sox | 50 | 0.0 % (0.0 %–7.1 %) | 1.3 % (0.0 %–4.0 %) | 0.0 % | 0.7 % | 0.498 | 0.786 |
+| resample 1.1 sox | 50 | 0.0 % (0.0 %–7.1 %) | 11.3 % (2.0 %–22.0 %) | 0.0 % | 8.7 % | 0.469 | 0.925 |
+| resample 1.25 sox | 50 | 0.0 % (0.0 %–7.1 %) | 3.3 % (0.0 %–6.0 %) | 0.0 % | 2.7 % | 0.426 | 0.755 |
+| resample 1.5 sox | 50 | 0.0 % (0.0 %–7.1 %) | 0.7 % (0.0 %–2.0 %) | 0.0 % | 0.7 % | 0.371 | 0.527 |
+
+### `combined`: stretch, then pitch shift
+
+| Condition | Files | v1 flagged | v2 flagged | v1 right edits | v2 right edits | v1 AUC | v2 AUC |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| stretch 0.8 pitch -3 librosa | 50 | 100.0 % (92.9 %–100.0 %) | 100.0 % (100.0 %–100.0 %) | 0.0 % | 66.7 % | 1.000 | 1.000 |
+| stretch 0.9 pitch 2 librosa | 50 | 100.0 % (92.9 %–100.0 %) | 100.0 % (100.0 %–100.0 %) | 0.0 % | 70.0 % | 1.000 | 1.000 |
+| stretch 1.1 pitch -2 librosa | 50 | 100.0 % (92.9 %–100.0 %) | 98.0 % (98.0 %–98.0 %) | 0.0 % | 60.0 % | 1.000 | 1.000 |
+| stretch 1.25 pitch 3 librosa | 50 | 92.0 % (81.2 %–96.9 %) | 100.0 % (100.0 %–100.0 %) | 0.0 % | 84.7 % | 1.000 | 1.000 |
+| stretch 0.8 pitch -3 sox | 50 | 2.0 % (0.4 %–10.5 %) | 4.0 % (2.0 %–8.0 %) | 0.0 % | 0.0 % | 0.610 | 0.810 |
+| stretch 0.9 pitch 2 sox | 50 | 0.0 % (0.0 %–7.1 %) | 47.3 % (42.0 %–52.0 %) | 0.0 % | 0.7 % | 0.536 | 0.978 |
+| stretch 1.1 pitch -2 sox | 50 | 0.0 % (0.0 %–7.1 %) | 1.3 % (0.0 %–2.0 %) | 0.0 % | 0.0 % | 0.490 | 0.692 |
+| stretch 1.25 pitch 3 sox | 50 | 0.0 % (0.0 %–7.1 %) | 39.3 % (38.0 %–40.0 %) | 0.0 % | 2.7 % | 0.463 | 0.967 |
+
+### `mixing`: ordinary mixing, no edit
+
+| Condition | Files | v1 flagged | v2 flagged | v1 right edits | v2 right edits | v1 AUC | v2 AUC |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| gain_down | 50 | 0.0 % (0.0 %–7.1 %) | 0.0 % (0.0 %–0.0 %) | 100.0 % | 100.0 % | – | – |
+| eq_bass | 50 | 0.0 % (0.0 %–7.1 %) | 0.0 % (0.0 %–0.0 %) | 100.0 % | 100.0 % | – | – |
+| eq_treble | 50 | 0.0 % (0.0 %–7.1 %) | 0.0 % (0.0 %–0.0 %) | 100.0 % | 100.0 % | – | – |
+| eq_mid | 50 | 0.0 % (0.0 %–7.1 %) | 0.0 % (0.0 %–0.0 %) | 100.0 % | 100.0 % | – | – |
+| compression | 50 | 0.0 % (0.0 %–7.1 %) | 0.0 % (0.0 %–0.0 %) | 100.0 % | 100.0 % | – | – |
+| reverb 0.3 | 50 | 0.0 % (0.0 %–7.1 %) | 0.7 % (0.0 %–2.0 %) | 100.0 % | 99.3 % | – | – |
+| reverb 0.7 | 50 | 0.0 % (0.0 %–7.1 %) | 1.3 % (0.0 %–2.0 %) | 100.0 % | 98.7 % | – | – |
+
+### `rooms`: played in a room, partly edited afterwards
+
+| Condition | Files | v1 flagged | v2 flagged | v1 right edits | v2 right edits | v1 AUC | v2 AUC |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| auditorium | 50 | 2.0 % (0.4 %–10.5 %) | 2.0 % (0.0 %–4.0 %) | 98.0 % | 98.0 % | – | – |
+| gym | 50 | 2.0 % (0.4 %–10.5 %) | 3.3 % (2.0 %–6.0 %) | 98.0 % | 96.7 % | – | – |
+| station | 50 | 4.0 % (1.1 %–13.5 %) | 53.3 % (50.0 %–58.0 %) | 96.0 % | 46.7 % | – | – |
+| reverb 0.9 | 50 | 0.0 % (0.0 %–7.1 %) | 2.0 % (2.0 %–2.0 %) | 100.0 % | 98.0 % | – | – |
+| auditorium time_stretch 1.1 librosa | 50 | 54.0 % (40.4 %–67.0 %) | 90.7 % (90.0 %–92.0 %) | 0.0 % | 50.7 % | 0.930 | 0.997 |
+| auditorium time_stretch 1.1 pedalboard | 50 | 2.0 % (0.4 %–10.5 %) | 62.0 % (48.0 %–74.0 %) | 0.0 % | 39.3 % | 0.636 | 0.985 |
+| auditorium time_stretch 1.1 ffmpeg | 50 | 2.0 % (0.4 %–10.5 %) | 11.3 % (8.0 %–14.0 %) | 0.0 % | 5.3 % | 0.584 | 0.870 |
+| auditorium time_stretch 1.1 sox | 50 | 2.0 % (0.4 %–10.5 %) | 4.7 % (0.0 %–8.0 %) | 0.0 % | 4.0 % | 0.582 | 0.816 |
+| auditorium pitch_shift 3 librosa | 50 | 58.0 % (44.2 %–70.6 %) | 98.7 % (98.0 %–100.0 %) | 58.0 % | 4.7 % | 0.953 | 1.000 |
+| auditorium pitch_shift 3 pedalboard | 50 | 6.0 % (2.1 %–16.2 %) | 98.0 % (96.0 %–100.0 %) | 6.0 % | 15.3 % | 0.733 | 1.000 |
+| auditorium pitch_shift 3 ffmpeg | 50 | 2.0 % (0.4 %–10.5 %) | 69.3 % (52.0 %–80.0 %) | 2.0 % | 27.3 % | 0.619 | 0.991 |
+| auditorium pitch_shift 3 sox | 50 | 2.0 % (0.4 %–10.5 %) | 28.0 % (22.0 %–40.0 %) | 2.0 % | 15.3 % | 0.658 | 0.954 |
+| station time_stretch 1.1 librosa | 50 | 72.0 % (58.3 %–82.5 %) | 99.3 % (98.0 %–100.0 %) | 0.0 % | 46.0 % | 0.985 | 1.000 |
+| station time_stretch 1.1 pedalboard | 50 | 4.0 % (1.1 %–13.5 %) | 97.3 % (96.0 %–98.0 %) | 0.0 % | 50.0 % | 0.770 | 0.999 |
+| station time_stretch 1.1 ffmpeg | 50 | 2.0 % (0.4 %–10.5 %) | 82.0 % (76.0 %–88.0 %) | 0.0 % | 46.7 % | 0.761 | 0.996 |
+| station time_stretch 1.1 sox | 50 | 4.0 % (1.1 %–13.5 %) | 65.3 % (62.0 %–72.0 %) | 0.0 % | 38.0 % | 0.757 | 0.986 |
+| station pitch_shift 3 librosa | 50 | 88.0 % (76.2 %–94.4 %) | 100.0 % (100.0 %–100.0 %) | 88.0 % | 2.0 % | 0.995 | 1.000 |
+| station pitch_shift 3 pedalboard | 50 | 22.0 % (12.8 %–35.2 %) | 100.0 % (100.0 %–100.0 %) | 22.0 % | 4.0 % | 0.882 | 1.000 |
+| station pitch_shift 3 ffmpeg | 50 | 10.0 % (4.3 %–21.4 %) | 100.0 % (100.0 %–100.0 %) | 10.0 % | 10.0 % | 0.827 | 1.000 |
+| station pitch_shift 3 sox | 50 | 12.0 % (5.6 %–23.8 %) | 90.0 % (86.0 %–94.0 %) | 12.0 % | 30.0 % | 0.834 | 0.999 |
+
+### `originals`: unedited
+
+| Condition | Files | v1 flagged | v2 flagged | v1 right edits | v2 right edits | v1 AUC | v2 AUC |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| original | 50 | 0.0 % (0.0 %–7.1 %) | 0.0 % (0.0 %–0.0 %) | 100.0 % | 100.0 % | – | – |
+| mp3 128 | 50 | 0.0 % (0.0 %–7.1 %) | 0.0 % (0.0 %–0.0 %) | 100.0 % | 100.0 % | – | – |
+| mp3 320 | 50 | 0.0 % (0.0 %–7.1 %) | 0.0 % (0.0 %–0.0 %) | 100.0 % | 100.0 % | – | – |
+
+### Confusion matrix of v2
+
+Files of `tools`, `resample`, `originals` and `mixing`, summed over three seeds. Rows: the true edit. Columns: v2's main answer.
+
+| true | original | time_stretch | pitch_shift | resample |
+| --- | --- | --- | --- | --- |
+| original | 1497 | 0 | 0 | 3 |
+| time_stretch | 1267 | 924 | 209 | 0 |
+| pitch_shift | 1279 | 834 | 287 | 0 |
+| resample | 1454 | 0 | 8 | 38 |
+
+### Training of v2
+
+Accuracy: segments with every answer right.
+
+| Seed | Epoch | Training loss | Training accuracy | Validation loss | Validation accuracy |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 1 | 0.551 | 34.0 % | 1.382 | 21.5 % |
+| 0 | 2 | 0.478 | 41.2 % | 0.910 | 32.4 % |
+| 0 | 3 | 0.421 | 50.1 % | 1.378 | 16.2 % |
+| 0 | 4 | 0.396 | 54.4 % | 0.438 | 52.5 % |
+| 0 | 5 | 0.372 | 57.5 % | 0.443 | 56.4 % |
+| 0 | 6 | 0.351 | 60.1 % | 0.638 | 37.0 % |
+| 0 | 7 | 0.332 | 62.9 % | 0.375 | 58.7 % |
+| 0 | 8 | 0.317 | 64.7 % | 0.362 | 60.2 % |
+| 1 | 1 | 0.556 | 33.1 % | 0.714 | 32.5 % |
+| 1 | 2 | 0.495 | 38.8 % | 0.610 | 33.5 % |
+| 1 | 3 | 0.473 | 39.6 % | 0.472 | 42.5 % |
+| 1 | 4 | 0.462 | 40.7 % | 0.849 | 33.8 % |
+| 1 | 5 | 0.425 | 46.7 % | 0.591 | 29.4 % |
+| 1 | 6 | 0.386 | 54.5 % | 1.020 | 21.1 % |
+| 1 | 7 | 0.358 | 58.5 % | 0.383 | 58.5 % |
+| 1 | 8 | 0.346 | 59.9 % | 0.359 | 59.8 % |
+| 2 | 1 | 0.552 | 33.7 % | 0.794 | 31.8 % |
+| 2 | 2 | 0.479 | 41.4 % | 0.669 | 39.4 % |
+| 2 | 3 | 0.423 | 50.3 % | 2.963 | 12.4 % |
+| 2 | 4 | 0.395 | 54.0 % | 0.500 | 50.8 % |
+| 2 | 5 | 0.374 | 57.1 % | 0.960 | 40.4 % |
+| 2 | 6 | 0.354 | 59.7 % | 0.706 | 30.9 % |
+| 2 | 7 | 0.335 | 62.1 % | 0.354 | 61.4 % |
+| 2 | 8 | 0.317 | 64.2 % | 0.350 | 61.4 % |
+
+## 13. v3 and the versions after it
+
+v3 was planned before it was trained: clips from a second WSOLA tool (audiotsm), five resamplers, strong generated echoes that must be ignored, a steadier training, and a picture made for pitch. v4 to v7 then tried the two most promising further ideas (phase as an input, more edit engines) and combinations. Every version has three seeds. The code, training curves and validation results of each are in [experiments/history](experiments/history/README.md), with what each step taught.
+
+### Choosing a version
+
+Only the 15 validation songs were used. The rank score is the chance that an edited excerpt scores higher than an unedited one. The brackets hold 95 % of 500 repeated draws of the songs (`history/difference.csv`).
+
+| Difference to v3 | Edited | In a church | Unknown tool | Whole semitones |
+|---|---|---|---|---|
+| v2 | -0.062 [-0.080, -0.042] | -0.042 [-0.059, -0.025] | -0.135 [-0.174, -0.103] | -0.106 [-0.134, -0.075] |
+| v4 (phase) | +0.005 [0.001, 0.010] | +0.005 [0.001, 0.011] | +0.007 [-0.001, 0.018] | 0.000 [-0.005, 0.006] |
+| v5 (more engines) | +0.004 [-0.004, 0.013] | +0.008 [0.000, 0.018] | +0.002 [-0.010, 0.017] | -0.022 [-0.035, -0.012] |
+| v6 (both) | +0.001 [-0.009, 0.011] | +0.006 [-0.003, 0.019] | -0.002 [-0.015, 0.014] | -0.027 [-0.042, -0.014] |
+| v7 (v6, whole semitones) | -0.020 [-0.029, -0.009] | -0.012 [-0.023, -0.001] | -0.018 [-0.029, -0.002] | -0.017 [-0.032, -0.004] |
+
+v3 is clearly better than v2. No later version is better than v3 by an amount that matters, so the simplest one is recommended.
+
+### Development test files
+
+`python -m experiments.development`, means of three seeds. These songs were seen during the work on v2; the untouched final set has not been used. SoX and Audacity are never used in training.
+
+**Files flagged, with each model's own thresholds** (for unedited files these are false alarms):
+
+| Files | v2 | v3 | v4 | v5 | v6 | v3, lowest–highest seed |
+|---|---|---|---|---|---|---|
+| tools, librosa | 90.8 % | 85.8 % | 84.8 % | 89.2 % | 88.5 % | 84.5–88.0 % |
+| tools, pedalboard | 71.9 % | 50.3 % | 47.0 % | 51.5 % | 50.2 % | 48.5–51.5 % |
+| tools, ffmpeg | 19.6 % | 33.3 % | 32.6 % | 24.4 % | 23.2 % | 31.2–36.2 % |
+| tools, sox | 5.6 % | 31.1 % | 29.7 % | 25.5 % | 24.8 % | 29.8–32.2 % |
+| Audacity, tempo or pitch | 0.8 % | 17.8 % | 17.1 % | 16.4 % | 15.1 % | 16.2–20.0 % |
+| Audacity, speed change | 5.2 % | 6.3 % | 9.3 % | 10.2 % | 7.7 % | 5.5–8.0 % |
+| SoX, speed change | 3.1 % | 6.3 % | 8.4 % | 8.8 % | 7.4 % | 5.6–7.2 % |
+| two edits, librosa | 99.5 % | 99.3 % | 99.5 % | 99.7 % | 99.5 % | 99.0–99.5 % |
+| two edits, sox | 23.0 % | 74.7 % | 73.0 % | 67.0 % | 63.7 % | 73.5–76.0 % |
+| edited, auditorium | 57.8 % | 58.7 % | 55.2 % | 50.7 % | 49.7 % | 51.7–63.2 % |
+| edited, station | 91.8 % | 85.7 % | 82.9 % | 88.2 % | 87.0 % | 83.8–87.8 % |
+| unedited, originals and exports | 0.0 % | 2.7 % | 2.7 % | 2.7 % | 2.7 % | 2.0–4.0 % |
+| unedited, mixing | 0.3 % | 2.3 % | 2.4 % | 2.4 % | 2.4 % | 2.0–2.9 % |
+| unedited, auditorium | 2.0 % | 0.0 % | 2.0 % | 1.3 % | 0.7 % | 0.0–0.0 % |
+| unedited, gym | 3.3 % | 2.0 % | 2.0 % | 3.3 % | 2.0 % | 2.0–2.0 % |
+| unedited, reverb 0.9 | 2.0 % | 2.0 % | 2.0 % | 1.3 % | 2.0 % | 2.0–2.0 % |
+| unedited, station | 53.3 % | 5.3 % | 3.3 % | 9.3 % | 8.7 % | 4.0–6.0 % |
+
+**Rank score**, which does not depend on the thresholds:
+
+| Files | v2 | v3 | v4 | v5 | v6 |
+|---|---|---|---|---|---|
+| tools, librosa | 0.997 | 0.991 | 0.987 | 0.992 | 0.993 |
+| tools, pedalboard | 0.978 | 0.958 | 0.951 | 0.957 | 0.956 |
+| tools, ffmpeg | 0.781 | 0.912 | 0.908 | 0.874 | 0.873 |
+| tools, sox | 0.688 | 0.891 | 0.888 | 0.866 | 0.862 |
+| Audacity, tempo or pitch | 0.557 | 0.839 | 0.835 | 0.821 | 0.819 |
+| Audacity, speed change | 0.793 | 0.884 | 0.890 | 0.886 | 0.888 |
+| SoX, speed change | 0.711 | 0.818 | 0.822 | 0.820 | 0.822 |
+| two edits, librosa | 1.000 | 1.000 | 0.999 | 0.999 | 0.999 |
+| two edits, sox | 0.837 | 0.979 | 0.977 | 0.970 | 0.969 |
+| edited, auditorium | 0.940 | 0.962 | 0.955 | 0.948 | 0.951 |
+| edited, station | 0.996 | 0.990 | 0.987 | 0.992 | 0.993 |
+
+**Exactly the right edits:**
+
+| Files | v2 | v3 |
+|---|---|---|
+| tools, librosa | 33.3 % | 27.6 % |
+| tools, pedalboard | 28.7 % | 21.2 % |
+| tools, ffmpeg | 11.7 % | 16.3 % |
+| tools, sox | 3.1 % | 15.8 % |
+| Audacity, tempo or pitch | 0.5 % | 9.2 % |
+| Audacity, speed change | 4.2 % | 5.8 % |
+| SoX, speed change | 2.5 % | 5.8 % |
+| two edits, librosa | 70.3 % | 81.0 % |
+| two edits, sox | 0.8 % | 33.2 % |
+| edited, auditorium | 20.2 % | 18.8 % |
+| edited, station | 28.3 % | 21.0 % |
+
+- **Better than v2:** the tools never used in training (SoX 5.6 to 31.1 %, Audacity tempo and pitch 0.8 to 17.8 %), ffmpeg, and two SoX edits at once (23.0 to 74.7 %). The train station's false alarms fell from 53.3 to 5.3 %.
+- **Worse than v2:** pedalboard fell from 71.9 to 50.3 % and librosa from 90.8 to 85.8 %. With librosa, tempo changes of 1 % are found in about half of the files (v2: 75–82 %). The rank scores fell much less (pedalboard 0.978 to 0.958), so a good part of this is a stricter threshold.
+- **Unchanged:** plain speed changes are almost never found (6.3 %), and pitch shifts are still mostly called tempo changes: 7.2 % of single pitch shifts are named correctly.
+- **One song causes most false alarms.** "The Easton Ellises – Falcon 69" is called a speed change by v3 to v6 with every seed. Because it appears in 14 unedited files, the 2.7 % false alarms on originals are 1 to 2 songs of 50 for v3 (v2: 2 to 3 songs). It was not removed. Whether the published recording itself was sped up is not known.
+- With 50 songs a false alarm rate of 1 % cannot be measured. The final set has 100 songs, which is better but still coarse.
+- SoX works by overlapping short pieces of sound, as audiotsm does. Part of the gain on SoX may come from the similar method.
+
+## 14. Final test
+
+### Fixed before the final set was opened
+
+Written and committed on 23 December 2026, before any method answered a file of the final set.
+
+- **Models.** v3 is frozen: `v3` in [experiments/history](experiments/history/README.md), seeds 0, 1 and 2. The worker uses seed 0, which has the lowest validation loss (0.364, 0.372, 0.375). v2 has three seeds, v1 one.
+- **Other methods.** Rules, SVM and random forest, fitted on v3's training clips. They are fitted and checked on the development files first and not changed afterwards.
+- **Threshold.** The rule stays as it was: each model's limits let at most 1 % of the unedited validation segments through, and a file is flagged when its mean passes 0.5. A finer choice was considered and rejected: 15 validation songs cannot support it, and section 8 shows that a limit for whole files only moved the balance.
+- **Primary measures**, on tempo and pitch edits by the tools no model trained on (SoX and Audacity, 16 conditions, 1,600 files):
+  1. the rank score against the unedited files without rooms (1,100 files),
+  2. the share flagged with the fixed threshold,
+  3. the share of the 100 unedited originals that is flagged.
+- **Main question.** Does v3 generalise better than v2? Yes, if the 95 % range of the difference in measure 1 lies above zero, with the 100 songs drawn again 1,000 times.
+- **Everything else is secondary:** single tools, speed changes, two edits, rooms, right edits. It is reported whatever it is.
+- Each method answers once. For v2 and v3 the numbers are means over three seeds.

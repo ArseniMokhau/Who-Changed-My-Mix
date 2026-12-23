@@ -7,7 +7,8 @@ import torch
 
 from dataset import MAX_RATIO, MAX_STEPS, artist, draw_edits, split_by_artist, targets
 from detector import calibrate
-from edits import HELD_OUT_TOOL, TRAIN_TOOLS
+from edits import HELD_OUT_TOOL, RESAMPLERS, TRAIN_TOOLS
+from model import EDITS
 from train import choose_thresholds, hide_parts
 
 SONGS = [f"Artist {i // 2} - Song {i}.wav" for i in range(40)]
@@ -26,7 +27,9 @@ def test_drawn_edits_stay_in_range_and_never_use_the_held_out_tool() -> None:
     rng = random.Random(1)
     steps = [s for _ in range(2000) for s in draw_edits(rng)]
 
-    assert {s.tool for s in steps} == set(TRAIN_TOOLS) - {HELD_OUT_TOOL}
+    assert {s.tool for s in steps if s.kind in ("time_stretch", "pitch_shift")} == set(TRAIN_TOOLS)
+    assert {s.tool for s in steps if s.kind == "resample"} == set(RESAMPLERS)
+    assert not {s.tool for s in steps} & {HELD_OUT_TOOL, "audacity"}
     ratios = [s.amount for s in steps if s.kind in ("time_stretch", "resample")]
     assert min(ratios) >= 1 / MAX_RATIO - 1e-9 and max(ratios) <= MAX_RATIO + 1e-9
     assert max(abs(s.amount) for s in steps if s.kind == "pitch_shift") <= MAX_STEPS
@@ -37,15 +40,16 @@ def test_combined_edits_have_two_yes_answers() -> None:
     assert targets(["mp3"]) == [0, 0, 0]
 
 
-def test_reverb_comes_before_or_after_an_edit_and_is_never_an_answer() -> None:
+def test_reverb_echo_and_a_new_sample_rate_say_nothing_about_the_answer() -> None:
     rng = random.Random(1)
-    clips = [[s.kind for s in draw_edits(rng)] for _ in range(4000)]
+    clips = [[s.kind for s in draw_edits(rng)] for _ in range(8000)]
 
     for edited in (True, False):
-        group = [k for k in clips if (len(set(k) - {"reverb"}) > 0) == edited]
-        assert 0.26 < sum("reverb" in k for k in group) / len(group) < 0.34
-    assert ["reverb", "time_stretch"] in clips and ["time_stretch", "reverb"] in clips
-    assert targets(["reverb"]) == [0, 0, 0]
+        group = [k for k in clips if bool(set(k) & set(EDITS)) == edited]
+        for kind, share in (("reverb", 0.15), ("echo", 0.15), ("convert", 0.2)):
+            assert abs(sum(kind in k for k in group) / len(group) - share) < 0.03
+    assert ["echo", "time_stretch"] in clips and ["time_stretch", "echo"] in clips
+    assert targets(["reverb", "echo", "convert"]) == [0, 0, 0]
 
 
 def test_thresholds_flag_at_most_one_percent_of_unedited_segments() -> None:
