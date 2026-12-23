@@ -24,11 +24,12 @@ def test_rejects_an_invalid_port() -> None:
         load_settings({"REDIS_PORT": "not-a-port"})
 
 
-def test_model_v2_is_the_default_and_v1_stays_available() -> None:
-    assert load_settings({}).weights == MODELS["v2"]
-    assert load_settings({"MODEL_VERSION": "v1"}).weights == MODELS["v1"]
+def test_model_v3_is_the_default_and_the_older_ones_stay_available() -> None:
+    assert load_settings({}).weights == MODELS["v3"]
+    for version in ("v1", "v2"):
+        assert load_settings({"MODEL_VERSION": version}).weights == MODELS[version]
 
 
 def test_rejects_an_unknown_model() -> None:
     with pytest.raises(ValueError, match="MODEL_VERSION"):
-        load_settings({"MODEL_VERSION": "v3"})
+        load_settings({"MODEL_VERSION": "v4"})
