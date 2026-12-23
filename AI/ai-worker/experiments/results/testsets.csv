@@ -148,6 +148,19 @@ rooms,station pitch_shift 3 sox,Al James - Schoolboy Facination,pitch_shift,"[{"
 originals,original,Al James - Schoolboy Facination,,[],2026,originals/original/Al James - Schoolboy Facination.wav
 originals,mp3 128,Al James - Schoolboy Facination,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Al James - Schoolboy Facination.wav
 originals,mp3 320,Al James - Schoolboy Facination,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Al James - Schoolboy Facination.wav
+audacity,time_stretch 0.8 audacity,Al James - Schoolboy Facination,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Al James - Schoolboy Facination.wav
+audacity,time_stretch 0.9 audacity,Al James - Schoolboy Facination,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Al James - Schoolboy Facination.wav
+audacity,time_stretch 1.1 audacity,Al James - Schoolboy Facination,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Al James - Schoolboy Facination.wav
+audacity,time_stretch 1.25 audacity,Al James - Schoolboy Facination,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Al James - Schoolboy Facination.wav
+audacity,pitch_shift -3 audacity,Al James - Schoolboy Facination,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Al James - Schoolboy Facination.wav
+audacity,pitch_shift -1 audacity,Al James - Schoolboy Facination,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Al James - Schoolboy Facination.wav
+audacity,pitch_shift 1 audacity,Al James - Schoolboy Facination,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Al James - Schoolboy Facination.wav
+audacity,pitch_shift 3 audacity,Al James - Schoolboy Facination,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Al James - Schoolboy Facination.wav
+audacity,resample 0.8 audacity,Al James - Schoolboy Facination,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Al James - Schoolboy Facination.wav
+audacity,resample 0.9 audacity,Al James - Schoolboy Facination,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Al James - Schoolboy Facination.wav
+audacity,resample 1.1 audacity,Al James - Schoolboy Facination,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Al James - Schoolboy Facination.wav
+audacity,resample 1.25 audacity,Al James - Schoolboy Facination,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Al James - Schoolboy Facination.wav
+audacity,export,Al James - Schoolboy Facination,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Al James - Schoolboy Facination.wav
 indist,original,AM Contra - Heart Peripheral,,[],2026,indist/original/AM Contra - Heart Peripheral.wav
 indist,time_stretch 0.8 librosa,AM Contra - Heart Peripheral,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/AM Contra - Heart Peripheral.wav
 indist,time_stretch 0.9 librosa,AM Contra - Heart Peripheral,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/AM Contra - Heart Peripheral.wav
@@ -297,6 +310,19 @@ rooms,station pitch_shift 3 sox,AM Contra - Heart Peripheral,pitch_shift,"[{""ki
 originals,original,AM Contra - Heart Peripheral,,[],2026,originals/original/AM Contra - Heart Peripheral.wav
 originals,mp3 128,AM Contra - Heart Peripheral,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/AM Contra - Heart Peripheral.wav
 originals,mp3 320,AM Contra - Heart Peripheral,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/AM Contra - Heart Peripheral.wav
+audacity,time_stretch 0.8 audacity,AM Contra - Heart Peripheral,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/AM Contra - Heart Peripheral.wav
+audacity,time_stretch 0.9 audacity,AM Contra - Heart Peripheral,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/AM Contra - Heart Peripheral.wav
+audacity,time_stretch 1.1 audacity,AM Contra - Heart Peripheral,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/AM Contra - Heart Peripheral.wav
+audacity,time_stretch 1.25 audacity,AM Contra - Heart Peripheral,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/AM Contra - Heart Peripheral.wav
+audacity,pitch_shift -3 audacity,AM Contra - Heart Peripheral,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/AM Contra - Heart Peripheral.wav
+audacity,pitch_shift -1 audacity,AM Contra - Heart Peripheral,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/AM Contra - Heart Peripheral.wav
+audacity,pitch_shift 1 audacity,AM Contra - Heart Peripheral,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/AM Contra - Heart Peripheral.wav
+audacity,pitch_shift 3 audacity,AM Contra - Heart Peripheral,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/AM Contra - Heart Peripheral.wav
+audacity,resample 0.8 audacity,AM Contra - Heart Peripheral,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/AM Contra - Heart Peripheral.wav
+audacity,resample 0.9 audacity,AM Contra - Heart Peripheral,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/AM Contra - Heart Peripheral.wav
+audacity,resample 1.1 audacity,AM Contra - Heart Peripheral,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/AM Contra - Heart Peripheral.wav
+audacity,resample 1.25 audacity,AM Contra - Heart Peripheral,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/AM Contra - Heart Peripheral.wav
+audacity,export,AM Contra - Heart Peripheral,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/AM Contra - Heart Peripheral.wav
 indist,original,Angels In Amplifiers - I'm Alright,,[],2026,indist/original/Angels In Amplifiers - I'm Alright.wav
 indist,time_stretch 0.8 librosa,Angels In Amplifiers - I'm Alright,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Angels In Amplifiers - I'm Alright.wav
 indist,time_stretch 0.9 librosa,Angels In Amplifiers - I'm Alright,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Angels In Amplifiers - I'm Alright.wav
@@ -446,6 +472,19 @@ rooms,station pitch_shift 3 sox,Angels In Amplifiers - I'm Alright,pitch_shift,"
 originals,original,Angels In Amplifiers - I'm Alright,,[],2026,originals/original/Angels In Amplifiers - I'm Alright.wav
 originals,mp3 128,Angels In Amplifiers - I'm Alright,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Angels In Amplifiers - I'm Alright.wav
 originals,mp3 320,Angels In Amplifiers - I'm Alright,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Angels In Amplifiers - I'm Alright.wav
+audacity,time_stretch 0.8 audacity,Angels In Amplifiers - I'm Alright,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Angels In Amplifiers - I'm Alright.wav
+audacity,time_stretch 0.9 audacity,Angels In Amplifiers - I'm Alright,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Angels In Amplifiers - I'm Alright.wav
+audacity,time_stretch 1.1 audacity,Angels In Amplifiers - I'm Alright,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Angels In Amplifiers - I'm Alright.wav
+audacity,time_stretch 1.25 audacity,Angels In Amplifiers - I'm Alright,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Angels In Amplifiers - I'm Alright.wav
+audacity,pitch_shift -3 audacity,Angels In Amplifiers - I'm Alright,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Angels In Amplifiers - I'm Alright.wav
+audacity,pitch_shift -1 audacity,Angels In Amplifiers - I'm Alright,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Angels In Amplifiers - I'm Alright.wav
+audacity,pitch_shift 1 audacity,Angels In Amplifiers - I'm Alright,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Angels In Amplifiers - I'm Alright.wav
+audacity,pitch_shift 3 audacity,Angels In Amplifiers - I'm Alright,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Angels In Amplifiers - I'm Alright.wav
+audacity,resample 0.8 audacity,Angels In Amplifiers - I'm Alright,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Angels In Amplifiers - I'm Alright.wav
+audacity,resample 0.9 audacity,Angels In Amplifiers - I'm Alright,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Angels In Amplifiers - I'm Alright.wav
+audacity,resample 1.1 audacity,Angels In Amplifiers - I'm Alright,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Angels In Amplifiers - I'm Alright.wav
+audacity,resample 1.25 audacity,Angels In Amplifiers - I'm Alright,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Angels In Amplifiers - I'm Alright.wav
+audacity,export,Angels In Amplifiers - I'm Alright,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Angels In Amplifiers - I'm Alright.wav
 indist,original,Arise - Run Run Run,,[],2026,indist/original/Arise - Run Run Run.wav
 indist,time_stretch 0.8 librosa,Arise - Run Run Run,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Arise - Run Run Run.wav
 indist,time_stretch 0.9 librosa,Arise - Run Run Run,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Arise - Run Run Run.wav
@@ -595,6 +634,19 @@ rooms,station pitch_shift 3 sox,Arise - Run Run Run,pitch_shift,"[{""kind"": ""r
 originals,original,Arise - Run Run Run,,[],2026,originals/original/Arise - Run Run Run.wav
 originals,mp3 128,Arise - Run Run Run,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Arise - Run Run Run.wav
 originals,mp3 320,Arise - Run Run Run,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Arise - Run Run Run.wav
+audacity,time_stretch 0.8 audacity,Arise - Run Run Run,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Arise - Run Run Run.wav
+audacity,time_stretch 0.9 audacity,Arise - Run Run Run,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Arise - Run Run Run.wav
+audacity,time_stretch 1.1 audacity,Arise - Run Run Run,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Arise - Run Run Run.wav
+audacity,time_stretch 1.25 audacity,Arise - Run Run Run,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Arise - Run Run Run.wav
+audacity,pitch_shift -3 audacity,Arise - Run Run Run,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Arise - Run Run Run.wav
+audacity,pitch_shift -1 audacity,Arise - Run Run Run,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Arise - Run Run Run.wav
+audacity,pitch_shift 1 audacity,Arise - Run Run Run,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Arise - Run Run Run.wav
+audacity,pitch_shift 3 audacity,Arise - Run Run Run,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Arise - Run Run Run.wav
+audacity,resample 0.8 audacity,Arise - Run Run Run,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Arise - Run Run Run.wav
+audacity,resample 0.9 audacity,Arise - Run Run Run,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Arise - Run Run Run.wav
+audacity,resample 1.1 audacity,Arise - Run Run Run,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Arise - Run Run Run.wav
+audacity,resample 1.25 audacity,Arise - Run Run Run,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Arise - Run Run Run.wav
+audacity,export,Arise - Run Run Run,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Arise - Run Run Run.wav
 indist,original,Ben Carrigan - We'll Talk About It All Tonight,,[],2026,indist/original/Ben Carrigan - We'll Talk About It All Tonight.wav
 indist,time_stretch 0.8 librosa,Ben Carrigan - We'll Talk About It All Tonight,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Ben Carrigan - We'll Talk About It All Tonight.wav
 indist,time_stretch 0.9 librosa,Ben Carrigan - We'll Talk About It All Tonight,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Ben Carrigan - We'll Talk About It All Tonight.wav
@@ -744,6 +796,19 @@ rooms,station pitch_shift 3 sox,Ben Carrigan - We'll Talk About It All Tonight,p
 originals,original,Ben Carrigan - We'll Talk About It All Tonight,,[],2026,originals/original/Ben Carrigan - We'll Talk About It All Tonight.wav
 originals,mp3 128,Ben Carrigan - We'll Talk About It All Tonight,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Ben Carrigan - We'll Talk About It All Tonight.wav
 originals,mp3 320,Ben Carrigan - We'll Talk About It All Tonight,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Ben Carrigan - We'll Talk About It All Tonight.wav
+audacity,time_stretch 0.8 audacity,Ben Carrigan - We'll Talk About It All Tonight,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Ben Carrigan - We'll Talk About It All Tonight.wav
+audacity,time_stretch 0.9 audacity,Ben Carrigan - We'll Talk About It All Tonight,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Ben Carrigan - We'll Talk About It All Tonight.wav
+audacity,time_stretch 1.1 audacity,Ben Carrigan - We'll Talk About It All Tonight,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Ben Carrigan - We'll Talk About It All Tonight.wav
+audacity,time_stretch 1.25 audacity,Ben Carrigan - We'll Talk About It All Tonight,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Ben Carrigan - We'll Talk About It All Tonight.wav
+audacity,pitch_shift -3 audacity,Ben Carrigan - We'll Talk About It All Tonight,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Ben Carrigan - We'll Talk About It All Tonight.wav
+audacity,pitch_shift -1 audacity,Ben Carrigan - We'll Talk About It All Tonight,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Ben Carrigan - We'll Talk About It All Tonight.wav
+audacity,pitch_shift 1 audacity,Ben Carrigan - We'll Talk About It All Tonight,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Ben Carrigan - We'll Talk About It All Tonight.wav
+audacity,pitch_shift 3 audacity,Ben Carrigan - We'll Talk About It All Tonight,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Ben Carrigan - We'll Talk About It All Tonight.wav
+audacity,resample 0.8 audacity,Ben Carrigan - We'll Talk About It All Tonight,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Ben Carrigan - We'll Talk About It All Tonight.wav
+audacity,resample 0.9 audacity,Ben Carrigan - We'll Talk About It All Tonight,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Ben Carrigan - We'll Talk About It All Tonight.wav
+audacity,resample 1.1 audacity,Ben Carrigan - We'll Talk About It All Tonight,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Ben Carrigan - We'll Talk About It All Tonight.wav
+audacity,resample 1.25 audacity,Ben Carrigan - We'll Talk About It All Tonight,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Ben Carrigan - We'll Talk About It All Tonight.wav
+audacity,export,Ben Carrigan - We'll Talk About It All Tonight,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Ben Carrigan - We'll Talk About It All Tonight.wav
 indist,original,BKS - Bulldozer,,[],2026,indist/original/BKS - Bulldozer.wav
 indist,time_stretch 0.8 librosa,BKS - Bulldozer,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/BKS - Bulldozer.wav
 indist,time_stretch 0.9 librosa,BKS - Bulldozer,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/BKS - Bulldozer.wav
@@ -893,6 +958,19 @@ rooms,station pitch_shift 3 sox,BKS - Bulldozer,pitch_shift,"[{""kind"": ""room"
 originals,original,BKS - Bulldozer,,[],2026,originals/original/BKS - Bulldozer.wav
 originals,mp3 128,BKS - Bulldozer,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/BKS - Bulldozer.wav
 originals,mp3 320,BKS - Bulldozer,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/BKS - Bulldozer.wav
+audacity,time_stretch 0.8 audacity,BKS - Bulldozer,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/BKS - Bulldozer.wav
+audacity,time_stretch 0.9 audacity,BKS - Bulldozer,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/BKS - Bulldozer.wav
+audacity,time_stretch 1.1 audacity,BKS - Bulldozer,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/BKS - Bulldozer.wav
+audacity,time_stretch 1.25 audacity,BKS - Bulldozer,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/BKS - Bulldozer.wav
+audacity,pitch_shift -3 audacity,BKS - Bulldozer,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/BKS - Bulldozer.wav
+audacity,pitch_shift -1 audacity,BKS - Bulldozer,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/BKS - Bulldozer.wav
+audacity,pitch_shift 1 audacity,BKS - Bulldozer,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/BKS - Bulldozer.wav
+audacity,pitch_shift 3 audacity,BKS - Bulldozer,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/BKS - Bulldozer.wav
+audacity,resample 0.8 audacity,BKS - Bulldozer,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/BKS - Bulldozer.wav
+audacity,resample 0.9 audacity,BKS - Bulldozer,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/BKS - Bulldozer.wav
+audacity,resample 1.1 audacity,BKS - Bulldozer,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/BKS - Bulldozer.wav
+audacity,resample 1.25 audacity,BKS - Bulldozer,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/BKS - Bulldozer.wav
+audacity,export,BKS - Bulldozer,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/BKS - Bulldozer.wav
 indist,original,BKS - Too Much,,[],2026,indist/original/BKS - Too Much.wav
 indist,time_stretch 0.8 librosa,BKS - Too Much,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/BKS - Too Much.wav
 indist,time_stretch 0.9 librosa,BKS - Too Much,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/BKS - Too Much.wav
@@ -1042,6 +1120,19 @@ rooms,station pitch_shift 3 sox,BKS - Too Much,pitch_shift,"[{""kind"": ""room""
 originals,original,BKS - Too Much,,[],2026,originals/original/BKS - Too Much.wav
 originals,mp3 128,BKS - Too Much,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/BKS - Too Much.wav
 originals,mp3 320,BKS - Too Much,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/BKS - Too Much.wav
+audacity,time_stretch 0.8 audacity,BKS - Too Much,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/BKS - Too Much.wav
+audacity,time_stretch 0.9 audacity,BKS - Too Much,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/BKS - Too Much.wav
+audacity,time_stretch 1.1 audacity,BKS - Too Much,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/BKS - Too Much.wav
+audacity,time_stretch 1.25 audacity,BKS - Too Much,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/BKS - Too Much.wav
+audacity,pitch_shift -3 audacity,BKS - Too Much,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/BKS - Too Much.wav
+audacity,pitch_shift -1 audacity,BKS - Too Much,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/BKS - Too Much.wav
+audacity,pitch_shift 1 audacity,BKS - Too Much,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/BKS - Too Much.wav
+audacity,pitch_shift 3 audacity,BKS - Too Much,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/BKS - Too Much.wav
+audacity,resample 0.8 audacity,BKS - Too Much,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/BKS - Too Much.wav
+audacity,resample 0.9 audacity,BKS - Too Much,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/BKS - Too Much.wav
+audacity,resample 1.1 audacity,BKS - Too Much,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/BKS - Too Much.wav
+audacity,resample 1.25 audacity,BKS - Too Much,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/BKS - Too Much.wav
+audacity,export,BKS - Too Much,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/BKS - Too Much.wav
 indist,original,Bobby Nobody - Stitch Up,,[],2026,indist/original/Bobby Nobody - Stitch Up.wav
 indist,time_stretch 0.8 librosa,Bobby Nobody - Stitch Up,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Bobby Nobody - Stitch Up.wav
 indist,time_stretch 0.9 librosa,Bobby Nobody - Stitch Up,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Bobby Nobody - Stitch Up.wav
@@ -1191,6 +1282,19 @@ rooms,station pitch_shift 3 sox,Bobby Nobody - Stitch Up,pitch_shift,"[{""kind""
 originals,original,Bobby Nobody - Stitch Up,,[],2026,originals/original/Bobby Nobody - Stitch Up.wav
 originals,mp3 128,Bobby Nobody - Stitch Up,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Bobby Nobody - Stitch Up.wav
 originals,mp3 320,Bobby Nobody - Stitch Up,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Bobby Nobody - Stitch Up.wav
+audacity,time_stretch 0.8 audacity,Bobby Nobody - Stitch Up,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Bobby Nobody - Stitch Up.wav
+audacity,time_stretch 0.9 audacity,Bobby Nobody - Stitch Up,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Bobby Nobody - Stitch Up.wav
+audacity,time_stretch 1.1 audacity,Bobby Nobody - Stitch Up,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Bobby Nobody - Stitch Up.wav
+audacity,time_stretch 1.25 audacity,Bobby Nobody - Stitch Up,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Bobby Nobody - Stitch Up.wav
+audacity,pitch_shift -3 audacity,Bobby Nobody - Stitch Up,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Bobby Nobody - Stitch Up.wav
+audacity,pitch_shift -1 audacity,Bobby Nobody - Stitch Up,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Bobby Nobody - Stitch Up.wav
+audacity,pitch_shift 1 audacity,Bobby Nobody - Stitch Up,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Bobby Nobody - Stitch Up.wav
+audacity,pitch_shift 3 audacity,Bobby Nobody - Stitch Up,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Bobby Nobody - Stitch Up.wav
+audacity,resample 0.8 audacity,Bobby Nobody - Stitch Up,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Bobby Nobody - Stitch Up.wav
+audacity,resample 0.9 audacity,Bobby Nobody - Stitch Up,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Bobby Nobody - Stitch Up.wav
+audacity,resample 1.1 audacity,Bobby Nobody - Stitch Up,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Bobby Nobody - Stitch Up.wav
+audacity,resample 1.25 audacity,Bobby Nobody - Stitch Up,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Bobby Nobody - Stitch Up.wav
+audacity,export,Bobby Nobody - Stitch Up,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Bobby Nobody - Stitch Up.wav
 indist,original,Buitraker - Revo X,,[],2026,indist/original/Buitraker - Revo X.wav
 indist,time_stretch 0.8 librosa,Buitraker - Revo X,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Buitraker - Revo X.wav
 indist,time_stretch 0.9 librosa,Buitraker - Revo X,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Buitraker - Revo X.wav
@@ -1340,6 +1444,19 @@ rooms,station pitch_shift 3 sox,Buitraker - Revo X,pitch_shift,"[{""kind"": ""ro
 originals,original,Buitraker - Revo X,,[],2026,originals/original/Buitraker - Revo X.wav
 originals,mp3 128,Buitraker - Revo X,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Buitraker - Revo X.wav
 originals,mp3 320,Buitraker - Revo X,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Buitraker - Revo X.wav
+audacity,time_stretch 0.8 audacity,Buitraker - Revo X,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Buitraker - Revo X.wav
+audacity,time_stretch 0.9 audacity,Buitraker - Revo X,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Buitraker - Revo X.wav
+audacity,time_stretch 1.1 audacity,Buitraker - Revo X,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Buitraker - Revo X.wav
+audacity,time_stretch 1.25 audacity,Buitraker - Revo X,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Buitraker - Revo X.wav
+audacity,pitch_shift -3 audacity,Buitraker - Revo X,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Buitraker - Revo X.wav
+audacity,pitch_shift -1 audacity,Buitraker - Revo X,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Buitraker - Revo X.wav
+audacity,pitch_shift 1 audacity,Buitraker - Revo X,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Buitraker - Revo X.wav
+audacity,pitch_shift 3 audacity,Buitraker - Revo X,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Buitraker - Revo X.wav
+audacity,resample 0.8 audacity,Buitraker - Revo X,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Buitraker - Revo X.wav
+audacity,resample 0.9 audacity,Buitraker - Revo X,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Buitraker - Revo X.wav
+audacity,resample 1.1 audacity,Buitraker - Revo X,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Buitraker - Revo X.wav
+audacity,resample 1.25 audacity,Buitraker - Revo X,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Buitraker - Revo X.wav
+audacity,export,Buitraker - Revo X,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Buitraker - Revo X.wav
 indist,original,Carlos Gonzalez - A Place For Us,,[],2026,indist/original/Carlos Gonzalez - A Place For Us.wav
 indist,time_stretch 0.8 librosa,Carlos Gonzalez - A Place For Us,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Carlos Gonzalez - A Place For Us.wav
 indist,time_stretch 0.9 librosa,Carlos Gonzalez - A Place For Us,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Carlos Gonzalez - A Place For Us.wav
@@ -1489,6 +1606,19 @@ rooms,station pitch_shift 3 sox,Carlos Gonzalez - A Place For Us,pitch_shift,"[{
 originals,original,Carlos Gonzalez - A Place For Us,,[],2026,originals/original/Carlos Gonzalez - A Place For Us.wav
 originals,mp3 128,Carlos Gonzalez - A Place For Us,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Carlos Gonzalez - A Place For Us.wav
 originals,mp3 320,Carlos Gonzalez - A Place For Us,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Carlos Gonzalez - A Place For Us.wav
+audacity,time_stretch 0.8 audacity,Carlos Gonzalez - A Place For Us,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Carlos Gonzalez - A Place For Us.wav
+audacity,time_stretch 0.9 audacity,Carlos Gonzalez - A Place For Us,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Carlos Gonzalez - A Place For Us.wav
+audacity,time_stretch 1.1 audacity,Carlos Gonzalez - A Place For Us,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Carlos Gonzalez - A Place For Us.wav
+audacity,time_stretch 1.25 audacity,Carlos Gonzalez - A Place For Us,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Carlos Gonzalez - A Place For Us.wav
+audacity,pitch_shift -3 audacity,Carlos Gonzalez - A Place For Us,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Carlos Gonzalez - A Place For Us.wav
+audacity,pitch_shift -1 audacity,Carlos Gonzalez - A Place For Us,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Carlos Gonzalez - A Place For Us.wav
+audacity,pitch_shift 1 audacity,Carlos Gonzalez - A Place For Us,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Carlos Gonzalez - A Place For Us.wav
+audacity,pitch_shift 3 audacity,Carlos Gonzalez - A Place For Us,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Carlos Gonzalez - A Place For Us.wav
+audacity,resample 0.8 audacity,Carlos Gonzalez - A Place For Us,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Carlos Gonzalez - A Place For Us.wav
+audacity,resample 0.9 audacity,Carlos Gonzalez - A Place For Us,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Carlos Gonzalez - A Place For Us.wav
+audacity,resample 1.1 audacity,Carlos Gonzalez - A Place For Us,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Carlos Gonzalez - A Place For Us.wav
+audacity,resample 1.25 audacity,Carlos Gonzalez - A Place For Us,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Carlos Gonzalez - A Place For Us.wav
+audacity,export,Carlos Gonzalez - A Place For Us,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Carlos Gonzalez - A Place For Us.wav
 indist,original,Cristina Vane - So Easy,,[],2026,indist/original/Cristina Vane - So Easy.wav
 indist,time_stretch 0.8 librosa,Cristina Vane - So Easy,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Cristina Vane - So Easy.wav
 indist,time_stretch 0.9 librosa,Cristina Vane - So Easy,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Cristina Vane - So Easy.wav
@@ -1638,6 +1768,19 @@ rooms,station pitch_shift 3 sox,Cristina Vane - So Easy,pitch_shift,"[{""kind"":
 originals,original,Cristina Vane - So Easy,,[],2026,originals/original/Cristina Vane - So Easy.wav
 originals,mp3 128,Cristina Vane - So Easy,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Cristina Vane - So Easy.wav
 originals,mp3 320,Cristina Vane - So Easy,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Cristina Vane - So Easy.wav
+audacity,time_stretch 0.8 audacity,Cristina Vane - So Easy,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Cristina Vane - So Easy.wav
+audacity,time_stretch 0.9 audacity,Cristina Vane - So Easy,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Cristina Vane - So Easy.wav
+audacity,time_stretch 1.1 audacity,Cristina Vane - So Easy,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Cristina Vane - So Easy.wav
+audacity,time_stretch 1.25 audacity,Cristina Vane - So Easy,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Cristina Vane - So Easy.wav
+audacity,pitch_shift -3 audacity,Cristina Vane - So Easy,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Cristina Vane - So Easy.wav
+audacity,pitch_shift -1 audacity,Cristina Vane - So Easy,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Cristina Vane - So Easy.wav
+audacity,pitch_shift 1 audacity,Cristina Vane - So Easy,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Cristina Vane - So Easy.wav
+audacity,pitch_shift 3 audacity,Cristina Vane - So Easy,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Cristina Vane - So Easy.wav
+audacity,resample 0.8 audacity,Cristina Vane - So Easy,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Cristina Vane - So Easy.wav
+audacity,resample 0.9 audacity,Cristina Vane - So Easy,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Cristina Vane - So Easy.wav
+audacity,resample 1.1 audacity,Cristina Vane - So Easy,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Cristina Vane - So Easy.wav
+audacity,resample 1.25 audacity,Cristina Vane - So Easy,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Cristina Vane - So Easy.wav
+audacity,export,Cristina Vane - So Easy,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Cristina Vane - So Easy.wav
 indist,original,Detsky Sad - Walkie Talkie,,[],2026,indist/original/Detsky Sad - Walkie Talkie.wav
 indist,time_stretch 0.8 librosa,Detsky Sad - Walkie Talkie,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Detsky Sad - Walkie Talkie.wav
 indist,time_stretch 0.9 librosa,Detsky Sad - Walkie Talkie,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Detsky Sad - Walkie Talkie.wav
@@ -1787,6 +1930,19 @@ rooms,station pitch_shift 3 sox,Detsky Sad - Walkie Talkie,pitch_shift,"[{""kind
 originals,original,Detsky Sad - Walkie Talkie,,[],2026,originals/original/Detsky Sad - Walkie Talkie.wav
 originals,mp3 128,Detsky Sad - Walkie Talkie,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Detsky Sad - Walkie Talkie.wav
 originals,mp3 320,Detsky Sad - Walkie Talkie,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Detsky Sad - Walkie Talkie.wav
+audacity,time_stretch 0.8 audacity,Detsky Sad - Walkie Talkie,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Detsky Sad - Walkie Talkie.wav
+audacity,time_stretch 0.9 audacity,Detsky Sad - Walkie Talkie,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Detsky Sad - Walkie Talkie.wav
+audacity,time_stretch 1.1 audacity,Detsky Sad - Walkie Talkie,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Detsky Sad - Walkie Talkie.wav
+audacity,time_stretch 1.25 audacity,Detsky Sad - Walkie Talkie,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Detsky Sad - Walkie Talkie.wav
+audacity,pitch_shift -3 audacity,Detsky Sad - Walkie Talkie,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Detsky Sad - Walkie Talkie.wav
+audacity,pitch_shift -1 audacity,Detsky Sad - Walkie Talkie,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Detsky Sad - Walkie Talkie.wav
+audacity,pitch_shift 1 audacity,Detsky Sad - Walkie Talkie,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Detsky Sad - Walkie Talkie.wav
+audacity,pitch_shift 3 audacity,Detsky Sad - Walkie Talkie,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Detsky Sad - Walkie Talkie.wav
+audacity,resample 0.8 audacity,Detsky Sad - Walkie Talkie,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Detsky Sad - Walkie Talkie.wav
+audacity,resample 0.9 audacity,Detsky Sad - Walkie Talkie,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Detsky Sad - Walkie Talkie.wav
+audacity,resample 1.1 audacity,Detsky Sad - Walkie Talkie,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Detsky Sad - Walkie Talkie.wav
+audacity,resample 1.25 audacity,Detsky Sad - Walkie Talkie,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Detsky Sad - Walkie Talkie.wav
+audacity,export,Detsky Sad - Walkie Talkie,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Detsky Sad - Walkie Talkie.wav
 indist,original,Enda Reilly - Cur An Long Ag Seol,,[],2026,indist/original/Enda Reilly - Cur An Long Ag Seol.wav
 indist,time_stretch 0.8 librosa,Enda Reilly - Cur An Long Ag Seol,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Enda Reilly - Cur An Long Ag Seol.wav
 indist,time_stretch 0.9 librosa,Enda Reilly - Cur An Long Ag Seol,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Enda Reilly - Cur An Long Ag Seol.wav
@@ -1936,6 +2092,19 @@ rooms,station pitch_shift 3 sox,Enda Reilly - Cur An Long Ag Seol,pitch_shift,"[
 originals,original,Enda Reilly - Cur An Long Ag Seol,,[],2026,originals/original/Enda Reilly - Cur An Long Ag Seol.wav
 originals,mp3 128,Enda Reilly - Cur An Long Ag Seol,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Enda Reilly - Cur An Long Ag Seol.wav
 originals,mp3 320,Enda Reilly - Cur An Long Ag Seol,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Enda Reilly - Cur An Long Ag Seol.wav
+audacity,time_stretch 0.8 audacity,Enda Reilly - Cur An Long Ag Seol,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Enda Reilly - Cur An Long Ag Seol.wav
+audacity,time_stretch 0.9 audacity,Enda Reilly - Cur An Long Ag Seol,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Enda Reilly - Cur An Long Ag Seol.wav
+audacity,time_stretch 1.1 audacity,Enda Reilly - Cur An Long Ag Seol,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Enda Reilly - Cur An Long Ag Seol.wav
+audacity,time_stretch 1.25 audacity,Enda Reilly - Cur An Long Ag Seol,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Enda Reilly - Cur An Long Ag Seol.wav
+audacity,pitch_shift -3 audacity,Enda Reilly - Cur An Long Ag Seol,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Enda Reilly - Cur An Long Ag Seol.wav
+audacity,pitch_shift -1 audacity,Enda Reilly - Cur An Long Ag Seol,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Enda Reilly - Cur An Long Ag Seol.wav
+audacity,pitch_shift 1 audacity,Enda Reilly - Cur An Long Ag Seol,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Enda Reilly - Cur An Long Ag Seol.wav
+audacity,pitch_shift 3 audacity,Enda Reilly - Cur An Long Ag Seol,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Enda Reilly - Cur An Long Ag Seol.wav
+audacity,resample 0.8 audacity,Enda Reilly - Cur An Long Ag Seol,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Enda Reilly - Cur An Long Ag Seol.wav
+audacity,resample 0.9 audacity,Enda Reilly - Cur An Long Ag Seol,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Enda Reilly - Cur An Long Ag Seol.wav
+audacity,resample 1.1 audacity,Enda Reilly - Cur An Long Ag Seol,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Enda Reilly - Cur An Long Ag Seol.wav
+audacity,resample 1.25 audacity,Enda Reilly - Cur An Long Ag Seol,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Enda Reilly - Cur An Long Ag Seol.wav
+audacity,export,Enda Reilly - Cur An Long Ag Seol,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Enda Reilly - Cur An Long Ag Seol.wav
 indist,original,Forkupines - Semantics,,[],2026,indist/original/Forkupines - Semantics.wav
 indist,time_stretch 0.8 librosa,Forkupines - Semantics,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Forkupines - Semantics.wav
 indist,time_stretch 0.9 librosa,Forkupines - Semantics,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Forkupines - Semantics.wav
@@ -2085,6 +2254,19 @@ rooms,station pitch_shift 3 sox,Forkupines - Semantics,pitch_shift,"[{""kind"": 
 originals,original,Forkupines - Semantics,,[],2026,originals/original/Forkupines - Semantics.wav
 originals,mp3 128,Forkupines - Semantics,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Forkupines - Semantics.wav
 originals,mp3 320,Forkupines - Semantics,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Forkupines - Semantics.wav
+audacity,time_stretch 0.8 audacity,Forkupines - Semantics,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Forkupines - Semantics.wav
+audacity,time_stretch 0.9 audacity,Forkupines - Semantics,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Forkupines - Semantics.wav
+audacity,time_stretch 1.1 audacity,Forkupines - Semantics,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Forkupines - Semantics.wav
+audacity,time_stretch 1.25 audacity,Forkupines - Semantics,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Forkupines - Semantics.wav
+audacity,pitch_shift -3 audacity,Forkupines - Semantics,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Forkupines - Semantics.wav
+audacity,pitch_shift -1 audacity,Forkupines - Semantics,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Forkupines - Semantics.wav
+audacity,pitch_shift 1 audacity,Forkupines - Semantics,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Forkupines - Semantics.wav
+audacity,pitch_shift 3 audacity,Forkupines - Semantics,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Forkupines - Semantics.wav
+audacity,resample 0.8 audacity,Forkupines - Semantics,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Forkupines - Semantics.wav
+audacity,resample 0.9 audacity,Forkupines - Semantics,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Forkupines - Semantics.wav
+audacity,resample 1.1 audacity,Forkupines - Semantics,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Forkupines - Semantics.wav
+audacity,resample 1.25 audacity,Forkupines - Semantics,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Forkupines - Semantics.wav
+audacity,export,Forkupines - Semantics,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Forkupines - Semantics.wav
 indist,original,Georgia Wonder - Siren,,[],2026,indist/original/Georgia Wonder - Siren.wav
 indist,time_stretch 0.8 librosa,Georgia Wonder - Siren,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Georgia Wonder - Siren.wav
 indist,time_stretch 0.9 librosa,Georgia Wonder - Siren,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Georgia Wonder - Siren.wav
@@ -2234,6 +2416,19 @@ rooms,station pitch_shift 3 sox,Georgia Wonder - Siren,pitch_shift,"[{""kind"": 
 originals,original,Georgia Wonder - Siren,,[],2026,originals/original/Georgia Wonder - Siren.wav
 originals,mp3 128,Georgia Wonder - Siren,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Georgia Wonder - Siren.wav
 originals,mp3 320,Georgia Wonder - Siren,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Georgia Wonder - Siren.wav
+audacity,time_stretch 0.8 audacity,Georgia Wonder - Siren,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Georgia Wonder - Siren.wav
+audacity,time_stretch 0.9 audacity,Georgia Wonder - Siren,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Georgia Wonder - Siren.wav
+audacity,time_stretch 1.1 audacity,Georgia Wonder - Siren,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Georgia Wonder - Siren.wav
+audacity,time_stretch 1.25 audacity,Georgia Wonder - Siren,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Georgia Wonder - Siren.wav
+audacity,pitch_shift -3 audacity,Georgia Wonder - Siren,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Georgia Wonder - Siren.wav
+audacity,pitch_shift -1 audacity,Georgia Wonder - Siren,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Georgia Wonder - Siren.wav
+audacity,pitch_shift 1 audacity,Georgia Wonder - Siren,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Georgia Wonder - Siren.wav
+audacity,pitch_shift 3 audacity,Georgia Wonder - Siren,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Georgia Wonder - Siren.wav
+audacity,resample 0.8 audacity,Georgia Wonder - Siren,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Georgia Wonder - Siren.wav
+audacity,resample 0.9 audacity,Georgia Wonder - Siren,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Georgia Wonder - Siren.wav
+audacity,resample 1.1 audacity,Georgia Wonder - Siren,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Georgia Wonder - Siren.wav
+audacity,resample 1.25 audacity,Georgia Wonder - Siren,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Georgia Wonder - Siren.wav
+audacity,export,Georgia Wonder - Siren,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Georgia Wonder - Siren.wav
 indist,original,Girls Under Glass - We Feel Alright,,[],2026,indist/original/Girls Under Glass - We Feel Alright.wav
 indist,time_stretch 0.8 librosa,Girls Under Glass - We Feel Alright,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Girls Under Glass - We Feel Alright.wav
 indist,time_stretch 0.9 librosa,Girls Under Glass - We Feel Alright,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Girls Under Glass - We Feel Alright.wav
@@ -2383,6 +2578,19 @@ rooms,station pitch_shift 3 sox,Girls Under Glass - We Feel Alright,pitch_shift,
 originals,original,Girls Under Glass - We Feel Alright,,[],2026,originals/original/Girls Under Glass - We Feel Alright.wav
 originals,mp3 128,Girls Under Glass - We Feel Alright,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Girls Under Glass - We Feel Alright.wav
 originals,mp3 320,Girls Under Glass - We Feel Alright,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Girls Under Glass - We Feel Alright.wav
+audacity,time_stretch 0.8 audacity,Girls Under Glass - We Feel Alright,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Girls Under Glass - We Feel Alright.wav
+audacity,time_stretch 0.9 audacity,Girls Under Glass - We Feel Alright,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Girls Under Glass - We Feel Alright.wav
+audacity,time_stretch 1.1 audacity,Girls Under Glass - We Feel Alright,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Girls Under Glass - We Feel Alright.wav
+audacity,time_stretch 1.25 audacity,Girls Under Glass - We Feel Alright,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Girls Under Glass - We Feel Alright.wav
+audacity,pitch_shift -3 audacity,Girls Under Glass - We Feel Alright,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Girls Under Glass - We Feel Alright.wav
+audacity,pitch_shift -1 audacity,Girls Under Glass - We Feel Alright,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Girls Under Glass - We Feel Alright.wav
+audacity,pitch_shift 1 audacity,Girls Under Glass - We Feel Alright,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Girls Under Glass - We Feel Alright.wav
+audacity,pitch_shift 3 audacity,Girls Under Glass - We Feel Alright,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Girls Under Glass - We Feel Alright.wav
+audacity,resample 0.8 audacity,Girls Under Glass - We Feel Alright,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Girls Under Glass - We Feel Alright.wav
+audacity,resample 0.9 audacity,Girls Under Glass - We Feel Alright,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Girls Under Glass - We Feel Alright.wav
+audacity,resample 1.1 audacity,Girls Under Glass - We Feel Alright,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Girls Under Glass - We Feel Alright.wav
+audacity,resample 1.25 audacity,Girls Under Glass - We Feel Alright,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Girls Under Glass - We Feel Alright.wav
+audacity,export,Girls Under Glass - We Feel Alright,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Girls Under Glass - We Feel Alright.wav
 indist,original,Hollow Ground - Ill Fate,,[],2026,indist/original/Hollow Ground - Ill Fate.wav
 indist,time_stretch 0.8 librosa,Hollow Ground - Ill Fate,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Hollow Ground - Ill Fate.wav
 indist,time_stretch 0.9 librosa,Hollow Ground - Ill Fate,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Hollow Ground - Ill Fate.wav
@@ -2532,6 +2740,19 @@ rooms,station pitch_shift 3 sox,Hollow Ground - Ill Fate,pitch_shift,"[{""kind""
 originals,original,Hollow Ground - Ill Fate,,[],2026,originals/original/Hollow Ground - Ill Fate.wav
 originals,mp3 128,Hollow Ground - Ill Fate,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Hollow Ground - Ill Fate.wav
 originals,mp3 320,Hollow Ground - Ill Fate,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Hollow Ground - Ill Fate.wav
+audacity,time_stretch 0.8 audacity,Hollow Ground - Ill Fate,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Hollow Ground - Ill Fate.wav
+audacity,time_stretch 0.9 audacity,Hollow Ground - Ill Fate,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Hollow Ground - Ill Fate.wav
+audacity,time_stretch 1.1 audacity,Hollow Ground - Ill Fate,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Hollow Ground - Ill Fate.wav
+audacity,time_stretch 1.25 audacity,Hollow Ground - Ill Fate,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Hollow Ground - Ill Fate.wav
+audacity,pitch_shift -3 audacity,Hollow Ground - Ill Fate,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Hollow Ground - Ill Fate.wav
+audacity,pitch_shift -1 audacity,Hollow Ground - Ill Fate,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Hollow Ground - Ill Fate.wav
+audacity,pitch_shift 1 audacity,Hollow Ground - Ill Fate,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Hollow Ground - Ill Fate.wav
+audacity,pitch_shift 3 audacity,Hollow Ground - Ill Fate,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Hollow Ground - Ill Fate.wav
+audacity,resample 0.8 audacity,Hollow Ground - Ill Fate,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Hollow Ground - Ill Fate.wav
+audacity,resample 0.9 audacity,Hollow Ground - Ill Fate,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Hollow Ground - Ill Fate.wav
+audacity,resample 1.1 audacity,Hollow Ground - Ill Fate,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Hollow Ground - Ill Fate.wav
+audacity,resample 1.25 audacity,Hollow Ground - Ill Fate,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Hollow Ground - Ill Fate.wav
+audacity,export,Hollow Ground - Ill Fate,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Hollow Ground - Ill Fate.wav
 indist,original,James Elder & Mark M Thompson - The English Actor,,[],2026,indist/original/James Elder & Mark M Thompson - The English Actor.wav
 indist,time_stretch 0.8 librosa,James Elder & Mark M Thompson - The English Actor,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/James Elder & Mark M Thompson - The English Actor.wav
 indist,time_stretch 0.9 librosa,James Elder & Mark M Thompson - The English Actor,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/James Elder & Mark M Thompson - The English Actor.wav
@@ -2681,6 +2902,19 @@ rooms,station pitch_shift 3 sox,James Elder & Mark M Thompson - The English Acto
 originals,original,James Elder & Mark M Thompson - The English Actor,,[],2026,originals/original/James Elder & Mark M Thompson - The English Actor.wav
 originals,mp3 128,James Elder & Mark M Thompson - The English Actor,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/James Elder & Mark M Thompson - The English Actor.wav
 originals,mp3 320,James Elder & Mark M Thompson - The English Actor,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/James Elder & Mark M Thompson - The English Actor.wav
+audacity,time_stretch 0.8 audacity,James Elder & Mark M Thompson - The English Actor,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/James Elder & Mark M Thompson - The English Actor.wav
+audacity,time_stretch 0.9 audacity,James Elder & Mark M Thompson - The English Actor,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/James Elder & Mark M Thompson - The English Actor.wav
+audacity,time_stretch 1.1 audacity,James Elder & Mark M Thompson - The English Actor,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/James Elder & Mark M Thompson - The English Actor.wav
+audacity,time_stretch 1.25 audacity,James Elder & Mark M Thompson - The English Actor,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/James Elder & Mark M Thompson - The English Actor.wav
+audacity,pitch_shift -3 audacity,James Elder & Mark M Thompson - The English Actor,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/James Elder & Mark M Thompson - The English Actor.wav
+audacity,pitch_shift -1 audacity,James Elder & Mark M Thompson - The English Actor,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/James Elder & Mark M Thompson - The English Actor.wav
+audacity,pitch_shift 1 audacity,James Elder & Mark M Thompson - The English Actor,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/James Elder & Mark M Thompson - The English Actor.wav
+audacity,pitch_shift 3 audacity,James Elder & Mark M Thompson - The English Actor,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/James Elder & Mark M Thompson - The English Actor.wav
+audacity,resample 0.8 audacity,James Elder & Mark M Thompson - The English Actor,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/James Elder & Mark M Thompson - The English Actor.wav
+audacity,resample 0.9 audacity,James Elder & Mark M Thompson - The English Actor,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/James Elder & Mark M Thompson - The English Actor.wav
+audacity,resample 1.1 audacity,James Elder & Mark M Thompson - The English Actor,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/James Elder & Mark M Thompson - The English Actor.wav
+audacity,resample 1.25 audacity,James Elder & Mark M Thompson - The English Actor,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/James Elder & Mark M Thompson - The English Actor.wav
+audacity,export,James Elder & Mark M Thompson - The English Actor,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/James Elder & Mark M Thompson - The English Actor.wav
 indist,original,Juliet's Rescue - Heartbeats,,[],2026,indist/original/Juliet's Rescue - Heartbeats.wav
 indist,time_stretch 0.8 librosa,Juliet's Rescue - Heartbeats,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Juliet's Rescue - Heartbeats.wav
 indist,time_stretch 0.9 librosa,Juliet's Rescue - Heartbeats,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Juliet's Rescue - Heartbeats.wav
@@ -2830,6 +3064,19 @@ rooms,station pitch_shift 3 sox,Juliet's Rescue - Heartbeats,pitch_shift,"[{""ki
 originals,original,Juliet's Rescue - Heartbeats,,[],2026,originals/original/Juliet's Rescue - Heartbeats.wav
 originals,mp3 128,Juliet's Rescue - Heartbeats,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Juliet's Rescue - Heartbeats.wav
 originals,mp3 320,Juliet's Rescue - Heartbeats,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Juliet's Rescue - Heartbeats.wav
+audacity,time_stretch 0.8 audacity,Juliet's Rescue - Heartbeats,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Juliet's Rescue - Heartbeats.wav
+audacity,time_stretch 0.9 audacity,Juliet's Rescue - Heartbeats,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Juliet's Rescue - Heartbeats.wav
+audacity,time_stretch 1.1 audacity,Juliet's Rescue - Heartbeats,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Juliet's Rescue - Heartbeats.wav
+audacity,time_stretch 1.25 audacity,Juliet's Rescue - Heartbeats,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Juliet's Rescue - Heartbeats.wav
+audacity,pitch_shift -3 audacity,Juliet's Rescue - Heartbeats,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Juliet's Rescue - Heartbeats.wav
+audacity,pitch_shift -1 audacity,Juliet's Rescue - Heartbeats,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Juliet's Rescue - Heartbeats.wav
+audacity,pitch_shift 1 audacity,Juliet's Rescue - Heartbeats,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Juliet's Rescue - Heartbeats.wav
+audacity,pitch_shift 3 audacity,Juliet's Rescue - Heartbeats,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Juliet's Rescue - Heartbeats.wav
+audacity,resample 0.8 audacity,Juliet's Rescue - Heartbeats,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Juliet's Rescue - Heartbeats.wav
+audacity,resample 0.9 audacity,Juliet's Rescue - Heartbeats,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Juliet's Rescue - Heartbeats.wav
+audacity,resample 1.1 audacity,Juliet's Rescue - Heartbeats,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Juliet's Rescue - Heartbeats.wav
+audacity,resample 1.25 audacity,Juliet's Rescue - Heartbeats,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Juliet's Rescue - Heartbeats.wav
+audacity,export,Juliet's Rescue - Heartbeats,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Juliet's Rescue - Heartbeats.wav
 indist,original,Little Chicago's Finest - My Own,,[],2026,indist/original/Little Chicago's Finest - My Own.wav
 indist,time_stretch 0.8 librosa,Little Chicago's Finest - My Own,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Little Chicago's Finest - My Own.wav
 indist,time_stretch 0.9 librosa,Little Chicago's Finest - My Own,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Little Chicago's Finest - My Own.wav
@@ -2979,6 +3226,19 @@ rooms,station pitch_shift 3 sox,Little Chicago's Finest - My Own,pitch_shift,"[{
 originals,original,Little Chicago's Finest - My Own,,[],2026,originals/original/Little Chicago's Finest - My Own.wav
 originals,mp3 128,Little Chicago's Finest - My Own,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Little Chicago's Finest - My Own.wav
 originals,mp3 320,Little Chicago's Finest - My Own,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Little Chicago's Finest - My Own.wav
+audacity,time_stretch 0.8 audacity,Little Chicago's Finest - My Own,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Little Chicago's Finest - My Own.wav
+audacity,time_stretch 0.9 audacity,Little Chicago's Finest - My Own,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Little Chicago's Finest - My Own.wav
+audacity,time_stretch 1.1 audacity,Little Chicago's Finest - My Own,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Little Chicago's Finest - My Own.wav
+audacity,time_stretch 1.25 audacity,Little Chicago's Finest - My Own,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Little Chicago's Finest - My Own.wav
+audacity,pitch_shift -3 audacity,Little Chicago's Finest - My Own,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Little Chicago's Finest - My Own.wav
+audacity,pitch_shift -1 audacity,Little Chicago's Finest - My Own,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Little Chicago's Finest - My Own.wav
+audacity,pitch_shift 1 audacity,Little Chicago's Finest - My Own,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Little Chicago's Finest - My Own.wav
+audacity,pitch_shift 3 audacity,Little Chicago's Finest - My Own,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Little Chicago's Finest - My Own.wav
+audacity,resample 0.8 audacity,Little Chicago's Finest - My Own,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Little Chicago's Finest - My Own.wav
+audacity,resample 0.9 audacity,Little Chicago's Finest - My Own,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Little Chicago's Finest - My Own.wav
+audacity,resample 1.1 audacity,Little Chicago's Finest - My Own,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Little Chicago's Finest - My Own.wav
+audacity,resample 1.25 audacity,Little Chicago's Finest - My Own,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Little Chicago's Finest - My Own.wav
+audacity,export,Little Chicago's Finest - My Own,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Little Chicago's Finest - My Own.wav
 indist,original,Louis Cressy Band - Good Time,,[],2026,indist/original/Louis Cressy Band - Good Time.wav
 indist,time_stretch 0.8 librosa,Louis Cressy Band - Good Time,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Louis Cressy Band - Good Time.wav
 indist,time_stretch 0.9 librosa,Louis Cressy Band - Good Time,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Louis Cressy Band - Good Time.wav
@@ -3128,6 +3388,19 @@ rooms,station pitch_shift 3 sox,Louis Cressy Band - Good Time,pitch_shift,"[{""k
 originals,original,Louis Cressy Band - Good Time,,[],2026,originals/original/Louis Cressy Band - Good Time.wav
 originals,mp3 128,Louis Cressy Band - Good Time,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Louis Cressy Band - Good Time.wav
 originals,mp3 320,Louis Cressy Band - Good Time,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Louis Cressy Band - Good Time.wav
+audacity,time_stretch 0.8 audacity,Louis Cressy Band - Good Time,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Louis Cressy Band - Good Time.wav
+audacity,time_stretch 0.9 audacity,Louis Cressy Band - Good Time,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Louis Cressy Band - Good Time.wav
+audacity,time_stretch 1.1 audacity,Louis Cressy Band - Good Time,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Louis Cressy Band - Good Time.wav
+audacity,time_stretch 1.25 audacity,Louis Cressy Band - Good Time,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Louis Cressy Band - Good Time.wav
+audacity,pitch_shift -3 audacity,Louis Cressy Band - Good Time,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Louis Cressy Band - Good Time.wav
+audacity,pitch_shift -1 audacity,Louis Cressy Band - Good Time,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Louis Cressy Band - Good Time.wav
+audacity,pitch_shift 1 audacity,Louis Cressy Band - Good Time,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Louis Cressy Band - Good Time.wav
+audacity,pitch_shift 3 audacity,Louis Cressy Band - Good Time,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Louis Cressy Band - Good Time.wav
+audacity,resample 0.8 audacity,Louis Cressy Band - Good Time,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Louis Cressy Band - Good Time.wav
+audacity,resample 0.9 audacity,Louis Cressy Band - Good Time,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Louis Cressy Band - Good Time.wav
+audacity,resample 1.1 audacity,Louis Cressy Band - Good Time,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Louis Cressy Band - Good Time.wav
+audacity,resample 1.25 audacity,Louis Cressy Band - Good Time,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Louis Cressy Band - Good Time.wav
+audacity,export,Louis Cressy Band - Good Time,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Louis Cressy Band - Good Time.wav
 indist,original,Lyndsey Ollard - Catching Up,,[],2026,indist/original/Lyndsey Ollard - Catching Up.wav
 indist,time_stretch 0.8 librosa,Lyndsey Ollard - Catching Up,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Lyndsey Ollard - Catching Up.wav
 indist,time_stretch 0.9 librosa,Lyndsey Ollard - Catching Up,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Lyndsey Ollard - Catching Up.wav
@@ -3277,6 +3550,19 @@ rooms,station pitch_shift 3 sox,Lyndsey Ollard - Catching Up,pitch_shift,"[{""ki
 originals,original,Lyndsey Ollard - Catching Up,,[],2026,originals/original/Lyndsey Ollard - Catching Up.wav
 originals,mp3 128,Lyndsey Ollard - Catching Up,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Lyndsey Ollard - Catching Up.wav
 originals,mp3 320,Lyndsey Ollard - Catching Up,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Lyndsey Ollard - Catching Up.wav
+audacity,time_stretch 0.8 audacity,Lyndsey Ollard - Catching Up,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Lyndsey Ollard - Catching Up.wav
+audacity,time_stretch 0.9 audacity,Lyndsey Ollard - Catching Up,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Lyndsey Ollard - Catching Up.wav
+audacity,time_stretch 1.1 audacity,Lyndsey Ollard - Catching Up,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Lyndsey Ollard - Catching Up.wav
+audacity,time_stretch 1.25 audacity,Lyndsey Ollard - Catching Up,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Lyndsey Ollard - Catching Up.wav
+audacity,pitch_shift -3 audacity,Lyndsey Ollard - Catching Up,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Lyndsey Ollard - Catching Up.wav
+audacity,pitch_shift -1 audacity,Lyndsey Ollard - Catching Up,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Lyndsey Ollard - Catching Up.wav
+audacity,pitch_shift 1 audacity,Lyndsey Ollard - Catching Up,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Lyndsey Ollard - Catching Up.wav
+audacity,pitch_shift 3 audacity,Lyndsey Ollard - Catching Up,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Lyndsey Ollard - Catching Up.wav
+audacity,resample 0.8 audacity,Lyndsey Ollard - Catching Up,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Lyndsey Ollard - Catching Up.wav
+audacity,resample 0.9 audacity,Lyndsey Ollard - Catching Up,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Lyndsey Ollard - Catching Up.wav
+audacity,resample 1.1 audacity,Lyndsey Ollard - Catching Up,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Lyndsey Ollard - Catching Up.wav
+audacity,resample 1.25 audacity,Lyndsey Ollard - Catching Up,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Lyndsey Ollard - Catching Up.wav
+audacity,export,Lyndsey Ollard - Catching Up,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Lyndsey Ollard - Catching Up.wav
 indist,original,M.E.R.C. Music - Knockout,,[],2026,indist/original/M.E.R.C. Music - Knockout.wav
 indist,time_stretch 0.8 librosa,M.E.R.C. Music - Knockout,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/M.E.R.C. Music - Knockout.wav
 indist,time_stretch 0.9 librosa,M.E.R.C. Music - Knockout,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/M.E.R.C. Music - Knockout.wav
@@ -3426,6 +3712,19 @@ rooms,station pitch_shift 3 sox,M.E.R.C. Music - Knockout,pitch_shift,"[{""kind"
 originals,original,M.E.R.C. Music - Knockout,,[],2026,originals/original/M.E.R.C. Music - Knockout.wav
 originals,mp3 128,M.E.R.C. Music - Knockout,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/M.E.R.C. Music - Knockout.wav
 originals,mp3 320,M.E.R.C. Music - Knockout,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/M.E.R.C. Music - Knockout.wav
+audacity,time_stretch 0.8 audacity,M.E.R.C. Music - Knockout,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/M.E.R.C. Music - Knockout.wav
+audacity,time_stretch 0.9 audacity,M.E.R.C. Music - Knockout,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/M.E.R.C. Music - Knockout.wav
+audacity,time_stretch 1.1 audacity,M.E.R.C. Music - Knockout,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/M.E.R.C. Music - Knockout.wav
+audacity,time_stretch 1.25 audacity,M.E.R.C. Music - Knockout,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/M.E.R.C. Music - Knockout.wav
+audacity,pitch_shift -3 audacity,M.E.R.C. Music - Knockout,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/M.E.R.C. Music - Knockout.wav
+audacity,pitch_shift -1 audacity,M.E.R.C. Music - Knockout,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/M.E.R.C. Music - Knockout.wav
+audacity,pitch_shift 1 audacity,M.E.R.C. Music - Knockout,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/M.E.R.C. Music - Knockout.wav
+audacity,pitch_shift 3 audacity,M.E.R.C. Music - Knockout,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/M.E.R.C. Music - Knockout.wav
+audacity,resample 0.8 audacity,M.E.R.C. Music - Knockout,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/M.E.R.C. Music - Knockout.wav
+audacity,resample 0.9 audacity,M.E.R.C. Music - Knockout,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/M.E.R.C. Music - Knockout.wav
+audacity,resample 1.1 audacity,M.E.R.C. Music - Knockout,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/M.E.R.C. Music - Knockout.wav
+audacity,resample 1.25 audacity,M.E.R.C. Music - Knockout,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/M.E.R.C. Music - Knockout.wav
+audacity,export,M.E.R.C. Music - Knockout,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/M.E.R.C. Music - Knockout.wav
 indist,original,Moosmusic - Big Dummy Shake,,[],2026,indist/original/Moosmusic - Big Dummy Shake.wav
 indist,time_stretch 0.8 librosa,Moosmusic - Big Dummy Shake,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Moosmusic - Big Dummy Shake.wav
 indist,time_stretch 0.9 librosa,Moosmusic - Big Dummy Shake,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Moosmusic - Big Dummy Shake.wav
@@ -3575,6 +3874,19 @@ rooms,station pitch_shift 3 sox,Moosmusic - Big Dummy Shake,pitch_shift,"[{""kin
 originals,original,Moosmusic - Big Dummy Shake,,[],2026,originals/original/Moosmusic - Big Dummy Shake.wav
 originals,mp3 128,Moosmusic - Big Dummy Shake,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Moosmusic - Big Dummy Shake.wav
 originals,mp3 320,Moosmusic - Big Dummy Shake,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Moosmusic - Big Dummy Shake.wav
+audacity,time_stretch 0.8 audacity,Moosmusic - Big Dummy Shake,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Moosmusic - Big Dummy Shake.wav
+audacity,time_stretch 0.9 audacity,Moosmusic - Big Dummy Shake,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Moosmusic - Big Dummy Shake.wav
+audacity,time_stretch 1.1 audacity,Moosmusic - Big Dummy Shake,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Moosmusic - Big Dummy Shake.wav
+audacity,time_stretch 1.25 audacity,Moosmusic - Big Dummy Shake,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Moosmusic - Big Dummy Shake.wav
+audacity,pitch_shift -3 audacity,Moosmusic - Big Dummy Shake,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Moosmusic - Big Dummy Shake.wav
+audacity,pitch_shift -1 audacity,Moosmusic - Big Dummy Shake,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Moosmusic - Big Dummy Shake.wav
+audacity,pitch_shift 1 audacity,Moosmusic - Big Dummy Shake,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Moosmusic - Big Dummy Shake.wav
+audacity,pitch_shift 3 audacity,Moosmusic - Big Dummy Shake,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Moosmusic - Big Dummy Shake.wav
+audacity,resample 0.8 audacity,Moosmusic - Big Dummy Shake,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Moosmusic - Big Dummy Shake.wav
+audacity,resample 0.9 audacity,Moosmusic - Big Dummy Shake,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Moosmusic - Big Dummy Shake.wav
+audacity,resample 1.1 audacity,Moosmusic - Big Dummy Shake,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Moosmusic - Big Dummy Shake.wav
+audacity,resample 1.25 audacity,Moosmusic - Big Dummy Shake,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Moosmusic - Big Dummy Shake.wav
+audacity,export,Moosmusic - Big Dummy Shake,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Moosmusic - Big Dummy Shake.wav
 indist,original,Motor Tapes - Shore,,[],2026,indist/original/Motor Tapes - Shore.wav
 indist,time_stretch 0.8 librosa,Motor Tapes - Shore,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Motor Tapes - Shore.wav
 indist,time_stretch 0.9 librosa,Motor Tapes - Shore,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Motor Tapes - Shore.wav
@@ -3724,6 +4036,19 @@ rooms,station pitch_shift 3 sox,Motor Tapes - Shore,pitch_shift,"[{""kind"": ""r
 originals,original,Motor Tapes - Shore,,[],2026,originals/original/Motor Tapes - Shore.wav
 originals,mp3 128,Motor Tapes - Shore,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Motor Tapes - Shore.wav
 originals,mp3 320,Motor Tapes - Shore,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Motor Tapes - Shore.wav
+audacity,time_stretch 0.8 audacity,Motor Tapes - Shore,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Motor Tapes - Shore.wav
+audacity,time_stretch 0.9 audacity,Motor Tapes - Shore,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Motor Tapes - Shore.wav
+audacity,time_stretch 1.1 audacity,Motor Tapes - Shore,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Motor Tapes - Shore.wav
+audacity,time_stretch 1.25 audacity,Motor Tapes - Shore,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Motor Tapes - Shore.wav
+audacity,pitch_shift -3 audacity,Motor Tapes - Shore,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Motor Tapes - Shore.wav
+audacity,pitch_shift -1 audacity,Motor Tapes - Shore,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Motor Tapes - Shore.wav
+audacity,pitch_shift 1 audacity,Motor Tapes - Shore,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Motor Tapes - Shore.wav
+audacity,pitch_shift 3 audacity,Motor Tapes - Shore,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Motor Tapes - Shore.wav
+audacity,resample 0.8 audacity,Motor Tapes - Shore,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Motor Tapes - Shore.wav
+audacity,resample 0.9 audacity,Motor Tapes - Shore,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Motor Tapes - Shore.wav
+audacity,resample 1.1 audacity,Motor Tapes - Shore,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Motor Tapes - Shore.wav
+audacity,resample 1.25 audacity,Motor Tapes - Shore,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Motor Tapes - Shore.wav
+audacity,export,Motor Tapes - Shore,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Motor Tapes - Shore.wav
 indist,original,Mu - Too Bright,,[],2026,indist/original/Mu - Too Bright.wav
 indist,time_stretch 0.8 librosa,Mu - Too Bright,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Mu - Too Bright.wav
 indist,time_stretch 0.9 librosa,Mu - Too Bright,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Mu - Too Bright.wav
@@ -3873,6 +4198,19 @@ rooms,station pitch_shift 3 sox,Mu - Too Bright,pitch_shift,"[{""kind"": ""room"
 originals,original,Mu - Too Bright,,[],2026,originals/original/Mu - Too Bright.wav
 originals,mp3 128,Mu - Too Bright,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Mu - Too Bright.wav
 originals,mp3 320,Mu - Too Bright,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Mu - Too Bright.wav
+audacity,time_stretch 0.8 audacity,Mu - Too Bright,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Mu - Too Bright.wav
+audacity,time_stretch 0.9 audacity,Mu - Too Bright,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Mu - Too Bright.wav
+audacity,time_stretch 1.1 audacity,Mu - Too Bright,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Mu - Too Bright.wav
+audacity,time_stretch 1.25 audacity,Mu - Too Bright,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Mu - Too Bright.wav
+audacity,pitch_shift -3 audacity,Mu - Too Bright,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Mu - Too Bright.wav
+audacity,pitch_shift -1 audacity,Mu - Too Bright,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Mu - Too Bright.wav
+audacity,pitch_shift 1 audacity,Mu - Too Bright,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Mu - Too Bright.wav
+audacity,pitch_shift 3 audacity,Mu - Too Bright,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Mu - Too Bright.wav
+audacity,resample 0.8 audacity,Mu - Too Bright,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Mu - Too Bright.wav
+audacity,resample 0.9 audacity,Mu - Too Bright,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Mu - Too Bright.wav
+audacity,resample 1.1 audacity,Mu - Too Bright,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Mu - Too Bright.wav
+audacity,resample 1.25 audacity,Mu - Too Bright,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Mu - Too Bright.wav
+audacity,export,Mu - Too Bright,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Mu - Too Bright.wav
 indist,original,Nerve 9 - Pray For The Rain,,[],2026,indist/original/Nerve 9 - Pray For The Rain.wav
 indist,time_stretch 0.8 librosa,Nerve 9 - Pray For The Rain,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Nerve 9 - Pray For The Rain.wav
 indist,time_stretch 0.9 librosa,Nerve 9 - Pray For The Rain,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Nerve 9 - Pray For The Rain.wav
@@ -4022,6 +4360,19 @@ rooms,station pitch_shift 3 sox,Nerve 9 - Pray For The Rain,pitch_shift,"[{""kin
 originals,original,Nerve 9 - Pray For The Rain,,[],2026,originals/original/Nerve 9 - Pray For The Rain.wav
 originals,mp3 128,Nerve 9 - Pray For The Rain,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Nerve 9 - Pray For The Rain.wav
 originals,mp3 320,Nerve 9 - Pray For The Rain,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Nerve 9 - Pray For The Rain.wav
+audacity,time_stretch 0.8 audacity,Nerve 9 - Pray For The Rain,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Nerve 9 - Pray For The Rain.wav
+audacity,time_stretch 0.9 audacity,Nerve 9 - Pray For The Rain,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Nerve 9 - Pray For The Rain.wav
+audacity,time_stretch 1.1 audacity,Nerve 9 - Pray For The Rain,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Nerve 9 - Pray For The Rain.wav
+audacity,time_stretch 1.25 audacity,Nerve 9 - Pray For The Rain,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Nerve 9 - Pray For The Rain.wav
+audacity,pitch_shift -3 audacity,Nerve 9 - Pray For The Rain,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Nerve 9 - Pray For The Rain.wav
+audacity,pitch_shift -1 audacity,Nerve 9 - Pray For The Rain,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Nerve 9 - Pray For The Rain.wav
+audacity,pitch_shift 1 audacity,Nerve 9 - Pray For The Rain,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Nerve 9 - Pray For The Rain.wav
+audacity,pitch_shift 3 audacity,Nerve 9 - Pray For The Rain,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Nerve 9 - Pray For The Rain.wav
+audacity,resample 0.8 audacity,Nerve 9 - Pray For The Rain,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Nerve 9 - Pray For The Rain.wav
+audacity,resample 0.9 audacity,Nerve 9 - Pray For The Rain,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Nerve 9 - Pray For The Rain.wav
+audacity,resample 1.1 audacity,Nerve 9 - Pray For The Rain,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Nerve 9 - Pray For The Rain.wav
+audacity,resample 1.25 audacity,Nerve 9 - Pray For The Rain,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Nerve 9 - Pray For The Rain.wav
+audacity,export,Nerve 9 - Pray For The Rain,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Nerve 9 - Pray For The Rain.wav
 indist,original,PR - Happy Daze,,[],2026,indist/original/PR - Happy Daze.wav
 indist,time_stretch 0.8 librosa,PR - Happy Daze,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/PR - Happy Daze.wav
 indist,time_stretch 0.9 librosa,PR - Happy Daze,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/PR - Happy Daze.wav
@@ -4171,6 +4522,19 @@ rooms,station pitch_shift 3 sox,PR - Happy Daze,pitch_shift,"[{""kind"": ""room"
 originals,original,PR - Happy Daze,,[],2026,originals/original/PR - Happy Daze.wav
 originals,mp3 128,PR - Happy Daze,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/PR - Happy Daze.wav
 originals,mp3 320,PR - Happy Daze,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/PR - Happy Daze.wav
+audacity,time_stretch 0.8 audacity,PR - Happy Daze,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/PR - Happy Daze.wav
+audacity,time_stretch 0.9 audacity,PR - Happy Daze,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/PR - Happy Daze.wav
+audacity,time_stretch 1.1 audacity,PR - Happy Daze,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/PR - Happy Daze.wav
+audacity,time_stretch 1.25 audacity,PR - Happy Daze,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/PR - Happy Daze.wav
+audacity,pitch_shift -3 audacity,PR - Happy Daze,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/PR - Happy Daze.wav
+audacity,pitch_shift -1 audacity,PR - Happy Daze,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/PR - Happy Daze.wav
+audacity,pitch_shift 1 audacity,PR - Happy Daze,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/PR - Happy Daze.wav
+audacity,pitch_shift 3 audacity,PR - Happy Daze,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/PR - Happy Daze.wav
+audacity,resample 0.8 audacity,PR - Happy Daze,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/PR - Happy Daze.wav
+audacity,resample 0.9 audacity,PR - Happy Daze,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/PR - Happy Daze.wav
+audacity,resample 1.1 audacity,PR - Happy Daze,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/PR - Happy Daze.wav
+audacity,resample 1.25 audacity,PR - Happy Daze,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/PR - Happy Daze.wav
+audacity,export,PR - Happy Daze,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/PR - Happy Daze.wav
 indist,original,PR - Oh No,,[],2026,indist/original/PR - Oh No.wav
 indist,time_stretch 0.8 librosa,PR - Oh No,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/PR - Oh No.wav
 indist,time_stretch 0.9 librosa,PR - Oh No,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/PR - Oh No.wav
@@ -4320,6 +4684,19 @@ rooms,station pitch_shift 3 sox,PR - Oh No,pitch_shift,"[{""kind"": ""room"", ""
 originals,original,PR - Oh No,,[],2026,originals/original/PR - Oh No.wav
 originals,mp3 128,PR - Oh No,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/PR - Oh No.wav
 originals,mp3 320,PR - Oh No,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/PR - Oh No.wav
+audacity,time_stretch 0.8 audacity,PR - Oh No,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/PR - Oh No.wav
+audacity,time_stretch 0.9 audacity,PR - Oh No,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/PR - Oh No.wav
+audacity,time_stretch 1.1 audacity,PR - Oh No,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/PR - Oh No.wav
+audacity,time_stretch 1.25 audacity,PR - Oh No,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/PR - Oh No.wav
+audacity,pitch_shift -3 audacity,PR - Oh No,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/PR - Oh No.wav
+audacity,pitch_shift -1 audacity,PR - Oh No,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/PR - Oh No.wav
+audacity,pitch_shift 1 audacity,PR - Oh No,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/PR - Oh No.wav
+audacity,pitch_shift 3 audacity,PR - Oh No,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/PR - Oh No.wav
+audacity,resample 0.8 audacity,PR - Oh No,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/PR - Oh No.wav
+audacity,resample 0.9 audacity,PR - Oh No,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/PR - Oh No.wav
+audacity,resample 1.1 audacity,PR - Oh No,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/PR - Oh No.wav
+audacity,resample 1.25 audacity,PR - Oh No,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/PR - Oh No.wav
+audacity,export,PR - Oh No,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/PR - Oh No.wav
 indist,original,Punkdisco - Oral Hygiene,,[],2026,indist/original/Punkdisco - Oral Hygiene.wav
 indist,time_stretch 0.8 librosa,Punkdisco - Oral Hygiene,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Punkdisco - Oral Hygiene.wav
 indist,time_stretch 0.9 librosa,Punkdisco - Oral Hygiene,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Punkdisco - Oral Hygiene.wav
@@ -4469,6 +4846,19 @@ rooms,station pitch_shift 3 sox,Punkdisco - Oral Hygiene,pitch_shift,"[{""kind""
 originals,original,Punkdisco - Oral Hygiene,,[],2026,originals/original/Punkdisco - Oral Hygiene.wav
 originals,mp3 128,Punkdisco - Oral Hygiene,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Punkdisco - Oral Hygiene.wav
 originals,mp3 320,Punkdisco - Oral Hygiene,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Punkdisco - Oral Hygiene.wav
+audacity,time_stretch 0.8 audacity,Punkdisco - Oral Hygiene,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Punkdisco - Oral Hygiene.wav
+audacity,time_stretch 0.9 audacity,Punkdisco - Oral Hygiene,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Punkdisco - Oral Hygiene.wav
+audacity,time_stretch 1.1 audacity,Punkdisco - Oral Hygiene,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Punkdisco - Oral Hygiene.wav
+audacity,time_stretch 1.25 audacity,Punkdisco - Oral Hygiene,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Punkdisco - Oral Hygiene.wav
+audacity,pitch_shift -3 audacity,Punkdisco - Oral Hygiene,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Punkdisco - Oral Hygiene.wav
+audacity,pitch_shift -1 audacity,Punkdisco - Oral Hygiene,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Punkdisco - Oral Hygiene.wav
+audacity,pitch_shift 1 audacity,Punkdisco - Oral Hygiene,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Punkdisco - Oral Hygiene.wav
+audacity,pitch_shift 3 audacity,Punkdisco - Oral Hygiene,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Punkdisco - Oral Hygiene.wav
+audacity,resample 0.8 audacity,Punkdisco - Oral Hygiene,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Punkdisco - Oral Hygiene.wav
+audacity,resample 0.9 audacity,Punkdisco - Oral Hygiene,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Punkdisco - Oral Hygiene.wav
+audacity,resample 1.1 audacity,Punkdisco - Oral Hygiene,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Punkdisco - Oral Hygiene.wav
+audacity,resample 1.25 audacity,Punkdisco - Oral Hygiene,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Punkdisco - Oral Hygiene.wav
+audacity,export,Punkdisco - Oral Hygiene,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Punkdisco - Oral Hygiene.wav
 indist,original,Raft Monk - Tiring,,[],2026,indist/original/Raft Monk - Tiring.wav
 indist,time_stretch 0.8 librosa,Raft Monk - Tiring,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Raft Monk - Tiring.wav
 indist,time_stretch 0.9 librosa,Raft Monk - Tiring,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Raft Monk - Tiring.wav
@@ -4618,6 +5008,19 @@ rooms,station pitch_shift 3 sox,Raft Monk - Tiring,pitch_shift,"[{""kind"": ""ro
 originals,original,Raft Monk - Tiring,,[],2026,originals/original/Raft Monk - Tiring.wav
 originals,mp3 128,Raft Monk - Tiring,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Raft Monk - Tiring.wav
 originals,mp3 320,Raft Monk - Tiring,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Raft Monk - Tiring.wav
+audacity,time_stretch 0.8 audacity,Raft Monk - Tiring,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Raft Monk - Tiring.wav
+audacity,time_stretch 0.9 audacity,Raft Monk - Tiring,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Raft Monk - Tiring.wav
+audacity,time_stretch 1.1 audacity,Raft Monk - Tiring,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Raft Monk - Tiring.wav
+audacity,time_stretch 1.25 audacity,Raft Monk - Tiring,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Raft Monk - Tiring.wav
+audacity,pitch_shift -3 audacity,Raft Monk - Tiring,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Raft Monk - Tiring.wav
+audacity,pitch_shift -1 audacity,Raft Monk - Tiring,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Raft Monk - Tiring.wav
+audacity,pitch_shift 1 audacity,Raft Monk - Tiring,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Raft Monk - Tiring.wav
+audacity,pitch_shift 3 audacity,Raft Monk - Tiring,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Raft Monk - Tiring.wav
+audacity,resample 0.8 audacity,Raft Monk - Tiring,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Raft Monk - Tiring.wav
+audacity,resample 0.9 audacity,Raft Monk - Tiring,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Raft Monk - Tiring.wav
+audacity,resample 1.1 audacity,Raft Monk - Tiring,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Raft Monk - Tiring.wav
+audacity,resample 1.25 audacity,Raft Monk - Tiring,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Raft Monk - Tiring.wav
+audacity,export,Raft Monk - Tiring,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Raft Monk - Tiring.wav
 indist,original,Sambasevam Shanmugam - Kaathaadi,,[],2026,indist/original/Sambasevam Shanmugam - Kaathaadi.wav
 indist,time_stretch 0.8 librosa,Sambasevam Shanmugam - Kaathaadi,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Sambasevam Shanmugam - Kaathaadi.wav
 indist,time_stretch 0.9 librosa,Sambasevam Shanmugam - Kaathaadi,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Sambasevam Shanmugam - Kaathaadi.wav
@@ -4767,6 +5170,19 @@ rooms,station pitch_shift 3 sox,Sambasevam Shanmugam - Kaathaadi,pitch_shift,"[{
 originals,original,Sambasevam Shanmugam - Kaathaadi,,[],2026,originals/original/Sambasevam Shanmugam - Kaathaadi.wav
 originals,mp3 128,Sambasevam Shanmugam - Kaathaadi,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Sambasevam Shanmugam - Kaathaadi.wav
 originals,mp3 320,Sambasevam Shanmugam - Kaathaadi,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Sambasevam Shanmugam - Kaathaadi.wav
+audacity,time_stretch 0.8 audacity,Sambasevam Shanmugam - Kaathaadi,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Sambasevam Shanmugam - Kaathaadi.wav
+audacity,time_stretch 0.9 audacity,Sambasevam Shanmugam - Kaathaadi,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Sambasevam Shanmugam - Kaathaadi.wav
+audacity,time_stretch 1.1 audacity,Sambasevam Shanmugam - Kaathaadi,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Sambasevam Shanmugam - Kaathaadi.wav
+audacity,time_stretch 1.25 audacity,Sambasevam Shanmugam - Kaathaadi,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Sambasevam Shanmugam - Kaathaadi.wav
+audacity,pitch_shift -3 audacity,Sambasevam Shanmugam - Kaathaadi,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Sambasevam Shanmugam - Kaathaadi.wav
+audacity,pitch_shift -1 audacity,Sambasevam Shanmugam - Kaathaadi,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Sambasevam Shanmugam - Kaathaadi.wav
+audacity,pitch_shift 1 audacity,Sambasevam Shanmugam - Kaathaadi,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Sambasevam Shanmugam - Kaathaadi.wav
+audacity,pitch_shift 3 audacity,Sambasevam Shanmugam - Kaathaadi,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Sambasevam Shanmugam - Kaathaadi.wav
+audacity,resample 0.8 audacity,Sambasevam Shanmugam - Kaathaadi,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Sambasevam Shanmugam - Kaathaadi.wav
+audacity,resample 0.9 audacity,Sambasevam Shanmugam - Kaathaadi,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Sambasevam Shanmugam - Kaathaadi.wav
+audacity,resample 1.1 audacity,Sambasevam Shanmugam - Kaathaadi,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Sambasevam Shanmugam - Kaathaadi.wav
+audacity,resample 1.25 audacity,Sambasevam Shanmugam - Kaathaadi,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Sambasevam Shanmugam - Kaathaadi.wav
+audacity,export,Sambasevam Shanmugam - Kaathaadi,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Sambasevam Shanmugam - Kaathaadi.wav
 indist,original,Secretariat - Borderline,,[],2026,indist/original/Secretariat - Borderline.wav
 indist,time_stretch 0.8 librosa,Secretariat - Borderline,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Secretariat - Borderline.wav
 indist,time_stretch 0.9 librosa,Secretariat - Borderline,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Secretariat - Borderline.wav
@@ -4916,6 +5332,19 @@ rooms,station pitch_shift 3 sox,Secretariat - Borderline,pitch_shift,"[{""kind""
 originals,original,Secretariat - Borderline,,[],2026,originals/original/Secretariat - Borderline.wav
 originals,mp3 128,Secretariat - Borderline,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Secretariat - Borderline.wav
 originals,mp3 320,Secretariat - Borderline,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Secretariat - Borderline.wav
+audacity,time_stretch 0.8 audacity,Secretariat - Borderline,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Secretariat - Borderline.wav
+audacity,time_stretch 0.9 audacity,Secretariat - Borderline,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Secretariat - Borderline.wav
+audacity,time_stretch 1.1 audacity,Secretariat - Borderline,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Secretariat - Borderline.wav
+audacity,time_stretch 1.25 audacity,Secretariat - Borderline,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Secretariat - Borderline.wav
+audacity,pitch_shift -3 audacity,Secretariat - Borderline,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Secretariat - Borderline.wav
+audacity,pitch_shift -1 audacity,Secretariat - Borderline,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Secretariat - Borderline.wav
+audacity,pitch_shift 1 audacity,Secretariat - Borderline,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Secretariat - Borderline.wav
+audacity,pitch_shift 3 audacity,Secretariat - Borderline,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Secretariat - Borderline.wav
+audacity,resample 0.8 audacity,Secretariat - Borderline,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Secretariat - Borderline.wav
+audacity,resample 0.9 audacity,Secretariat - Borderline,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Secretariat - Borderline.wav
+audacity,resample 1.1 audacity,Secretariat - Borderline,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Secretariat - Borderline.wav
+audacity,resample 1.25 audacity,Secretariat - Borderline,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Secretariat - Borderline.wav
+audacity,export,Secretariat - Borderline,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Secretariat - Borderline.wav
 indist,original,Secretariat - Over The Top,,[],2026,indist/original/Secretariat - Over The Top.wav
 indist,time_stretch 0.8 librosa,Secretariat - Over The Top,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Secretariat - Over The Top.wav
 indist,time_stretch 0.9 librosa,Secretariat - Over The Top,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Secretariat - Over The Top.wav
@@ -5065,6 +5494,19 @@ rooms,station pitch_shift 3 sox,Secretariat - Over The Top,pitch_shift,"[{""kind
 originals,original,Secretariat - Over The Top,,[],2026,originals/original/Secretariat - Over The Top.wav
 originals,mp3 128,Secretariat - Over The Top,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Secretariat - Over The Top.wav
 originals,mp3 320,Secretariat - Over The Top,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Secretariat - Over The Top.wav
+audacity,time_stretch 0.8 audacity,Secretariat - Over The Top,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Secretariat - Over The Top.wav
+audacity,time_stretch 0.9 audacity,Secretariat - Over The Top,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Secretariat - Over The Top.wav
+audacity,time_stretch 1.1 audacity,Secretariat - Over The Top,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Secretariat - Over The Top.wav
+audacity,time_stretch 1.25 audacity,Secretariat - Over The Top,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Secretariat - Over The Top.wav
+audacity,pitch_shift -3 audacity,Secretariat - Over The Top,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Secretariat - Over The Top.wav
+audacity,pitch_shift -1 audacity,Secretariat - Over The Top,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Secretariat - Over The Top.wav
+audacity,pitch_shift 1 audacity,Secretariat - Over The Top,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Secretariat - Over The Top.wav
+audacity,pitch_shift 3 audacity,Secretariat - Over The Top,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Secretariat - Over The Top.wav
+audacity,resample 0.8 audacity,Secretariat - Over The Top,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Secretariat - Over The Top.wav
+audacity,resample 0.9 audacity,Secretariat - Over The Top,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Secretariat - Over The Top.wav
+audacity,resample 1.1 audacity,Secretariat - Over The Top,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Secretariat - Over The Top.wav
+audacity,resample 1.25 audacity,Secretariat - Over The Top,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Secretariat - Over The Top.wav
+audacity,export,Secretariat - Over The Top,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Secretariat - Over The Top.wav
 indist,original,Side Effects Project - Sing With Me,,[],2026,indist/original/Side Effects Project - Sing With Me.wav
 indist,time_stretch 0.8 librosa,Side Effects Project - Sing With Me,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Side Effects Project - Sing With Me.wav
 indist,time_stretch 0.9 librosa,Side Effects Project - Sing With Me,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Side Effects Project - Sing With Me.wav
@@ -5214,6 +5656,19 @@ rooms,station pitch_shift 3 sox,Side Effects Project - Sing With Me,pitch_shift,
 originals,original,Side Effects Project - Sing With Me,,[],2026,originals/original/Side Effects Project - Sing With Me.wav
 originals,mp3 128,Side Effects Project - Sing With Me,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Side Effects Project - Sing With Me.wav
 originals,mp3 320,Side Effects Project - Sing With Me,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Side Effects Project - Sing With Me.wav
+audacity,time_stretch 0.8 audacity,Side Effects Project - Sing With Me,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Side Effects Project - Sing With Me.wav
+audacity,time_stretch 0.9 audacity,Side Effects Project - Sing With Me,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Side Effects Project - Sing With Me.wav
+audacity,time_stretch 1.1 audacity,Side Effects Project - Sing With Me,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Side Effects Project - Sing With Me.wav
+audacity,time_stretch 1.25 audacity,Side Effects Project - Sing With Me,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Side Effects Project - Sing With Me.wav
+audacity,pitch_shift -3 audacity,Side Effects Project - Sing With Me,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Side Effects Project - Sing With Me.wav
+audacity,pitch_shift -1 audacity,Side Effects Project - Sing With Me,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Side Effects Project - Sing With Me.wav
+audacity,pitch_shift 1 audacity,Side Effects Project - Sing With Me,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Side Effects Project - Sing With Me.wav
+audacity,pitch_shift 3 audacity,Side Effects Project - Sing With Me,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Side Effects Project - Sing With Me.wav
+audacity,resample 0.8 audacity,Side Effects Project - Sing With Me,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Side Effects Project - Sing With Me.wav
+audacity,resample 0.9 audacity,Side Effects Project - Sing With Me,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Side Effects Project - Sing With Me.wav
+audacity,resample 1.1 audacity,Side Effects Project - Sing With Me,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Side Effects Project - Sing With Me.wav
+audacity,resample 1.25 audacity,Side Effects Project - Sing With Me,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Side Effects Project - Sing With Me.wav
+audacity,export,Side Effects Project - Sing With Me,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Side Effects Project - Sing With Me.wav
 indist,original,Signe Jakobsen - What Have You Done To Me,,[],2026,indist/original/Signe Jakobsen - What Have You Done To Me.wav
 indist,time_stretch 0.8 librosa,Signe Jakobsen - What Have You Done To Me,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Signe Jakobsen - What Have You Done To Me.wav
 indist,time_stretch 0.9 librosa,Signe Jakobsen - What Have You Done To Me,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Signe Jakobsen - What Have You Done To Me.wav
@@ -5363,6 +5818,19 @@ rooms,station pitch_shift 3 sox,Signe Jakobsen - What Have You Done To Me,pitch_
 originals,original,Signe Jakobsen - What Have You Done To Me,,[],2026,originals/original/Signe Jakobsen - What Have You Done To Me.wav
 originals,mp3 128,Signe Jakobsen - What Have You Done To Me,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Signe Jakobsen - What Have You Done To Me.wav
 originals,mp3 320,Signe Jakobsen - What Have You Done To Me,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Signe Jakobsen - What Have You Done To Me.wav
+audacity,time_stretch 0.8 audacity,Signe Jakobsen - What Have You Done To Me,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Signe Jakobsen - What Have You Done To Me.wav
+audacity,time_stretch 0.9 audacity,Signe Jakobsen - What Have You Done To Me,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Signe Jakobsen - What Have You Done To Me.wav
+audacity,time_stretch 1.1 audacity,Signe Jakobsen - What Have You Done To Me,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Signe Jakobsen - What Have You Done To Me.wav
+audacity,time_stretch 1.25 audacity,Signe Jakobsen - What Have You Done To Me,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Signe Jakobsen - What Have You Done To Me.wav
+audacity,pitch_shift -3 audacity,Signe Jakobsen - What Have You Done To Me,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Signe Jakobsen - What Have You Done To Me.wav
+audacity,pitch_shift -1 audacity,Signe Jakobsen - What Have You Done To Me,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Signe Jakobsen - What Have You Done To Me.wav
+audacity,pitch_shift 1 audacity,Signe Jakobsen - What Have You Done To Me,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Signe Jakobsen - What Have You Done To Me.wav
+audacity,pitch_shift 3 audacity,Signe Jakobsen - What Have You Done To Me,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Signe Jakobsen - What Have You Done To Me.wav
+audacity,resample 0.8 audacity,Signe Jakobsen - What Have You Done To Me,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Signe Jakobsen - What Have You Done To Me.wav
+audacity,resample 0.9 audacity,Signe Jakobsen - What Have You Done To Me,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Signe Jakobsen - What Have You Done To Me.wav
+audacity,resample 1.1 audacity,Signe Jakobsen - What Have You Done To Me,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Signe Jakobsen - What Have You Done To Me.wav
+audacity,resample 1.25 audacity,Signe Jakobsen - What Have You Done To Me,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Signe Jakobsen - What Have You Done To Me.wav
+audacity,export,Signe Jakobsen - What Have You Done To Me,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Signe Jakobsen - What Have You Done To Me.wav
 indist,original,Skelpolu - Resurrection,,[],2026,indist/original/Skelpolu - Resurrection.wav
 indist,time_stretch 0.8 librosa,Skelpolu - Resurrection,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Skelpolu - Resurrection.wav
 indist,time_stretch 0.9 librosa,Skelpolu - Resurrection,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Skelpolu - Resurrection.wav
@@ -5512,6 +5980,19 @@ rooms,station pitch_shift 3 sox,Skelpolu - Resurrection,pitch_shift,"[{""kind"":
 originals,original,Skelpolu - Resurrection,,[],2026,originals/original/Skelpolu - Resurrection.wav
 originals,mp3 128,Skelpolu - Resurrection,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Skelpolu - Resurrection.wav
 originals,mp3 320,Skelpolu - Resurrection,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Skelpolu - Resurrection.wav
+audacity,time_stretch 0.8 audacity,Skelpolu - Resurrection,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Skelpolu - Resurrection.wav
+audacity,time_stretch 0.9 audacity,Skelpolu - Resurrection,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Skelpolu - Resurrection.wav
+audacity,time_stretch 1.1 audacity,Skelpolu - Resurrection,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Skelpolu - Resurrection.wav
+audacity,time_stretch 1.25 audacity,Skelpolu - Resurrection,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Skelpolu - Resurrection.wav
+audacity,pitch_shift -3 audacity,Skelpolu - Resurrection,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Skelpolu - Resurrection.wav
+audacity,pitch_shift -1 audacity,Skelpolu - Resurrection,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Skelpolu - Resurrection.wav
+audacity,pitch_shift 1 audacity,Skelpolu - Resurrection,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Skelpolu - Resurrection.wav
+audacity,pitch_shift 3 audacity,Skelpolu - Resurrection,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Skelpolu - Resurrection.wav
+audacity,resample 0.8 audacity,Skelpolu - Resurrection,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Skelpolu - Resurrection.wav
+audacity,resample 0.9 audacity,Skelpolu - Resurrection,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Skelpolu - Resurrection.wav
+audacity,resample 1.1 audacity,Skelpolu - Resurrection,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Skelpolu - Resurrection.wav
+audacity,resample 1.25 audacity,Skelpolu - Resurrection,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Skelpolu - Resurrection.wav
+audacity,export,Skelpolu - Resurrection,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Skelpolu - Resurrection.wav
 indist,original,Speak Softly - Broken Man,,[],2026,indist/original/Speak Softly - Broken Man.wav
 indist,time_stretch 0.8 librosa,Speak Softly - Broken Man,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Speak Softly - Broken Man.wav
 indist,time_stretch 0.9 librosa,Speak Softly - Broken Man,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Speak Softly - Broken Man.wav
@@ -5661,6 +6142,19 @@ rooms,station pitch_shift 3 sox,Speak Softly - Broken Man,pitch_shift,"[{""kind"
 originals,original,Speak Softly - Broken Man,,[],2026,originals/original/Speak Softly - Broken Man.wav
 originals,mp3 128,Speak Softly - Broken Man,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Speak Softly - Broken Man.wav
 originals,mp3 320,Speak Softly - Broken Man,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Speak Softly - Broken Man.wav
+audacity,time_stretch 0.8 audacity,Speak Softly - Broken Man,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Speak Softly - Broken Man.wav
+audacity,time_stretch 0.9 audacity,Speak Softly - Broken Man,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Speak Softly - Broken Man.wav
+audacity,time_stretch 1.1 audacity,Speak Softly - Broken Man,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Speak Softly - Broken Man.wav
+audacity,time_stretch 1.25 audacity,Speak Softly - Broken Man,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Speak Softly - Broken Man.wav
+audacity,pitch_shift -3 audacity,Speak Softly - Broken Man,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Speak Softly - Broken Man.wav
+audacity,pitch_shift -1 audacity,Speak Softly - Broken Man,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Speak Softly - Broken Man.wav
+audacity,pitch_shift 1 audacity,Speak Softly - Broken Man,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Speak Softly - Broken Man.wav
+audacity,pitch_shift 3 audacity,Speak Softly - Broken Man,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Speak Softly - Broken Man.wav
+audacity,resample 0.8 audacity,Speak Softly - Broken Man,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Speak Softly - Broken Man.wav
+audacity,resample 0.9 audacity,Speak Softly - Broken Man,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Speak Softly - Broken Man.wav
+audacity,resample 1.1 audacity,Speak Softly - Broken Man,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Speak Softly - Broken Man.wav
+audacity,resample 1.25 audacity,Speak Softly - Broken Man,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Speak Softly - Broken Man.wav
+audacity,export,Speak Softly - Broken Man,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Speak Softly - Broken Man.wav
 indist,original,Speak Softly - Like Horses,,[],2026,indist/original/Speak Softly - Like Horses.wav
 indist,time_stretch 0.8 librosa,Speak Softly - Like Horses,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Speak Softly - Like Horses.wav
 indist,time_stretch 0.9 librosa,Speak Softly - Like Horses,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Speak Softly - Like Horses.wav
@@ -5810,6 +6304,19 @@ rooms,station pitch_shift 3 sox,Speak Softly - Like Horses,pitch_shift,"[{""kind
 originals,original,Speak Softly - Like Horses,,[],2026,originals/original/Speak Softly - Like Horses.wav
 originals,mp3 128,Speak Softly - Like Horses,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Speak Softly - Like Horses.wav
 originals,mp3 320,Speak Softly - Like Horses,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Speak Softly - Like Horses.wav
+audacity,time_stretch 0.8 audacity,Speak Softly - Like Horses,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Speak Softly - Like Horses.wav
+audacity,time_stretch 0.9 audacity,Speak Softly - Like Horses,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Speak Softly - Like Horses.wav
+audacity,time_stretch 1.1 audacity,Speak Softly - Like Horses,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Speak Softly - Like Horses.wav
+audacity,time_stretch 1.25 audacity,Speak Softly - Like Horses,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Speak Softly - Like Horses.wav
+audacity,pitch_shift -3 audacity,Speak Softly - Like Horses,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Speak Softly - Like Horses.wav
+audacity,pitch_shift -1 audacity,Speak Softly - Like Horses,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Speak Softly - Like Horses.wav
+audacity,pitch_shift 1 audacity,Speak Softly - Like Horses,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Speak Softly - Like Horses.wav
+audacity,pitch_shift 3 audacity,Speak Softly - Like Horses,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Speak Softly - Like Horses.wav
+audacity,resample 0.8 audacity,Speak Softly - Like Horses,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Speak Softly - Like Horses.wav
+audacity,resample 0.9 audacity,Speak Softly - Like Horses,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Speak Softly - Like Horses.wav
+audacity,resample 1.1 audacity,Speak Softly - Like Horses,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Speak Softly - Like Horses.wav
+audacity,resample 1.25 audacity,Speak Softly - Like Horses,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Speak Softly - Like Horses.wav
+audacity,export,Speak Softly - Like Horses,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Speak Softly - Like Horses.wav
 indist,original,The Doppler Shift - Atrophy,,[],2026,indist/original/The Doppler Shift - Atrophy.wav
 indist,time_stretch 0.8 librosa,The Doppler Shift - Atrophy,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/The Doppler Shift - Atrophy.wav
 indist,time_stretch 0.9 librosa,The Doppler Shift - Atrophy,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/The Doppler Shift - Atrophy.wav
@@ -5959,6 +6466,19 @@ rooms,station pitch_shift 3 sox,The Doppler Shift - Atrophy,pitch_shift,"[{""kin
 originals,original,The Doppler Shift - Atrophy,,[],2026,originals/original/The Doppler Shift - Atrophy.wav
 originals,mp3 128,The Doppler Shift - Atrophy,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/The Doppler Shift - Atrophy.wav
 originals,mp3 320,The Doppler Shift - Atrophy,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/The Doppler Shift - Atrophy.wav
+audacity,time_stretch 0.8 audacity,The Doppler Shift - Atrophy,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/The Doppler Shift - Atrophy.wav
+audacity,time_stretch 0.9 audacity,The Doppler Shift - Atrophy,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/The Doppler Shift - Atrophy.wav
+audacity,time_stretch 1.1 audacity,The Doppler Shift - Atrophy,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/The Doppler Shift - Atrophy.wav
+audacity,time_stretch 1.25 audacity,The Doppler Shift - Atrophy,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/The Doppler Shift - Atrophy.wav
+audacity,pitch_shift -3 audacity,The Doppler Shift - Atrophy,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/The Doppler Shift - Atrophy.wav
+audacity,pitch_shift -1 audacity,The Doppler Shift - Atrophy,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/The Doppler Shift - Atrophy.wav
+audacity,pitch_shift 1 audacity,The Doppler Shift - Atrophy,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/The Doppler Shift - Atrophy.wav
+audacity,pitch_shift 3 audacity,The Doppler Shift - Atrophy,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/The Doppler Shift - Atrophy.wav
+audacity,resample 0.8 audacity,The Doppler Shift - Atrophy,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/The Doppler Shift - Atrophy.wav
+audacity,resample 0.9 audacity,The Doppler Shift - Atrophy,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/The Doppler Shift - Atrophy.wav
+audacity,resample 1.1 audacity,The Doppler Shift - Atrophy,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/The Doppler Shift - Atrophy.wav
+audacity,resample 1.25 audacity,The Doppler Shift - Atrophy,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/The Doppler Shift - Atrophy.wav
+audacity,export,The Doppler Shift - Atrophy,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/The Doppler Shift - Atrophy.wav
 indist,original,The Easton Ellises (Baumi) - SDRNR,,[],2026,indist/original/The Easton Ellises (Baumi) - SDRNR.wav
 indist,time_stretch 0.8 librosa,The Easton Ellises (Baumi) - SDRNR,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/The Easton Ellises (Baumi) - SDRNR.wav
 indist,time_stretch 0.9 librosa,The Easton Ellises (Baumi) - SDRNR,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/The Easton Ellises (Baumi) - SDRNR.wav
@@ -6108,6 +6628,19 @@ rooms,station pitch_shift 3 sox,The Easton Ellises (Baumi) - SDRNR,pitch_shift,"
 originals,original,The Easton Ellises (Baumi) - SDRNR,,[],2026,originals/original/The Easton Ellises (Baumi) - SDRNR.wav
 originals,mp3 128,The Easton Ellises (Baumi) - SDRNR,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/The Easton Ellises (Baumi) - SDRNR.wav
 originals,mp3 320,The Easton Ellises (Baumi) - SDRNR,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/The Easton Ellises (Baumi) - SDRNR.wav
+audacity,time_stretch 0.8 audacity,The Easton Ellises (Baumi) - SDRNR,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/The Easton Ellises (Baumi) - SDRNR.wav
+audacity,time_stretch 0.9 audacity,The Easton Ellises (Baumi) - SDRNR,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/The Easton Ellises (Baumi) - SDRNR.wav
+audacity,time_stretch 1.1 audacity,The Easton Ellises (Baumi) - SDRNR,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/The Easton Ellises (Baumi) - SDRNR.wav
+audacity,time_stretch 1.25 audacity,The Easton Ellises (Baumi) - SDRNR,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/The Easton Ellises (Baumi) - SDRNR.wav
+audacity,pitch_shift -3 audacity,The Easton Ellises (Baumi) - SDRNR,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/The Easton Ellises (Baumi) - SDRNR.wav
+audacity,pitch_shift -1 audacity,The Easton Ellises (Baumi) - SDRNR,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/The Easton Ellises (Baumi) - SDRNR.wav
+audacity,pitch_shift 1 audacity,The Easton Ellises (Baumi) - SDRNR,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/The Easton Ellises (Baumi) - SDRNR.wav
+audacity,pitch_shift 3 audacity,The Easton Ellises (Baumi) - SDRNR,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/The Easton Ellises (Baumi) - SDRNR.wav
+audacity,resample 0.8 audacity,The Easton Ellises (Baumi) - SDRNR,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/The Easton Ellises (Baumi) - SDRNR.wav
+audacity,resample 0.9 audacity,The Easton Ellises (Baumi) - SDRNR,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/The Easton Ellises (Baumi) - SDRNR.wav
+audacity,resample 1.1 audacity,The Easton Ellises (Baumi) - SDRNR,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/The Easton Ellises (Baumi) - SDRNR.wav
+audacity,resample 1.25 audacity,The Easton Ellises (Baumi) - SDRNR,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/The Easton Ellises (Baumi) - SDRNR.wav
+audacity,export,The Easton Ellises (Baumi) - SDRNR,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/The Easton Ellises (Baumi) - SDRNR.wav
 indist,original,The Easton Ellises - Falcon 69,,[],2026,indist/original/The Easton Ellises - Falcon 69.wav
 indist,time_stretch 0.8 librosa,The Easton Ellises - Falcon 69,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/The Easton Ellises - Falcon 69.wav
 indist,time_stretch 0.9 librosa,The Easton Ellises - Falcon 69,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/The Easton Ellises - Falcon 69.wav
@@ -6257,6 +6790,19 @@ rooms,station pitch_shift 3 sox,The Easton Ellises - Falcon 69,pitch_shift,"[{""
 originals,original,The Easton Ellises - Falcon 69,,[],2026,originals/original/The Easton Ellises - Falcon 69.wav
 originals,mp3 128,The Easton Ellises - Falcon 69,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/The Easton Ellises - Falcon 69.wav
 originals,mp3 320,The Easton Ellises - Falcon 69,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/The Easton Ellises - Falcon 69.wav
+audacity,time_stretch 0.8 audacity,The Easton Ellises - Falcon 69,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/The Easton Ellises - Falcon 69.wav
+audacity,time_stretch 0.9 audacity,The Easton Ellises - Falcon 69,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/The Easton Ellises - Falcon 69.wav
+audacity,time_stretch 1.1 audacity,The Easton Ellises - Falcon 69,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/The Easton Ellises - Falcon 69.wav
+audacity,time_stretch 1.25 audacity,The Easton Ellises - Falcon 69,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/The Easton Ellises - Falcon 69.wav
+audacity,pitch_shift -3 audacity,The Easton Ellises - Falcon 69,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/The Easton Ellises - Falcon 69.wav
+audacity,pitch_shift -1 audacity,The Easton Ellises - Falcon 69,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/The Easton Ellises - Falcon 69.wav
+audacity,pitch_shift 1 audacity,The Easton Ellises - Falcon 69,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/The Easton Ellises - Falcon 69.wav
+audacity,pitch_shift 3 audacity,The Easton Ellises - Falcon 69,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/The Easton Ellises - Falcon 69.wav
+audacity,resample 0.8 audacity,The Easton Ellises - Falcon 69,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/The Easton Ellises - Falcon 69.wav
+audacity,resample 0.9 audacity,The Easton Ellises - Falcon 69,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/The Easton Ellises - Falcon 69.wav
+audacity,resample 1.1 audacity,The Easton Ellises - Falcon 69,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/The Easton Ellises - Falcon 69.wav
+audacity,resample 1.25 audacity,The Easton Ellises - Falcon 69,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/The Easton Ellises - Falcon 69.wav
+audacity,export,The Easton Ellises - Falcon 69,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/The Easton Ellises - Falcon 69.wav
 indist,original,The Long Wait - Dark Horses,,[],2026,indist/original/The Long Wait - Dark Horses.wav
 indist,time_stretch 0.8 librosa,The Long Wait - Dark Horses,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/The Long Wait - Dark Horses.wav
 indist,time_stretch 0.9 librosa,The Long Wait - Dark Horses,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/The Long Wait - Dark Horses.wav
@@ -6406,6 +6952,19 @@ rooms,station pitch_shift 3 sox,The Long Wait - Dark Horses,pitch_shift,"[{""kin
 originals,original,The Long Wait - Dark Horses,,[],2026,originals/original/The Long Wait - Dark Horses.wav
 originals,mp3 128,The Long Wait - Dark Horses,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/The Long Wait - Dark Horses.wav
 originals,mp3 320,The Long Wait - Dark Horses,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/The Long Wait - Dark Horses.wav
+audacity,time_stretch 0.8 audacity,The Long Wait - Dark Horses,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/The Long Wait - Dark Horses.wav
+audacity,time_stretch 0.9 audacity,The Long Wait - Dark Horses,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/The Long Wait - Dark Horses.wav
+audacity,time_stretch 1.1 audacity,The Long Wait - Dark Horses,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/The Long Wait - Dark Horses.wav
+audacity,time_stretch 1.25 audacity,The Long Wait - Dark Horses,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/The Long Wait - Dark Horses.wav
+audacity,pitch_shift -3 audacity,The Long Wait - Dark Horses,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/The Long Wait - Dark Horses.wav
+audacity,pitch_shift -1 audacity,The Long Wait - Dark Horses,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/The Long Wait - Dark Horses.wav
+audacity,pitch_shift 1 audacity,The Long Wait - Dark Horses,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/The Long Wait - Dark Horses.wav
+audacity,pitch_shift 3 audacity,The Long Wait - Dark Horses,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/The Long Wait - Dark Horses.wav
+audacity,resample 0.8 audacity,The Long Wait - Dark Horses,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/The Long Wait - Dark Horses.wav
+audacity,resample 0.9 audacity,The Long Wait - Dark Horses,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/The Long Wait - Dark Horses.wav
+audacity,resample 1.1 audacity,The Long Wait - Dark Horses,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/The Long Wait - Dark Horses.wav
+audacity,resample 1.25 audacity,The Long Wait - Dark Horses,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/The Long Wait - Dark Horses.wav
+audacity,export,The Long Wait - Dark Horses,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/The Long Wait - Dark Horses.wav
 indist,original,The Mountaineering Club - Mallory,,[],2026,indist/original/The Mountaineering Club - Mallory.wav
 indist,time_stretch 0.8 librosa,The Mountaineering Club - Mallory,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/The Mountaineering Club - Mallory.wav
 indist,time_stretch 0.9 librosa,The Mountaineering Club - Mallory,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/The Mountaineering Club - Mallory.wav
@@ -6555,6 +7114,19 @@ rooms,station pitch_shift 3 sox,The Mountaineering Club - Mallory,pitch_shift,"[
 originals,original,The Mountaineering Club - Mallory,,[],2026,originals/original/The Mountaineering Club - Mallory.wav
 originals,mp3 128,The Mountaineering Club - Mallory,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/The Mountaineering Club - Mallory.wav
 originals,mp3 320,The Mountaineering Club - Mallory,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/The Mountaineering Club - Mallory.wav
+audacity,time_stretch 0.8 audacity,The Mountaineering Club - Mallory,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/The Mountaineering Club - Mallory.wav
+audacity,time_stretch 0.9 audacity,The Mountaineering Club - Mallory,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/The Mountaineering Club - Mallory.wav
+audacity,time_stretch 1.1 audacity,The Mountaineering Club - Mallory,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/The Mountaineering Club - Mallory.wav
+audacity,time_stretch 1.25 audacity,The Mountaineering Club - Mallory,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/The Mountaineering Club - Mallory.wav
+audacity,pitch_shift -3 audacity,The Mountaineering Club - Mallory,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/The Mountaineering Club - Mallory.wav
+audacity,pitch_shift -1 audacity,The Mountaineering Club - Mallory,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/The Mountaineering Club - Mallory.wav
+audacity,pitch_shift 1 audacity,The Mountaineering Club - Mallory,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/The Mountaineering Club - Mallory.wav
+audacity,pitch_shift 3 audacity,The Mountaineering Club - Mallory,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/The Mountaineering Club - Mallory.wav
+audacity,resample 0.8 audacity,The Mountaineering Club - Mallory,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/The Mountaineering Club - Mallory.wav
+audacity,resample 0.9 audacity,The Mountaineering Club - Mallory,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/The Mountaineering Club - Mallory.wav
+audacity,resample 1.1 audacity,The Mountaineering Club - Mallory,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/The Mountaineering Club - Mallory.wav
+audacity,resample 1.25 audacity,The Mountaineering Club - Mallory,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/The Mountaineering Club - Mallory.wav
+audacity,export,The Mountaineering Club - Mallory,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/The Mountaineering Club - Mallory.wav
 indist,original,The Sunshine Garcia Band - For I Am The Moon,,[],2026,indist/original/The Sunshine Garcia Band - For I Am The Moon.wav
 indist,time_stretch 0.8 librosa,The Sunshine Garcia Band - For I Am The Moon,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/The Sunshine Garcia Band - For I Am The Moon.wav
 indist,time_stretch 0.9 librosa,The Sunshine Garcia Band - For I Am The Moon,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/The Sunshine Garcia Band - For I Am The Moon.wav
@@ -6704,6 +7276,19 @@ rooms,station pitch_shift 3 sox,The Sunshine Garcia Band - For I Am The Moon,pit
 originals,original,The Sunshine Garcia Band - For I Am The Moon,,[],2026,originals/original/The Sunshine Garcia Band - For I Am The Moon.wav
 originals,mp3 128,The Sunshine Garcia Band - For I Am The Moon,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/The Sunshine Garcia Band - For I Am The Moon.wav
 originals,mp3 320,The Sunshine Garcia Band - For I Am The Moon,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/The Sunshine Garcia Band - For I Am The Moon.wav
+audacity,time_stretch 0.8 audacity,The Sunshine Garcia Band - For I Am The Moon,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/The Sunshine Garcia Band - For I Am The Moon.wav
+audacity,time_stretch 0.9 audacity,The Sunshine Garcia Band - For I Am The Moon,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/The Sunshine Garcia Band - For I Am The Moon.wav
+audacity,time_stretch 1.1 audacity,The Sunshine Garcia Band - For I Am The Moon,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/The Sunshine Garcia Band - For I Am The Moon.wav
+audacity,time_stretch 1.25 audacity,The Sunshine Garcia Band - For I Am The Moon,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/The Sunshine Garcia Band - For I Am The Moon.wav
+audacity,pitch_shift -3 audacity,The Sunshine Garcia Band - For I Am The Moon,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/The Sunshine Garcia Band - For I Am The Moon.wav
+audacity,pitch_shift -1 audacity,The Sunshine Garcia Band - For I Am The Moon,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/The Sunshine Garcia Band - For I Am The Moon.wav
+audacity,pitch_shift 1 audacity,The Sunshine Garcia Band - For I Am The Moon,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/The Sunshine Garcia Band - For I Am The Moon.wav
+audacity,pitch_shift 3 audacity,The Sunshine Garcia Band - For I Am The Moon,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/The Sunshine Garcia Band - For I Am The Moon.wav
+audacity,resample 0.8 audacity,The Sunshine Garcia Band - For I Am The Moon,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/The Sunshine Garcia Band - For I Am The Moon.wav
+audacity,resample 0.9 audacity,The Sunshine Garcia Band - For I Am The Moon,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/The Sunshine Garcia Band - For I Am The Moon.wav
+audacity,resample 1.1 audacity,The Sunshine Garcia Band - For I Am The Moon,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/The Sunshine Garcia Band - For I Am The Moon.wav
+audacity,resample 1.25 audacity,The Sunshine Garcia Band - For I Am The Moon,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/The Sunshine Garcia Band - For I Am The Moon.wav
+audacity,export,The Sunshine Garcia Band - For I Am The Moon,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/The Sunshine Garcia Band - For I Am The Moon.wav
 indist,original,Timboz - Pony,,[],2026,indist/original/Timboz - Pony.wav
 indist,time_stretch 0.8 librosa,Timboz - Pony,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Timboz - Pony.wav
 indist,time_stretch 0.9 librosa,Timboz - Pony,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Timboz - Pony.wav
@@ -6853,6 +7438,19 @@ rooms,station pitch_shift 3 sox,Timboz - Pony,pitch_shift,"[{""kind"": ""room"",
 originals,original,Timboz - Pony,,[],2026,originals/original/Timboz - Pony.wav
 originals,mp3 128,Timboz - Pony,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Timboz - Pony.wav
 originals,mp3 320,Timboz - Pony,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Timboz - Pony.wav
+audacity,time_stretch 0.8 audacity,Timboz - Pony,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Timboz - Pony.wav
+audacity,time_stretch 0.9 audacity,Timboz - Pony,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Timboz - Pony.wav
+audacity,time_stretch 1.1 audacity,Timboz - Pony,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Timboz - Pony.wav
+audacity,time_stretch 1.25 audacity,Timboz - Pony,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Timboz - Pony.wav
+audacity,pitch_shift -3 audacity,Timboz - Pony,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Timboz - Pony.wav
+audacity,pitch_shift -1 audacity,Timboz - Pony,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Timboz - Pony.wav
+audacity,pitch_shift 1 audacity,Timboz - Pony,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Timboz - Pony.wav
+audacity,pitch_shift 3 audacity,Timboz - Pony,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Timboz - Pony.wav
+audacity,resample 0.8 audacity,Timboz - Pony,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Timboz - Pony.wav
+audacity,resample 0.9 audacity,Timboz - Pony,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Timboz - Pony.wav
+audacity,resample 1.1 audacity,Timboz - Pony,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Timboz - Pony.wav
+audacity,resample 1.25 audacity,Timboz - Pony,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Timboz - Pony.wav
+audacity,export,Timboz - Pony,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Timboz - Pony.wav
 indist,original,Tom McKenzie - Directions,,[],2026,indist/original/Tom McKenzie - Directions.wav
 indist,time_stretch 0.8 librosa,Tom McKenzie - Directions,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Tom McKenzie - Directions.wav
 indist,time_stretch 0.9 librosa,Tom McKenzie - Directions,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Tom McKenzie - Directions.wav
@@ -7002,6 +7600,19 @@ rooms,station pitch_shift 3 sox,Tom McKenzie - Directions,pitch_shift,"[{""kind"
 originals,original,Tom McKenzie - Directions,,[],2026,originals/original/Tom McKenzie - Directions.wav
 originals,mp3 128,Tom McKenzie - Directions,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Tom McKenzie - Directions.wav
 originals,mp3 320,Tom McKenzie - Directions,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Tom McKenzie - Directions.wav
+audacity,time_stretch 0.8 audacity,Tom McKenzie - Directions,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Tom McKenzie - Directions.wav
+audacity,time_stretch 0.9 audacity,Tom McKenzie - Directions,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Tom McKenzie - Directions.wav
+audacity,time_stretch 1.1 audacity,Tom McKenzie - Directions,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Tom McKenzie - Directions.wav
+audacity,time_stretch 1.25 audacity,Tom McKenzie - Directions,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Tom McKenzie - Directions.wav
+audacity,pitch_shift -3 audacity,Tom McKenzie - Directions,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Tom McKenzie - Directions.wav
+audacity,pitch_shift -1 audacity,Tom McKenzie - Directions,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Tom McKenzie - Directions.wav
+audacity,pitch_shift 1 audacity,Tom McKenzie - Directions,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Tom McKenzie - Directions.wav
+audacity,pitch_shift 3 audacity,Tom McKenzie - Directions,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Tom McKenzie - Directions.wav
+audacity,resample 0.8 audacity,Tom McKenzie - Directions,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Tom McKenzie - Directions.wav
+audacity,resample 0.9 audacity,Tom McKenzie - Directions,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Tom McKenzie - Directions.wav
+audacity,resample 1.1 audacity,Tom McKenzie - Directions,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Tom McKenzie - Directions.wav
+audacity,resample 1.25 audacity,Tom McKenzie - Directions,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Tom McKenzie - Directions.wav
+audacity,export,Tom McKenzie - Directions,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Tom McKenzie - Directions.wav
 indist,original,Triviul feat. The Fiend - Widow,,[],2026,indist/original/Triviul feat. The Fiend - Widow.wav
 indist,time_stretch 0.8 librosa,Triviul feat. The Fiend - Widow,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Triviul feat. The Fiend - Widow.wav
 indist,time_stretch 0.9 librosa,Triviul feat. The Fiend - Widow,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Triviul feat. The Fiend - Widow.wav
@@ -7151,6 +7762,19 @@ rooms,station pitch_shift 3 sox,Triviul feat. The Fiend - Widow,pitch_shift,"[{"
 originals,original,Triviul feat. The Fiend - Widow,,[],2026,originals/original/Triviul feat. The Fiend - Widow.wav
 originals,mp3 128,Triviul feat. The Fiend - Widow,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Triviul feat. The Fiend - Widow.wav
 originals,mp3 320,Triviul feat. The Fiend - Widow,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Triviul feat. The Fiend - Widow.wav
+audacity,time_stretch 0.8 audacity,Triviul feat. The Fiend - Widow,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Triviul feat. The Fiend - Widow.wav
+audacity,time_stretch 0.9 audacity,Triviul feat. The Fiend - Widow,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Triviul feat. The Fiend - Widow.wav
+audacity,time_stretch 1.1 audacity,Triviul feat. The Fiend - Widow,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Triviul feat. The Fiend - Widow.wav
+audacity,time_stretch 1.25 audacity,Triviul feat. The Fiend - Widow,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Triviul feat. The Fiend - Widow.wav
+audacity,pitch_shift -3 audacity,Triviul feat. The Fiend - Widow,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Triviul feat. The Fiend - Widow.wav
+audacity,pitch_shift -1 audacity,Triviul feat. The Fiend - Widow,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Triviul feat. The Fiend - Widow.wav
+audacity,pitch_shift 1 audacity,Triviul feat. The Fiend - Widow,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Triviul feat. The Fiend - Widow.wav
+audacity,pitch_shift 3 audacity,Triviul feat. The Fiend - Widow,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Triviul feat. The Fiend - Widow.wav
+audacity,resample 0.8 audacity,Triviul feat. The Fiend - Widow,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Triviul feat. The Fiend - Widow.wav
+audacity,resample 0.9 audacity,Triviul feat. The Fiend - Widow,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Triviul feat. The Fiend - Widow.wav
+audacity,resample 1.1 audacity,Triviul feat. The Fiend - Widow,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Triviul feat. The Fiend - Widow.wav
+audacity,resample 1.25 audacity,Triviul feat. The Fiend - Widow,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Triviul feat. The Fiend - Widow.wav
+audacity,export,Triviul feat. The Fiend - Widow,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Triviul feat. The Fiend - Widow.wav
 indist,original,We Fell From The Sky - Not You,,[],2026,indist/original/We Fell From The Sky - Not You.wav
 indist,time_stretch 0.8 librosa,We Fell From The Sky - Not You,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/We Fell From The Sky - Not You.wav
 indist,time_stretch 0.9 librosa,We Fell From The Sky - Not You,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/We Fell From The Sky - Not You.wav
@@ -7300,6 +7924,19 @@ rooms,station pitch_shift 3 sox,We Fell From The Sky - Not You,pitch_shift,"[{""
 originals,original,We Fell From The Sky - Not You,,[],2026,originals/original/We Fell From The Sky - Not You.wav
 originals,mp3 128,We Fell From The Sky - Not You,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/We Fell From The Sky - Not You.wav
 originals,mp3 320,We Fell From The Sky - Not You,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/We Fell From The Sky - Not You.wav
+audacity,time_stretch 0.8 audacity,We Fell From The Sky - Not You,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/We Fell From The Sky - Not You.wav
+audacity,time_stretch 0.9 audacity,We Fell From The Sky - Not You,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/We Fell From The Sky - Not You.wav
+audacity,time_stretch 1.1 audacity,We Fell From The Sky - Not You,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/We Fell From The Sky - Not You.wav
+audacity,time_stretch 1.25 audacity,We Fell From The Sky - Not You,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/We Fell From The Sky - Not You.wav
+audacity,pitch_shift -3 audacity,We Fell From The Sky - Not You,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/We Fell From The Sky - Not You.wav
+audacity,pitch_shift -1 audacity,We Fell From The Sky - Not You,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/We Fell From The Sky - Not You.wav
+audacity,pitch_shift 1 audacity,We Fell From The Sky - Not You,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/We Fell From The Sky - Not You.wav
+audacity,pitch_shift 3 audacity,We Fell From The Sky - Not You,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/We Fell From The Sky - Not You.wav
+audacity,resample 0.8 audacity,We Fell From The Sky - Not You,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/We Fell From The Sky - Not You.wav
+audacity,resample 0.9 audacity,We Fell From The Sky - Not You,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/We Fell From The Sky - Not You.wav
+audacity,resample 1.1 audacity,We Fell From The Sky - Not You,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/We Fell From The Sky - Not You.wav
+audacity,resample 1.25 audacity,We Fell From The Sky - Not You,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/We Fell From The Sky - Not You.wav
+audacity,export,We Fell From The Sky - Not You,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/We Fell From The Sky - Not You.wav
 indist,original,Zeno - Signs,,[],2026,indist/original/Zeno - Signs.wav
 indist,time_stretch 0.8 librosa,Zeno - Signs,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.8_librosa/Zeno - Signs.wav
 indist,time_stretch 0.9 librosa,Zeno - Signs,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""librosa""}]",2026,indist/time_stretch_0.9_librosa/Zeno - Signs.wav
@@ -7449,3 +8086,16 @@ rooms,station pitch_shift 3 sox,Zeno - Signs,pitch_shift,"[{""kind"": ""room"", 
 originals,original,Zeno - Signs,,[],2026,originals/original/Zeno - Signs.wav
 originals,mp3 128,Zeno - Signs,,"[{""kind"": ""mp3"", ""amount"": 128, ""tool"": ""ffmpeg""}]",2026,originals/mp3_128/Zeno - Signs.wav
 originals,mp3 320,Zeno - Signs,,"[{""kind"": ""mp3"", ""amount"": 320, ""tool"": ""ffmpeg""}]",2026,originals/mp3_320/Zeno - Signs.wav
+audacity,time_stretch 0.8 audacity,Zeno - Signs,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.8_audacity/Zeno - Signs.wav
+audacity,time_stretch 0.9 audacity,Zeno - Signs,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/time_stretch_0.9_audacity/Zeno - Signs.wav
+audacity,time_stretch 1.1 audacity,Zeno - Signs,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.1_audacity/Zeno - Signs.wav
+audacity,time_stretch 1.25 audacity,Zeno - Signs,time_stretch,"[{""kind"": ""time_stretch"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/time_stretch_1.25_audacity/Zeno - Signs.wav
+audacity,pitch_shift -3 audacity,Zeno - Signs,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-3_audacity/Zeno - Signs.wav
+audacity,pitch_shift -1 audacity,Zeno - Signs,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": -1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_-1_audacity/Zeno - Signs.wav
+audacity,pitch_shift 1 audacity,Zeno - Signs,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 1, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_1_audacity/Zeno - Signs.wav
+audacity,pitch_shift 3 audacity,Zeno - Signs,pitch_shift,"[{""kind"": ""pitch_shift"", ""amount"": 3, ""tool"": ""audacity""}]",2026,audacity/pitch_shift_3_audacity/Zeno - Signs.wav
+audacity,resample 0.8 audacity,Zeno - Signs,resample,"[{""kind"": ""resample"", ""amount"": 0.8, ""tool"": ""audacity""}]",2026,audacity/resample_0.8_audacity/Zeno - Signs.wav
+audacity,resample 0.9 audacity,Zeno - Signs,resample,"[{""kind"": ""resample"", ""amount"": 0.9, ""tool"": ""audacity""}]",2026,audacity/resample_0.9_audacity/Zeno - Signs.wav
+audacity,resample 1.1 audacity,Zeno - Signs,resample,"[{""kind"": ""resample"", ""amount"": 1.1, ""tool"": ""audacity""}]",2026,audacity/resample_1.1_audacity/Zeno - Signs.wav
+audacity,resample 1.25 audacity,Zeno - Signs,resample,"[{""kind"": ""resample"", ""amount"": 1.25, ""tool"": ""audacity""}]",2026,audacity/resample_1.25_audacity/Zeno - Signs.wav
+audacity,export,Zeno - Signs,,"[{""kind"": ""export"", ""amount"": ""wav16"", ""tool"": ""audacity""}]",2026,audacity/export/Zeno - Signs.wav

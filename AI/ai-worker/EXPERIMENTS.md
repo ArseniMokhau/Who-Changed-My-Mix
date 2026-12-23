@@ -85,7 +85,30 @@ Each of the 50 test songs gives one 30 s excerpt (position drawn with seed 2026)
 | `rooms` | 20 | the song played in an auditorium, a gym and a train station; heavy digital reverb; and songs edited after being played in the auditorium or the station |
 | `originals` | 3 | unedited, MP3 128 and 320 kbit/s |
 
-The rooms are echoes recorded in real places, from the MIT IR Survey (Traer and McDermott, PNAS 2016; two mirrors of the data name CC-BY 4.0 as the licence). They are never used in training.
+The rooms are echoes recorded in real places, from the MIT IR Survey (Traer and McDermott, PNAS 2016). They are never used in training. **Licence:** the authors' page states none, and the one mirror whose terms were read says "unknown". The recordings are therefore only used locally for this test and are not passed on. (An earlier version of this file named CC-BY 4.0. That came from a search summary and could not be confirmed at the source.)
+
+The set `audacity` was added for v3. It has 13 more conditions (650 files): Change Tempo ×0.8–1.25, Change Pitch ±1 and ±3 semitones, Change Speed and Pitch ×0.8–1.25, and a file that was only opened and exported. All were made in the real Audacity 3.7.9 with its default settings and exported as 16-bit WAV. Audacity is held out, like SoX.
+
+### Final test set
+
+The 50 songs above were looked at many times while v2 was made, so they are now a **development set**. A second, untouched set decides how good v3 really is:
+
+| | Development set | Final set |
+|---|---|---|
+| Songs | 50 from MUSDB18 | 100 from the RWC Music Database (50 of RWC-P, pop; 50 of RWC-G, mixed genres) |
+| Echoes | MIT IR Survey | York Minster chapter house (two positions), Ely Cathedral Lady Chapel |
+| Tools never used in training | SoX, Audacity | SoX, Audacity |
+| Files | 8,100 | 12,100 |
+| List | `testsets.csv` | `final.csv`, with the SHA-256 of every file |
+
+Rules, written down before v3 was trained:
+
+1. The final set was built before the training of v3 and no model has been run on it.
+2. Every choice (settings, epochs, seed, threshold) is made on validation songs.
+3. `evaluate.py --final` answers once per model. It refuses a second run and stops if a file has changed.
+4. The result is reported whatever it is. Nothing is tuned afterwards.
+
+Licences: RWC (Goto et al., 2002 and 2003, [Zenodo 18656623](https://zenodo.org/records/18656623)) CC BY-NC 4.0; [York](https://zenodo.org/records/4040994) and [Ely](https://zenodo.org/records/5150020) echoes CC BY-NC-SA 4.0 according to the licence file inside the data; the [Aachen Cathedral chapel](https://zenodo.org/records/23312556) echoes used for validation CC BY 4.0. None of the audio is in this repository.
 
 ### Metrics
 
