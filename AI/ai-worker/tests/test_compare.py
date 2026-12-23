@@ -56,3 +56,35 @@ def test_marks_a_replaced_part(original: np.ndarray) -> None:
     (span,) = compare(original, suspect).different
 
     assert span == pytest.approx((6.0, 10.0), abs=0.7)
+
+
+def test_a_cut_is_not_a_tempo_change(original: np.ndarray) -> None:
+    result = compare(original, np.concatenate([original[:6 * SR], original[9 * SR:]]))
+
+    assert result.tempo_ratio == pytest.approx(1.0, abs=0.001)
+    assert result.different == []
+    (cut,) = result.cuts
+    assert (cut.at, cut.missing) == pytest.approx((6.0, 3.0), abs=0.4)
+
+
+def test_a_repeated_part_makes_the_suspect_longer(original: np.ndarray) -> None:
+    result = compare(original, np.concatenate([original[:9 * SR], original[5 * SR:]]))
+
+    assert result.tempo_ratio == pytest.approx(1.0, abs=0.001)
+    assert [round(c.missing) for c in result.cuts] == [-4]
+
+
+def test_a_part_of_the_original_is_cut_at_both_ends(original: np.ndarray) -> None:
+    cuts = compare(original, original[2 * SR:13 * SR]).cuts
+
+    assert [c.missing for c in cuts] == pytest.approx([2.0, 3.0], abs=0.1)
+
+
+def test_a_part_pasted_over_another_is_replaced_and_not_cut(original: np.ndarray) -> None:
+    suspect = original.copy()
+    suspect[:4 * SR] = original[9 * SR:13 * SR]
+
+    result = compare(original, suspect)
+
+    assert result.cuts == []
+    assert result.different == [pytest.approx((0.0, 4.0), abs=0.5)]
