@@ -1,0 +1,26 @@
+group,excerpts,flagged,right_edits
+church: edited,410,0.4683,0.2805
+church: unedited,190,0.0053,0.9947
+edited,959,0.4463,0.2993
+"pitch_shift, all tools",271,0.5055,0.369
+"pitch_shift, audiotsm",55,0.3818,0.3273
+"pitch_shift, audiotsm_long",50,0.24,0.2
+"pitch_shift, ffmpeg",55,0.3636,0.2364
+"pitch_shift, librosa",45,0.8667,0.6222
+"pitch_shift, pedalboard",66,0.6818,0.4697
+"resample, all tools",252,0.2222,0.1825
+"resample, ffmpeg",60,0.3667,0.3
+"resample, librosa",51,0.2157,0.1569
+"resample, pedalboard",53,0.2075,0.1698
+"resample, polyphase",51,0.0784,0.0784
+"resample, soxr_mq",37,0.2162,0.1892
+stretch and pitch,174,0.7529,0.4713
+"time_stretch, all tools",262,0.3969,0.2252
+"time_stretch, audiotsm",41,0.2439,0.122
+"time_stretch, audiotsm_long",44,0.0682,0.0682
+"time_stretch, ffmpeg",63,0.2857,0.1429
+"time_stretch, librosa",53,0.8868,0.5094
+"time_stretch, pedalboard",61,0.4262,0.2459
+unedited,441,0.0023,0.9977
+unseen tool: edited,400,0.3325,0.23
+whole semitones: edited,400,0.4,0.0425
