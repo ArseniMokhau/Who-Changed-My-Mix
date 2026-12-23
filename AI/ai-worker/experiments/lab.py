@@ -3,6 +3,7 @@
 Usage:  python -m experiments.lab v4_phase --seed 0          train, then answer the validation clips
         python -m experiments.lab v4_phase --seed 0 --check  only answer the validation clips again
         python -m experiments.lab v4_phase --seed 0 --test   answer the development test files
+        python -m experiments.lab v3 --seed 0 --export       write weights the worker and `evaluate.py` can load
 
 A version is a folder with a `version.py`: its settings, its input pictures (`views`) and its network (`build`).
 The results go next to that file. Only validation songs are used to compare versions; the test files come afterwards."""
@@ -25,12 +26,12 @@ from torch import nn
 from dataset import Pool
 from detector import calibrate, segment_starts
 from experiments.evaluate import test_audio, write_predictions
-from experiments.paths import DATA, WEIGHTS, WORKER
-from model import EDITS, SEGMENT_LEN
+from experiments.paths import DATA, V3_POOLS, WEIGHTS, WORKER
+from model import EDITS, SEGMENT_LEN, SEGMENT_SEC, MixAuditorModelV3
 from train import choose_thresholds, hide_parts
 
 HISTORY = WORKER / "experiments" / "history"
-CHECKS = DATA / "pools-v3"  # every version answers the same validation clips
+CHECKS = V3_POOLS  # every version answers the same validation clips
 CHECK_SETS = {"val": "", "rooms": "church: ", "unseen": "unseen tool: ", "whole": "whole semitones: "}  # pool, and how its rows are named
 CLIPS_PER_EXCERPT = 3
 BATCH = 128
@@ -123,10 +124,20 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--export", action="store_true", help="only for v3 and versions with the same network")
     a = ap.parse_args()
     version = importlib.import_module(f"experiments.history.{a.version}.version")
     folder = HISTORY / a.version
     weights = WEIGHTS / a.version / f"seed{a.seed}.pt"
+    if a.export:
+        saved = torch.load(weights, map_location="cpu")
+        MixAuditorModelV3().load_state_dict(saved["state_dict"])  # another network would fail here
+        out = WEIGHTS / a.version / f"worker_seed{a.seed}.pt"
+        torch.save(saved | {"classes": ["original", *EDITS], "multi_label": True, "pitch_view": True, "n_mels": 0,
+                            "segment_sec": SEGMENT_SEC, "seed": a.seed, "epochs": version.EPOCHS,
+                            "train_pool": version.TRAIN_CLIPS}, out)
+        print(out)
+        return
     if a.test or a.check:
         saved = torch.load(weights, map_location="cuda")
         model = version.build().to("cuda")
