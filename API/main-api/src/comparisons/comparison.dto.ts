@@ -15,8 +15,7 @@ export interface ComparedFile {
   authorName: string | null;
   /** What the author says was done, to be read next to the measurement. */
   changeType: ChangeType | null;
-  /** Only for a version, because an uploaded file is not kept. */
-  durationSec: number | null;
+  durationSec: number;
 }
 
 export interface ComparisonResponse {
@@ -61,7 +60,7 @@ export function toComparisonResponse(
           fileName: comparison.suspectFileName,
           authorName: null,
           changeType: null,
-          durationSec: null,
+          durationSec: comparison.suspectDurationSec,
         },
     isDirectChild: suspect?.parentHashes.includes(original.fileHash) ?? false,
     status: comparison.status,

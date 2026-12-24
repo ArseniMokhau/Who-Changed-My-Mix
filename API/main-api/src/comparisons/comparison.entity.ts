@@ -31,6 +31,9 @@ export class Comparison {
   @Column()
   suspectFileName: string;
 
+  @Column({ type: 'double precision' })
+  suspectDurationSec: number;
+
   /** The same two sounds always give the same report, so it is only made once. */
   @Column({ type: 'varchar', length: 66 })
   originalAudioHash: string;

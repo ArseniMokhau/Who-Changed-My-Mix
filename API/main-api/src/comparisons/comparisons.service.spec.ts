@@ -97,7 +97,10 @@ function setup(options: { enabled?: boolean } = {}) {
     storage as unknown as StorageService,
     {
       make: () =>
-        Promise.resolve({ wav: Buffer.from('wav'), copy: { sha256: '0x3' } }),
+        Promise.resolve({
+          wav: Buffer.from('wav'),
+          copy: { sha256: '0x3', durationSec: 7 },
+        }),
     } as unknown as StandardCopyService,
     languageModel as unknown as LanguageModelService,
   );
@@ -138,6 +141,7 @@ describe('ComparisonsService.create', () => {
     expect((await service.describe(comparison)).suspect).toMatchObject({
       versionId: null,
       fileName: 'found.mp3',
+      durationSec: 7,
     });
   });
 

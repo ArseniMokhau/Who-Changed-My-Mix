@@ -37,6 +37,7 @@ interface Suspect {
   version: Version | null;
   fileName: string;
   audioHash: string;
+  durationSec: number;
   trackId?: string;
   wav: () => Promise<Buffer>;
 }
@@ -88,6 +89,7 @@ export class ComparisonsService {
         originalId: original.id,
         suspectId: suspect.version?.id ?? null,
         suspectFileName: suspect.fileName,
+        suspectDurationSec: suspect.durationSec,
         originalAudioHash: original.audioHash,
         suspectAudioHash: suspect.audioHash,
       }),
@@ -185,6 +187,7 @@ export class ComparisonsService {
         version,
         fileName: version.originalFileName,
         audioHash: version.audioHash,
+        durationSec: version.durationSec,
         trackId: version.trackId,
         wav: () => this.readSound(version),
       };
@@ -194,6 +197,7 @@ export class ComparisonsService {
       version: null,
       fileName: file!.originalname,
       audioHash: copy.sha256,
+      durationSec: copy.durationSec,
       wav: () => Promise.resolve(wav),
     };
   }
