@@ -1,0 +1,131 @@
+songs,way,type,pairs,found,wrongly_said
+tune,as it is,cut,106,43,0
+tune,as it is,part_replaced,192,13,12
+tune,as it is,tempo,128,83,0
+tune,as it is,pitch,101,94,0
+tune,as it is,stem_added,220,202,1
+tune,as it is,stem_removed,40,34,7
+tune,as it is,stem_gain,227,14,2
+tune,as it is,stem_eq,196,6,1
+tune,as it is,stem_reverb,121,0,0
+tune,as it is,gain,326,202,15
+tune,as it is,eq,325,125,7
+tune,as it is,compression,327,209,2
+tune,as it is,reverb,60,38,12
+check,as it is,cut,114,59,0
+check,as it is,part_replaced,183,18,0
+check,as it is,tempo,109,84,0
+check,as it is,pitch,113,99,0
+check,as it is,stem_added,220,176,7
+check,as it is,stem_removed,35,24,16
+check,as it is,stem_gain,251,12,3
+check,as it is,stem_eq,154,1,0
+check,as it is,stem_reverb,153,0,1
+check,as it is,gain,337,236,5
+check,as it is,eq,336,161,10
+check,as it is,compression,327,182,13
+check,as it is,reverb,54,19,16
+tune,edits from their measure,cut,106,103,0
+tune,edits from their measure,part_replaced,192,182,58
+tune,edits from their measure,tempo,128,125,0
+tune,edits from their measure,pitch,101,97,0
+tune,edits from their measure,stem_added,220,202,1
+tune,edits from their measure,stem_removed,40,34,7
+tune,edits from their measure,stem_gain,227,14,2
+tune,edits from their measure,stem_eq,196,6,1
+tune,edits from their measure,stem_reverb,121,0,0
+tune,edits from their measure,gain,326,202,15
+tune,edits from their measure,eq,325,125,7
+tune,edits from their measure,compression,327,209,2
+tune,edits from their measure,reverb,60,38,12
+check,edits from their measure,cut,114,110,0
+check,edits from their measure,part_replaced,183,171,46
+check,edits from their measure,tempo,109,102,0
+check,edits from their measure,pitch,113,106,0
+check,edits from their measure,stem_added,220,176,7
+check,edits from their measure,stem_removed,35,24,16
+check,edits from their measure,stem_gain,251,12,3
+check,edits from their measure,stem_eq,154,1,0
+check,edits from their measure,stem_reverb,153,0,1
+check,edits from their measure,gain,337,236,5
+check,edits from their measure,eq,336,161,10
+check,edits from their measure,compression,327,182,13
+check,edits from their measure,reverb,54,19,16
+tune,all pairs,cut,106,103,0
+tune,all pairs,part_replaced,192,170,22
+tune,all pairs,tempo,128,124,0
+tune,all pairs,pitch,101,97,0
+tune,all pairs,stem_added,220,205,0
+tune,all pairs,stem_removed,40,36,7
+tune,all pairs,stem_gain,227,57,12
+tune,all pairs,stem_eq,196,29,19
+tune,all pairs,stem_reverb,121,23,11
+tune,all pairs,gain,326,282,35
+tune,all pairs,eq,325,261,45
+tune,all pairs,compression,327,287,24
+tune,all pairs,reverb,60,45,22
+check,all pairs,cut,114,110,0
+check,all pairs,part_replaced,183,168,9
+check,all pairs,tempo,109,102,0
+check,all pairs,pitch,113,106,0
+check,all pairs,stem_added,220,181,8
+check,all pairs,stem_removed,35,28,19
+check,all pairs,stem_gain,251,42,11
+check,all pairs,stem_eq,154,1,3
+check,all pairs,stem_reverb,153,9,29
+check,all pairs,gain,337,298,24
+check,all pairs,eq,336,286,28
+check,all pairs,compression,327,269,26
+check,all pairs,reverb,54,25,16
+tune,both,cut,106,103,0
+tune,both,part_replaced,192,184,56
+tune,both,tempo,128,125,0
+tune,both,pitch,101,97,0
+tune,both,stem_added,220,205,0
+tune,both,stem_removed,40,36,7
+tune,both,stem_gain,227,57,12
+tune,both,stem_eq,196,29,19
+tune,both,stem_reverb,121,23,11
+tune,both,gain,326,282,35
+tune,both,eq,325,261,45
+tune,both,compression,327,287,24
+tune,both,reverb,60,45,22
+check,both,cut,114,110,0
+check,both,part_replaced,183,172,43
+check,both,tempo,109,102,0
+check,both,pitch,113,106,0
+check,both,stem_added,220,181,8
+check,both,stem_removed,35,28,19
+check,both,stem_gain,251,42,11
+check,both,stem_eq,154,1,3
+check,both,stem_reverb,153,9,29
+check,both,gain,337,298,24
+check,both,eq,336,286,28
+check,both,compression,327,269,26
+check,both,reverb,54,25,16
+tune,two sets,cut,106,102,0
+tune,two sets,part_replaced,192,167,22
+tune,two sets,tempo,128,121,0
+tune,two sets,pitch,101,97,0
+tune,two sets,stem_added,220,205,0
+tune,two sets,stem_removed,40,36,7
+tune,two sets,stem_gain,227,51,12
+tune,two sets,stem_eq,196,28,18
+tune,two sets,stem_reverb,121,17,11
+tune,two sets,gain,326,282,35
+tune,two sets,eq,325,259,46
+tune,two sets,compression,327,287,23
+tune,two sets,reverb,60,45,23
+check,two sets,cut,114,108,0
+check,two sets,part_replaced,183,159,8
+check,two sets,tempo,109,101,0
+check,two sets,pitch,113,106,0
+check,two sets,stem_added,220,179,8
+check,two sets,stem_removed,35,28,19
+check,two sets,stem_gain,251,38,13
+check,two sets,stem_eq,154,1,3
+check,two sets,stem_reverb,153,7,22
+check,two sets,gain,337,297,22
+check,two sets,eq,336,282,28
+check,two sets,compression,327,266,27
+check,two sets,reverb,54,24,16

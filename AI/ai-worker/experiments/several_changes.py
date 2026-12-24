@@ -112,7 +112,7 @@ def main() -> None:
                 separate_song(f"{split}-mixed", song)
                 print(split, song, flush=True)
         return
-    with ProcessPoolExecutor(min(JOBS, 6)) as pool:
+    with ProcessPoolExecutor(JOBS) as pool:
         jobs = []
         for split, names in songs.items():
             for i, song in enumerate(names):

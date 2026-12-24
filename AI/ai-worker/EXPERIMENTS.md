@@ -1200,3 +1200,18 @@ python -m experiments.compare_texts write check qwen3.5:4b http://127.0.0.1:1143
 python -m experiments.compare_approaches speed
 python -m experiments.compare_approaches score
 ```
+
+---
+
+## 18. Last test: several changes, new songs and costs
+
+P7 of the project plan.
+
+### Fixed before the final songs were opened
+
+Written and committed on 24 December 2026, before any method answered for one of them.
+
+- **Songs:** the 25 MUSDB18 test songs that no method, measure, limit or prompt was chosen on. Every song gives 22 pairs of section 15, 21 pairs of versions several steps apart, 8 random mixtures of 2 to 5 changes, 6 harmless copies and 9 unknown changes, 4 of them weaker than before. The effects are made with SoX.
+- **Methods, each asked once:** the program as it is, the program with a second set of rules (`results/several_rules.json`), the hand-written rules and the random forest of section 17, and the yes or no model. `final_histories.py` refuses a second run.
+- **The second set of rules is worth using** if single steps lose at most 2 points of *exactly right*, and pairs with several changes gain at least 10 points of *complete*, for steps and for mixtures.
+- **Text:** `qwen3.5:4b` as in the program, one answer per report at temperature 0, plus 40 reports five times each. Every sentence that passes the check is read.

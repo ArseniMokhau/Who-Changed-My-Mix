@@ -24,7 +24,7 @@ from classify import RULES, SCOPES, SONG_TYPES, STEM_TYPES, SURE, Clues, classif
 from compare import SR, compare_aligned
 from experiments.histories import COUNTS, songs_of
 from experiments.paths import HISTORIES, JOBS, RESULTS
-from report import Analysis, analyse, tables
+from report import MIN_SHARED, Analysis, analyse, tables
 
 LEVELS, CLUES = HISTORIES / "levels", HISTORIES / "clues"
 STEMS = ("drums", "bass", "other", "vocals")
@@ -75,8 +75,14 @@ def measure_pairs(name: str, song: str, folder: Path, levels: str, wanted: list[
     for pair, old, new, true in wanted:
         comparison, alignment = compare_aligned(audio[old], audio[new])
         found = analyse(stored[old], stored[new], comparison, alignment)
-        pairs.append({"split": name, "song": song, "version": pair, "true": true, **clues_of(found), "measured": measured(found)})
+        pairs.append({"split": name, "song": song, "version": pair, "true": true, "shared": found.shared, **clues_of(found),
+                      "measured": measured(found)})
     out.write_text(json.dumps(pairs), encoding="utf-8")
+
+
+def comparable(pair: Pair) -> bool:
+    """Pairs that share too little get no names in the program. The pairs of the first test have no such number."""
+    return float(pair.get("shared", 1.0)) >= MIN_SHARED
 
 
 def clues_of(found: Analysis) -> dict[str, object]:
