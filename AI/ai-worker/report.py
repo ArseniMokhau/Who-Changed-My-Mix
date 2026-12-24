@@ -3,7 +3,8 @@
 Usage:  python report.py original.wav suspect.wav [--no-stems]
 
 compare.py lines both files up, stems.py splits them, measures.py measures every stem, classify.py names the
-changes. changed.py then says whether anything was changed at all, also something without a name. With --no-stems
+changes. changed.py then says whether anything was changed at all, also something without a name. When the files share
+too few moments, as two different songs do, no change is named and "comparable" is false. With --no-stems
 nothing is separated: much faster on a CPU, but a changed stem cannot be named and changed.py is not asked."""
 
 import argparse
@@ -23,6 +24,7 @@ from loudness import crest_factor, loudness, loudness_range
 from measures import Change, energy, levels, match, measure, usable
 
 SCHEMA = "wcmm-report-1"
+MIN_SHARED = 0.1  # part of the suspect that must match some place of the original; see EXPERIMENTS.md
 
 
 @dataclass(frozen=True)
@@ -30,6 +32,7 @@ class Analysis:
     comparison: Comparison
     mix: Change
     stems: dict[str, StemChange]
+    shared: float  # part of the suspect that was compared
 
 
 def load(path: str) -> np.ndarray:
@@ -49,11 +52,14 @@ def tables(y: np.ndarray, with_stems: bool = True) -> dict[str, np.ndarray]:
 def analyse(original: dict[str, np.ndarray], suspect: dict[str, np.ndarray], comparison: Comparison,
             alignment: Alignment) -> Analysis:
     positions = usable(alignment.positions(len(suspect["mix"])), comparison.different, [c.at for c in comparison.cuts])
+    shared = float(np.mean(positions >= 0))
+    if shared < MIN_SHARED:  # the numbers mean little now, but they exist
+        positions = np.linspace(0, len(original["mix"]) - 1, len(suspect["mix"]))
     pairs = {name: match(original[name], suspect[name], positions, comparison.pitch_semitones) for name in original}
     before, after = (energy(table) for table in pairs["mix"])
     stems = {name: StemChange(share_db(energy(a), before), share_db(energy(b), after), measure(a, b))
              for name, (a, b) in pairs.items() if name != "mix"}
-    return Analysis(comparison, measure(*pairs["mix"]), stems)
+    return Analysis(comparison, measure(*pairs["mix"]), stems, shared)
 
 
 def _loudness(y: np.ndarray) -> dict[str, float]:
@@ -83,15 +89,17 @@ def report_from(original: np.ndarray, suspect: np.ndarray, before: dict[str, np.
     small = [librosa.resample(y, orig_sr=measures.SR, target_sr=COMPARE_SR) for y in (original, suspect)]
     comparison, alignment = compare_aligned(*small)
     found = analyse(before, after, comparison, alignment)
-    changes = classify(found.comparison, found.mix, found.stems)
+    comparable = found.shared >= MIN_SHARED
+    changes = classify(found.comparison, found.mix, found.stems) if comparable else []
     changed = chance_of_change(found.comparison, found.mix, found.stems)
     return {
         "schema": SCHEMA,
         "method": "stems" if len(before) > 1 else "mix_only",
+        "comparable": comparable,
         "changes": [asdict(c) for c in changes],
         "scopes": scopes(changes),
         "changed": None if changed is None else round(changed, 3),
-        "unnamed_change": not changes and changed is not None and changed > SURE,
+        "unnamed_change": comparable and not changes and changed is not None and changed > SURE,
         "regions": {"different": [{"start": a, "end": b} for a, b in comparison.different],
                     "cuts": [asdict(c) for c in comparison.cuts]},
         "metrics": {

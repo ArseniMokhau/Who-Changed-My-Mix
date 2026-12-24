@@ -166,7 +166,7 @@ def compare_aligned(original: np.ndarray, suspect: np.ndarray) -> tuple[Comparis
     different = (replaced | ~inside) & ~quiet
     use = inside & ~different & (loud_b > loud_b.max() - 40)
     if use.sum() < FPS:
-        use = inside
+        use = inside if inside.any() else np.ones(len(b), dtype=bool)
 
     # per frequency band, so that EQ is not mistaken for a volume or dynamics change
     bands_a, bands_b = _band_levels(original)[where[use]], _band_levels(suspect, pitch)[use]

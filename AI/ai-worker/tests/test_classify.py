@@ -7,6 +7,7 @@ import pytest
 
 from classify import SCOPES, StemChange, classify, load_rules, probability
 from compare import Comparison
+from describe import TOO_DIFFERENT, describe
 from measures import SEMITONES, SR, Change
 from report import report, scopes
 
@@ -77,3 +78,17 @@ def test_a_scope_is_as_sure_as_its_surest_change() -> None:
     found = classify(STILL, quieter, stems(drums=quieter, bass=quieter, other=quieter, vocals=quieter))
 
     assert scopes(found) == {"master": found[0].confidence}
+
+
+def test_two_different_songs_are_not_compared() -> None:
+    """Nothing matches here. Before, this ended in a crash."""
+    seconds = np.arange(12 * SR) / SR
+    clicks = np.sin(2 * np.pi * 330 * seconds) * (seconds % 0.5 < 0.1)
+    noise = np.random.default_rng(0).standard_normal(len(seconds)) * (seconds % 0.7 < 0.3)
+
+    found = report((0.2 * clicks).astype(np.float32), (0.05 * noise).astype(np.float32), with_stems=False)
+
+    assert not found["comparable"]
+    assert found["changes"] == [] and found["scopes"] == {} and not found["unnamed_change"]
+    assert not any(np.isnan(v) for v in found["metrics"]["mix"].values())
+    assert describe(found)["text"] == TOO_DIFFERENT
