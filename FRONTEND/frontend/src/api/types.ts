@@ -141,8 +141,104 @@ export interface Version {
   createdAt: string;
 }
 
+export interface HistoryPosition {
+  /** 1 for a version without parents, otherwise one more than its deepest parent. */
+  generation: number;
+  parentIds: string[];
+  childIds: string[];
+  isLatest: boolean;
+}
+
+export type TrackVersion = Version & { history: HistoryPosition };
+
 export interface TrackHistory extends Track {
-  versions: (Version & {
-    history: { generation: number; parentIds: string[]; childIds: string[]; isLatest: boolean };
-  })[];
+  versions: TrackVersion[];
+}
+
+/** Edit: cuts, tempo and pitch. Mix: single stems. Master: the whole sound. */
+export type Scope = 'edit' | 'mix' | 'master';
+
+export interface FoundChange {
+  type: string;
+  scope: Scope;
+  confidence: number;
+  stem: string | null;
+  amount: number | null;
+  detail: string | null;
+}
+
+export interface Loudness {
+  lufs: number;
+  range_lu: number;
+  crest_db: number;
+}
+
+/** Written by AI/ai-worker/report.py. */
+export interface ComparisonReport {
+  changes: FoundChange[];
+  scopes: Partial<Record<Scope, number>>;
+  /** How sure the yes/no model is that anything was changed. Null when the stems were not separated. */
+  changed: number | null;
+  /** True when something was changed that has no name in the program. */
+  unnamed_change: boolean;
+  /** Seconds in the compared file. `missing` is below 0 when something was added. */
+  regions: { different: { start: number; end: number }[]; cuts: { at: number; missing: number }[] };
+  metrics: {
+    tempo_ratio: number;
+    pitch_semitones: number;
+    similarity: number;
+    loudness: { original: Loudness; suspect: Loudness };
+    stems: Record<string, { share_before_db: number; share_after_db: number }>;
+  };
+}
+
+export interface ReportSentence {
+  text: string;
+  /** The part of the report that the sentence is about. */
+  source: string;
+  confidence: number;
+  written_by: string;
+}
+
+export interface ComparedFile {
+  /** Null for an uploaded file that is not registered. */
+  versionId: string | null;
+  fileName: string;
+  authorName: string | null;
+  changeType: ChangeType | null;
+  durationSec: number;
+}
+
+export interface Comparison {
+  id: string;
+  trackId: string;
+  original: ComparedFile;
+  suspect: ComparedFile;
+  /** True when the compared version names the original as a parent. */
+  isDirectChild: boolean;
+  status: AiStatus;
+  error: string | null;
+  report: ComparisonReport | null;
+  text: { text: string; sentences: ReportSentence[] } | null;
+  /** FIXED: our own sentences. WRITING: the language model is asked. CHECKED: its sentences passed the check. */
+  textStatus: 'FIXED' | 'WRITING' | 'CHECKED';
+  createdAt: string;
+}
+
+export type StoredState = 'VALID' | 'CHANGED' | 'MISSING' | 'UNAVAILABLE';
+
+export interface IntegrityMatch {
+  version: Version;
+  track: Track;
+  history: HistoryPosition & { versionsInTrack: number };
+  chain: BlockchainMatch;
+  storage: { original: StoredState; standard: StoredState; metadata: StoredState };
+}
+
+export interface IntegrityCheck {
+  fileHash: string;
+  fileName: string;
+  /** SAME_AUDIO: the sound is registered, but the file differs, for example in its tags. */
+  match: 'EXACT_FILE' | 'SAME_AUDIO' | 'NONE';
+  matches: IntegrityMatch[];
 }

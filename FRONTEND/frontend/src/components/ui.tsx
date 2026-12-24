@@ -82,6 +82,8 @@ export const fileInputClass = `block min-h-11 w-full cursor-pointer rounded-lg b
 
 export const buttonClass = `inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-accent px-5 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50 ${focusRing}`;
 
+export const secondaryButtonClass = `inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border-strong px-4 text-left text-sm font-semibold hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-50 ${focusRing}`;
+
 export const linkClass = `inline-flex min-h-11 items-center rounded-md px-3 text-sm text-muted hover:text-foreground ${focusRing}`;
 
 export const focusClass = focusRing;
