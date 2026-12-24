@@ -165,7 +165,8 @@ function Table({ caption, rows }: { caption: string; rows: MeasuredRow[] }) {
   );
 }
 
-function Measurements({ report }: { report: ComparisonReport }) {
+export function Measurements({ report }: { report: ComparisonReport }) {
+  if (report.comparable === false) return null; // a tempo or volume "change" between two songs means nothing
   const { metrics, changed } = report;
   const stems = stemRows(metrics.stems);
   const facts: [string, string][] = [

@@ -181,6 +181,8 @@ export interface ComparisonReport {
   changed: number | null;
   /** True when something was changed that has no name in the program. */
   unnamed_change: boolean;
+  /** False when the files share too little, as two different songs do. Missing in reports made before December 24, 2026. */
+  comparable?: boolean;
   /** Seconds in the compared file. `missing` is below 0 when something was added. */
   regions: { different: { start: number; end: number }[]; cuts: { at: number; missing: number }[] };
   metrics: {

@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import type { ComparisonReport } from '@/api/types';
-import { Regions } from './ComparisonResult';
+import { Measurements, Regions } from './ComparisonResult';
 
 const render = (regions: ComparisonReport['regions']) =>
   renderToStaticMarkup(<Regions report={{ regions } as ComparisonReport} durationSec={40} />);
@@ -16,5 +16,11 @@ describe('Regions', () => {
 
   it('explains an empty strip instead of showing it', () => {
     expect(render({ different: [], cuts: [] })).toContain('No single place stands out');
+  });
+});
+
+describe('Measurements', () => {
+  it('shows no numbers for two different songs', () => {
+    expect(renderToStaticMarkup(<Measurements report={{ comparable: false } as ComparisonReport} />)).toBe('');
   });
 });
