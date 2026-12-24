@@ -1,0 +1,157 @@
+group,songs,way,type,pairs,found,wrongly_said
+single steps,final,the program,cut,35,35,0
+single steps,final,the program,part_replaced,40,40,0
+single steps,final,the program,tempo,65,65,0
+single steps,final,the program,pitch,60,60,0
+single steps,final,the program,stem_added,50,46,3
+single steps,final,the program,stem_removed,25,24,5
+single steps,final,the program,stem_gain,50,33,5
+single steps,final,the program,stem_eq,39,22,2
+single steps,final,the program,stem_reverb,36,16,5
+single steps,final,the program,gain,50,50,2
+single steps,final,the program,eq,50,48,1
+single steps,final,the program,compression,50,43,2
+single steps,final,the program,reverb,25,13,3
+steps,final,the program,cut,110,59,0
+steps,final,the program,part_replaced,165,8,1
+steps,final,the program,tempo,90,62,0
+steps,final,the program,pitch,60,49,0
+steps,final,the program,stem_added,275,225,0
+steps,final,the program,stem_removed,0,0,8
+steps,final,the program,stem_gain,230,3,0
+steps,final,the program,stem_eq,158,3,0
+steps,final,the program,stem_reverb,129,3,0
+steps,final,the program,gain,350,236,9
+steps,final,the program,eq,350,143,3
+steps,final,the program,compression,350,188,3
+steps,final,the program,reverb,0,0,13
+mixtures,final,the program,cut,40,34,0
+mixtures,final,the program,part_replaced,48,7,1
+mixtures,final,the program,tempo,64,43,0
+mixtures,final,the program,pitch,60,60,0
+mixtures,final,the program,stem_added,0,0,7
+mixtures,final,the program,stem_removed,62,59,2
+mixtures,final,the program,stem_gain,54,2,0
+mixtures,final,the program,stem_eq,51,0,0
+mixtures,final,the program,stem_reverb,56,2,0
+mixtures,final,the program,gain,54,23,0
+mixtures,final,the program,eq,68,15,7
+mixtures,final,the program,compression,67,19,4
+mixtures,final,the program,reverb,76,24,3
+single steps,final,with a second set of rules,cut,35,35,0
+single steps,final,with a second set of rules,part_replaced,40,40,4
+single steps,final,with a second set of rules,tempo,65,65,0
+single steps,final,with a second set of rules,pitch,60,60,0
+single steps,final,with a second set of rules,stem_added,50,45,3
+single steps,final,with a second set of rules,stem_removed,25,24,4
+single steps,final,with a second set of rules,stem_gain,50,33,6
+single steps,final,with a second set of rules,stem_eq,39,22,4
+single steps,final,with a second set of rules,stem_reverb,36,16,5
+single steps,final,with a second set of rules,gain,50,50,4
+single steps,final,with a second set of rules,eq,50,48,3
+single steps,final,with a second set of rules,compression,50,43,3
+single steps,final,with a second set of rules,reverb,25,13,2
+steps,final,with a second set of rules,cut,110,99,0
+steps,final,with a second set of rules,part_replaced,165,139,24
+steps,final,with a second set of rules,tempo,90,74,0
+steps,final,with a second set of rules,pitch,60,51,0
+steps,final,with a second set of rules,stem_added,275,225,0
+steps,final,with a second set of rules,stem_removed,0,0,2
+steps,final,with a second set of rules,stem_gain,230,19,19
+steps,final,with a second set of rules,stem_eq,158,8,5
+steps,final,with a second set of rules,stem_reverb,129,9,8
+steps,final,with a second set of rules,gain,350,307,21
+steps,final,with a second set of rules,eq,350,295,24
+steps,final,with a second set of rules,compression,350,275,9
+steps,final,with a second set of rules,reverb,0,0,12
+mixtures,final,with a second set of rules,cut,40,40,0
+mixtures,final,with a second set of rules,part_replaced,48,44,5
+mixtures,final,with a second set of rules,tempo,64,59,0
+mixtures,final,with a second set of rules,pitch,60,60,0
+mixtures,final,with a second set of rules,stem_added,0,0,6
+mixtures,final,with a second set of rules,stem_removed,62,57,0
+mixtures,final,with a second set of rules,stem_gain,54,5,1
+mixtures,final,with a second set of rules,stem_eq,51,1,0
+mixtures,final,with a second set of rules,stem_reverb,56,4,3
+mixtures,final,with a second set of rules,gain,54,36,13
+mixtures,final,with a second set of rules,eq,68,31,24
+mixtures,final,with a second set of rules,compression,67,41,8
+mixtures,final,with a second set of rules,reverb,76,34,4
+single steps,final,hand-written rules,cut,35,35,0
+single steps,final,hand-written rules,part_replaced,40,40,6
+single steps,final,hand-written rules,tempo,65,65,0
+single steps,final,hand-written rules,pitch,60,60,0
+single steps,final,hand-written rules,stem_added,50,41,0
+single steps,final,hand-written rules,stem_removed,25,17,0
+single steps,final,hand-written rules,stem_gain,50,42,24
+single steps,final,hand-written rules,stem_eq,39,21,18
+single steps,final,hand-written rules,stem_reverb,36,7,17
+single steps,final,hand-written rules,gain,50,50,2
+single steps,final,hand-written rules,eq,50,37,21
+single steps,final,hand-written rules,compression,50,14,3
+single steps,final,hand-written rules,reverb,25,9,3
+steps,final,hand-written rules,cut,110,99,0
+steps,final,hand-written rules,part_replaced,165,108,8
+steps,final,hand-written rules,tempo,90,74,0
+steps,final,hand-written rules,pitch,60,51,0
+steps,final,hand-written rules,stem_added,275,213,0
+steps,final,hand-written rules,stem_removed,0,0,0
+steps,final,hand-written rules,stem_gain,230,34,10
+steps,final,hand-written rules,stem_eq,158,5,0
+steps,final,hand-written rules,stem_reverb,129,8,10
+steps,final,hand-written rules,gain,350,91,1
+steps,final,hand-written rules,eq,350,83,11
+steps,final,hand-written rules,compression,350,46,4
+steps,final,hand-written rules,reverb,0,0,5
+mixtures,final,hand-written rules,cut,40,40,0
+mixtures,final,hand-written rules,part_replaced,48,36,6
+mixtures,final,hand-written rules,tempo,64,63,0
+mixtures,final,hand-written rules,pitch,60,60,0
+mixtures,final,hand-written rules,stem_added,0,0,0
+mixtures,final,hand-written rules,stem_removed,62,44,1
+mixtures,final,hand-written rules,stem_gain,54,10,5
+mixtures,final,hand-written rules,stem_eq,51,0,2
+mixtures,final,hand-written rules,stem_reverb,56,1,11
+mixtures,final,hand-written rules,gain,54,12,3
+mixtures,final,hand-written rules,eq,68,21,17
+mixtures,final,hand-written rules,compression,67,12,2
+mixtures,final,hand-written rules,reverb,76,24,2
+single steps,final,random forest,cut,35,34,0
+single steps,final,random forest,part_replaced,40,40,0
+single steps,final,random forest,tempo,65,65,0
+single steps,final,random forest,pitch,60,60,0
+single steps,final,random forest,stem_added,50,44,0
+single steps,final,random forest,stem_removed,25,23,0
+single steps,final,random forest,stem_gain,50,39,10
+single steps,final,random forest,stem_eq,39,27,6
+single steps,final,random forest,stem_reverb,36,16,5
+single steps,final,random forest,gain,50,50,1
+single steps,final,random forest,eq,50,46,1
+single steps,final,random forest,compression,50,42,3
+single steps,final,random forest,reverb,25,11,1
+steps,final,random forest,cut,110,0,0
+steps,final,random forest,part_replaced,165,0,0
+steps,final,random forest,tempo,90,74,0
+steps,final,random forest,pitch,60,51,0
+steps,final,random forest,stem_added,275,220,0
+steps,final,random forest,stem_removed,0,0,7
+steps,final,random forest,stem_gain,230,9,0
+steps,final,random forest,stem_eq,158,2,0
+steps,final,random forest,stem_reverb,129,1,0
+steps,final,random forest,gain,350,182,5
+steps,final,random forest,eq,350,84,1
+steps,final,random forest,compression,350,118,1
+steps,final,random forest,reverb,0,0,11
+mixtures,final,random forest,cut,40,0,0
+mixtures,final,random forest,part_replaced,48,2,0
+mixtures,final,random forest,tempo,64,63,0
+mixtures,final,random forest,pitch,60,60,0
+mixtures,final,random forest,stem_added,0,0,1
+mixtures,final,random forest,stem_removed,62,56,2
+mixtures,final,random forest,stem_gain,54,2,1
+mixtures,final,random forest,stem_eq,51,2,1
+mixtures,final,random forest,stem_reverb,56,2,0
+mixtures,final,random forest,gain,54,19,2
+mixtures,final,random forest,eq,68,9,1
+mixtures,final,random forest,compression,67,22,3
+mixtures,final,random forest,reverb,76,31,3

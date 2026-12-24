@@ -1,0 +1,25 @@
+rules,group,split,from,to,claims,mean_confidence,true
+the program,single steps,final,0.5,0.7,55,0.597,0.745
+the program,single steps,final,0.7,0.9,97,0.819,0.959
+the program,single steps,final,0.9,0.99,160,0.957,0.956
+the program,single steps,final,0.99,1.0,213,0.998,0.972
+the program,steps,final,0.5,0.7,136,0.612,0.897
+the program,steps,final,0.7,0.9,213,0.814,0.948
+the program,steps,final,0.9,0.99,333,0.957,0.961
+the program,steps,final,0.99,1.0,432,0.998,0.979
+the program,mixtures,final,0.5,0.7,39,0.609,0.846
+the program,mixtures,final,0.7,0.9,66,0.811,0.879
+the program,mixtures,final,0.9,0.99,81,0.956,0.914
+the program,mixtures,final,0.99,1.0,127,0.998,0.969
+with a second set of rules,single steps,final,0.5,0.7,57,0.596,0.684
+with a second set of rules,single steps,final,0.7,0.9,103,0.817,0.913
+with a second set of rules,single steps,final,0.9,0.99,162,0.957,0.951
+with a second set of rules,single steps,final,0.99,1.0,211,0.998,0.981
+with a second set of rules,steps,final,0.5,0.7,168,0.605,0.524
+with a second set of rules,steps,final,0.7,0.9,239,0.817,0.837
+with a second set of rules,steps,final,0.9,0.99,524,0.959,0.964
+with a second set of rules,steps,final,0.99,1.0,798,0.998,0.987
+with a second set of rules,mixtures,final,0.5,0.7,69,0.599,0.565
+with a second set of rules,mixtures,final,0.7,0.9,100,0.8,0.8
+with a second set of rules,mixtures,final,0.9,0.99,104,0.958,0.856
+with a second set of rules,mixtures,final,0.99,1.0,203,0.998,0.99
