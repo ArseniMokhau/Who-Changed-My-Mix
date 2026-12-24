@@ -28,6 +28,7 @@ understood on its own.
 - Add nothing: no reasons, no opinions, no effects, nothing about what stayed the same."""
 # Small models weigh the end of a prompt most, so the rules they forget are repeated there
 REMINDER = "Write one sentence for each fact. Name what was changed and how, and repeat its numbers in digits."
+UNNAMED = "Something was changed, but the program cannot say what."
 Ask = Callable[[list[dict[str, str]], dict], Answer]
 
 
@@ -85,7 +86,8 @@ def describe(report: dict, ask_model: Ask | None = None) -> dict:
         by_model = fact.id in written and fact.id not in wrong
         sentences.append({"text": fact.as_sure(written[fact.id].text if by_model else fact.sentence), "source": fact.source,
                           "confidence": fact.confidence, "written_by": "language model" if by_model else "template"})
-    return {"schema": SCHEMA, "text": " ".join(s["text"] for s in sentences) or NOTHING, "sentences": sentences,
+    empty = UNNAMED if report.get("unnamed_change") else NOTHING
+    return {"schema": SCHEMA, "text": " ".join(s["text"] for s in sentences) or empty, "sentences": sentences,
             "rejected": [{"text": written[i].text, "problems": found} for i, found in wrong.items()], "error": error}
 
 

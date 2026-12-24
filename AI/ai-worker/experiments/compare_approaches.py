@@ -1,11 +1,12 @@
 """Compares all approaches on the same pairs: rules, learned classifiers, anomaly detection, language models, the detector.
 
-Usage:  python -m experiments.compare_approaches choose | detector | llm tune-sample|all MODEL URL PROMPT | speed | score
+Usage:  python -m experiments.compare_approaches choose | detector | llm tune-sample|all MODEL URL PROMPT | speed | score | rule
 
 choose    compares the kinds of anomaly detection, and rules with learned classifiers, on the tuning songs only
 detector  asks the detector (v3) about every new version without showing it the old one
 llm       lets a language model name the changes from the metrics alone (llm_alone.py)
 speed     times the steps for 20 pairs
+rule      fits changed_rule.json, the yes or no model of the program, on the tuning songs
 score     learns on the tuning songs, answers for the check songs once and writes the tables
 
 Two questions are asked. "Was it changed?": 400 changed pairs, 100 with an unknown kind of change, and 160 harmless
@@ -29,6 +30,8 @@ from sklearn.preprocessing import StandardScaler
 
 import measures
 from analysis_result import detected_edits, file_probabilities
+from changed import RULE as CHANGED_RULE
+from changed import difference_clues
 from classify import RULES, SCOPES, SONG_TYPES, STEM_TYPES, SURE, Clues, probability
 from compare import SR as COMPARE_SR
 from compare import compare_aligned
@@ -41,7 +44,7 @@ from experiments.llm_alone import name_changes
 from experiments.paths import HISTORIES, RESULTS, WEIGHTS
 from experiments.ranking import ranked_above
 from experiments.rule_list import fit_limits, holds
-from experiments.unusual import METHODS, Unusual, features, fit_unusual
+from experiments.unusual import METHODS, Unusual, fit_unusual
 from facts import Fact, facts_of
 from language_model import LlmSettings
 from model import SR
@@ -110,7 +113,7 @@ def fit_forest(pairs: list[Pair]) -> Callable[[list[Pair]], list[Names]]:
 
 
 def table_of(pairs: list[Pair]) -> np.ndarray:
-    return np.array([features(p["with_stems"], p["stems"]) for p in pairs])
+    return np.array([list(difference_clues(p["with_stems"], p["stems"]).values()) for p in pairs])
 
 
 def fit_anomaly(pairs: list[Pair], method: str) -> Unusual:
@@ -123,6 +126,14 @@ def fit_yes_no(pairs: list[Pair]) -> Callable[[list[Pair]], np.ndarray]:
     model = make_pipeline(StandardScaler(), LogisticRegression(class_weight="balanced", max_iter=5000))
     model.fit(table_of(pairs), [kind_of(p) != "harmless" for p in pairs])
     return lambda asked: model.predict(table_of(asked))
+
+
+def write_changed_rule() -> None:
+    """Saves the yes or no model for changed.py, as weights for the plain clues."""
+    pairs = load_pairs("tune") + load_pairs("tune-extra")
+    clues = [difference_clues(p["with_stems"], p["stems"]) for p in pairs]
+    rule = fit_rule(clues, np.array([kind_of(p) != "harmless" for p in pairs]), class_weight="balanced")
+    CHANGED_RULE.write_text(json.dumps(rule, indent=1) + "\n", encoding="utf-8")
 
 
 def share(ok: list[bool] | list[int], songs: list[str]) -> tuple[float, float, float]:
@@ -403,13 +414,13 @@ def speed() -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=("choose", "detector", "llm", "speed", "score"))
+    ap.add_argument("step", choices=("choose", "detector", "llm", "speed", "score", "rule"))
     ap.add_argument("rest", nargs="*", help="for llm: tune-sample or all, the model, the address, the prompt")
     a = ap.parse_args()
     if a.step == "llm":
         ask_llm(*a.rest)
     else:
-        {"choose": choose, "detector": ask_detector, "speed": speed, "score": score}[a.step]()
+        {"choose": choose, "detector": ask_detector, "speed": speed, "score": score, "rule": write_changed_rule}[a.step]()
 
 
 if __name__ == "__main__":

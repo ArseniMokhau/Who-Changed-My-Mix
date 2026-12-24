@@ -108,11 +108,11 @@ def examples(pairs: list[Pair], method: str, kind: str) -> tuple[list[Clues], np
     return list(clues), np.array(right), np.array(songs)
 
 
-def fit_rule(clues: list[Clues], right: np.ndarray) -> dict[str, object]:
+def fit_rule(clues: list[Clues], right: np.ndarray, class_weight: str | None = None) -> dict[str, object]:
     names = list(clues[0])
     x = np.array([[c[n] for n in names] for c in clues])
     scaler = StandardScaler().fit(x)
-    model = LogisticRegression(C=1.0, max_iter=5000).fit(scaler.transform(x), right)
+    model = LogisticRegression(C=1.0, max_iter=5000, class_weight=class_weight).fit(scaler.transform(x), right)
     weights = model.coef_[0] / scaler.scale_
     return {"start": round(float(model.intercept_[0] - weights @ scaler.mean_), 5),
             "weights": {n: round(float(w), 5) for n, w in zip(names, weights, strict=True)}}

@@ -3,7 +3,8 @@
 Usage:  python report.py original.wav suspect.wav [--no-stems]
 
 compare.py lines both files up, stems.py splits them, measures.py measures every stem, classify.py names the
-changes. With --no-stems nothing is separated: much faster on a CPU, but a changed stem cannot be named."""
+changes. changed.py then says whether anything was changed at all, also something without a name. With --no-stems
+nothing is separated: much faster on a CPU, but a changed stem cannot be named and changed.py is not asked."""
 
 import argparse
 import json
@@ -14,7 +15,8 @@ import numpy as np
 
 import measures
 from alignment import Alignment
-from classify import Found, StemChange, classify, share_db
+from changed import chance_of_change
+from classify import SURE, Found, StemChange, classify, share_db
 from compare import SR as COMPARE_SR
 from compare import Comparison, compare_aligned
 from loudness import crest_factor, loudness, loudness_range
@@ -82,11 +84,14 @@ def report_from(original: np.ndarray, suspect: np.ndarray, before: dict[str, np.
     comparison, alignment = compare_aligned(*small)
     found = analyse(before, after, comparison, alignment)
     changes = classify(found.comparison, found.mix, found.stems)
+    changed = chance_of_change(found.comparison, found.mix, found.stems)
     return {
         "schema": SCHEMA,
         "method": "stems" if len(before) > 1 else "mix_only",
         "changes": [asdict(c) for c in changes],
         "scopes": scopes(changes),
+        "changed": None if changed is None else round(changed, 3),
+        "unnamed_change": not changes and changed is not None and changed > SURE,
         "regions": {"different": [{"start": a, "end": b} for a, b in comparison.different],
                     "cuts": [asdict(c) for c in comparison.cuts]},
         "metrics": {

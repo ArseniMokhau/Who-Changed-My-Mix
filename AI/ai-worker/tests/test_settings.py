@@ -33,3 +33,11 @@ def test_model_v3_is_the_default_and_the_older_ones_stay_available() -> None:
 def test_rejects_an_unknown_model() -> None:
     with pytest.raises(ValueError, match="MODEL_VERSION"):
         load_settings({"MODEL_VERSION": "v4"})
+
+
+def test_comparisons_use_the_stems_unless_switched_off() -> None:
+    assert load_settings({}).with_stems
+    assert load_settings({}).comparisons_url == "http://localhost:3000/api/comparisons"
+    assert not load_settings({"COMPARE_STEMS": "false"}).with_stems
+    with pytest.raises(ValueError, match="COMPARE_STEMS"):
+        load_settings({"COMPARE_STEMS": "no"})

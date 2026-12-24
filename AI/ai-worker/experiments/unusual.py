@@ -12,18 +12,10 @@ from sklearn.ensemble import IsolationForest
 from sklearn.neighbors import NearestNeighbors
 from sklearn.svm import OneClassSVM
 
-from classify import Clues
-
 FALSE_ALARMS = 0.05
 FOLDS = 5
-STEM_CLUES = ("gain", "own_tone", "eq", "fill", "unexplained")  # the largest over the stems
 SMALLEST_SPREAD = 0.01  # a clue that is always 0 in harmless copies must not make a rounding error unusual
 Score = Callable[[np.ndarray], np.ndarray]  # higher is more unusual
-
-
-def features(song: Clues, stems: dict[str, Clues]) -> np.ndarray:
-    largest = [max(abs(s[name]) for s in stems.values()) for name in STEM_CLUES] if stems else []
-    return np.array([v for name, v in song.items() if not name.startswith("log_")] + largest)
 
 
 def _largest_distance(x: np.ndarray) -> Score:
