@@ -1,0 +1,10 @@
+approach,changes_noticed,false_alarms,exactly_right
+anomaly: largest distance,0.9875,0.0563,
+anomaly: covariance,0.9925,0.0563,
+anomaly: isolation forest,0.8975,0.0312,
+anomaly: one-class SVM,0.995,0.0563,
+anomaly: neighbours,0.99,0.0437,
+learned yes or no,0.96,0.0063,
+rules,0.9125,0.0125,0.7886
+logistic regression,0.905,0.0063,0.8682
+random forest,0.93,0.0,0.8523

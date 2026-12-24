@@ -3,7 +3,7 @@
 Usage:  python -m experiments.compare_texts reports | write GROUP MODEL URL | stability MODEL URL
         | speed MODEL URL | mistakes | score
 
-reports    makes the JSON reports: every step of the chains (v1 to v8), and the branches of the check songs
+reports    makes the JSON reports: every step of the chains (v1 to v8), the branches, and the pairs of extra_pairs.py
 write      lets a model describe every report once and keeps its raw answers; GROUP is tune, check or branches
 stability  describes 40 of the branches five times each, at two temperatures
 speed      times 20 of the branches, one after another
@@ -27,6 +27,7 @@ import soundfile as sf
 from check_text import Sentence, problems
 from describe import messages_for, read_sentences, schema_for
 from experiments.compare_histories import LEVELS, RESAMPLES, STEMS, write_csv
+from experiments.extra_pairs import HARMLESS, UNKNOWN
 from experiments.paths import HISTORIES, RESULTS
 from facts import Fact, facts_of
 from language_model import LlmSettings, UnusableAnswerError, ask
@@ -37,7 +38,11 @@ CHAIN = ("v2", "v3", "v4", "v5", "v6", "v7", "v8")
 BRANCHES = tuple(f"v3-{b}" for b in ("compression", "cut", "eq", "gain", "pitch", "replaced", "reverb", "speed", "stem-eq",
                                       "stem-gain", "stem-removed", "stem-reverb", "tempo"))
 # the prompt was written on `tune`; `check` then showed gaps in the check, so `branches` is the clean test
-GROUPS = {"tune": ("tune", CHAIN), "check": ("check", CHAIN), "branches": ("check", BRANCHES)}
+UNCHANGED = ("v3-mp3", "v3-same")
+EXTRA = tuple(f"harmless-{n}" for n in HARMLESS["check"]) + tuple(f"unknown-{n}" for n in UNKNOWN)
+# the last three are only needed by compare_approaches.py
+GROUPS = {"tune": ("tune", CHAIN), "check": ("check", CHAIN), "branches": ("check", BRANCHES),
+          "tune-rest": ("tune", BRANCHES + UNCHANGED), "check-rest": ("check", UNCHANGED), "extra": ("check-extra", EXTRA)}
 RUNS, STABLE_REPORTS, TEMPERATURES = 5, 40, (0.0, 0.8)
 TIMED_REPORTS = 20
 AT_ONCE = 2  # questions; the server needs OLLAMA_NUM_PARALLEL=2
