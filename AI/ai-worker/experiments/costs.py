@@ -2,7 +2,7 @@
 
 Usage:  python -m experiments.costs analysis path/to/musdb18 | writer MODEL URL
 
-analysis  report.py on three whole songs; with CUDA_VISIBLE_DEVICES= in front it uses the CPU
+analysis  report.py on three whole songs; with CUDA_VISIBLE_DEVICES=-1 in front it uses the CPU
 writer    the language model on the reports of the final songs, one at a time
 
 The electricity is that of the graphics card alone, read from nvidia-smi twice per second. The rest of the computer is
@@ -16,14 +16,13 @@ import time
 from collections.abc import Callable
 from pathlib import Path
 
-import librosa
 import numpy as np
 import torch
 
 import measures
 from experiments.compare_histories import write_csv
 from experiments.compare_texts import answer, load_reports
-from experiments.histories import songs_of
+from experiments.histories import read_stems, songs_of
 from experiments.paths import RESULTS
 from facts import facts_of
 from language_model import LlmSettings
@@ -60,7 +59,7 @@ def mean_watts(work: Callable[[], object]) -> float:
 def analysis(musdb: Path) -> None:
     device = "cuda" if torch.cuda.is_available() else "cpu"
     rows = []
-    songs = [librosa.load(p, sr=measures.SR, mono=True)[0] for p in songs_of("check", musdb)[:SONGS]]
+    songs = [sum(read_stems(p).values()) for p in songs_of("check", musdb)[:SONGS]]
     report(songs[0][:10 * measures.SR], songs[0][:10 * measures.SR])  # loads the model
     idle = mean_watts(lambda: time.sleep(IDLE_SEC)) if device == "cuda" else 0.0
     for y in songs:
@@ -99,7 +98,8 @@ def main() -> None:
     if a.step == "analysis":
         analysis(Path(a.rest[0]))
     else:
-        writer(LlmSettings(*a.rest, 300))
+        model, url = a.rest
+        writer(LlmSettings(url, model, 300))
 
 
 if __name__ == "__main__":

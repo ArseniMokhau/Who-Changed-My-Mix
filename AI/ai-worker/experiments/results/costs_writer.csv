@@ -1,0 +1,2 @@
+model,texts,seconds_each,mean_tokens_in,mean_tokens_out,idle_watts,mean_watts,watt_hours_above_idle_each
+qwen3.5:4b,40,0.93,227.7,44.9,17.0,67.3,0.01307
