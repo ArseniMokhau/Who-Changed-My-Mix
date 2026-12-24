@@ -59,7 +59,7 @@ def test_a_missing_file_is_reported(tmp_path: Path) -> None:
     [(part, answer)] = run({"kind": "compare", "originalPath": missing, "suspectPath": missing})
 
     assert (part, answer["status"]) == ("result", "failed")
-    assert "missing.wav" in answer["error"]
+    assert "log" in answer["error"] and "missing.wav" not in answer["error"]
 
 
 def test_the_answer_of_the_language_model_is_checked(files: dict[str, str]) -> None:

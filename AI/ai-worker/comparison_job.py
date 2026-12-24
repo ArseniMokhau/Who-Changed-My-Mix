@@ -13,6 +13,7 @@ from language_model import Answer
 from report import load, report
 
 Payload = dict[str, Any]
+FAILED = "The two files could not be compared. The log of the AI worker says why."
 
 
 def question_for(found: dict) -> Payload | None:
@@ -37,6 +38,7 @@ def run_comparison_job(job: Payload, with_stems: bool, send: Callable[[str, Payl
         return
     try:
         answer = compare_files(job, with_stems)
-    except Exception as error:  # noqa: BLE001 - any reason must reach the API
-        answer = {"status": "failed", "error": f"The comparison failed: {error}"}
+    except Exception as error:  # noqa: BLE001 - whatever happens, the API must hear about it
+        print(f"The comparison failed: {error}")  # may name internal paths, so it stays in the log
+        answer = {"status": "failed", "error": FAILED}
     send("result", answer)
