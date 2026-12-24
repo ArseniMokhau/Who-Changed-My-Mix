@@ -56,7 +56,7 @@ return float(1 / (1 + np.exp(-np.clip(total, -30, 30))))</code></pre>
 <tr><td>Reverb on one stem found</td><td class="n">51.6%</td></tr>
 </table>
 <p>The amounts are close: half of the volume changes of a stem are within 0.2 dB, half of the cuts within 0.01 seconds. The confidence can be trusted: of the answers between 70 and 90%, 89% were right.</p>
-<div class="warn"><b>Know the limits.</b> Our test versions were made on a computer from the same recordings. Real studio work is messier, and we have not tested it. Changes between left and right are not seen, because we work in mono. And "nothing found" does not prove that the files are the same.</div>
+<div class="warn"><b>Know the limits.</b> Our test versions were made on a computer from the same recordings. Real studio work is messier, and we have not tested it. With several changes at once the program names fewer than half of them (change 21). Changes between left and right are not seen, because we work in mono. And "nothing found" does not prove that the files are the same.</div>
 <h3>Is this stem in that mix?</h3>
 <pre><code>python find_stem.py mix.wav drums.wav vocals.wav</code></pre>
 <p>If somebody has the single tracks, we can ask directly. The program slides the stem along the mix. If it is inside, everything matches at one exact position, like a key in a lock. In our test it found 99.5% of the stems that were inside and never one that was not. After a tempo or pitch change the key no longer fits, and then "not found" means nothing.</p>

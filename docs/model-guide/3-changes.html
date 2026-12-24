@@ -316,7 +316,67 @@ const found = exact.length &gt; 0
 <tr><td>Not asked when the instruments are not separated</td><td>It learned with the clues of all four instrument groups. Without them it would only guess.</td></tr>
 </table>
 <p><b>A first try.</b> We compared a song with copies of itself. Saturation (a warm distortion), a fade-out and drums that were 4.5 dB louder all gave "Something was changed". The same song as an MP3 gave "No changes were found".</p>
-<div class="warn"><b>Know the limits.</b> We decided to combine both models after we had seen the results on the check songs. That is a little like choosing the questions after reading the answers. The fair test on 25 untouched songs comes later. And we saw a new weak point: with eight steps between two versions, the cut and the tempo change were measured but not named.</div>
+<div class="warn"><b>Know the limits.</b> We decided to combine both models after we had seen the results on the check songs. That is a little like choosing the questions after reading the answers. The fair test on 25 untouched songs is in change 22. And we saw a new weak point: with eight steps between two versions, the cut and the tempo change were measured but not named.</div>
+
+<h2>Change 21: Several changes at once</h2>
+<p><b>The problem.</b> Our program learned like a pupil who only ever got exercises with one question. When we compared the first with the eighth version of a song, seven steps lay in between. The program measured the cut and the new tempo correctly and still did not name them.</p>
+<p><b>What we did first.</b> One example proves nothing, so we made a test (<code>several_changes.py</code>):</p>
+<ul>
+<li><b>Several steps:</b> versions that are far apart in a history, such as 1 and 8.</li>
+<li><b>Mixtures:</b> two to five random changes at once. Without them the program could learn the usual order by heart.</li>
+</ul>
+<p>The weak point was real. Of the changes between far-apart versions it named fewer than half. What it did name was nearly always true. So it is a careful pupil who leaves answers blank, not one who guesses.</p>
+<h3>Can it learn this?</h3>
+<p>Yes, but there is a catch. When we also gave it the hard exercises, it got better at those and worse at the easy ones. So we keep <b>two sets of rules</b> and one question in front:</p>
+<pre><code>def two_sets(one, several, gate):
+    return lambda p: several if probability(gate, clues(p)) &gt; SURE else one</code></pre>
+<p>In words: "Does this look like one step or like several?" Then the matching set answers. (The code is a little shortened.)</p>
+<div class="idea"><b>Not in the program yet.</b> The second set names more changes, but also makes a few more mistakes. That changes what users see, so it is a decision and not a repair.</div>
+<h3>A crash we found on the way</h3>
+<p>Some far-apart versions had no moment in common. The program then tried to measure nothing at all and stopped. The same happened with two different songs. Now it asks first how much both files share. Below 10% it says: "The two files have too little in common to compare them. They may be different songs." We found the limit by comparing 60 pairs of different songs: none shared more than 8.1%.</p>
+
+<h2>Change 22: The last exam</h2>
+<p><b>The problem.</b> We had looked at our test songs many times. Without noticing, one starts to choose what works on exactly these songs.</p>
+<p><b>What we did.</b> When we started to name changes, we locked 25 songs away. (The detector had met them before, but with another question.) We wrote down all methods and the rules for passing, saved this in Git, and only then opened the songs. Every method answered once. The script <code>final_histories.py</code> refuses a second try.</p>
+<table>
+<tr><th>25 new songs</th><th class="n">Program</th><th class="n">With second set</th><th class="n">Hand-written rules</th></tr>
+<tr><td>One step: list exactly right</td><td class="n">81.6%</td><td class="n">80.5%</td><td class="n">69.5%</td></tr>
+<tr><td>Several steps: changes named</td><td class="n">44.2%</td><td class="n">65.4%</td><td class="n">36.1%</td></tr>
+<tr><td>Mixtures: changes named</td><td class="n">41.1%</td><td class="n">58.4%</td><td class="n">46.0%</td></tr>
+<tr><td>Several steps: names that are true</td><td class="n">95.8%</td><td class="n">91.4%</td><td class="n">94.1%</td></tr>
+</table>
+<p>On the old test songs the first number was 82.5%. Nearly the same on new songs means that the program did not just learn the old ones by heart.</p>
+<h3>Does "Something was changed" hold?</h3>
+<table>
+<tr><th>What the files were</th><th class="n">Called "changed"</th></tr>
+<tr><td>A change the program knows</td><td class="n">98.0%</td></tr>
+<tr><td>A clear change without a name, such as hiss</td><td class="n">92.0%</td></tr>
+<tr><td>The same, but weak</td><td class="n">28.0%</td></tr>
+<tr><td>A harmless copy, such as an MP3</td><td class="n">2.5%</td></tr>
+</table>
+<p>The first two should be high and the last one low, and they are. Weak changes are the blind spot: very quiet hiss was never noticed. Four of the five false alarms were the same song in four formats.</p>
+<p>The language model wrote 1,161 sentences about these songs, and every one passed the check.</p>
+<div class="warn"><b>Know the limits.</b> We made these versions ourselves too, on a computer. With several changes at once, a change to a single instrument is almost never named. If you have the versions in between, compare step by step. And the 25 songs are now used up: whoever changes the rules later needs new ones.</div>
+
+<h2>Change 23: Asking people</h2>
+<p><b>The question.</b> A report can be right and still useless. Does it really help somebody to find out what was changed and who did it?</p>
+<p><b>What we prepared.</b> <code>usefulness.py</code> makes a page with six short histories. For three of them you see the reports, for the other three you only have your ears. Then you answer: who did this, and what was changed?</p>
+<table>
+<tr><th style="width:38%">Decision</th><th>Why</th></tr>
+<tr><td>Two groups swap the songs with reports</td><td>If one song is easy, it helps both sides equally.</td></tr>
+<tr><td>Songs and questions are drawn</td><td>We cannot pick the ones where the program looks good.</td></tr>
+<tr><td>The mistakes of the program stay in</td><td>People should trust a report only as much as it deserves.</td></tr>
+<tr><td>The right answers are in another file</td><td>Nobody can peek in the page.</td></tr>
+<tr><td>Only a number, no name</td><td>We do not need to know who somebody is.</td></tr>
+</table>
+<p><b>How to run it:</b></p>
+<ol>
+<li>Give every person a number: 1, 2, 3 and so on. Use as many odd as even ones.</li>
+<li>Open <code>usefulness/page/index.html</code> in the folder with the training data, on this computer, with headphones. It takes about 20 to 30 minutes, which is our guess.</li>
+<li>Put the saved file of each person into <code>usefulness/answers</code>.</li>
+<li>Run <code>python -m experiments.usefulness score</code>.</li>
+</ol>
+<div class="warn"><b>No result yet.</b> We tried the page with made-up answers, but nobody has taken part. Do not put it on the internet: it contains songs from MUSDB18.</div>
 
 <h2>Where the model stands in the app</h2>
 <p>The app uses <b>v3</b>. The pictures in this section were made with v2, but the weak points are the same.</p>

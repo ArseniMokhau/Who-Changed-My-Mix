@@ -193,3 +193,29 @@ npm run wcmm -- compare &lt;version&gt; other.wav   # what was changed?
 npm run wcmm -- register mix.wav --track "My song" --type mix --author Anna</code></pre>
 <p>It uses the same addresses as the dashboard, so all rules apply there too. With <code>--json</code> it prints the raw answer for other programs.</p>
 <div class="warn"><b>Careful with the key.</b> <code>register</code> has no wallet window. It signs with the key in <code>WCMM_PRIVATE_KEY</code>. Use a test key, never one that holds money.</div>
+
+<h2>Change 13: Two songs that have nothing in common</h2>
+<p><b>The problem.</b> Somebody chooses the wrong file and compares two different songs. The program found no matching moment, stopped with an error, and the page only said "failed". That sounds like a broken program, but the honest answer is simple: these are not versions of the same song.</p>
+<p><b>What we did.</b> The worker now measures first how much of the sound both files share. Below 10% it names no change:</p>
+<pre><code>{ "comparable": false, "changes": [], "unnamed_change": false }</code></pre>
+<p>The text says: "The two files have too little in common to compare them. They may be different songs." The page leaves out the measurements, because a "tempo change" between two songs means nothing. Reports from before this change do not have the field <code>comparable</code>, and the page shows them as before.</p>
+<p>How we found it: not with a test of single parts, but by comparing hundreds of versions that are far apart. The limit is explained in the model guide.</p>
+
+<h2>Change 14: What does it cost?</h2>
+<p><b>The question.</b> Somebody who wants to use the system asks how much a version costs: on the chain, on the disk and in time.</p>
+<p><b>What we did.</b> One command measures the chain, and one script the rest:</p>
+<pre><code>cd BLOCKCHAIN
+npm run gas</code></pre>
+<table>
+<tr><th>One version</th><th class="n">Cost</th></tr>
+<tr><td>Registering, alone, without parents</td><td class="n">82,664 gas</td></tr>
+<tr><td>Registering in a group of 100</td><td class="n">60,400 gas</td></tr>
+<tr><td>Registering with one parent, alone</td><td class="n">128,310 gas</td></tr>
+<tr><td>Standard copy on the disk, per minute of stereo</td><td class="n">15.9 MB</td></tr>
+<tr><td>Description on the disk</td><td class="n">about 1 kB</td></tr>
+<tr><td>Comparing two versions of a 3:30 song, graphics card</td><td class="n">33 s</td></tr>
+<tr><td>The same without a graphics card</td><td class="n">153 s</td></tr>
+<tr><td>Text from the language model</td><td class="n">0.9 s</td></tr>
+</table>
+<p><b>What is gas in money?</b> On our own test chain nothing. On the public Ethereum network the price changes every hour. An example: with 1 gwei and 1,500 dollars per ether, one version costs about 12 cents. When the network is busy it can be many times more.</p>
+<div class="warn"><b>Times depend on the computer.</b> Earlier we measured 16 s for a song of similar length. This time the laptop ran in its balanced mode with other programs open, so everything took more than twice as long. Expect something in between.</div>

@@ -384,3 +384,20 @@ Branch `feat/version-comparison`, not merged. It is P6 of the project plan.
 - **Time:** a song of 3:39 took 16 s with a graphics card and 58 s without; up to 1.6 GB of graphics memory and 3.1 GB of memory.
 - **No new package.**
 - **Open:** the yes or no answer has to be tested on the final songs (P7). A real MetaMask was not tested. Comparisons are not deleted.
+
+---
+
+## Milestone 15: evaluation (24 December 2026)
+
+Branch `feat/evaluation`, built on `feat/version-comparison`, not merged. It is P7 of the project plan. Results: section 18 of [EXPERIMENTS.md](../AI/ai-worker/EXPERIMENTS.md).
+
+- **Last test:** 25 songs that nothing was chosen on, each method asked once, the rules for success written down before. On single steps the program names exactly the right changes in 81.6 % of the pairs, on the check songs it was 82.5 %.
+- **Several changes at once:** only 44 % (several steps) and 41 % (random mixtures) of the changes are named, but 96 and 92 % of what is named is true. A second set of rules names 65 and 58 % and passed the test. **It is not in the program yet**, because it changes what the program answers.
+- **"Something was changed":** 92 % of the unknown changes are noticed on new songs, with 5 false alarms in 200 harmless copies. Weak changes are often missed.
+- **Text:** all 1,161 sentences of the language model passed the check.
+- **Fixed:** comparing two different songs ended in a crash and only said "failed". Now the text says that the files have too little in common, and the comparison page leaves out the measured numbers.
+- **Costs:** `npm run gas` in `BLOCKCHAIN` measures the gas, `experiments/costs.py` the time and the electricity.
+- **Study with people:** the page and the scoring are ready (`experiments/usefulness.py`). **Nobody has taken part yet.**
+- **Moved, same results:** the effects of `experiments/histories.py` are now in one class, so the mixtures can use them. Two histories made again are the same as before.
+- **No new package.**
+- **Open:** the second set of rules; in 15 of 1,650 pairs a report says that a stem was added and removed at once; the study.

@@ -21,6 +21,9 @@ As of 24 December 2026. The worker uses **v3**. All methods have answered the un
 | Can the kind of change be named? | On synthetic histories of 20 songs: every cut, replaced part, tempo and pitch change, and for 83.6 % of the pairs exactly the right list of changes. Weak for EQ and reverb on one stem ([section 15](#15-naming-the-changes-between-two-versions)) |
 | Can a language model describe the changes without inventing any? | Mostly: a small local model said 96.0 % of the facts correctly. The rest is replaced by fixed sentences ([section 16](#16-a-text-from-a-language-model-checked-against-the-report)) |
 | Which approach names changes best? | A small learned model: 82.5 % exactly right, hand-written rules 68.6 %, a language model on its own 65.7 %. Anomaly detection notices 99 % of the changes but also flags 19 % of the harmless copies ([section 17](#17-which-approach-is-best)) |
+| Does naming hold on 25 untouched songs? | Yes: 81.6 % exactly right (check songs 82.5 %) and 86 % of the changes named ([section 18](#18-last-test-several-changes-new-songs-and-costs)) |
+| What if several things were changed at once? | Weak: 44 % of the changes are named, but 96 % of what is said is true. A second set of rules, not in the program yet, names 65 % ([section 18](#18-last-test-several-changes-new-songs-and-costs)) |
+| Does "something was changed" work on untouched songs? | Mostly: 92 % of the unknown changes are noticed, with 2.5 % false alarms. Weak ones are often missed ([section 18](#18-last-test-several-changes-new-songs-and-costs)) |
 
 Sections 2 to 4, 8 and 12 are about v1 and v2 on the 50 development songs.
 
@@ -43,6 +46,7 @@ Sections 2 to 4, 8 and 12 are about v1 and v2 on the 50 development songs.
 15. [Naming the changes between two versions](#15-naming-the-changes-between-two-versions)
 16. [A text from a language model, checked against the report](#16-a-text-from-a-language-model-checked-against-the-report)
 17. [Which approach is best?](#17-which-approach-is-best)
+18. [Last test: several changes, new songs and costs](#18-last-test-several-changes-new-songs-and-costs)
 
 ## 1. Data and method
 
@@ -824,7 +828,7 @@ Section 6 measures tempo, pitch and tone. This section answers "what was done?":
 |---|---|---|---|---|
 | tune | 20 MUSDB18 training songs | 440 | pedalboard, speed changes librosa | choosing measures, fitting the rules |
 | check | 20 MUSDB18 test songs | 440 | SoX | the results below |
-| final | the other 25 test songs | not made | – | kept for the evaluation at the end |
+| final | the other 25 test songs | 550 | SoX | the last test ([section 18](#18-last-test-several-changes-new-songs-and-costs)) |
 
 The measures were chosen on the tuning songs. The rules were committed (0eebf71) before the check songs were scored for the first time, and nothing was changed after that. The check songs are not new to the project: the detector and section 6 used them too, with other questions.
 
@@ -901,7 +905,7 @@ The plan names embeddings such as MERT or CLAP. We tested CLAP (`larger_clap_mus
 
 ### Limits
 
-- The histories are synthetic. Versions of one song come from the same files, sample for sample. Real sessions change several things at once and were not tested.
+- The histories are synthetic. Versions of one song come from the same files, sample for sample. Real sessions change several things at once, which was not tested here (section 18).
 - At most three changes happen in one step, and parts of a real mastering chain are missing (limiter, saturation, stereo).
 - Everything is mono. A change of the stereo image is not seen.
 - One tempo per file: a version played live is not lined up.
@@ -1015,7 +1019,7 @@ Loading the model took between one and two minutes the first time. Qwen uses abo
 
 ### What the language model is worth
 
-It words facts it is given, and `qwen3.5:4b` does this well. It does not find anything: the fixed sentences say the same. Whether people prefer its wording was not tested; that belongs to the small user study of P7.
+It words facts it is given, and `qwen3.5:4b` does this well. It does not find anything: the fixed sentences say the same. Whether people prefer its wording was not tested; that belongs to the small study with people (section 18), which is prepared but has not been done.
 
 ### Limits
 
@@ -1153,7 +1157,7 @@ The choice between rules, regression and anomaly detection costs nothing. The ra
 ### What follows
 
 1. Keep the logistic regression for naming the changes, and the language model for wording only.
-2. Add the yes or no classifier as a second opinion. When no change is named but the classifier says *changed*, the report can say "something was changed that we cannot name". Together they notice 98.8 % of the known and 91.0 % of the unknown changes with one false alarm in 160. This combination was put together after the results were seen, so it needs the final songs as a test. It has been in the program since milestone 14 (see below).
+2. Add the yes or no classifier as a second opinion. When no change is named but the classifier says *changed*, the report can say "something was changed that we cannot name". Together they notice 98.8 % of the known and 91.0 % of the unknown changes with one false alarm in 160. This combination was put together after the results were seen, so it needed the final songs as a test (section 18). It has been in the program since milestone 14 (see below).
 3. Use the detector only when there is no earlier version.
 
 ### In the program
@@ -1175,7 +1179,7 @@ One history of the check set (`BKS - Bulldozer`, v1 to v8) went through the whol
 | v7 → v8 | tempo × 1.092 | the same, 99 % |
 | v1 → v8 | all of the above | gain and both added stems; **no cut, no tempo** |
 
-The last row is a weak point. The measures were right (tempo × 1.0916, 6.9 s missing), but the classifier learned from single steps and the many other differences made it doubt. It is one example, not a measurement: comparisons over several steps need a test of their own.
+The last row is a weak point. The measures were right (tempo × 1.0916, 6.9 s missing), but the classifier learned from single steps and the many other differences made it doubt. It is one example, not a measurement. Section 18 tests this properly.
 
 ### Limits
 
@@ -1184,7 +1188,7 @@ The last row is a weak point. The measures were right (tempo × 1.0916, 6.9 s mi
 - Only two small language models (4 billion parameters) were tested as judges. A large one may do better; we had no key for a paid service.
 - The language model got rounded numbers and no comparison between stems, which the other approaches get as ready-made clues.
 - The harmless copies were made with one program per format (FFmpeg).
-- The check songs have now been used for sections 15, 16 and 17. The 25 final songs are still untouched.
+- The check songs have now been used for sections 15, 16 and 17. The 25 final songs were still untouched at this point; section 18 uses them.
 
 Files: `approaches_noticed.csv`, `approaches_named.csv`, `approaches_differences.csv`, `approaches_types.csv`, `approaches_pairs.csv` (every pair with every answer), `approaches_text.csv`, `approaches_anomaly.csv`, `approaches_prompts.csv`, `approaches_tuning.csv`, `approaches_speed.csv`. To repeat, after sections 15 and 16 and with Ollama running with `OLLAMA_CONTEXT_LENGTH=5120`:
 
@@ -1215,3 +1219,167 @@ Written and committed on 24 December 2026, before any method answered for one of
 - **Methods, each asked once:** the program as it is, the program with a second set of rules (`results/several_rules.json`), the hand-written rules and the random forest of section 17, and the yes or no model. `final_histories.py` refuses a second run.
 - **The second set of rules is worth using** if single steps lose at most 2 points of *exactly right*, and pairs with several changes gain at least 10 points of *complete*, for steps and for mixtures.
 - **Text:** `qwen3.5:4b` as in the program, one answer per report at temperature 0, plus 40 reports five times each. Every sentence that passes the check is read.
+
+### Several changes: what was found before the last test
+
+Section 17 ended with one example: v1 against v8. `several_changes.py` turns it into a test in two ways:
+
+- **Several steps:** two versions of a chain that are not neighbours, 21 pairs per song. Changes to a stem that the older version does not have count as part of adding it.
+- **Mixtures:** 2 to 5 random changes to the full mix at once, 8 per song. In the chains the same changes always come in the same order; here they do not.
+
+**The analysis crashed on some pairs.** When no moment of the two files was alike, nothing was left to measure. The same happened with any two different songs, so in the dashboard such a comparison only said "failed". Now the report has `"comparable": false`, names no change, and the text says: "The two files have too little in common to compare them. They may be different songs." The limit is 10 % of shared sound, chosen on the tuning songs: all 60 pairs of different songs share less (at most 8.1 %), and so do 13 of the 220 pairs that start from v1 or v2, but none of the 160 mixtures.
+
+**The weak point was real.** Five ways to fit the rules were compared (`choose_rules.py`, `several_ways.csv`). *Exact* is exactly right, *complete* the share of the true changes that are named:
+
+| Check songs | Single steps, exact | Several steps, complete | Mixtures, complete |
+|---|---|---|---|
+| as it is: learned from single steps | **82.5 %** | 46.3 % | 41.3 % |
+| edits only look at their own measure | 81.4 % | 55.0 % | 52.0 % |
+| learned from all pairs | 73.0 % | 69.0 % | 61.4 % |
+| both of these | 71.8 % | **69.1 %** | **61.6 %** |
+| **two sets of rules** | 81.8 % | 68.5 % | 58.4 % |
+
+Learning from everything helps with several changes and harms the single steps. So the last way keeps both sets, and one more yes or no rule ("one step or several?") picks one. It was chosen on the tuning songs, where the order was the same.
+
+### Results on the final songs
+
+Run once on 24 December 2026, 25 songs. The range is a 95 % range from resampling the songs.
+
+| | Single steps (550 pairs), exact | complete | Several steps (525), exact | complete | Mixtures (200), exact | complete |
+|---|---|---|---|---|---|---|
+| **the program** | 81.6 % (78.4–85.1) | 85.9 % | 13.7 % (11.1–16.6) | 44.2 % | 6.0 % (2.5–10.5) | 41.1 % |
+| **with a second set of rules** | 80.5 % (77.1–84.2) | 85.9 % | 21.3 % (17.5–26.1) | 65.4 % | 9.0 % (4.5–14.0) | 58.4 % |
+| random forest | 82.2 % (79.1–85.5) | 86.3 % | 9.3 % (6.5–12.6) | 34.3 % | 4.5 % (2.0–7.0) | 38.1 % |
+| hand-written rules | 69.5 % (65.5–73.3) | 75.8 % | 14.1 % (11.4–17.1) | 36.1 % | 8.0 % (4.5–12.0) | 46.0 % |
+
+*Correct*, the share of the named changes that are true:
+
+| | Single steps | Several steps | Mixtures |
+|---|---|---|---|
+| the program | 94.1 % | 95.8 % | 92.0 % |
+| with a second set of rules | 92.7 % | 91.4 % | 85.9 % |
+
+- **The results of section 15 hold on new songs:** 81.6 % against 82.5 % exactly right. The random forest is as good on single steps and worse on several.
+- **With several changes the program says too little, not something wrong.** It names fewer than half of the changes, but more than nine of ten names are true.
+- **The second set of rules passes the test fixed above:** it loses 1.1 points on single steps (allowed: 2) and gains 21 points of *complete* on several steps and 17 on mixtures (asked for: 10). The price is more wrong names, above all in mixtures. **It is not in the program yet.**
+- **"Exactly right" stays rare with several changes**, also with the second set: 21 and 9 %. A complete list needs a comparison step by step, and the registered history allows exactly that.
+- 43 of the 725 pairs with several changes shared too little to be compared, 42 of them start from v1 or v2.
+
+Found / wrongly said, by type (`final_histories_types.csv`):
+
+| Change | Single: pairs | Program | Several steps: pairs | Program | Second set | Mixtures: pairs | Program | Second set |
+|---|---|---|---|---|---|---|---|---|
+| cut | 35 | 35 / 0 | 110 | 59 / 0 | 99 / 0 | 40 | 34 / 0 | 40 / 0 |
+| part_replaced | 40 | 40 / 0 | 165 | 8 / 1 | 139 / 24 | 48 | 7 / 1 | 44 / 5 |
+| tempo | 65 | 65 / 0 | 90 | 62 / 0 | 74 / 0 | 64 | 43 / 0 | 59 / 0 |
+| pitch | 60 | 60 / 0 | 60 | 49 / 0 | 51 / 0 | 60 | 60 / 0 | 60 / 0 |
+| gain | 50 | 50 / 2 | 350 | 236 / 9 | 307 / 21 | 54 | 23 / 0 | 36 / 13 |
+| eq | 50 | 48 / 1 | 350 | 143 / 3 | 295 / 24 | 68 | 15 / 7 | 31 / 24 |
+| compression | 50 | 43 / 2 | 350 | 188 / 3 | 275 / 9 | 67 | 19 / 4 | 41 / 8 |
+| reverb | 25 | 13 / 3 | 0 | 0 / 13 | 0 / 12 | 76 | 24 / 3 | 34 / 4 |
+| stem_added | 50 | 46 / 3 | 275 | 225 / 0 | 225 / 0 | 0 | 0 / 7 | 0 / 6 |
+| stem_removed | 25 | 24 / 5 | 0 | 0 / 8 | 0 / 2 | 62 | 59 / 2 | 57 / 0 |
+| stem_gain | 50 | 33 / 5 | 230 | 3 / 0 | 19 / 19 | 54 | 2 / 0 | 5 / 1 |
+| stem_eq | 39 | 22 / 2 | 158 | 3 / 0 | 8 / 5 | 51 | 0 / 0 | 1 / 0 |
+| stem_reverb | 36 | 16 / 5 | 129 | 3 / 0 | 9 / 8 | 56 | 2 / 0 | 4 / 3 |
+
+**Changes to one stem are almost never named when something else was changed too.** The second set does not help there.
+
+Amounts, median error and the error that 90 % stay below, program (`final_histories_amounts.csv`):
+
+| | Single steps | Several steps | Mixtures |
+|---|---|---|---|
+| tempo | 0.009 / 0.02 % | 0.034 / 0.08 % | 0.023 / 0.07 % |
+| pitch | 0.0 / 0.01 semitones | 0.01 / 0.02 semitones | 0.0 / 0.03 semitones |
+| cut | 0.01 / 0.01 s | 0.01 / 0.03 s | 0.01 / 0.01 s |
+| part_replaced | 0.03 / 0.09 s | 0.62 / 1.16 s (8 changes) | 0.11 / 1.33 s (7 changes) |
+| gain | 0.05 / 1.4 dB | 1.4 / 4.0 dB | 1.0 / 3.3 dB |
+| eq | 0.7 / 1.9 dB | 1.9 / 11.6 dB | 0.5 / 8.8 dB |
+| stem_gain | 0.3 / 1.0 dB | 0.5 / 1.1 dB (3 changes) | 0.35 / 0.39 dB (2 changes) |
+| stem_eq | 1.9 / 11.2 dB | 14.3 / 15.3 dB (3 changes) | – |
+
+Tempo, pitch and cuts are measured exactly in every case. A volume or equaliser amount cannot be trusted when stems were added in between, because the new stem changes both as well.
+
+The confidence stays honest: on single steps 74.5 % of the claims between 0.5 and 0.7 are true, 95.9 % between 0.7 and 0.9, 95.6 % up to 0.99 and 97.2 % above.
+
+### "Something was changed", on the final songs
+
+A change counts as noticed when it is named, when the yes or no model says *changed*, or when the files share too little. The combination was put together after the check songs had been seen, so this is its first fair test.
+
+| | Pairs | Named only | Program (with yes or no) | Check songs |
+|---|---|---|---|---|
+| single steps | 500 | 85.2 % | **98.0 %** (96.8–99.0) | 98.8 % |
+| several steps and mixtures | 725 | 89.5 % | **100 %** | – |
+| unknown changes | 125 | 8.8 % | **92.0 %** (87.2–96.0) | 91.0 % |
+| unknown changes, weak | 100 | 1.0 % | 28.0 % (24.0–32.0) | – |
+| harmless copies | 200 | 2.0 % | 2.5 % (0.0–7.0) | 0.6 % |
+
+- **It works on new songs.** Four of the five false alarms are the same song in four formats (reverb on the drums, invented by the naming rules); the yes or no model itself is wrong once in 200.
+- **Weak changes get through.** Weak saturation is noticed in 24 of 25 songs, a fade-out of 3 s in 4, hiss at −50 dB and a light tremolo never. "No changes were found" does not prove that nothing was done.
+
+### The text on the final songs
+
+`qwen3.5:4b` described 610 reports with 1,161 facts, among them 184 of mixtures. **Every sentence passed the check.** Reading all 85 forms of sentence found no wrong one. Three say "replaced with a different part", where the report only knows that it is something else. The reading was done by the AI assistant that wrote the check, not by a second person.
+
+40 reports, five answers each: the same facts every time at temperature 0 (the same words in 72.5 %), and in 96.0 % of the pairs of answers at temperature 0.8.
+
+**One mistake comes from the rules, not from the model.** In 15 of the 1,650 pairs the report says that a stem was added and removed at the same time (6 with the second set). The text then repeats both. The program should keep only the surer one.
+
+### Costs
+
+**Chain** (`npm run gas` in `BLOCKCHAIN`, `costs_gas.csv`). Gas per registered version:
+
+| Parents | Alone | In the largest batch of the API |
+|---|---|---|
+| 0 | 82,664 | 60,400 (100 versions) |
+| 1 | 128,310 | 104,291 (50) |
+| 2 | 154,013 | 128,794 (20) |
+| 4 | 205,396 | 176,369 (20) |
+
+A song costs 47,113 alone and 25,312 in a batch of 100. Deploying the contract costs 1,061,331. Our local chain costs nothing. On the public Ethereum network the price changes all the time: with 1 gwei and 1,500 dollars per ether, an example and not a quote, a version without parents costs about 0.12 dollars alone and 0.09 in a batch. In December 2026 [Etherscan](https://etherscan.io/gastracker) showed about 0.1 to 0.5 gwei, and [YCharts](https://ycharts.com/indicators/ethereum_average_gas_price) daily averages of up to 8.3.
+
+**Storage** (calculated from the formats): the uploaded file, its standard copy (24 bit, 44.1 kHz: 15.9 MB per minute in stereo) and a description of 1.0 to 1.3 kB. A song of four minutes needs about 64 MB for the copy alone.
+
+**Analysis** (`costs_analysis_*.csv`), whole songs, `report.py`:
+
+| Song | Graphics card (RTX 4060 laptop) | CPU only | Electricity of the graphics card |
+|---|---|---|---|
+| 1:16 | 13 s | 63 s | 0.04 Wh |
+| 3:30 | 33 s | 153 s | 0.09 Wh |
+| 4:04 | 40 s | 178 s | 0.10 Wh |
+
+These times are more than twice those of section 17 (16 and 58 s for 3:39). The program did not get slower: this time the laptop ran in its balanced mode at about two thirds of its normal clock, with other programs open. Expect something in between. The electricity of the rest of the computer was not measured.
+
+**Text** (`costs_writer.csv`), 40 reports one after another: 0.93 s, 228 tokens in, 45 out, 0.013 Wh of the graphics card. A paid service was not tested. At 0.10 dollars per million tokens in and 0.50 out, a price that [comparison sites](https://intuitionlabs.ai/articles/llm-api-pricing-comparison-2025) list for small models and that we did not confirm with a provider, 1,000 texts would cost about 5 cents.
+
+### Study with people: prepared, not done
+
+`usefulness.py` makes a page on this computer with six histories of four versions. Everybody gets three with the reports of the program and three without, and answers "who did this?" and "what was changed?". People with odd and even numbers get the reports for different songs. The songs and questions were drawn, not chosen, and the mistakes of the program stay in. The page was tried from start to end with made-up answers. **No real person has taken part yet, so there is no result.** The page contains MUSDB18 songs and must not be put on the internet.
+
+### Limits
+
+- The histories are still synthetic, mono, and made with one tool per part.
+- "Several steps" always has the same order of changes. The mixtures vary it, but every change in them is a clear one.
+- The 25 songs are new to the naming, the yes or no model and the text, but not to the whole project: the detector and `compare.py` (sections 2 to 6) were tested on all 50 MUSDB18 test songs, with other questions.
+- The final songs are now used up. A later change of the rules needs new ones.
+- With a few people the study can only show large differences.
+
+Files: `several_ways.csv`, `several_types.csv`, `final_histories_*.csv`, `text_*.csv`, `costs_*.csv`. To repeat, after sections 15 to 17:
+
+```bash
+python -m experiments.several_changes make       # then: separate (graphics card), measure
+python -m experiments.choose_rules choose
+python -m experiments.choose_rules fit
+python -m experiments.histories path/to/musdb18 --split final
+python -m experiments.compare_histories path/to/musdb18 separate --split final   # then: measure
+python -m experiments.extra_pairs make --split final        # then: separate, measure
+python -m experiments.several_changes make --split final    # then: separate, measure
+python -m experiments.final_histories                       # refuses a second run
+python -m experiments.compare_texts reports final final-mixed
+python -m experiments.compare_texts write final qwen3.5:4b http://127.0.0.1:11434   # and final-mixed
+python -m experiments.compare_texts stability qwen3.5:4b http://127.0.0.1:11434 final
+python -m experiments.compare_texts score
+python -m experiments.costs analysis path/to/musdb18        # with CUDA_VISIBLE_DEVICES=-1 in front: CPU
+python -m experiments.costs writer qwen3.5:4b http://127.0.0.1:11434
+python -m experiments.usefulness make                       # then collect the answers and run: score
+```

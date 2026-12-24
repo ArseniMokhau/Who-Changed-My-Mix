@@ -3,8 +3,8 @@
 <tr><th>Part</th><th class="n">Tests</th><th>Examples</th></tr>
 <tr><td>Contract</td><td class="n">17</td><td>Foreign signature, unknown parent, one bad version among good ones</td></tr>
 <tr><td>API</td><td class="n">111</td><td>Rules, batches, signatures, standard copies, integrity check, comparisons</td></tr>
-<tr><td>Dashboard</td><td class="n">116</td><td>Texts for every state, checks before signing, history, comparison page</td></tr>
-<tr><td>Worker</td><td class="n">186</td><td>Edits, model, lining up two versions, naming changes, checking texts, comparing approaches, comparison jobs</td></tr>
+<tr><td>Dashboard</td><td class="n">117</td><td>Texts for every state, checks before signing, history, comparison page</td></tr>
+<tr><td>Worker</td><td class="n">194</td><td>Edits, model, lining up two versions, naming changes, checking texts, comparing approaches, comparison jobs</td></tr>
 </table>
 <p>These tests check single parts. We also ran the whole path once with real signatures: upload, sign, wait for the chain, check, then break things and check again. For the comparisons we registered eight versions of a test song with three authors and looked at every page in a real browser: light, dark and as narrow as a phone.</p>
 <p>Business rules are plain functions without database or network. <code>pickBatch</code>, for example, gets a list and returns a list. That is why they are easy to test.</p>
