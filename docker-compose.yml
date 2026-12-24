@@ -19,6 +19,11 @@ services:
       BLOCKCHAIN_RPC_URL: http://blockchain:8545
       BLOCKCHAIN_DEPLOYMENT_FILE: /deployments/localhost.json
       STORAGE_ENDPOINT: http://storage:8333
+      # Ollama runs on this computer, not in a container, so it can use the graphics card without extra setup.
+      # Without it, comparisons get fixed sentences instead.
+      LLM_URL: ${LLM_URL:-http://host.docker.internal:11434}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     ports:
       - "3000:3000"
     volumes:
@@ -42,7 +47,7 @@ services:
       REDIS_HOST: redis
       API_URL: http://api:3000
     volumes:
-      # The worker reads uploads by the path the API stored, so both mount them at /app/storage.
+      # The worker reads uploads and compared files by the path the API stored, so both mount them at /app/storage.
       - uploads:/app/storage:ro
       # Trained weights are not in Git. Without them every analysis ends as "failed" with the reason.
       - ./AI/ai-worker/weights:/app/weights:ro
