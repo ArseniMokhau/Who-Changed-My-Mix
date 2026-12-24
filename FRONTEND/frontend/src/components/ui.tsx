@@ -40,7 +40,7 @@ export function ErrorState({ error, onRetry }: { error: Error; onRetry?: () => v
   return (
     <div role="alert" className="flex items-start gap-2 rounded-xl bg-error-bg p-4 text-sm text-error-fg">
       <Icon name="error" />
-      <div>
+      <div className="min-w-0 break-words">
         <p>{error.message}</p>
         {onRetry && (
           <button
