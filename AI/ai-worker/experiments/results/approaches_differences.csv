@@ -1,0 +1,5 @@
+approach,regression_is_better_by,low,high
+rules,0.1386,0.1045,0.175
+random forest,0.0318,0.0045,0.0568
+"language model alone, gemma3_4b",0.4,0.3614,0.4386
+"language model alone, qwen3.5_4b",0.1682,0.1295,0.2068

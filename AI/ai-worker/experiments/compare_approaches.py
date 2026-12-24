@@ -39,6 +39,7 @@ from experiments.compare_texts import AT_ONCE, load_reports, sentences_of, state
 from experiments.extra_pairs import FULL_MIX
 from experiments.llm_alone import name_changes
 from experiments.paths import HISTORIES, RESULTS, WEIGHTS
+from experiments.ranking import ranked_above
 from experiments.rule_list import fit_limits, holds
 from experiments.unusual import METHODS, Unusual, features, fit_unusual
 from facts import Fact, facts_of
@@ -124,7 +125,7 @@ def fit_yes_no(pairs: list[Pair]) -> Callable[[list[Pair]], np.ndarray]:
     return lambda asked: model.predict(table_of(asked))
 
 
-def share(ok: list[bool], songs: list[str]) -> tuple[float, float, float]:
+def share(ok: list[bool] | list[int], songs: list[str]) -> tuple[float, float, float]:
     """With a 95 % range from drawing the songs again and again."""
     values = {s: np.array([o for o, name in zip(ok, songs, strict=True) if name == s]) for s in sorted(set(songs))}
     rng, names = np.random.default_rng(0), list(values)
@@ -252,7 +253,8 @@ def check_answers() -> tuple[list[Pair], dict[str, list[Names]], dict[str, np.nd
              "anomaly detection": fit_anomaly(learn + extra, UNUSUAL).flags(table_of(pairs)),
              "learned yes or no": fit_yes_no(learn + extra)(pairs),
              "detector v3, without the old version": np.array([bool(detector[key(p)]["found"]) for p in pairs])}
-    flags["regression or anomaly"] = flags["anomaly detection"] | np.array([bool(n) for n in names["logistic regression"]])
+    # added after the first look at the results: naming where possible, and "something else" where not
+    flags["regression, then yes or no"] = flags["learned yes or no"] | np.array([bool(n) for n in names["logistic regression"]])
     return pairs, names, flags
 
 
@@ -292,6 +294,46 @@ def text_against_truth() -> list[dict[str, object]]:
     return rows
 
 
+def prompts() -> list[dict[str, object]]:
+    """The prompts of llm_alone.py on seven tuning songs."""
+    rows = []
+    for file in sorted(ANSWERS.glob("tune-sample__*.json")):
+        _, model, prompt = file.stem.split("__")
+        answers = json.loads(file.read_text(encoding="utf-8"))
+        rows.append({"model": model, "prompt": prompt, "pairs": len(answers),
+                     "exactly_right": round(float(np.mean([a["found"] == a["true"] for a in answers])), 4),
+                     **{f"median_{k}": round(float(np.median([a[k] for a in answers])), 2) for k in ("seconds", "tokens_in", "tokens_out")}})
+    return rows
+
+
+def differences(names: dict[str, list[Names]], pairs: list[Pair]) -> list[dict[str, object]]:
+    """How many more pairs the program gets exactly right than each other approach, on the same drawn songs."""
+    right = {n: [f == true_names(p) for f, p in zip(found, pairs, strict=True)] for n, found in names.items()}
+    ours, songs = right["logistic regression"], [str(p["song"]) for p in pairs]
+    rows = []
+    for name, theirs in right.items():
+        if name != "logistic regression":
+            value, low, high = share([int(a) - int(b) for a, b in zip(ours, theirs, strict=True)], songs)
+            rows.append({"approach": name, "regression_is_better_by": value, "low": low, "high": high})
+    return rows
+
+
+def anomaly_kinds(pairs: list[Pair]) -> list[dict[str, object]]:
+    """All kinds of anomaly detection on the check songs, a second look after `choose` had picked one.
+
+    The rank score does not depend on the limit: the chance that a changed pair looks more unusual than a harmless one."""
+    learn, x = load_pairs("tune") + load_pairs("tune-extra"), table_of(pairs)
+    harmless = np.array([kind_of(p) == "harmless" for p in pairs])
+    rows = []
+    for method in METHODS:
+        model = fit_anomaly(learn, method)
+        unusual = model.score(x)
+        rows.append({"method": method, "rank_score": round(ranked_above(unusual[~harmless], unusual[harmless]), 4),
+                     "changes_noticed": round(float((unusual[~harmless] > model.limit).mean()), 4),
+                     "false_alarms": round(float((unusual[harmless] > model.limit).mean()), 4)})
+    return rows
+
+
 def score() -> None:
     pairs, names, flags = check_answers()
     known = [i for i, p in enumerate(pairs) if p["split"] == "check"]
@@ -315,10 +357,12 @@ def score() -> None:
     per_pair = [{"song": p["song"], "version": p["version"], "true": "; ".join(sorted(true_names(p))),
                  **{n: "; ".join(sorted(found[i])) for n, found in names.items()}, **{n: int(f[i]) for n, f in flags.items()}}
                 for i, p in enumerate(pairs)]
-    texts = text_against_truth()
-    for file, rows in (("noticed", noticed), ("named", named), ("types", by_type), ("pairs", per_pair), ("text", texts)):
+    texts, kinds_of_anomaly = text_against_truth(), anomaly_kinds(pairs)
+    better = differences({n: [found[i] for i in known] for n, found in names.items()}, [pairs[i] for i in known])
+    for file, rows in (("noticed", noticed), ("named", named), ("types", by_type), ("pairs", per_pair), ("text", texts),
+                       ("differences", better), ("anomaly", kinds_of_anomaly), ("prompts", prompts())):
         write_csv(RESULTS / f"approaches_{file}.csv", rows)
-    print(*(r for r in noticed if r["group"] in ("changed", "unknown", "harmless")), *named, *texts, sep="\n")
+    print(*(r for r in noticed if r["group"] in ("changed", "unknown", "harmless")), *named, *texts, *better, *kinds_of_anomaly, sep="\n")
 
 
 def speed() -> None:

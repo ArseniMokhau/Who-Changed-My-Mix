@@ -1,0 +1,361 @@
+approach,group,pairs,flagged,low,high
+rules,changed,400,0.845,0.815,0.8726
+rules,unknown,100,0.23,0.15,0.32
+rules,harmless,160,0.0063,0.0,0.0187
+rules,harmless-16-bit,20,0.0,0.0,0.0
+rules,harmless-48-khz,20,0.0,0.0,0.0
+rules,harmless-aac-160,20,0.0,0.0,0.0
+rules,harmless-mp3-112,20,0.0,0.0,0.0
+rules,harmless-mp3-224,20,0.0,0.0,0.0
+rules,harmless-opus-96,20,0.05,0.0,0.15
+rules,unknown-chorus,20,0.1,0.0,0.25
+rules,unknown-fade-out,20,0.3,0.1,0.5
+rules,unknown-hiss,20,0.35,0.15,0.55
+rules,unknown-saturation,20,0.15,0.0,0.3
+rules,unknown-tremolo,20,0.25,0.1,0.45
+rules,v2,20,0.75,0.55,0.95
+rules,v3,20,1.0,1.0,1.0
+rules,v3-compression,20,0.4,0.2,0.6
+rules,v3-cut,20,1.0,1.0,1.0
+rules,v3-eq,20,0.55,0.35,0.75
+rules,v3-gain,20,1.0,1.0,1.0
+rules,v3-mp3,20,0.0,0.0,0.0
+rules,v3-pitch,20,1.0,1.0,1.0
+rules,v3-replaced,20,1.0,1.0,1.0
+rules,v3-reverb,20,0.8,0.6,0.95
+rules,v3-same,20,0.0,0.0,0.0
+rules,v3-speed,20,1.0,1.0,1.0
+rules,v3-stem-eq,20,0.85,0.7,1.0
+rules,v3-stem-gain,20,0.8,0.6,0.95
+rules,v3-stem-removed,20,0.9,0.75,1.0
+rules,v3-stem-reverb,20,0.5,0.3,0.75
+rules,v3-tempo,20,1.0,1.0,1.0
+rules,v4,20,0.9,0.75,1.0
+rules,v5,20,0.5,0.3,0.7
+rules,v6,20,0.95,0.85,1.0
+rules,v7,20,1.0,1.0,1.0
+rules,v8,20,1.0,1.0,1.0
+logistic regression,changed,400,0.89,0.8625,0.915
+logistic regression,unknown,100,0.11,0.06,0.16
+logistic regression,harmless,160,0.0,0.0,0.0
+logistic regression,harmless-16-bit,20,0.0,0.0,0.0
+logistic regression,harmless-48-khz,20,0.0,0.0,0.0
+logistic regression,harmless-aac-160,20,0.0,0.0,0.0
+logistic regression,harmless-mp3-112,20,0.0,0.0,0.0
+logistic regression,harmless-mp3-224,20,0.0,0.0,0.0
+logistic regression,harmless-opus-96,20,0.0,0.0,0.0
+logistic regression,unknown-chorus,20,0.45,0.25,0.65
+logistic regression,unknown-fade-out,20,0.0,0.0,0.0
+logistic regression,unknown-hiss,20,0.05,0.0,0.15
+logistic regression,unknown-saturation,20,0.05,0.0,0.15
+logistic regression,unknown-tremolo,20,0.0,0.0,0.0
+logistic regression,v2,20,0.9,0.75,1.0
+logistic regression,v3,20,0.95,0.85,1.0
+logistic regression,v3-compression,20,0.75,0.55,0.95
+logistic regression,v3-cut,20,1.0,1.0,1.0
+logistic regression,v3-eq,20,0.95,0.85,1.0
+logistic regression,v3-gain,20,1.0,1.0,1.0
+logistic regression,v3-mp3,20,0.0,0.0,0.0
+logistic regression,v3-pitch,20,1.0,1.0,1.0
+logistic regression,v3-replaced,20,1.0,1.0,1.0
+logistic regression,v3-reverb,20,0.85,0.7,1.0
+logistic regression,v3-same,20,0.0,0.0,0.0
+logistic regression,v3-speed,20,1.0,1.0,1.0
+logistic regression,v3-stem-eq,20,0.6,0.4,0.8
+logistic regression,v3-stem-gain,20,0.85,0.7,1.0
+logistic regression,v3-stem-removed,20,0.9,0.75,1.0
+logistic regression,v3-stem-reverb,20,0.55,0.35,0.75
+logistic regression,v3-tempo,20,1.0,1.0,1.0
+logistic regression,v4,20,0.85,0.7,1.0
+logistic regression,v5,20,0.65,0.45,0.85
+logistic regression,v6,20,1.0,1.0,1.0
+logistic regression,v7,20,1.0,1.0,1.0
+logistic regression,v8,20,1.0,1.0,1.0
+random forest,changed,400,0.9,0.8775,0.925
+random forest,unknown,100,0.1,0.05,0.16
+random forest,harmless,160,0.0,0.0,0.0
+random forest,harmless-16-bit,20,0.0,0.0,0.0
+random forest,harmless-48-khz,20,0.0,0.0,0.0
+random forest,harmless-aac-160,20,0.0,0.0,0.0
+random forest,harmless-mp3-112,20,0.0,0.0,0.0
+random forest,harmless-mp3-224,20,0.0,0.0,0.0
+random forest,harmless-opus-96,20,0.0,0.0,0.0
+random forest,unknown-chorus,20,0.3,0.1,0.5
+random forest,unknown-fade-out,20,0.0,0.0,0.0
+random forest,unknown-hiss,20,0.0,0.0,0.0
+random forest,unknown-saturation,20,0.2,0.05,0.4
+random forest,unknown-tremolo,20,0.0,0.0,0.0
+random forest,v2,20,1.0,1.0,1.0
+random forest,v3,20,0.9,0.75,1.0
+random forest,v3-compression,20,0.8,0.6,0.95
+random forest,v3-cut,20,1.0,1.0,1.0
+random forest,v3-eq,20,1.0,1.0,1.0
+random forest,v3-gain,20,1.0,1.0,1.0
+random forest,v3-mp3,20,0.0,0.0,0.0
+random forest,v3-pitch,20,1.0,1.0,1.0
+random forest,v3-replaced,20,0.95,0.85,1.0
+random forest,v3-reverb,20,0.65,0.45,0.85
+random forest,v3-same,20,0.0,0.0,0.0
+random forest,v3-speed,20,1.0,1.0,1.0
+random forest,v3-stem-eq,20,0.9,0.75,1.0
+random forest,v3-stem-gain,20,0.8,0.6,0.95
+random forest,v3-stem-removed,20,0.95,0.85,1.0
+random forest,v3-stem-reverb,20,0.45,0.25,0.65
+random forest,v3-tempo,20,1.0,1.0,1.0
+random forest,v4,20,0.85,0.65,1.0
+random forest,v5,20,0.75,0.55,0.95
+random forest,v6,20,1.0,1.0,1.0
+random forest,v7,20,1.0,1.0,1.0
+random forest,v8,20,1.0,1.0,1.0
+"language model alone, gemma3_4b",changed,400,1.0,1.0,1.0
+"language model alone, gemma3_4b",unknown,100,1.0,1.0,1.0
+"language model alone, gemma3_4b",harmless,160,0.775,0.7125,0.8438
+"language model alone, gemma3_4b",harmless-16-bit,20,0.35,0.15,0.55
+"language model alone, gemma3_4b",harmless-48-khz,20,0.5,0.25,0.7
+"language model alone, gemma3_4b",harmless-aac-160,20,1.0,1.0,1.0
+"language model alone, gemma3_4b",harmless-mp3-112,20,1.0,1.0,1.0
+"language model alone, gemma3_4b",harmless-mp3-224,20,1.0,1.0,1.0
+"language model alone, gemma3_4b",harmless-opus-96,20,1.0,1.0,1.0
+"language model alone, gemma3_4b",unknown-chorus,20,1.0,1.0,1.0
+"language model alone, gemma3_4b",unknown-fade-out,20,1.0,1.0,1.0
+"language model alone, gemma3_4b",unknown-hiss,20,1.0,1.0,1.0
+"language model alone, gemma3_4b",unknown-saturation,20,1.0,1.0,1.0
+"language model alone, gemma3_4b",unknown-tremolo,20,1.0,1.0,1.0
+"language model alone, gemma3_4b",v2,20,1.0,1.0,1.0
+"language model alone, gemma3_4b",v3,20,1.0,1.0,1.0
+"language model alone, gemma3_4b",v3-compression,20,1.0,1.0,1.0
+"language model alone, gemma3_4b",v3-cut,20,1.0,1.0,1.0
+"language model alone, gemma3_4b",v3-eq,20,1.0,1.0,1.0
+"language model alone, gemma3_4b",v3-gain,20,1.0,1.0,1.0
+"language model alone, gemma3_4b",v3-mp3,20,1.0,1.0,1.0
+"language model alone, gemma3_4b",v3-pitch,20,1.0,1.0,1.0
+"language model alone, gemma3_4b",v3-replaced,20,1.0,1.0,1.0
+"language model alone, gemma3_4b",v3-reverb,20,1.0,1.0,1.0
+"language model alone, gemma3_4b",v3-same,20,0.35,0.15,0.55
+"language model alone, gemma3_4b",v3-speed,20,1.0,1.0,1.0
+"language model alone, gemma3_4b",v3-stem-eq,20,1.0,1.0,1.0
+"language model alone, gemma3_4b",v3-stem-gain,20,1.0,1.0,1.0
+"language model alone, gemma3_4b",v3-stem-removed,20,1.0,1.0,1.0
+"language model alone, gemma3_4b",v3-stem-reverb,20,1.0,1.0,1.0
+"language model alone, gemma3_4b",v3-tempo,20,1.0,1.0,1.0
+"language model alone, gemma3_4b",v4,20,1.0,1.0,1.0
+"language model alone, gemma3_4b",v5,20,1.0,1.0,1.0
+"language model alone, gemma3_4b",v6,20,1.0,1.0,1.0
+"language model alone, gemma3_4b",v7,20,1.0,1.0,1.0
+"language model alone, gemma3_4b",v8,20,1.0,1.0,1.0
+"language model alone, qwen3.5_4b",changed,400,0.9975,0.9925,1.0
+"language model alone, qwen3.5_4b",unknown,100,0.93,0.88,0.97
+"language model alone, qwen3.5_4b",harmless,160,0.3875,0.3375,0.4437
+"language model alone, qwen3.5_4b",harmless-16-bit,20,0.0,0.0,0.0
+"language model alone, qwen3.5_4b",harmless-48-khz,20,0.0,0.0,0.0
+"language model alone, qwen3.5_4b",harmless-aac-160,20,0.25,0.0988,0.45
+"language model alone, qwen3.5_4b",harmless-mp3-112,20,1.0,1.0,1.0
+"language model alone, qwen3.5_4b",harmless-mp3-224,20,0.75,0.55,0.95
+"language model alone, qwen3.5_4b",harmless-opus-96,20,0.3,0.1,0.5
+"language model alone, qwen3.5_4b",unknown-chorus,20,1.0,1.0,1.0
+"language model alone, qwen3.5_4b",unknown-fade-out,20,0.85,0.65,1.0
+"language model alone, qwen3.5_4b",unknown-hiss,20,0.8,0.6,0.95
+"language model alone, qwen3.5_4b",unknown-saturation,20,1.0,1.0,1.0
+"language model alone, qwen3.5_4b",unknown-tremolo,20,1.0,1.0,1.0
+"language model alone, qwen3.5_4b",v2,20,1.0,1.0,1.0
+"language model alone, qwen3.5_4b",v3,20,1.0,1.0,1.0
+"language model alone, qwen3.5_4b",v3-compression,20,1.0,1.0,1.0
+"language model alone, qwen3.5_4b",v3-cut,20,1.0,1.0,1.0
+"language model alone, qwen3.5_4b",v3-eq,20,1.0,1.0,1.0
+"language model alone, qwen3.5_4b",v3-gain,20,1.0,1.0,1.0
+"language model alone, qwen3.5_4b",v3-mp3,20,0.8,0.65,0.95
+"language model alone, qwen3.5_4b",v3-pitch,20,1.0,1.0,1.0
+"language model alone, qwen3.5_4b",v3-replaced,20,1.0,1.0,1.0
+"language model alone, qwen3.5_4b",v3-reverb,20,1.0,1.0,1.0
+"language model alone, qwen3.5_4b",v3-same,20,0.0,0.0,0.0
+"language model alone, qwen3.5_4b",v3-speed,20,1.0,1.0,1.0
+"language model alone, qwen3.5_4b",v3-stem-eq,20,0.95,0.85,1.0
+"language model alone, qwen3.5_4b",v3-stem-gain,20,1.0,1.0,1.0
+"language model alone, qwen3.5_4b",v3-stem-removed,20,1.0,1.0,1.0
+"language model alone, qwen3.5_4b",v3-stem-reverb,20,1.0,1.0,1.0
+"language model alone, qwen3.5_4b",v3-tempo,20,1.0,1.0,1.0
+"language model alone, qwen3.5_4b",v4,20,1.0,1.0,1.0
+"language model alone, qwen3.5_4b",v5,20,1.0,1.0,1.0
+"language model alone, qwen3.5_4b",v6,20,1.0,1.0,1.0
+"language model alone, qwen3.5_4b",v7,20,1.0,1.0,1.0
+"language model alone, qwen3.5_4b",v8,20,1.0,1.0,1.0
+any difference in the samples,changed,400,1.0,1.0,1.0
+any difference in the samples,unknown,100,1.0,1.0,1.0
+any difference in the samples,harmless,160,0.9187,0.8938,0.9437
+any difference in the samples,harmless-16-bit,20,1.0,1.0,1.0
+any difference in the samples,harmless-48-khz,20,1.0,1.0,1.0
+any difference in the samples,harmless-aac-160,20,1.0,1.0,1.0
+any difference in the samples,harmless-mp3-112,20,1.0,1.0,1.0
+any difference in the samples,harmless-mp3-224,20,1.0,1.0,1.0
+any difference in the samples,harmless-opus-96,20,1.0,1.0,1.0
+any difference in the samples,unknown-chorus,20,1.0,1.0,1.0
+any difference in the samples,unknown-fade-out,20,1.0,1.0,1.0
+any difference in the samples,unknown-hiss,20,1.0,1.0,1.0
+any difference in the samples,unknown-saturation,20,1.0,1.0,1.0
+any difference in the samples,unknown-tremolo,20,1.0,1.0,1.0
+any difference in the samples,v2,20,1.0,1.0,1.0
+any difference in the samples,v3,20,1.0,1.0,1.0
+any difference in the samples,v3-compression,20,1.0,1.0,1.0
+any difference in the samples,v3-cut,20,1.0,1.0,1.0
+any difference in the samples,v3-eq,20,1.0,1.0,1.0
+any difference in the samples,v3-gain,20,1.0,1.0,1.0
+any difference in the samples,v3-mp3,20,1.0,1.0,1.0
+any difference in the samples,v3-pitch,20,1.0,1.0,1.0
+any difference in the samples,v3-replaced,20,1.0,1.0,1.0
+any difference in the samples,v3-reverb,20,1.0,1.0,1.0
+any difference in the samples,v3-same,20,0.35,0.15,0.55
+any difference in the samples,v3-speed,20,1.0,1.0,1.0
+any difference in the samples,v3-stem-eq,20,1.0,1.0,1.0
+any difference in the samples,v3-stem-gain,20,1.0,1.0,1.0
+any difference in the samples,v3-stem-removed,20,1.0,1.0,1.0
+any difference in the samples,v3-stem-reverb,20,1.0,1.0,1.0
+any difference in the samples,v3-tempo,20,1.0,1.0,1.0
+any difference in the samples,v4,20,1.0,1.0,1.0
+any difference in the samples,v5,20,1.0,1.0,1.0
+any difference in the samples,v6,20,1.0,1.0,1.0
+any difference in the samples,v7,20,1.0,1.0,1.0
+any difference in the samples,v8,20,1.0,1.0,1.0
+anomaly detection,changed,400,0.995,0.9875,1.0
+anomaly detection,unknown,100,0.99,0.97,1.0
+anomaly detection,harmless,160,0.1875,0.0938,0.2938
+anomaly detection,harmless-16-bit,20,0.0,0.0,0.0
+anomaly detection,harmless-48-khz,20,0.0,0.0,0.0
+anomaly detection,harmless-aac-160,20,0.25,0.1,0.45
+anomaly detection,harmless-mp3-112,20,0.3,0.1,0.5
+anomaly detection,harmless-mp3-224,20,0.25,0.1,0.45
+anomaly detection,harmless-opus-96,20,0.4,0.2,0.6
+anomaly detection,unknown-chorus,20,1.0,1.0,1.0
+anomaly detection,unknown-fade-out,20,0.95,0.85,1.0
+anomaly detection,unknown-hiss,20,1.0,1.0,1.0
+anomaly detection,unknown-saturation,20,1.0,1.0,1.0
+anomaly detection,unknown-tremolo,20,1.0,1.0,1.0
+anomaly detection,v2,20,1.0,1.0,1.0
+anomaly detection,v3,20,1.0,1.0,1.0
+anomaly detection,v3-compression,20,1.0,1.0,1.0
+anomaly detection,v3-cut,20,1.0,1.0,1.0
+anomaly detection,v3-eq,20,1.0,1.0,1.0
+anomaly detection,v3-gain,20,1.0,1.0,1.0
+anomaly detection,v3-mp3,20,0.3,0.1,0.5
+anomaly detection,v3-pitch,20,1.0,1.0,1.0
+anomaly detection,v3-replaced,20,1.0,1.0,1.0
+anomaly detection,v3-reverb,20,1.0,1.0,1.0
+anomaly detection,v3-same,20,0.0,0.0,0.0
+anomaly detection,v3-speed,20,1.0,1.0,1.0
+anomaly detection,v3-stem-eq,20,0.9,0.75,1.0
+anomaly detection,v3-stem-gain,20,1.0,1.0,1.0
+anomaly detection,v3-stem-removed,20,1.0,1.0,1.0
+anomaly detection,v3-stem-reverb,20,1.0,1.0,1.0
+anomaly detection,v3-tempo,20,1.0,1.0,1.0
+anomaly detection,v4,20,1.0,1.0,1.0
+anomaly detection,v5,20,1.0,1.0,1.0
+anomaly detection,v6,20,1.0,1.0,1.0
+anomaly detection,v7,20,1.0,1.0,1.0
+anomaly detection,v8,20,1.0,1.0,1.0
+learned yes or no,changed,400,0.935,0.915,0.9525
+learned yes or no,unknown,100,0.91,0.85,0.96
+learned yes or no,harmless,160,0.0063,0.0,0.0187
+learned yes or no,harmless-16-bit,20,0.0,0.0,0.0
+learned yes or no,harmless-48-khz,20,0.0,0.0,0.0
+learned yes or no,harmless-aac-160,20,0.0,0.0,0.0
+learned yes or no,harmless-mp3-112,20,0.0,0.0,0.0
+learned yes or no,harmless-mp3-224,20,0.0,0.0,0.0
+learned yes or no,harmless-opus-96,20,0.05,0.0,0.15
+learned yes or no,unknown-chorus,20,1.0,1.0,1.0
+learned yes or no,unknown-fade-out,20,0.8,0.6,0.95
+learned yes or no,unknown-hiss,20,0.9,0.75,1.0
+learned yes or no,unknown-saturation,20,1.0,1.0,1.0
+learned yes or no,unknown-tremolo,20,0.85,0.7,1.0
+learned yes or no,v2,20,1.0,1.0,1.0
+learned yes or no,v3,20,1.0,1.0,1.0
+learned yes or no,v3-compression,20,0.95,0.85,1.0
+learned yes or no,v3-cut,20,1.0,1.0,1.0
+learned yes or no,v3-eq,20,0.95,0.85,1.0
+learned yes or no,v3-gain,20,0.75,0.55,0.9
+learned yes or no,v3-mp3,20,0.0,0.0,0.0
+learned yes or no,v3-pitch,20,1.0,1.0,1.0
+learned yes or no,v3-replaced,20,1.0,1.0,1.0
+learned yes or no,v3-reverb,20,1.0,1.0,1.0
+learned yes or no,v3-same,20,0.0,0.0,0.0
+learned yes or no,v3-speed,20,1.0,1.0,1.0
+learned yes or no,v3-stem-eq,20,0.75,0.55,0.95
+learned yes or no,v3-stem-gain,20,1.0,1.0,1.0
+learned yes or no,v3-stem-removed,20,1.0,1.0,1.0
+learned yes or no,v3-stem-reverb,20,0.85,0.7,1.0
+learned yes or no,v3-tempo,20,0.85,0.65,1.0
+learned yes or no,v4,20,1.0,1.0,1.0
+learned yes or no,v5,20,0.6,0.4,0.8
+learned yes or no,v6,20,1.0,1.0,1.0
+learned yes or no,v7,20,1.0,1.0,1.0
+learned yes or no,v8,20,1.0,1.0,1.0
+"detector v3, without the old version",changed,400,0.0475,0.025,0.07
+"detector v3, without the old version",unknown,100,0.0,0.0,0.0
+"detector v3, without the old version",harmless,160,0.0,0.0,0.0
+"detector v3, without the old version",harmless-16-bit,20,0.0,0.0,0.0
+"detector v3, without the old version",harmless-48-khz,20,0.0,0.0,0.0
+"detector v3, without the old version",harmless-aac-160,20,0.0,0.0,0.0
+"detector v3, without the old version",harmless-mp3-112,20,0.0,0.0,0.0
+"detector v3, without the old version",harmless-mp3-224,20,0.0,0.0,0.0
+"detector v3, without the old version",harmless-opus-96,20,0.0,0.0,0.0
+"detector v3, without the old version",unknown-chorus,20,0.0,0.0,0.0
+"detector v3, without the old version",unknown-fade-out,20,0.0,0.0,0.0
+"detector v3, without the old version",unknown-hiss,20,0.0,0.0,0.0
+"detector v3, without the old version",unknown-saturation,20,0.0,0.0,0.0
+"detector v3, without the old version",unknown-tremolo,20,0.0,0.0,0.0
+"detector v3, without the old version",v2,20,0.0,0.0,0.0
+"detector v3, without the old version",v3,20,0.0,0.0,0.0
+"detector v3, without the old version",v3-compression,20,0.0,0.0,0.0
+"detector v3, without the old version",v3-cut,20,0.0,0.0,0.0
+"detector v3, without the old version",v3-eq,20,0.0,0.0,0.0
+"detector v3, without the old version",v3-gain,20,0.0,0.0,0.0
+"detector v3, without the old version",v3-mp3,20,0.0,0.0,0.0
+"detector v3, without the old version",v3-pitch,20,0.3,0.1,0.5
+"detector v3, without the old version",v3-replaced,20,0.0,0.0,0.0
+"detector v3, without the old version",v3-reverb,20,0.0,0.0,0.0
+"detector v3, without the old version",v3-same,20,0.0,0.0,0.0
+"detector v3, without the old version",v3-speed,20,0.15,0.0,0.3
+"detector v3, without the old version",v3-stem-eq,20,0.0,0.0,0.0
+"detector v3, without the old version",v3-stem-gain,20,0.0,0.0,0.0
+"detector v3, without the old version",v3-stem-removed,20,0.05,0.0,0.15
+"detector v3, without the old version",v3-stem-reverb,20,0.0,0.0,0.0
+"detector v3, without the old version",v3-tempo,20,0.1,0.0,0.25
+"detector v3, without the old version",v4,20,0.05,0.0,0.15
+"detector v3, without the old version",v5,20,0.0,0.0,0.0
+"detector v3, without the old version",v6,20,0.0,0.0,0.0
+"detector v3, without the old version",v7,20,0.0,0.0,0.0
+"detector v3, without the old version",v8,20,0.3,0.1,0.5
+"regression, then yes or no",changed,400,0.9875,0.9775,0.995
+"regression, then yes or no",unknown,100,0.91,0.85,0.96
+"regression, then yes or no",harmless,160,0.0063,0.0,0.0187
+"regression, then yes or no",harmless-16-bit,20,0.0,0.0,0.0
+"regression, then yes or no",harmless-48-khz,20,0.0,0.0,0.0
+"regression, then yes or no",harmless-aac-160,20,0.0,0.0,0.0
+"regression, then yes or no",harmless-mp3-112,20,0.0,0.0,0.0
+"regression, then yes or no",harmless-mp3-224,20,0.0,0.0,0.0
+"regression, then yes or no",harmless-opus-96,20,0.05,0.0,0.15
+"regression, then yes or no",unknown-chorus,20,1.0,1.0,1.0
+"regression, then yes or no",unknown-fade-out,20,0.8,0.6,0.95
+"regression, then yes or no",unknown-hiss,20,0.9,0.75,1.0
+"regression, then yes or no",unknown-saturation,20,1.0,1.0,1.0
+"regression, then yes or no",unknown-tremolo,20,0.85,0.7,1.0
+"regression, then yes or no",v2,20,1.0,1.0,1.0
+"regression, then yes or no",v3,20,1.0,1.0,1.0
+"regression, then yes or no",v3-compression,20,0.95,0.85,1.0
+"regression, then yes or no",v3-cut,20,1.0,1.0,1.0
+"regression, then yes or no",v3-eq,20,1.0,1.0,1.0
+"regression, then yes or no",v3-gain,20,1.0,1.0,1.0
+"regression, then yes or no",v3-mp3,20,0.0,0.0,0.0
+"regression, then yes or no",v3-pitch,20,1.0,1.0,1.0
+"regression, then yes or no",v3-replaced,20,1.0,1.0,1.0
+"regression, then yes or no",v3-reverb,20,1.0,1.0,1.0
+"regression, then yes or no",v3-same,20,0.0,0.0,0.0
+"regression, then yes or no",v3-speed,20,1.0,1.0,1.0
+"regression, then yes or no",v3-stem-eq,20,0.9,0.75,1.0
+"regression, then yes or no",v3-stem-gain,20,1.0,1.0,1.0
+"regression, then yes or no",v3-stem-removed,20,1.0,1.0,1.0
+"regression, then yes or no",v3-stem-reverb,20,0.95,0.85,1.0
+"regression, then yes or no",v3-tempo,20,1.0,1.0,1.0
+"regression, then yes or no",v4,20,1.0,1.0,1.0
+"regression, then yes or no",v5,20,0.95,0.85,1.0
+"regression, then yes or no",v6,20,1.0,1.0,1.0
+"regression, then yes or no",v7,20,1.0,1.0,1.0
+"regression, then yes or no",v8,20,1.0,1.0,1.0

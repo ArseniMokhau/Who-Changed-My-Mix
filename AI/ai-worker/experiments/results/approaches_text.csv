@@ -1,0 +1,5 @@
+model,text,exactly_right,low,high,types_exactly_right,changes,said,said_and_true,correct,complete,amounts,amounts_close
+gemma3_4b,only sentences of the model,0.7091,0.6636,0.7523,0.7205,460,376,341,0.9069,0.7413,230,0.9087
+gemma3_4b,complete text,0.825,0.7864,0.8614,0.8364,460,430,395,0.9186,0.8587,284,0.912
+qwen3.5_4b,only sentences of the model,0.825,0.7864,0.8614,0.8364,460,430,395,0.9186,0.8587,284,0.912
+qwen3.5_4b,complete text,0.825,0.7864,0.8614,0.8364,460,430,395,0.9186,0.8587,284,0.912
