@@ -364,3 +364,23 @@ Branch `feat/version-comparison`, not merged. It is P5 of the project plan. Resu
 - **Anomaly detection** notices 99 % of the changes but flags 18.8 % of the harmless copies. A learned yes or no classifier flags 0.6 % and still recognises 91 % of the unknown changes.
 - **No new package.**
 - **Open:** a sentence like "something was changed that we cannot name", based on the yes or no classifier. It would come with P6 and has to be tested on the final songs.
+
+---
+
+## Milestone 14: comparisons in the API, the command line and the dashboard (24 December 2026)
+
+Branch `feat/version-comparison`, not merged. It is P6 of the project plan.
+
+- **API:** `POST /api/comparisons` compares two versions of a track, or a version with a file that is not registered. The API gives both sounds to the worker, asks the language model through Ollama and lets the worker check the answer. New module `comparisons`, new table `comparisons`.
+- **Worker:** a second kind of job in the same loop (`comparison_job.py`). It now takes the oldest job first; before, it took the newest one, so an early upload could wait for a long time.
+- **"Something was changed, but the program cannot say what":** the yes or no classifier of milestone 13 is now in the program (`changed.py`, `changed_rule.json`). It gives the same answers as in the experiment on all 660 pairs.
+- **Command line:** `npm run wcmm` lists tracks, shows a history, checks a file, compares and registers.
+- **Dashboard:** the versions page shows the history as a timeline with a button "What changed since …?". New pages: a comparison (`/comparisons/:id`) and *Check a file* (`/check`), which also leads to the detector when there is no earlier version.
+- **Error messages:** a failed comparison no longer shows internal file paths. The reason is in the log of the worker.
+- **Docker:** the image of the worker now contains the model that separates the instruments. Ollama stays outside, on the computer itself.
+- **Tested end to end** with a separate database, storage and chain: eight signed versions of a test song, every step compared, plus files with an unknown change and a harmless MP3 copy. Also Ollama switched off, a missing file, wrong input, dark mode and 360 px.
+  Seven steps: six were named correctly, a louder drum stem was only noticed. Comparing the first with the last version did not name the cut and the tempo change, although both were measured correctly.
+- **Docker images:** the API and the worker were built and run as containers next to the test services. The check of a file (FFmpeg inside the image), a comparison and the text from Ollama on the computer all worked. The whole `docker compose up` was not repeated.
+- **Time:** a song of 3:39 took 16 s with a graphics card and 58 s without; up to 1.6 GB of graphics memory and 3.1 GB of memory.
+- **No new package.**
+- **Open:** the yes or no answer has to be tested on the final songs (P7). A real MetaMask was not tested. Comparisons are not deleted.

@@ -301,8 +301,22 @@ const found = exact.length &gt; 0
 <tr><td>Language model Qwen 3.5</td><td class="n">99.8%</td><td class="n">93.0%</td><td class="n">38.8%</td></tr>
 </table>
 <p>The first two columns should be high and the last one low. Our model has a blind spot: it can only find what it has a name for. Anomaly detection has almost no blind spot, but it is a nervous guard that stops about every fifth honest traveller. The yes or no model is the best mix.</p>
-<div class="idea"><b>What we take from it.</b> Each approach gets the job it is good at. The learned model names the changes and the language model only writes. The yes or no model could later add one honest sentence: "Something was changed that we cannot name." That sentence is a plan, it is not in the program yet.</div>
+<div class="idea"><b>What we take from it.</b> Each approach gets the job it is good at. The learned model names the changes and the language model only writes. The yes or no model can add one honest sentence when no name fits. Change 20 puts it into the program.</div>
 <div class="warn"><b>Know the limits.</b> We made all test files ourselves. We also tested only two small language models. A much larger one may judge better, but we had no access to a paid service.</div>
+
+<h2>Change 20: "Something was changed, but the program cannot say what"</h2>
+<p><b>The problem.</b> The program can only find changes it has a name for. If somebody added hiss or a fade-out, it said "No changes were found". That sounds like an all-clear, and it was wrong.</p>
+<p><b>What we did.</b> The yes or no model from change 19 is now a second opinion. It is asked in every report, but its answer only counts when no change was named:</p>
+<pre><code>"unnamed_change": not changes and changed is not None and changed &gt; SURE</code></pre>
+<table>
+<tr><th style="width:34%">Decision</th><th>Why</th></tr>
+<tr><td>It gets the same clues as the naming model</td><td>Nothing new has to be measured, so it costs almost no time.</td></tr>
+<tr><td>Yes or no model, not anomaly detection</td><td>Anomaly detection flagged 18.8% of the harmless copies, this one 0.6%. A warning that is often wrong is soon ignored.</td></tr>
+<tr><td>Its numbers are in a small file, <code>changed_rule.json</code></td><td>They can be read, and learned again with one command. On all 660 pairs the program gives the same answers as the experiment.</td></tr>
+<tr><td>Not asked when the instruments are not separated</td><td>It learned with the clues of all four instrument groups. Without them it would only guess.</td></tr>
+</table>
+<p><b>A first try.</b> We compared a song with copies of itself. Saturation (a warm distortion), a fade-out and drums that were 4.5 dB louder all gave "Something was changed". The same song as an MP3 gave "No changes were found".</p>
+<div class="warn"><b>Know the limits.</b> We decided to combine both models after we had seen the results on the check songs. That is a little like choosing the questions after reading the answers. The fair test on 25 untouched songs comes later. And we saw a new weak point: with eight steps between two versions, the cut and the tempo change were measured but not named.</div>
 
 <h2>Where the model stands in the app</h2>
 <p>The app uses <b>v3</b>. The pictures in this section were made with v2, but the weak points are the same.</p>

@@ -2,11 +2,11 @@
 <table>
 <tr><th>Part</th><th class="n">Tests</th><th>Examples</th></tr>
 <tr><td>Contract</td><td class="n">17</td><td>Foreign signature, unknown parent, one bad version among good ones</td></tr>
-<tr><td>API</td><td class="n">91</td><td>Rules, batches, signatures, standard copies, integrity check</td></tr>
-<tr><td>Dashboard</td><td class="n">102</td><td>Texts for every state, checks before signing</td></tr>
-<tr><td>Worker</td><td class="n">179</td><td>Edits, model, lining up two versions, naming changes, checking texts, comparing approaches</td></tr>
+<tr><td>API</td><td class="n">111</td><td>Rules, batches, signatures, standard copies, integrity check, comparisons</td></tr>
+<tr><td>Dashboard</td><td class="n">116</td><td>Texts for every state, checks before signing, history, comparison page</td></tr>
+<tr><td>Worker</td><td class="n">186</td><td>Edits, model, lining up two versions, naming changes, checking texts, comparing approaches, comparison jobs</td></tr>
 </table>
-<p>These tests check single parts. We also ran the whole path once with real signatures: upload, sign, wait for the chain, check, then break things and check again.</p>
+<p>These tests check single parts. We also ran the whole path once with real signatures: upload, sign, wait for the chain, check, then break things and check again. For the comparisons we registered eight versions of a test song with three authors and looked at every page in a real browser: light, dark and as narrow as a phone.</p>
 <p>Business rules are plain functions without database or network. <code>pickBatch</code>, for example, gets a list and returns a list. That is why they are easy to test.</p>
 
 <h2>What the system cannot do</h2>
@@ -15,8 +15,9 @@
 <li><b>No accounts.</b> Everybody who reaches the API can upload. Uploads that are never signed are not cleaned up.</li>
 <li><b>The test chain forgets.</b> It lives in memory. After a restart everything shows <code>CHAIN_MISMATCH</code> until it is registered again.</li>
 <li><b>Public test key.</b> The server uses a key that every Hardhat user knows. That is fine on a laptop and nowhere else.</li>
-<li><b>The dashboard cannot compare versions yet.</b> Only the command line can.</li>
-<li><b>Not tested yet:</b> the real MetaMask, and the Docker image of the API with FFmpeg inside.</li>
+<li><b>Comparisons are not deleted.</b> The two sounds are, but the reports stay in the database.</li>
+<li><b>The page cannot play the files.</b> To hear a difference, open them in your own player.</li>
+<li><b>Not tested yet:</b> the real MetaMask.</li>
 </ul>
 
 <h2>Try it yourself</h2>
@@ -26,5 +27,7 @@
 <li>Register a file as an original and wait about half a minute.</li>
 <li>Check the same file. It should be a registered original.</li>
 <li>Go to <i>Versions</i>, create a track, upload a version and sign it with a wallet.</li>
+<li>Change the song in any audio program, upload it as a second version made from the first, and press <i>What changed since …?</i></li>
+<li>Go to <i>Check a file</i> and choose any of these files.</li>
 </ol>
 <p>The model needs its weights in <code>AI/ai-worker/weights/v3/</code>. They are not in Git. Without them the check of the chain still works, and the analysis ends as "failed" with the reason.</p>

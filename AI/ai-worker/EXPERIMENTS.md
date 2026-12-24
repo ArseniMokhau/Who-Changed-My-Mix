@@ -1153,8 +1153,29 @@ The choice between rules, regression and anomaly detection costs nothing. The ra
 ### What follows
 
 1. Keep the logistic regression for naming the changes, and the language model for wording only.
-2. Add the yes or no classifier as a second opinion. When no change is named but the classifier says *changed*, the report can say "something was changed that we cannot name". Together they notice 98.8 % of the known and 91.0 % of the unknown changes with one false alarm in 160. This combination was put together after the results were seen, so it needs the final songs as a test. It is **not in the program yet**.
+2. Add the yes or no classifier as a second opinion. When no change is named but the classifier says *changed*, the report can say "something was changed that we cannot name". Together they notice 98.8 % of the known and 91.0 % of the unknown changes with one false alarm in 160. This combination was put together after the results were seen, so it needs the final songs as a test. It has been in the program since milestone 14 (see below).
 3. Use the detector only when there is no earlier version.
+
+### In the program
+
+The yes or no classifier is trained by `python -m experiments.compare_approaches rule`, which writes `changed_rule.json`. `changed.py` uses it in every report made with stems. On all 660 pairs it gives the same answers as the experiment.
+
+`report.py` on a whole song of 219 s, measured on one song: 16 s on the graphics card (RTX 4060, 1.6 GB of its memory reserved) and 57.6 s on the CPU, with at most 3.1 GB of memory. The language model comes on top.
+
+One history of the check set (`BKS - Bulldozer`, v1 to v8) went through the whole system:
+
+| Compared | True change | Answer |
+|---|---|---|
+| v1 → v2 | other instruments added | the same, 99 % |
+| v2 → v3 | vocals added | the same, 90 % |
+| v3 → v4 | drums +4.5 dB | "something was changed" |
+| v4 → v5 | reverb on the other instruments | the same, 52 % |
+| v5 → v6 | EQ, compression, gain | all three |
+| v6 → v7 | 6.9 s cut at 25.4 s | the same, 100 % |
+| v7 → v8 | tempo × 1.092 | the same, 99 % |
+| v1 → v8 | all of the above | gain and both added stems; **no cut, no tempo** |
+
+The last row is a weak point. The measures were right (tempo × 1.0916, 6.9 s missing), but the classifier learned from single steps and the many other differences made it doubt. It is one example, not a measurement: comparisons over several steps need a test of their own.
 
 ### Limits
 

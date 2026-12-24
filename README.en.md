@@ -45,6 +45,13 @@ Every upload goes down two paths at once.
 2. The author's browser wallet signs the hash of the file, the hashes of the parents and the hash of the description. The browser first computes the hashes itself, so nobody signs something else by accident. Signing is free.
 3. The backend sends signed versions to the contract and pays for the transaction. The contract checks the signature, so the backend cannot invent an author.
 4. An integrity check tells which registered version a file is, who signed it, when, where it stands in the history, and whether the stored files are still intact. If only the tags of a file changed, it reports the same sound in another file.
+**Comparisons** say what was changed between two versions, or between a version and a file that is not registered.
+
+1. The API hands both sounds to the AI worker. The worker lines them up, separates the instruments, measures each one and names the changes. The report is ready at this point, with a text of fixed sentences.
+2. If [Ollama](https://ollama.com) is running, the API asks a small language model to word the text. The worker checks every sentence against the report and replaces those that do not fit. If Ollama does not answer, the fixed sentences stay.
+3. When something was changed that the program has no name for, it says: "Something was changed, but the program cannot say what."
+
+A song of 3:39 took 16 s with a graphics card (RTX 4060) and 58 s without one.
 
 **Registering an original** writes its hash to the chain. A chain write takes blocks to settle, so the API never waits for it: the song is saved as `PENDING`, and a background job sends all waiting songs in one `registerBatch` transaction every few seconds and marks them `CONFIRMED` once enough blocks are on top.
 
@@ -54,11 +61,13 @@ The **dashboard** shows the chain status, totals, both forms and the latest resu
  Browser (dashboard :3001)
         │ HTTP
         ▼
- NestJS API (:3000) ──── PostgreSQL (songs, audio_metadata, tracks, versions)
+ NestJS API (:3000) ──── PostgreSQL (songs, audio_metadata, tracks, versions, comparisons)
    │        │   ▲
    │        │   └── webhook with the AI result
    │        ▼
    │     Redis queue ──► Python AI worker (:8000)
+   │
+   ├── HTTP ──► Ollama (:11434), optional, words the comparisons
    │
    ├── S3 ──► SeaweedFS (:8333) with the files of the versions
    │
@@ -85,7 +94,7 @@ The **dashboard** shows the chain status, totals, both forms and the latest resu
 /
 ├── API/
 │   ├── docker-compose.yml   # PostgreSQL, Redis, file storage, local chain and its deploy job
-│   └── main-api/            # NestJS API: uploads, songs, versions, verifications, blockchain, webhooks
+│   └── main-api/            # NestJS API: uploads, songs, versions, comparisons, verifications, blockchain, webhooks
 ├── AI/
 │   └── ai-worker/           # FastAPI worker: queue consumer, model, training scripts
 ├── BLOCKCHAIN/              # Hardhat project: AudioRegistry contract, tests, deploy script
@@ -122,7 +131,9 @@ The **dashboard** shows the chain status, totals, both forms and the latest resu
 docker compose up -d --build
 ```
 
-Run it in the repository root. It builds and starts PostgreSQL, Redis, the file storage, the local chain (and deploys the contract), the API, the AI worker and the dashboard. The first build takes several minutes, mostly for PyTorch.
+Run it in the repository root. It builds and starts PostgreSQL, Redis, the file storage, the local chain (and deploys the contract), the API, the AI worker and the dashboard. The first build takes several minutes, mostly for PyTorch and the model that separates instruments.
+
+The language model is not part of it. Install [Ollama](https://ollama.com) on your computer, run `ollama pull qwen3.5:4b` once (3.3 GB) and leave Ollama running. Without it everything works, but the comparisons keep their fixed sentences.
 
 - Dashboard: http://localhost:3001
 - API: http://localhost:3000
@@ -200,11 +211,26 @@ The deploy step writes `BLOCKCHAIN/deployments/localhost.json` (address, chain i
 
 - `songs` module: registering originals, the background batcher that moves them onto the chain, and the song list.
 - `versions` module: tracks and their versions, the signature check, the background batcher for versions and the integrity check.
+- `comparisons` module: starts comparisons, takes the results of the worker and asks the language model.
 - `storage` module: the only code that talks to the file storage.
 - `audio` module: uploads, verifications, the queue for the AI worker and the webhook for its results.
 - `blockchain` module: the only code that talks to the chain, through ethers.
 
 TypeORM creates and updates the tables itself (`synchronize: true`, development only). The database and Redis connection settings come from environment variables (see [Configuration](#configuration)); the defaults match `API/docker-compose.yml`.
+
+### Command line
+
+The same things without the dashboard, from `API/main-api` with the API running. `--json` prints the raw answer.
+
+```bash
+npm run wcmm -- tracks
+npm run wcmm -- history <track id>
+npm run wcmm -- check path/to/file.wav
+npm run wcmm -- compare <version id> <version id or path/to/file.wav>
+npm run wcmm -- register path/to/mix.wav --track "My song" --type mix --author Anna --change mix --parent <version id>
+```
+
+`register` signs with the key in `WCMM_PRIVATE_KEY`. Use a test key there, never one that holds money.
 
 ### AI worker
 
@@ -212,7 +238,7 @@ TypeORM creates and updates the tables itself (`synchronize: true`, development 
 
 The model (`model.py`, version v3) listens to 3-second segments and gives one yes/no answer per edit: `time_stretch`, `pitch_shift` and `resample` (a plain speed change, pitch included). It sees each segment as two spectrograms and a picture made for pitch. Reverb, strong echo, EQ, compression and MP3 are added to its training clips at random, so that it learns to ignore them. Each answer is averaged over up to 20 segments; above 0.5 the edit counts as found, so one file can have several. The `label` is the most likely edit and the score its average probability. The model often confuses the three edits, so the dashboard says "speed or pitch probably changed" and names the type only as the closest match. The older v2 (without the pitch picture) and v1 (one class per segment, only time-stretching and pitch-shifting) are still available with `MODEL_VERSION=v2` or `v1`. Results, methods and limits are in [EXPERIMENTS.md](AI/ai-worker/EXPERIMENTS.md); [docs/model-guide.pdf](docs/model-guide.pdf) explains the model and its code to beginners.
 
-`compare.py` compares a suspect file with its original and estimates the tempo, pitch, volume, EQ and dynamics changes and the parts that differ: `python compare.py original.wav suspect.wav`. It is not connected to the dashboard yet.
+`compare.py` compares a suspect file with its original and estimates the tempo, pitch, volume, EQ and dynamics changes and the parts that differ: `python compare.py original.wav suspect.wav`. `report.py` uses it, so its results are in the dashboard.
 
 `report.py` goes further and names what was done between two versions: `python report.py original.wav suspect.wav`. It splits both files into drums, bass, vocals and the rest, compares each part and returns JSON with every change (type, stem, amount, confidence), the places that differ and all measures. `--no-stems` is much faster but cannot name the stem. On first use it downloads the separation model (Hybrid Demucs, 320 MB). `python find_stem.py mix.wav drums.wav` checks whether a stem is really in a mix. Methods and results: [EXPERIMENTS.md, section 15](AI/ai-worker/EXPERIMENTS.md#15-naming-the-changes-between-two-versions).
 
@@ -246,8 +272,10 @@ The training data is MUSDB18, used for educational purposes only: Z. Rafii, A. L
 
 `FRONTEND/frontend/` is a Next.js dashboard on port 3001, built after design B, "Verdict First" ([docs/design-b-verdict-first.png](docs/design-b-verdict-first.png)):
 
-- **Versions page** (`/versions`): choose a track, add a version and sign it with a wallet, and see the versions with their authors and parents.
-- **Header:** links to *Recent checks*, *Registry* and *Versions*, and the chain status ("Chain online · block N").
+- **Versions page** (`/versions`): choose a track, add a version and sign it with a wallet, see the history as a timeline with authors, and compare two versions or a version with a file.
+- **Comparison page** (`/comparisons/:id`): both files, the text and where it comes from, the claim of the author next to the measurement, the found changes with their confidence, a strip with the places that differ, and the measurements.
+- **Check a file** (`/check`): which registered version is this, who signed it, and is everything still intact? A file that is not registered can be compared with a version, or given to the detector.
+- **Header:** links to *Recent checks*, *Registry*, *Versions* and *Check a file*, and the chain status ("Chain online · block N").
 - **Hero:** a toggle between *Verify a file* (a drag-and-drop zone for WAV, FLAC or MP3) and *Register an original* (file, title, optional artist).
 - **Result card:** one plain sentence that answers both questions (for example "Not a registered original, and its speed or pitch was probably changed."), four step tiles (hashed the file → registry → model → verdict with the score against the 0.50 line), a chart with one bar per 3-second segment, the note on which edits the model recognises, explanations for chain problems, AI failures and the 2-minute timeout, and an expandable on-chain proof.
 - **Totals:** originals on chain, on their way to chain, files checked, looked modified.
@@ -274,6 +302,9 @@ Colour never stands alone: every state also has an icon and text. Blue means ori
 | `PUT /api/versions/:id/signature` (JSON: `signature`) | Accepts only the author's signature. Then the version goes `PENDING` → `SUBMITTED` → `CONFIRMED`, like a song. Sending it again for a `FAILED` version starts over. |
 | `GET /api/versions/:id`, `GET /api/versions/:id/metadata` | One version, and its description byte for byte: the SHA-256 is the `metadataHash`. |
 | `POST /api/integrity-checks` (multipart: `file`) | Which registered version is this? `match` is `EXACT_FILE`, `SAME_AUDIO` or `NONE`; each match has the version, track, place in the history, `chain` (values below) and the state of the stored files. Nothing is saved, so the answer is 200. |
+| `POST /api/comparisons` (multipart or JSON: `originalId` and either `suspectId` or `file`) | Compares a version with another one of the same track, or with a file. 201 with `Location`, or 200 when the same comparison was already made. |
+| `GET /api/comparisons`, `GET /api/comparisons/:id` | Newest comparisons (`?limit`, default 20, max 100), or one: `status` (`PENDING`, `COMPLETED`, `FAILED`), `report`, `text` and `textStatus`: `WRITING` while the language model is asked, `CHECKED` when its sentences passed, otherwise `FIXED`. |
+| `PUT /api/comparisons/:id/result`, `PUT /api/comparisons/:id/text` | Used by the AI worker. |
 | `GET /api/blockchain` | Whether the chain answers, the current block and whether the contract is deployed. Always 200. |
 | `POST /audio/verify`, `GET /audio/status/:id` | Older verify routes, same flow as `/api/verifications`. |
 | `POST /audio/webhook/ai-result` | Used by the AI worker: `completed` with `score`, `isManipulated`, `label`, `segments` (at most 20) and `modelVersion`, or `failed` with `error`. The body is validated; a 400 lists every problem. |
@@ -305,9 +336,12 @@ All settings are optional for local use.
 | `REDIS_HOST`, `REDIS_PORT` | API, AI worker | `localhost`, `6379` | Redis connection. |
 | `API_URL` | AI worker | `http://localhost:3000` | Where the worker posts its results. |
 | `MODEL_VERSION` | AI worker | `v3` | Which model to use: `v1`, `v2` or `v3`. |
-| `LLM_URL` | AI worker | `http://127.0.0.1:11434` | Where Ollama answers. Only for `describe.py`. |
-| `LLM_MODEL` | AI worker | `qwen3.5:4b` | Language model that words the report. |
-| `LLM_TIMEOUT_SEC` | AI worker | `120` | Longest wait for an answer. The first one also loads the model. |
+| `LLM_ENABLED` | API | `true` | `false` keeps the fixed sentences and never asks a language model. |
+| `LLM_URL` | API, `describe.py` | `http://127.0.0.1:11434` | Where Ollama answers. In Docker Compose it is Ollama on your computer. |
+| `LLM_MODEL` | API, `describe.py` | `qwen3.5:4b` | Language model that words the report. |
+| `LLM_TIMEOUT_SEC` | API, `describe.py` | `180`, `120` | Longest wait for an answer. The first one also loads the model. |
+| `COMPARE_STEMS` | AI worker | `true` | `false` compares without separating the instruments: much faster on a slow computer, but a changed stem is not named and unknown changes are not noticed. |
+| `API_URL`, `WCMM_PRIVATE_KEY` | command line tool | `http://localhost:3000`, none | API address, and the key that signs registered versions. |
 | `BLOCKCHAIN_RPC_URL` | API | `http://127.0.0.1:8545` | Chain node. |
 | `BLOCKCHAIN_DEPLOYMENT_FILE` | API | `../../BLOCKCHAIN/deployments/localhost.json` | Deployment file, relative to `API/main-api`. Reloaded when it changes. |
 | `BLOCKCHAIN_PRIVATE_KEY` | API | Hardhat test account #0, chain 31337 only | Registrar wallet. Required on any other chain. |
@@ -334,9 +368,9 @@ All settings are optional for local use.
 | Part | Commands | What runs |
 |---|---|---|
 | Blockchain | `cd BLOCKCHAIN` · `npm test` · `npm run typecheck` | 17 contract tests |
-| API | `cd API/main-api` · `npx jest` · `npm run build` | 91 unit tests. The standard copy tests need FFmpeg. |
-| AI worker | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `pip install -r requirements-train.txt` · `python -m pytest` · `python -m ruff check --line-length 125 analysis_result.py settings.py webhook.py detector.py edits.py dataset.py make_pool.py compare.py alignment.py loudness.py measures.py stems.py classify.py report.py find_stem.py facts.py describe.py check_text.py language_model.py experiments tests` | 179 tests (webhook payload, segment summary, settings, detector, edit generator, test sets, thresholds, comparison, loudness, naming changes, checked texts, version histories, comparison of approaches, ranking of experiments). The edit tests need FFmpeg and SoX. |
-| Frontend | `cd FRONTEND/frontend` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build` | 102 tests (headline, segment chart, result steps, stepper, formatting, wallet, checks before signing) |
+| API | `cd API/main-api` · `npx jest` · `npm run build` | 111 unit tests. The standard copy tests need FFmpeg. |
+| AI worker | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `pip install -r requirements-train.txt` · `python -m pytest` · `python -m ruff check --line-length 125 analysis_result.py settings.py webhook.py detector.py edits.py dataset.py make_pool.py compare.py alignment.py loudness.py measures.py stems.py classify.py report.py find_stem.py changed.py comparison_job.py facts.py describe.py check_text.py language_model.py experiments tests` | 186 tests (webhook payload, segment summary, settings, detector, edit generator, test sets, thresholds, comparison, loudness, naming changes, checked texts, version histories, comparison of approaches, ranking of experiments). The edit tests need FFmpeg and SoX. |
+| Frontend | `cd FRONTEND/frontend` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build` | 116 tests (headline, comparison, integrity check, history, segment chart, result steps, stepper, formatting, wallet, checks before signing) |
 
 Run the frontend tests from PowerShell or cmd. From Git Bash the lower-case drive letter in the path makes Vitest load itself twice and fail.
 
@@ -347,6 +381,8 @@ Run the frontend tests from PowerShell or cmd. From Git Bash the lower-case driv
 - **Exact copies only on the chain.** The fingerprint is the SHA-256 of the file bytes, so re-encoding or trimming gives a different hash. Recognising edited versions is the AI's job.
 - **The AI misses many edits.** It listens only for speed and pitch changes. In our final test on 100 new songs it flagged 76% of files edited with librosa, 38% with pedalboard and 33% with ffmpeg. Of the files edited with two tools it was not trained on, it flagged 30% (SoX) and 18% (Audacity). It found about a quarter of the plain speed changes. The results differ a lot from song to song. So "no signs found" does not prove that a file is original.
 - **Naming changes was tested on synthetic versions only.** On 20 songs `report.py` found every cut, replaced part, tempo and pitch change, and the exact list of changes for 84% of the pairs. An equaliser or reverb on a single stem is found only about half of the time. Real studio sessions and stereo changes were not tested.
+- **Many changes at once are harder.** The naming was learned from single steps. In a test we compared the first with the eighth version of a song: the tempo change and the cut were measured correctly, but not named. Comparing step by step found both.
+- **"Something was changed" still needs a test on new songs.** On the check songs this second opinion was right for 91% of the unknown changes, with one false alarm in 160 harmless copies. It was added after we had seen these results.
 - **The text can only be as good as the report.** `describe.py` checks its sentences against the report, not against the sound. On its own the language model worded 96% of the facts correctly. The text is in English.
 - **False alarms are rare but happen.** In the final test about 1% of the unedited files were flagged by mistake, nearly always the same one or two songs, and 0–2% in the strong echo of two churches. In an earlier test in a train station it was 5%. Real live recordings were not tested.
 - **A signature proves an account, not a person.** Whoever has the wallet's key can sign. The author's name is only text. Wallets that are contracts themselves are not supported.

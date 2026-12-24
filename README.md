@@ -45,6 +45,13 @@ Każdy przesłany plik przechodzi jednocześnie dwie ścieżki.
 2. Portfel autora w przeglądarce podpisuje skrót pliku, skróty wersji nadrzędnych i skrót opisu. Przeglądarka najpierw sama liczy skróty, więc nikt nie podpisze przez pomyłkę czegoś innego. Podpis jest bezpłatny.
 3. Backend wysyła podpisane wersje do kontraktu i płaci za transakcję. Kontrakt sprawdza podpis, więc backend nie może wymyślić autora.
 4. Kontrola integralności mówi, którą zarejestrowaną wersją jest plik, kto i kiedy ją podpisał, jakie ma miejsce w historii i czy zapisane pliki są nienaruszone. Jeśli w pliku zmieniły się tylko tagi, zgłasza ten sam dźwięk w innym pliku.
+**Porównania** mówią, co się zmieniło między dwiema wersjami albo między wersją a plikiem, który nie jest zarejestrowany.
+
+1. API przekazuje oba nagrania workerowi AI. Worker dopasowuje je w czasie, rozdziela instrumenty, mierzy każdą grupę i nazywa zmiany. Raport jest wtedy gotowy, razem z tekstem ze stałych zdań.
+2. Jeśli działa [Ollama](https://ollama.com), API prosi mały model językowy o ułożenie tekstu. Worker porównuje każde zdanie z raportem i zastępuje te, które się nie zgadzają. Gdy Ollama nie odpowiada, zostają stałe zdania.
+3. Jeśli zmieniło się coś, czego program nie umie nazwać, pisze: „Something was changed, but the program cannot say what”.
+
+Utwór o długości 3:39 zajął 16 s z kartą graficzną (RTX 4060) i 58 s bez niej.
 
 **Rejestracja oryginału** zapisuje jego skrót w łańcuchu. Zapis w łańcuchu trwa kilka bloków, więc API nigdy na niego nie czeka: utwór zapisuje się jako `PENDING`, a zadanie w tle co kilka sekund wysyła wszystkie oczekujące utwory w jednej transakcji `registerBatch` i oznacza je jako `CONFIRMED`, gdy nad nią pojawi się wystarczająco dużo bloków.
 
@@ -54,11 +61,13 @@ Każdy przesłany plik przechodzi jednocześnie dwie ścieżki.
  Przeglądarka (panel :3001)
         │ HTTP
         ▼
- NestJS API (:3000) ──── PostgreSQL (songs, audio_metadata, tracks, versions)
+ NestJS API (:3000) ──── PostgreSQL (songs, audio_metadata, tracks, versions, comparisons)
    │        │   ▲
    │        │   └── webhook z wynikiem AI
    │        ▼
    │     kolejka Redis ──► worker AI w Pythonie (:8000)
+   │
+   ├── HTTP ──► Ollama (:11434), opcjonalnie, opisuje porównania
    │
    ├── S3 ──► SeaweedFS (:8333) z plikami wersji
    │
@@ -85,7 +94,7 @@ Każdy przesłany plik przechodzi jednocześnie dwie ścieżki.
 /
 ├── API/
 │   ├── docker-compose.yml   # PostgreSQL, Redis, magazyn plików, lokalny łańcuch i zadanie wdrażające kontrakt
-│   └── main-api/            # NestJS API: pliki, utwory, wersje, weryfikacje, blockchain, webhooki
+│   └── main-api/            # NestJS API: pliki, utwory, wersje, porównania, weryfikacje, blockchain, webhooki
 ├── AI/
 │   └── ai-worker/           # Worker FastAPI: odbiór z kolejki, model, skrypty treningowe
 ├── BLOCKCHAIN/              # Projekt Hardhat: kontrakt AudioRegistry, testy, skrypt wdrożenia
@@ -122,7 +131,9 @@ Każdy przesłany plik przechodzi jednocześnie dwie ścieżki.
 docker compose up -d --build
 ```
 
-Uruchom je w katalogu głównym repozytorium. Buduje i uruchamia PostgreSQL, Redis, magazyn plików, lokalny łańcuch (i wdraża kontrakt), API, workera AI i panel. Pierwsze budowanie trwa kilka minut, głównie przez PyTorch.
+Uruchom je w katalogu głównym repozytorium. Buduje i uruchamia PostgreSQL, Redis, magazyn plików, lokalny łańcuch (i wdraża kontrakt), API, workera AI i panel. Pierwsze budowanie trwa kilka minut, głównie przez PyTorch i model, który rozdziela instrumenty.
+
+Model językowy nie jest częścią tego zestawu. Zainstaluj na komputerze [Ollamę](https://ollama.com), wykonaj raz `ollama pull qwen3.5:4b` (3,3 GB) i zostaw Ollamę włączoną. Bez niej wszystko działa, ale porównania zachowują stałe zdania.
 
 - Panel: http://localhost:3001
 - API: http://localhost:3000
@@ -200,11 +211,26 @@ Krok wdrożenia zapisuje `BLOCKCHAIN/deployments/localhost.json` (adres, chain i
 
 - moduł `songs`: rejestracja oryginałów, zadanie w tle przenoszące je do łańcucha i lista utworów.
 - moduł `versions`: utwory i ich wersje, sprawdzanie podpisu, zadanie w tle dla wersji i kontrola integralności.
+- moduł `comparisons`: rozpoczyna porównania, przyjmuje wyniki workera i pyta model językowy.
 - moduł `storage`: jedyny kod, który łączy się z magazynem plików.
 - moduł `audio`: przesyłanie plików, weryfikacje, kolejka dla workera AI i webhook z jego wynikami.
 - moduł `blockchain`: jedyny kod rozmawiający z łańcuchem, przez ethers.
 
 TypeORM sam tworzy i aktualizuje tabele (`synchronize: true`, tylko w trybie deweloperskim). Ustawienia połączenia z bazą i z Redis pochodzą ze zmiennych środowiskowych (zob. [Konfiguracja](#konfiguracja)); wartości domyślne pasują do `API/docker-compose.yml`.
+
+### Wiersz poleceń
+
+To samo bez panelu, z katalogu `API/main-api` przy działającym API. `--json` wypisuje surową odpowiedź.
+
+```bash
+npm run wcmm -- tracks
+npm run wcmm -- history <id utworu>
+npm run wcmm -- check ścieżka/do/pliku.wav
+npm run wcmm -- compare <id wersji> <id wersji albo ścieżka/do/pliku.wav>
+npm run wcmm -- register ścieżka/do/miksu.wav --track "Mój utwór" --type mix --author Anna --change mix --parent <id wersji>
+```
+
+`register` podpisuje kluczem z `WCMM_PRIVATE_KEY`. Użyj tam klucza testowego, nigdy takiego, na którym są pieniądze.
 
 ### Worker AI
 
@@ -212,7 +238,7 @@ TypeORM sam tworzy i aktualizuje tabele (`synchronize: true`, tylko w trybie dew
 
 Model (`model.py`, wersja v3) słucha 3-sekundowych fragmentów i dla każdej zmiany daje osobną odpowiedź tak/nie: `time_stretch`, `pitch_shift` i `resample` (zwykła zmiana prędkości, razem z wysokością dźwięku). Każdy fragment widzi jako dwa spektrogramy i obraz przygotowany pod wysokość dźwięku. Pogłos, silne echo, korekcja (EQ), kompresja i MP3 są losowo dodawane do fragmentów treningowych, żeby model nauczył się je ignorować. Każda odpowiedź jest uśredniana z maksymalnie 20 fragmentów; powyżej 0,5 zmiana uznawana jest za wykrytą, więc jeden plik może mieć ich kilka. `label` to najbardziej prawdopodobna zmiana, a wskaźnik to jej średnie prawdopodobieństwo. Model często myli te trzy zmiany, dlatego panel pisze „speed or pitch probably changed”, a rodzaj zmiany podaje tylko jako najbliższe dopasowanie. Starsze modele v2 (bez obrazu wysokości dźwięku) i v1 (jedna klasa na fragment, tylko time-stretching i pitch-shifting) są nadal dostępne przez `MODEL_VERSION=v2` lub `v1`. Wyniki, metody i ograniczenia są w [EXPERIMENTS.md](AI/ai-worker/EXPERIMENTS.md) (po angielsku), a [docs/model-guide.pdf](docs/model-guide.pdf) wyjaśnia model i jego kod osobom początkującym (po angielsku).
 
-`compare.py` porównuje podejrzany plik z oryginałem i szacuje zmianę tempa, wysokości dźwięku, głośności, korekcji (EQ) i dynamiki oraz wskazuje fragmenty, które się różnią: `python compare.py original.wav suspect.wav`. Nie jest jeszcze podłączony do panelu.
+`compare.py` porównuje podejrzany plik z oryginałem i szacuje zmianę tempa, wysokości dźwięku, głośności, korekcji (EQ) i dynamiki oraz wskazuje fragmenty, które się różnią: `python compare.py original.wav suspect.wav`. Korzysta z niego `report.py`, więc wyniki widać w panelu.
 
 `report.py` idzie dalej i nazywa to, co zrobiono między dwiema wersjami: `python report.py original.wav suspect.wav`. Dzieli oba pliki na perkusję, bas, wokal i resztę, porównuje każdą część i zwraca JSON z każdą zmianą (rodzaj, ścieżka, wielkość, pewność), miejscami, które się różnią, i wszystkimi pomiarami. Z `--no-stems` działa dużo szybciej, ale nie wskaże ścieżki. Przy pierwszym użyciu pobiera model do separacji (Hybrid Demucs, 320 MB). `python find_stem.py mix.wav drums.wav` sprawdza, czy ścieżka naprawdę jest w miksie. Metody i wyniki: [EXPERIMENTS.md, rozdział 15](AI/ai-worker/EXPERIMENTS.md#15-naming-the-changes-between-two-versions) (po angielsku).
 
@@ -246,8 +272,10 @@ Dane treningowe to MUSDB18, używany wyłącznie w celach edukacyjnych: Z. Rafii
 
 `FRONTEND/frontend/` to panel w Next.js na porcie 3001, zbudowany według projektu B, „Verdict First” ([docs/design-b-verdict-first.png](docs/design-b-verdict-first.png)):
 
-- **Strona Versions** (`/versions`): wybór utworu, dodanie wersji i podpis portfelem, lista wersji z ich autorami i wersjami nadrzędnymi.
-- **Nagłówek:** odnośniki do *Recent checks*, *Registry* i *Versions* oraz stan łańcucha („Chain online · block N”).
+- **Strona Versions** (`/versions`): wybór utworu, dodanie wersji i podpis portfelem, historia jako oś czasu z autorami, porównanie dwóch wersji albo wersji z plikiem.
+- **Strona porównania** (`/comparisons/:id`): oba pliki, tekst i jego pochodzenie, deklaracja autora obok pomiaru, znalezione zmiany z pewnością, pasek z miejscami, które się różnią, i pomiary.
+- **Check a file** (`/check`): którą zarejestrowaną wersją jest plik, kto ją podpisał i czy wszystko jest nienaruszone. Plik spoza rejestru można porównać z wersją albo oddać detektorowi.
+- **Nagłówek:** odnośniki do *Recent checks*, *Registry*, *Versions* i *Check a file* oraz stan łańcucha („Chain online · block N”).
 - **Sekcja główna:** przełącznik między *Verify a file* (pole do przeciągnięcia pliku WAV, FLAC lub MP3) a *Register an original* (plik, tytuł, opcjonalnie wykonawca).
 - **Karta wyniku:** jedno proste zdanie odpowiadające na oba pytania (np. „Not a registered original, and its speed or pitch was probably changed.”), cztery kafelki kroków (skrót pliku → rejestr → model → werdykt z wynikiem względem progu 0,50), wykres z jednym słupkiem na każdy 3-sekundowy fragment, informacja, jakie zmiany rozpoznaje model, wyjaśnienia problemów z łańcuchem, błędów AI i limitu 2 minut oraz rozwijany dowód z łańcucha (on-chain proof).
 - **Podsumowania:** oryginały w łańcuchu, utwory w drodze do łańcucha, sprawdzone pliki, pliki wyglądające na zmienione.
@@ -274,6 +302,9 @@ Kolor nigdy nie występuje sam: każdy stan ma też ikonę i tekst. Niebieski oz
 | `PUT /api/versions/:id/signature` (JSON: `signature`) | Przyjmuje tylko podpis autora. Potem wersja przechodzi `PENDING` → `SUBMITTED` → `CONFIRMED`, jak utwór. Ponowne wysłanie dla wersji `FAILED` zaczyna od nowa. |
 | `GET /api/versions/:id`, `GET /api/versions/:id/metadata` | Jedna wersja oraz jej opis bajt po bajcie: jego SHA-256 to `metadataHash`. |
 | `POST /api/integrity-checks` (multipart: `file`) | Którą zarejestrowaną wersją jest ten plik? `match` to `EXACT_FILE`, `SAME_AUDIO` albo `NONE`; każde dopasowanie ma wersję, utwór, miejsce w historii, `chain` (wartości poniżej) i stan zapisanych plików. Nic nie jest zapisywane, więc odpowiedź to 200. |
+| `POST /api/comparisons` (multipart albo JSON: `originalId` oraz `suspectId` lub `file`) | Porównuje wersję z inną wersją tego samego utworu albo z plikiem. 201 z `Location` albo 200, gdy takie porównanie już istnieje. |
+| `GET /api/comparisons`, `GET /api/comparisons/:id` | Najnowsze porównania (`?limit`, domyślnie 20, maks. 100) albo jedno: `status` (`PENDING`, `COMPLETED`, `FAILED`), `report`, `text` i `textStatus`: `WRITING`, gdy trwa pytanie do modelu językowego, `CHECKED`, gdy jego zdania przeszły kontrolę, w innym razie `FIXED`. |
+| `PUT /api/comparisons/:id/result`, `PUT /api/comparisons/:id/text` | Używane przez workera AI. |
 | `GET /api/blockchain` | Czy łańcuch odpowiada, bieżący blok i czy kontrakt jest wdrożony. Zawsze 200. |
 | `POST /audio/verify`, `GET /audio/status/:id` | Starsze ścieżki weryfikacji, działają tak samo jak `/api/verifications`. |
 | `POST /audio/webhook/ai-result` | Używany przez workera AI: `completed` z `score`, `isManipulated`, `label`, `segments` (maks. 20) i `modelVersion` albo `failed` z `error`. Treść jest sprawdzana; odpowiedź 400 wymienia każdy problem. |
@@ -305,9 +336,12 @@ Przy pracy lokalnej wszystkie ustawienia są opcjonalne.
 | `REDIS_HOST`, `REDIS_PORT` | API, worker AI | `localhost`, `6379` | Połączenie z Redis. |
 | `API_URL` | worker AI | `http://localhost:3000` | Adres, na który worker wysyła wyniki. |
 | `MODEL_VERSION` | worker AI | `v3` | Używany model: `v1`, `v2` albo `v3`. |
-| `LLM_URL` | worker AI | `http://127.0.0.1:11434` | Adres Ollamy. Tylko dla `describe.py`. |
-| `LLM_MODEL` | worker AI | `qwen3.5:4b` | Model językowy, który opisuje raport. |
-| `LLM_TIMEOUT_SEC` | worker AI | `120` | Najdłuższe oczekiwanie na odpowiedź. Pierwsza ładuje też model. |
+| `LLM_ENABLED` | API | `true` | `false` zostawia stałe zdania i nigdy nie pyta modelu językowego. |
+| `LLM_URL` | API, `describe.py` | `http://127.0.0.1:11434` | Adres Ollamy. W Docker Compose to Ollama na Twoim komputerze. |
+| `LLM_MODEL` | API, `describe.py` | `qwen3.5:4b` | Model językowy, który opisuje raport. |
+| `LLM_TIMEOUT_SEC` | API, `describe.py` | `180`, `120` | Najdłuższe oczekiwanie na odpowiedź. Pierwsza ładuje też model. |
+| `COMPARE_STEMS` | worker AI | `true` | `false` porównuje bez rozdzielania instrumentów: dużo szybciej na słabym komputerze, ale bez nazwania zmienionej ścieżki i bez wykrywania nieznanych zmian. |
+| `API_URL`, `WCMM_PRIVATE_KEY` | narzędzie wiersza poleceń | `http://localhost:3000`, brak | Adres API i klucz, który podpisuje rejestrowane wersje. |
 | `BLOCKCHAIN_RPC_URL` | API | `http://127.0.0.1:8545` | Węzeł łańcucha. |
 | `BLOCKCHAIN_DEPLOYMENT_FILE` | API | `../../BLOCKCHAIN/deployments/localhost.json` | Plik wdrożenia, względem `API/main-api`. Wczytywany ponownie po zmianie. |
 | `BLOCKCHAIN_PRIVATE_KEY` | API | konto testowe Hardhat #0, tylko chain 31337 | Portfel rejestrujący. Wymagany w każdym innym łańcuchu. |
@@ -334,9 +368,9 @@ Przy pracy lokalnej wszystkie ustawienia są opcjonalne.
 | Część | Polecenia | Co jest uruchamiane |
 |---|---|---|
 | Blockchain | `cd BLOCKCHAIN` · `npm test` · `npm run typecheck` | 17 testów kontraktu |
-| API | `cd API/main-api` · `npx jest` · `npm run build` | 91 testów jednostkowych. Testy standardowej kopii wymagają FFmpeg. |
-| Worker AI | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `pip install -r requirements-train.txt` · `python -m pytest` · `python -m ruff check --line-length 125 analysis_result.py settings.py webhook.py detector.py edits.py dataset.py make_pool.py compare.py alignment.py loudness.py measures.py stems.py classify.py report.py find_stem.py facts.py describe.py check_text.py language_model.py experiments tests` | 179 testów (payload webhooka, podsumowanie fragmentów, ustawienia, detektor, generator edycji, zbiory testowe, progi, porównywanie, głośność, nazywanie zmian, sprawdzane teksty, historie wersji, porównanie podejść, ranking eksperymentów). Testy zmian wymagają FFmpeg i SoX. |
-| Frontend | `cd FRONTEND/frontend` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build` | 102 testy (nagłówek wyniku, wykres fragmentów, kroki wyniku, lista kroków rejestracji, formatowanie, portfel, kontrola przed podpisem) |
+| API | `cd API/main-api` · `npx jest` · `npm run build` | 111 testów jednostkowych. Testy standardowej kopii wymagają FFmpeg. |
+| Worker AI | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `pip install -r requirements-train.txt` · `python -m pytest` · `python -m ruff check --line-length 125 analysis_result.py settings.py webhook.py detector.py edits.py dataset.py make_pool.py compare.py alignment.py loudness.py measures.py stems.py classify.py report.py find_stem.py changed.py comparison_job.py facts.py describe.py check_text.py language_model.py experiments tests` | 186 testów (payload webhooka, podsumowanie fragmentów, ustawienia, detektor, generator edycji, zbiory testowe, progi, porównywanie, głośność, nazywanie zmian, sprawdzane teksty, historie wersji, porównanie podejść, ranking eksperymentów). Testy zmian wymagają FFmpeg i SoX. |
+| Frontend | `cd FRONTEND/frontend` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build` | 116 testów (nagłówek wyniku, porównanie, kontrola pliku, historia, wykres fragmentów, kroki wyniku, lista kroków rejestracji, formatowanie, portfel, kontrola przed podpisem) |
 
 Testy frontendu uruchamiaj z PowerShella lub cmd. W Git Bash mała litera dysku w ścieżce sprawia, że Vitest wczytuje się dwa razy i testy się nie uruchamiają.
 
@@ -347,6 +381,8 @@ Testy frontendu uruchamiaj z PowerShella lub cmd. W Git Bash mała litera dysku 
 - **Łańcuch rozpoznaje tylko identyczne kopie.** Odcisk to SHA-256 bajtów pliku, więc ponowne zakodowanie albo przycięcie daje inny skrót. Rozpoznawanie zmienionych wersji to zadanie AI.
 - **AI nie wykrywa wielu zmian.** Szuka tylko zmian prędkości i wysokości dźwięku. W końcowym teście na 100 nowych utworach oznaczyła 76% plików zmienionych w librosa, 38% w pedalboard i 33% w ffmpeg. Z plików zmienionych w dwóch narzędziach, na których się nie uczyła, oznaczyła 30% (SoX) i 18% (Audacity). Wykryła około jednej czwartej zwykłych zmian prędkości. Wyniki bardzo różnią się między utworami. Dlatego „no signs found” nie dowodzi, że plik jest oryginałem.
 - **Nazywanie zmian sprawdzono tylko na sztucznych wersjach.** Na 20 utworach `report.py` znalazł każde cięcie, podmieniony fragment, zmianę tempa i wysokości, a dla 84% par podał dokładną listę zmian. Korekcję lub pogłos na jednej ścieżce znajduje tylko w około połowie przypadków. Prawdziwych sesji studyjnych i zmian stereo nie testowano.
+- **Wiele zmian naraz jest trudniejsze.** Program uczył się nazywać zmiany na pojedynczych krokach. W próbie porównaliśmy pierwszą wersję utworu z ósmą: zmiana tempa i cięcie zostały zmierzone poprawnie, ale nie nazwane. Porównanie krok po kroku znalazło jedno i drugie.
+- **Zdanie „coś zmieniono” trzeba jeszcze sprawdzić na nowych utworach.** Na utworach kontrolnych ta druga opinia była trafna dla 91% nieznanych zmian, przy jednym fałszywym alarmie na 160 nieszkodliwych kopii. Dodaliśmy ją, gdy znaliśmy już te wyniki.
 - **Tekst jest tylko tak dobry jak raport.** `describe.py` porównuje zdania z raportem, a nie z dźwiękiem. Sam model językowy poprawnie opisał 96% faktów. Tekst jest po angielsku.
 - **Fałszywe alarmy są rzadkie, ale się zdarzają.** W końcowym teście błędnie oznaczony został około 1% niezmienionych plików, prawie zawsze te same jeden lub dwa utwory, a w silnym echu dwóch kościołów 0–2%. We wcześniejszym teście na dworcu było to 5%. Prawdziwych nagrań koncertowych nie testowaliśmy.
 - **Podpis dowodzi konta, a nie osoby.** Podpisać może każdy, kto ma klucz portfela. Nazwa autora to tylko tekst. Portfele, które same są kontraktami, nie są obsługiwane.

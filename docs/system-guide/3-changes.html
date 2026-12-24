@@ -1,13 +1,16 @@
 <h2>What was built first</h2>
-<p>The first seven milestones (20 to 29 November 2026) made the part that checks single files. Every detail is in <code>docs/CHANGES.md</code>. In short:</p>
+<p>The first seven milestones (20 to 29 November 2026) made the part that checks single files. Every detail is in <code>docs/CHANGES.md</code>. These are the steps and the reasons:</p>
 <table>
-<tr><th style="width:24%">What</th><th>Why</th></tr>
-<tr><td>Contract with songs</td><td>Before, the project had the word "blockchain" in its description but no chain.</td></tr>
-<tr><td>Background batches</td><td>A chain write takes many seconds. No page should wait for it.</td></tr>
-<tr><td>Failures are reported</td><td>A failed analysis used to stay "pending" forever.</td></tr>
-<tr><td>Dashboard</td><td>Before, there was only an upload form.</td></tr>
+<tr><th style="width:30%">What</th><th>Why</th></tr>
+<tr><td>1. Contract with songs</td><td>Before, the project had the word "blockchain" in its description but no chain. The first contract stored a fingerprint and a time for each song.</td></tr>
+<tr><td>A test chain with a block every 12 seconds</td><td>Real chains are slow. If our test chain were instant, we would notice the waiting only at the very end.</td></tr>
+<tr><td>2. Background batches</td><td>A chain write takes many seconds. No page should wait for it. So a song is saved first and sent every 5 seconds together with all others that wait. If that fails, it is tried up to three times.</td></tr>
+<tr><td>3. Failures are reported</td><td>A failed analysis used to stay "pending" forever, because the worker only spoke up when all went well.</td></tr>
+<tr><td>4. Dashboard</td><td>Before, there was only an upload form. The page now asks the API again every few seconds while something is in progress. On the way we fixed a time zone mistake: each check looked an hour old.</td></tr>
+<tr><td>5. README in two languages</td><td>The old text promised things the code could not do, such as finding cloned voices. Those claims are gone.</td></tr>
+<tr><td>6. New design, "verdict first"</td><td>People want one clear sentence before the numbers. Blue means original, orange means changed, red means error. Each colour also has an icon and a word, for people who do not see colours well.</td></tr>
 <tr><td>Results per 3-second part</td><td>People want to see <i>where</i> the model heard something.</td></tr>
-<tr><td>One start command</td><td>Seven programs by hand is too much for a new team member.</td></tr>
+<tr><td>7. One start command</td><td>Seven programs by hand is too much for a new team member. For this, all addresses became settings, because inside Docker they are different.</td></tr>
 </table>
 <p>Then the focus changed. The model can only guess, and often misses edits made with unknown programs. If the earlier version exists, comparing is far more exact. So the project moved from "is this file an original?" to "who changed what, from which version?". The changes below follow from that.</p>
 
@@ -83,7 +86,7 @@ python find_stem.py mix.wav drums.wav      # is this stem really in the mix?</co
 <tr><td>A confidence with every change</td><td>Unlike a hash, a measurement can be wrong. The reader should see how sure it is.</td></tr>
 <tr><td>Splitting can be switched off (<code>--no-stems</code>)</td><td>It needs a 320 MB model and, without a graphics card, most of the time. Without it the report is much faster but cannot name the stem.</td></tr>
 </table>
-<div class="warn"><b>Not connected yet.</b> Today these are programs for the command line. The API and the dashboard will use them in a later step. The worker may not open the file storage itself, so the API will have to hand over both files.</div>
+<div class="warn"><b>At that time</b> these were programs for the command line only. Change 10 connects them to the API and the dashboard.</div>
 
 <h2>Change 7: A language model that is not trusted</h2>
 <p><b>The problem.</b> The JSON report is made for programs. People need sentences.</p>
@@ -95,9 +98,98 @@ python find_stem.py mix.wav drums.wav      # is this stem really in the mix?</co
 <tr><td>Fixed sentences as a safety net</td><td>If Ollama is off or a sentence is wrong, there is still a complete text.</td></tr>
 <tr><td>Every sentence keeps its source</td><td>The dashboard can later show the measurement behind a sentence.</td></tr>
 </table>
-<div class="warn"><b>Not connected yet.</b> Like the comparison, this is a program for the command line. Our rules forbid the running worker to call other services. When the dashboard shows the text, either the API asks the language model or we change that rule.</div>
+<div class="warn"><b>At that time</b> this was also only a program for the command line. Our rules forbid the running worker to call other services. Change 11 shows how we solved that.</div>
 
 <h2>Change 8: This guide</h2>
 <p><b>The problem.</b> <code>docs/blockchain.pdf</code> describes the first contract only, and the reasons behind later decisions were spread over commit messages.</p>
 <p><b>What we did.</b> This guide covers the whole system. Each later change gets its own section here, or in the model guide if it is about sound. Both PDFs are built by one script:</p>
 <pre><code>python docs/build_guide.py model-guide system-guide</code></pre>
+
+<h2>Change 9: The dashboard and the new audio models</h2>
+<p><b>The problem.</b> The audio model was trained again twice (see the model guide). The new versions give other answers than the first one, so the API and the page had to learn them.</p>
+<table>
+<tr><th style="width:36%">What changed</th><th>Why</th></tr>
+<tr><td>A new answer: <code>resample</code>, shown as "Speed change"</td><td>The model now also knows songs that are simply played faster, like a record at the wrong speed.</td></tr>
+<tr><td>Reverb is not an answer</td><td>An echo is not a forgery. A song recorded in a hall should not be reported.</td></tr>
+<tr><td>"Speed or pitch was probably changed", with the exact type only as "closest match"</td><td>The model is much better at noticing a change than at naming it. The headline should only say what we can rely on.</td></tr>
+<tr><td>"No signs found" is grey and no longer blue</td><td>Blue means "original". The model misses many edits, so finding nothing proves nothing.</td></tr>
+<tr><td><code>MODEL_VERSION</code> chooses the model</td><td>An older model can be brought back without changing code.</td></tr>
+</table>
+
+<h2>Change 10: Comparisons in the API and on the page</h2>
+<p><b>The problem.</b> The comparison (change 6) only worked for people who use a command line and have both files on their disk.</p>
+<p><b>What we did.</b> The API has a new address, <code>POST /api/comparisons</code>. It fetches the stored sounds, gives them to the worker and keeps the answer.</p>
+<table>
+<tr><th style="width:36%">Decision</th><th>Why</th></tr>
+<tr><td>The API fetches the files, not the worker</td><td>The worker needs no password for the storage. It still gets files and returns numbers.</td></tr>
+<tr><td>Both sounds are deleted when the worker is done</td><td>They are copies. The real ones stay in the storage, and a file that you only wanted to check is not kept.</td></tr>
+<tr><td>The same pair is measured only once</td><td>The same two sounds always give the same report. The second time you see it at once.</td></tr>
+<tr><td>A comparison without an answer can be started again after 15 minutes</td><td>If the worker crashes, nobody should be stuck with "in progress" forever.</td></tr>
+<tr><td>The oldest job comes first</td><td>We found out that the worker always took the <i>newest</i> job. On a busy day the first person would have waited longest.</td></tr>
+<tr><td>Errors do not show paths</td><td>A path on our computer helps nobody and tells strangers about it. The details are in the log of the worker.</td></tr>
+<tr><td>Only versions of one track, and never two equal sounds</td><td>Two different songs have no "changes". Two equal sounds have none either, and the hash already proves that.</td></tr>
+</table>
+<h3>The rules are separate again</h3>
+<p>Whether two files may be compared is one small function without database or network, so it can be tested alone:</p>
+<pre><code>if (suspect.trackId !== undefined &amp;&amp; suspect.trackId !== original.trackId) {
+  return 'The two versions belong to different tracks.';
+}
+return suspect.audioHash === original.audioHash
+  ? 'Both files have exactly the same sound, so there is nothing to compare.'
+  : null;</code></pre>
+<h3>What you see</h3>
+<figure><img src="history.png" style="max-width: 125mm" alt="The history as a timeline"><figcaption>The history of a track. Each step was made from the step before, and one button asks what changed.</figcaption></figure>
+<table>
+<tr><th style="width:36%">Decision</th><th>Why</th></tr>
+<tr><td>A timeline of steps, not a drawn tree</td><td>A mix can have ten parents. A drawing with many crossing lines cannot be read on a phone.</td></tr>
+<tr><td>The claim of the author stands next to the measurement</td><td>This is the point of the project. The author wrote "mix", and the program found "mix": good. If not, look closer.</td></tr>
+<tr><td>If nothing could be named, the page does not blame the author</td><td>Our program misses things. "We could not confirm it" is not "it is wrong".</td></tr>
+<tr><td>Below the text, the page says who wrote it</td><td>Readers should know when a sentence comes from a language model.</td></tr>
+<tr><td>The marked places are also a list in words</td><td>Not everybody can see the coloured strip.</td></tr>
+<tr><td><i>Check a file</i> offers two ways on when a file is unknown</td><td>If you know the track, compare. That is far more exact. If not, the audio model can still make a guess.</td></tr>
+</table>
+<div class="warn"><b>Know the limit.</b> We compared the first with the eighth version of a test song. The page showed the right change of tempo and the right cut under "Measurements", but the text did not mention them. The part that names changes learned from single steps, and too many differences at once confuse it. Comparing step by step found both.</div>
+
+<h2>Change 11: The API asks the language model</h2>
+<p><b>The problem.</b> The worker knows what to ask and how to check the answer (change 7). But it must not call other services, because then it could send a song or a report anywhere by mistake.</p>
+<p><b>What we did.</b> We split the work. The worker writes the question, the API asks it, and the worker checks the answer. It is like a guard who may not leave the building: a messenger carries the letter, but the guard still reads the reply.</p>
+<pre><code>const answer = await this.languageModel.ask(question);
+await this.queue.add({ kind: 'text', comparisonId: id, report, answer });</code></pre>
+<table>
+<tr><th style="width:36%">Decision</th><th>Why</th></tr>
+<tr><td>The worker keeps the check</td><td>The rules for the check already exist in Python, with many tests. Writing them again for the API would give two versions that drift apart.</td></tr>
+<tr><td>The result is shown before the text is ready</td><td>The first answer can take a minute or two, because the model must be loaded. Nobody should wait for nicer words.</td></tr>
+<tr><td>Any problem leads back to the fixed sentences</td><td>We tested this with Ollama switched off. The comparison was still complete.</td></tr>
+<tr><td>Ollama is not a part of <code>docker compose</code></td><td>It needs the graphics card and 3.3 GB of space. On your computer it can use the card without extra setup. Whoever does not want it installs nothing.</td></tr>
+</table>
+<h3>How to start the language model</h3>
+<ol>
+<li>Install <a href="https://ollama.com">Ollama</a>. On most computers it then runs by itself.</li>
+<li>Download the model once: <code>ollama pull qwen3.5:4b</code>.</li>
+<li>Start the project. The API looks for Ollama at <code>http://127.0.0.1:11434</code>.</li>
+</ol>
+<p>On our development computer drive C: had no space left, so program and model are on D: and start by hand in PowerShell:</p>
+<pre><code>$env:OLLAMA_MODELS = "D:/WCMM/ollama-models/models"   # where the model is
+$env:OLLAMA_CONTEXT_LENGTH = "2560"                   # enough for one report, saves memory
+$env:LLAMA_ARG_CACHE_RAM = "0"                        # do not keep old questions in memory
+D:/WCMM/ollama/ollama.exe serve</code></pre>
+<table>
+<tr><th style="width:30%">Setting of the API</th><th>Meaning</th></tr>
+<tr><td><code>LLM_ENABLED=false</code></td><td>Never ask. All texts are fixed sentences.</td></tr>
+<tr><td><code>LLM_URL</code></td><td>Another address, for example another computer</td></tr>
+<tr><td><code>LLM_MODEL</code></td><td>Another model. We only tested <code>qwen3.5:4b</code> and <code>gemma3:4b</code>.</td></tr>
+<tr><td><code>LLM_TIMEOUT_SEC</code></td><td>How long to wait, 180 seconds by default</td></tr>
+</table>
+<h3>How heavy is it?</h3>
+<p>A song of 3:39 took 16 seconds to compare with a graphics card (RTX 4060) and 58 seconds without one. It needed up to 3.1 GB of memory. The text takes about one second more once the language model is loaded.</p>
+
+<h2>Change 12: A command line tool</h2>
+<p><b>The problem.</b> Somebody with fifty files does not want to click fifty times, and other programs cannot click at all.</p>
+<p><b>What we did.</b> One small program, <code>API/main-api/scripts/wcmm.mjs</code>, can do what the pages do:</p>
+<pre><code>npm run wcmm -- tracks                        # all tracks
+npm run wcmm -- history &lt;track&gt;               # the family tree
+npm run wcmm -- check song.wav                # which version is this?
+npm run wcmm -- compare &lt;version&gt; other.wav   # what was changed?
+npm run wcmm -- register mix.wav --track "My song" --type mix --author Anna</code></pre>
+<p>It uses the same addresses as the dashboard, so all rules apply there too. With <code>--json</code> it prints the raw answer for other programs.</p>
+<div class="warn"><b>Careful with the key.</b> <code>register</code> has no wallet window. It signs with the key in <code>WCMM_PRIVATE_KEY</code>. Use a test key, never one that holds money.</div>

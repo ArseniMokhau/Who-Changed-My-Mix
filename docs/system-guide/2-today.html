@@ -140,16 +140,43 @@ metadata/a215…90.json    the description</code></pre>
 </ul>
 <p>We tested each of these cases by breaking things on purpose: we changed the author in the database, changed a stored file, deleted one and stopped the storage.</p>
 
+<h2>Comparing two versions</h2>
+<p>The integrity check says <i>which</i> version a file is. The comparison says <i>what was done</i> to it. You choose an earlier version, and then either another version or any file from your computer.</p>
+<div class="flow">
+<div><b>1. API</b>Puts both sounds into a shared folder and a job into the queue.</div><span>→</span>
+<div><b>2. Worker</b>Measures both files and names the changes.</div><span>→</span>
+<div><b>3. API</b>Saves the report. Asks the language model for nicer sentences.</div><span>→</span>
+<div><b>4. Worker</b>Checks each sentence against the report.</div>
+</div>
+<p>The page can show the result after step 2, because the worker also sends a simple text made of fixed sentences. Steps 3 and 4 only make it nicer to read. If the language model is switched off, too slow or wrong, the simple text stays.</p>
+<p>The result has one of these texts:</p>
+<table>
+<tr><th style="width:46%">Text</th><th>Meaning</th></tr>
+<tr><td>"A part lasting 6.9 seconds was cut out …"</td><td>The change has a name and an amount.</td></tr>
+<tr><td>"Probably …"</td><td>The program is not very sure.</td></tr>
+<tr><td>"Something was changed, but the program cannot say what."</td><td>The files differ more than a harmless copy would, but no name fits.</td></tr>
+<tr><td>"No changes were found. …"</td><td>For example, the same song saved as an MP3.</td></tr>
+</table>
+<figure><img src="comparison.png" style="max-width: 125mm" alt="The comparison page"><figcaption>A comparison: the two files, the text, the claim of the author next to the measurement, and the place of the cut.</figcaption></figure>
+
 <h2>The dashboard and the worker</h2>
 <h3>Dashboard</h3>
-<p>There are two pages. The first checks files and registers originals. The second, <i>Versions</i>, creates tracks, uploads versions and signs them. All requests to the API are in <code>src/api</code>, the rules for texts and states in <code>src/lib</code>, and what you see in <code>src/components</code>. The rules are separate because they can then be tested without a browser.</p>
+<table>
+<tr><th style="width:26%">Page</th><th>What you do there</th></tr>
+<tr><td>Start page</td><td>Check a single file with the audio model and register originals</td></tr>
+<tr><td><i>Versions</i></td><td>Create tracks, upload and sign versions, see the history, start a comparison</td></tr>
+<tr><td><i>Comparison</i></td><td>See what was changed between two files</td></tr>
+<tr><td><i>Check a file</i></td><td>Ask which registered version a file is, and whether everything is intact</td></tr>
+</table>
+<p>All requests to the API are in <code>src/api</code>, the rules for texts and states in <code>src/lib</code>, and what you see in <code>src/components</code>. The rules are separate because they can then be tested without a browser.</p>
 <h3>Worker</h3>
 <p>The worker waits at the queue, analyses one file at a time and reports back:</p>
-<pre><code>job = redis_client.blpop(QUEUE_NAME, timeout=2)
+<pre><code>job = redis_client.brpop([QUEUE_NAME, COMPARISON_QUEUE], timeout=2)
 ...
 analysis_result = await asyncio.to_thread(analyze_audio, file_path)
 ...
 requests.post(settings.webhook_url, json=webhook_payload)</code></pre>
+<p>There are two waiting lines, one for single files and one for comparisons. The oldest job comes first.</p>
 <p>It reports failures too. Otherwise a broken file would stay "in progress" forever.</p>
 <p>The worker never touches the database, the storage or the chain. It gets a file and returns numbers. This keeps it easy to replace.</p>
 
@@ -164,6 +191,8 @@ requests.post(settings.webhook_url, json=webhook_payload)</code></pre>
 <tr><td><code>PUT /api/versions/:id/signature</code></td><td>Hand in the signature</td></tr>
 <tr><td><code>GET /api/versions/:id</code>, <code>…/metadata</code></td><td>One version and its signed description</td></tr>
 <tr><td><code>POST /api/integrity-checks</code></td><td>Which version is this file?</td></tr>
+<tr><td><code>POST /api/comparisons</code>, <code>GET …</code>, <code>GET …/:id</code></td><td>Compare two versions, or a version and a file</td></tr>
+<tr><td><code>PUT /api/comparisons/:id/result</code>, <code>…/text</code></td><td>Only for the worker</td></tr>
 <tr><td><code>GET /api/blockchain</code></td><td>Is the chain awake?</td></tr>
 <tr><td><code>POST /audio/webhook/ai-result</code></td><td>Only for the worker</td></tr>
 </table>
