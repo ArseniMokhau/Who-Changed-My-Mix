@@ -1,6 +1,6 @@
 """Tests the texts of describe.py on the version histories: what a language model gets right, and what the check catches.
 
-Usage:  python -m experiments.compare_texts reports | write GROUP MODEL URL | stability MODEL URL
+Usage:  python -m experiments.compare_texts reports [GROUP ...] | write GROUP MODEL URL | stability MODEL URL [GROUP]
         | speed MODEL URL | mistakes | score
 
 reports    makes the JSON reports: every step of the chains (v1 to v8), the branches, and the pairs of extra_pairs.py
@@ -29,6 +29,7 @@ from describe import messages_for, read_sentences, schema_for
 from experiments.compare_histories import LEVELS, RESAMPLES, STEMS, write_csv
 from experiments.extra_pairs import HARMLESS, UNKNOWN
 from experiments.paths import HISTORIES, RESULTS
+from experiments.several_changes import SIZES
 from facts import Fact, facts_of
 from language_model import LlmSettings, UnusableAnswerError, ask
 from report import report_from
@@ -40,9 +41,11 @@ BRANCHES = tuple(f"v3-{b}" for b in ("compression", "cut", "eq", "gain", "pitch"
 # the prompt was written on `tune`; `check` then showed gaps in the check, so `branches` is the clean test
 UNCHANGED = ("v3-mp3", "v3-same")
 EXTRA = tuple(f"harmless-{n}" for n in HARMLESS["check"]) + tuple(f"unknown-{n}" for n in UNKNOWN)
-# the last three are only needed by compare_approaches.py
+# the last two of the check songs are only needed by compare_approaches.py; the final songs are for the last test
+MIXTURES = tuple(f"mixed-{i}" for i in range(len(SIZES)))
 GROUPS = {"tune": ("tune", CHAIN), "check": ("check", CHAIN), "branches": ("check", BRANCHES),
-          "tune-rest": ("tune", BRANCHES + UNCHANGED), "check-rest": ("check", UNCHANGED), "extra": ("check-extra", EXTRA)}
+          "tune-rest": ("tune", BRANCHES + UNCHANGED), "check-rest": ("check", UNCHANGED), "extra": ("check-extra", EXTRA),
+          "final": ("final", CHAIN + BRANCHES), "final-mixed": ("final-mixed", MIXTURES)}
 RUNS, STABLE_REPORTS, TEMPERATURES = 5, 40, (0.0, 0.8)
 TIMED_REPORTS = 20
 AT_ONCE = 2  # questions; the server needs OLLAMA_NUM_PARALLEL=2
@@ -107,8 +110,8 @@ def stated(sentences: list[Sentence], facts: list[Fact]) -> frozenset[str]:
     return frozenset(s.source for s in sentences if not problems(s, facts))
 
 
-def stability(settings: LlmSettings) -> None:
-    with_facts = [(r, facts) for r in load_reports("branches") if (facts := facts_of(r["report"]))]
+def stability(settings: LlmSettings, group: str = "branches") -> None:
+    with_facts = [(r, facts) for r in load_reports(group) if (facts := facts_of(r["report"]))]
     chosen = random.Random(SEED).sample(with_facts, STABLE_REPORTS)
     rows = []
     for temperature in TEMPERATURES:
@@ -116,14 +119,15 @@ def stability(settings: LlmSettings) -> None:
             with ThreadPoolExecutor(AT_ONCE) as pool:
                 runs = list(pool.map(partial(answer, settings, facts, temperature), range(RUNS)))
             rows.append({k: r[k] for k in ("song", "version")} | {"temperature": temperature, "runs": runs})
-    save(f"stability__{settings.model}", rows)
+    save(f"stability-{group}__{settings.model}", rows)
 
 
 def stability_table() -> list[dict]:
     """How often five descriptions of one report are the same text, and how often two of them say the same facts."""
-    facts_by = {(r["song"], r["version"]): facts_of(r["report"]) for r in load_reports("branches")}
     table = []
-    for file in sorted(ANSWERS.glob("stability__*.json")):
+    for file in sorted(ANSWERS.glob("stability-*.json")):
+        group = file.stem.split("__")[0].removeprefix("stability-")
+        facts_by = {(r["song"], r["version"]): facts_of(r["report"]) for r in load_reports(group)}
         rows = json.loads(file.read_text(encoding="utf-8"))
         for temperature in TEMPERATURES:
             texts, agree, right = [], [], []
@@ -133,7 +137,7 @@ def stability_table() -> list[dict]:
                 texts.append(len({a.get("text") for a in row["runs"]}))
                 agree += [a == b for a, b in combinations(said, 2)]
                 right += [f.id in s for s in said for f in facts]
-            table.append({"model": file.stem.split("__")[1], "temperature": temperature, "reports": len(texts), "runs": RUNS,
+            table.append({"group": group, "model": file.stem.split("__")[1], "temperature": temperature, "reports": len(texts), "runs": RUNS,
                           "always_the_same_text": round(float(np.mean(np.array(texts) == 1)), 4),
                           "two_runs_say_the_same_facts": round(float(np.mean(agree)), 4),
                           "facts_said_correctly": round(float(np.mean(right)), 4)})
@@ -256,15 +260,15 @@ def main() -> None:
     a = ap.parse_args()
     if a.step == "reports":
         songs = [f.stem.split("__", 1) for f in sorted(LEVELS.glob("*.npz"))]
-        jobs = [(group, song) for group, (split, _) in GROUPS.items() for s, song in songs if s == split]
+        jobs = [(group, song) for group in a.rest or GROUPS for s, song in songs if s == GROUPS[group][0]]
         with ProcessPoolExecutor(4) as pool:
             list(pool.map(report_song, *zip(*jobs, strict=True)))
     elif a.step == "write":
         split, model, url = a.rest
         write(split, LlmSettings(url, model, 300))
     elif a.step == "stability":
-        model, url = a.rest
-        stability(LlmSettings(url, model, 300))
+        model, url, *group = a.rest
+        stability(LlmSettings(url, model, 300), *group)
     elif a.step == "speed":
         model, url = a.rest
         speed(LlmSettings(url, model, 300))

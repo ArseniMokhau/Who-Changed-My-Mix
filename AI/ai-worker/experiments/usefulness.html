@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>What was changed, and who did it?</title>
+<style>
+:root { color-scheme: light dark; }
+body { max-width: 44rem; margin: 2rem auto; padding: 0 1rem; font: 1rem/1.5 system-ui, sans-serif; }
+.version, fieldset { border: 1px solid #8888; border-radius: .5rem; padding: .75rem 1rem; margin: .75rem 0; }
+.report { margin: .5rem 0 0; padding-left: .75rem; border-left: 3px solid #4a7dd6; }
+audio { width: 100%; margin-top: .5rem; }
+label { display: block; padding: .15rem 0; }
+.scale label { display: inline-block; margin-right: 1rem; }
+button { font: inherit; padding: .5rem 1.25rem; }
+textarea, input[type=number] { font: inherit; width: 100%; box-sizing: border-box; }
+#problem { color: #c0392b; min-height: 1.5rem; }
+</style>
+</head>
+<body>
+<main id="page"></main>
+<p id="problem" role="alert"></p>
+<button id="next" type="button">Start</button>
+<script>
+const study = /*DATA*/null
+const page = document.getElementById('page')
+const button = document.getElementById('next')
+const answers = { person: 0, cases: [], ratings: {}, wordings: [], comment: '' }
+const SCALE = ['1', '2', '3', '4', '5']
+const RATINGS = {
+  helped: 'The reports helped me to find the answers. (1 = not at all, 5 = very much)',
+  clear: 'The reports were easy to understand. (1 = not at all, 5 = very)',
+  trusted: 'I trusted the reports. (1 = not at all, 5 = completely)',
+}
+let step = 0
+let opened = 0
+
+// Every text goes in as text, never as HTML.
+function add(parent, tag, text, properties = {}) {
+  const element = Object.assign(document.createElement(tag), properties)
+  if (text) element.textContent = text
+  return parent.appendChild(element)
+}
+
+function question(name, title, options, type = 'radio', className = '') {
+  const box = add(page, 'fieldset', '', { className })
+  add(box, 'legend', title)
+  for (const [value, text] of options) {
+    const label = add(box, 'label')
+    add(label, 'input', '', { type, name, value })
+    label.append(' ' + text)
+  }
+}
+
+const chosen = (name) => [...document.querySelectorAll(`input[name="${name}"]:checked`)].map((i) => i.value)
+const hasReport = (number) => (number + answers.person) % 2 === 1
+
+function intro() {
+  add(page, 'h1', 'What was changed, and who did it?')
+  add(page, 'p', 'You will see six songs. Each song has four versions, made one after another by different people. For every song you answer two questions. This takes about 20 to 30 minutes. Please use headphones.')
+  add(page, 'p', 'For three songs you also get reports written by a program. The program can be wrong, so listen as well if you like. There is no time limit, but the page notes how long each song takes.')
+  add(page, 'p', 'No name is saved, only your number and your answers. You can stop at any time by closing the page; then nothing is saved.')
+  const label = add(page, 'label', 'Your number (you get it from the person who runs the study)')
+  add(label, 'input', '', { type: 'number', min: 1, id: 'person' })
+}
+
+function showCase(number) {
+  const { versions, who, what } = study.cases[number]
+  add(page, 'h1', `Song ${number + 1} of ${study.cases.length}`)
+  versions.forEach((version, i) => {
+    const box = add(page, 'section', '', { className: 'version' })
+    add(box, 'strong', `${version.name}, by ${version.author}`)
+    if (i > 0 && hasReport(number)) {
+      add(box, 'p', `Report, compared with ${versions[i - 1].name}: ${version.report}`, { className: 'report' })
+    }
+    add(box, 'audio', '', { controls: true, src: version.sound, preload: 'metadata' })
+  })
+  question('who', `Who did this? "${who}"`, [...study.authors.map((a) => [a, a]), ['unknown', 'I cannot tell']])
+  question('what', `What was changed in Version ${what}, compared with Version ${what - 1}? Tick everything that fits.`, Object.entries(study.options), 'checkbox')
+  question('sure', 'How sure are you? (1 = guessing, 5 = certain)', SCALE.map((n) => [n, n]), 'radio', 'scale')
+}
+
+function showEnd() {
+  add(page, 'h1', 'Last questions')
+  for (const [name, text] of Object.entries(RATINGS)) question(name, text, SCALE.map((n) => [n, n]), 'radio', 'scale')
+  study.wordings.forEach((texts, i) => {
+    question(`wording${i}`, 'Which of these two texts would you rather read?', [['A', texts.A], ['B', texts.B], ['same', 'No difference to me']])
+  })
+  add(add(page, 'label', 'Anything else? (optional)'), 'textarea', '', { id: 'comment', rows: 4 })
+}
+
+function saveCase(number) {
+  const [who, what, sure] = ['who', 'what', 'sure'].map(chosen)
+  if (!who.length || !what.length || !sure.length) return 'Please answer all three questions.'
+  answers.cases.push({ report: hasReport(number), who: who[0], what, sure: Number(sure[0]), seconds: Math.round((Date.now() - opened) / 1000) })
+}
+
+function saveEnd() {
+  const ratings = Object.keys(RATINGS).map((name) => [name, Number(chosen(name)[0])])
+  const wordings = study.wordings.map((_, i) => chosen(`wording${i}`)[0])
+  if (ratings.some(([, value]) => !value) || wordings.some((value) => !value)) return 'Please answer all questions.'
+  Object.assign(answers, { ratings: Object.fromEntries(ratings), wordings, comment: document.getElementById('comment').value.trim() })
+  const file = new Blob([JSON.stringify(answers, null, 1)], { type: 'application/json' })
+  add(document.body, 'a', '', { href: URL.createObjectURL(file), download: `answers-${answers.person}.json`, hidden: true }).click()
+}
+
+function savePerson() {
+  answers.person = Number(document.getElementById('person').value)
+  if (!Number.isInteger(answers.person) || answers.person < 1) return 'Please type your number.'
+}
+
+const last = study.cases.length + 1
+button.onclick = () => {
+  const problem = step === 0 ? savePerson() : step < last ? saveCase(step - 1) : saveEnd()
+  document.getElementById('problem').textContent = problem ?? ''
+  if (problem) return
+  step += 1
+  page.replaceChildren()
+  if (step > last) {
+    add(page, 'h1', 'Thank you!')
+    add(page, 'p', `Your answers were saved as answers-${answers.person}.json in the download folder. Please give this file to the person who runs the study.`)
+    button.hidden = true
+  } else {
+    step < last ? showCase(step - 1) : showEnd()
+    button.textContent = step < last ? 'Next' : 'Save my answers'
+  }
+  opened = Date.now()
+  scrollTo(0, 0)
+}
+intro()
+</script>
+</body>
+</html>
