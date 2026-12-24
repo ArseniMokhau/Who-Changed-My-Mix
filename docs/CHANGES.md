@@ -351,3 +351,16 @@ Branch `feat/version-comparison`, not merged. It is P3 of the project plan. Resu
 - **Reused** from an earlier project: the notes on Ollama (settings, asking without thinking mode, no examples in the prompt, the most important rule last).
 - **New program, optional:** Ollama with a 3.3 GB model. No new Python package.
 - **Open:** the API and the dashboard do not show the text yet (P6). The worker service itself may not call other services, so this needs a decision there.
+
+---
+
+## Milestone 13: comparing the approaches (24 December 2026)
+
+Branch `feat/version-comparison`, not merged. It is P5 of the project plan. Results: section 17 of [EXPERIMENTS.md](../AI/ai-worker/EXPERIMENTS.md).
+
+- **New, only for experiments:** hand-written rules (`rule_list.py`), anomaly detection (`unusual.py`), a language model as the only judge (`llm_alone.py`), more test pairs (`extra_pairs.py`) and the comparison (`compare_approaches.py`). The program itself did not change.
+- **New test pairs:** 240 harmless copies (120 for tuning, 120 for checking) and 100 changes that no approach has a name for.
+- **Result:** the program (logistic regression) is best at naming changes, 82.5 % exactly right against 68.6 % for rules and 65.7 % for a language model on its own.
+- **Anomaly detection** notices 99 % of the changes but flags 18.8 % of the harmless copies. A learned yes or no classifier flags 0.6 % and still recognises 91 % of the unknown changes.
+- **No new package.**
+- **Open:** a sentence like "something was changed that we cannot name", based on the yes or no classifier. It would come with P6 and has to be tested on the final songs.

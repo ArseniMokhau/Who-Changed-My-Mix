@@ -218,6 +218,8 @@ The model (`model.py`, version v3) listens to 3-second segments and gives one ye
 
 `describe.py` turns such a report into sentences: `python report.py a.wav b.wav > report.json`, then `python describe.py report.json`. A small language model on your own computer words them, and a script checks every sentence against the report. A sentence that fails is replaced by a fixed one. It needs [Ollama](https://ollama.com) and once `ollama pull qwen3.5:4b` (3.3 GB). Without Ollama, or with `--no-llm`, the whole text consists of fixed sentences. Methods and results: [section 16](AI/ai-worker/EXPERIMENTS.md#16-a-text-from-a-language-model-checked-against-the-report).
 
+We also compared other approaches on the same 440 pairs of files. The small learned model that the program uses gave exactly the right list of changes for 82.5% of the pairs, hand-written rules for 68.6%, and a language model on its own for 65.7%. Anomaly detection notices 99% of the changes, but it also flags 19% of the harmless copies, such as MP3 files. Details: [section 17](AI/ai-worker/EXPERIMENTS.md#17-which-approach-is-best).
+
 With the result the worker sends every analysed segment (`index`, `startSec`, `endSec` and the probability of each class) and the `modelVersion` (weights file name and when it was written). The summary logic is in `analysis_result.py`.
 
 When the analysis fails (missing weights, a file that cannot be decoded), the worker still reports it, and the upload ends as `failed` with the reason instead of waiting forever.
@@ -333,7 +335,7 @@ All settings are optional for local use.
 |---|---|---|
 | Blockchain | `cd BLOCKCHAIN` · `npm test` · `npm run typecheck` | 17 contract tests |
 | API | `cd API/main-api` · `npx jest` · `npm run build` | 91 unit tests. The standard copy tests need FFmpeg. |
-| AI worker | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `pip install -r requirements-train.txt` · `python -m pytest` · `python -m ruff check --line-length 125 analysis_result.py settings.py webhook.py detector.py edits.py dataset.py make_pool.py compare.py alignment.py loudness.py measures.py stems.py classify.py report.py find_stem.py facts.py describe.py check_text.py language_model.py experiments tests` | 165 tests (webhook payload, segment summary, settings, detector, edit generator, test sets, thresholds, comparison, loudness, naming changes, checked texts, version histories, ranking of experiments). The edit tests need FFmpeg and SoX. |
+| AI worker | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `pip install -r requirements-train.txt` · `python -m pytest` · `python -m ruff check --line-length 125 analysis_result.py settings.py webhook.py detector.py edits.py dataset.py make_pool.py compare.py alignment.py loudness.py measures.py stems.py classify.py report.py find_stem.py facts.py describe.py check_text.py language_model.py experiments tests` | 179 tests (webhook payload, segment summary, settings, detector, edit generator, test sets, thresholds, comparison, loudness, naming changes, checked texts, version histories, comparison of approaches, ranking of experiments). The edit tests need FFmpeg and SoX. |
 | Frontend | `cd FRONTEND/frontend` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build` | 102 tests (headline, segment chart, result steps, stepper, formatting, wallet, checks before signing) |
 
 Run the frontend tests from PowerShell or cmd. From Git Bash the lower-case drive letter in the path makes Vitest load itself twice and fail.

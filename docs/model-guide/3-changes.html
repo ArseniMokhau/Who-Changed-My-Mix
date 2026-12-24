@@ -271,6 +271,39 @@ const found = exact.length &gt; 0
 </table>
 <div class="idea"><b>What we take from it.</b> A number can be right and the sentence still wrong. So read the texts yourself, not only the score.</div>
 
+<h2>Change 19: Is our way really the best one?</h2>
+<p><b>The problem.</b> Our program names the changes with a small learned model. That is only one way to do it. Maybe simple rules are enough, or a language model could do the whole job. We only know if we try them all on the same songs.</p>
+<p><b>The candidates.</b> Imagine five people at a border who check suitcases:</p>
+<table>
+<tr><th style="width:30%">Approach</th><th>How it thinks</th></tr>
+<tr><td><b>Rules</b></td><td>Follows a written list: "if the volume of one stem moved much more than that of the others, somebody turned it up or down."</td></tr>
+<tr><td><b>Learned model</b> (ours)</td><td>Has seen 440 solved cases and learned how much each clue counts.</td></tr>
+<tr><td><b>Anomaly detection</b></td><td>Has only seen harmless suitcases. Anything that looks different is suspicious, but it cannot say why.</td></tr>
+<tr><td><b>Yes or no model</b></td><td>Has seen harmless and suspicious suitcases, and only says "changed" or "not changed".</td></tr>
+<tr><td><b>Language model</b></td><td>Reads the measured numbers and says what it thinks happened.</td></tr>
+</table>
+<p><b>New test files.</b> Two kinds were missing. <b>Harmless copies</b>, such as the same song as an MP3: here the right answer is "nothing was changed". And <b>unknown changes</b>, such as hiss or a fade-out, which are on nobody's list.</p>
+<h3>Who names the changes best?</h3>
+<table>
+<tr><th>440 pairs of songs that were not used for learning</th><th class="n">Exactly right</th></tr>
+<tr><td><b>Learned model (ours)</b></td><td class="n"><b>82.5%</b></td></tr>
+<tr><td>Rules</td><td class="n">68.6%</td></tr>
+<tr><td>Language model Qwen 3.5</td><td class="n">65.7%</td></tr>
+<tr><td>Language model Gemma 3</td><td class="n">42.5%</td></tr>
+</table>
+<p>"Exactly right" is strict: every change, on the right stem, and nothing extra. The rules were good on the practice songs (78.9%), but the test songs were made with another program. A fixed limit that fits one compressor does not fit the next one.</p>
+<h3>Who notices that something is wrong?</h3>
+<table>
+<tr><th>Share of files called "changed"</th><th class="n">Known changes</th><th class="n">Unknown changes</th><th class="n">Harmless copies</th></tr>
+<tr><td>Learned model (ours)</td><td class="n">89.0%</td><td class="n">11.0%</td><td class="n">0.0%</td></tr>
+<tr><td>Anomaly detection</td><td class="n">99.5%</td><td class="n">99.0%</td><td class="n">18.8%</td></tr>
+<tr><td>Yes or no model</td><td class="n">93.5%</td><td class="n">91.0%</td><td class="n">0.6%</td></tr>
+<tr><td>Language model Qwen 3.5</td><td class="n">99.8%</td><td class="n">93.0%</td><td class="n">38.8%</td></tr>
+</table>
+<p>The first two columns should be high and the last one low. Our model has a blind spot: it can only find what it has a name for. Anomaly detection has almost no blind spot, but it is a nervous guard that stops about every fifth honest traveller. The yes or no model is the best mix.</p>
+<div class="idea"><b>What we take from it.</b> Each approach gets the job it is good at. The learned model names the changes and the language model only writes. The yes or no model could later add one honest sentence: "Something was changed that we cannot name." That sentence is a plan, it is not in the program yet.</div>
+<div class="warn"><b>Know the limits.</b> We made all test files ourselves. We also tested only two small language models. A much larger one may judge better, but we had no access to a paid service.</div>
+
 <h2>Where the model stands in the app</h2>
 <p>The app uses <b>v3</b>. The pictures in this section were made with v2, but the weak points are the same.</p>
 <figure><img src="strength.png" alt="Share of files flagged against the size of the edit"><figcaption>How many files are flagged (up) for small and large edits (sideways). Orange is v2, grey is v1. The coloured band shows the best and the worst of the three models. The dashed line marks 90%.</figcaption></figure>

@@ -1,10 +1,10 @@
 # Experiments with the edit-detection model
 
-What was tested, how, and what came out, for the research article. Every number comes from a run on 22–23 December 2026 and can be found in `experiments/results/`. A gentler introduction is in [docs/model-guide.pdf](../../docs/model-guide.pdf).
+What was tested, how, and what came out, for the research article. Every number comes from a run on 22–24 December 2026 and can be found in `experiments/results/`. A gentler introduction is in [docs/model-guide.pdf](../../docs/model-guide.pdf).
 
 ## Summary
 
-As of 23 December 2026. The worker uses **v3**. All methods have answered the untouched [final test set](#14-final-test) once: 12,100 files from 100 songs of another collection. *Held-out tools* are SoX and Audacity, which no model trained on.
+As of 24 December 2026. The worker uses **v3**. All methods have answered the untouched [final test set](#14-final-test) once: 12,100 files from 100 songs of another collection. *Held-out tools* are SoX and Audacity, which no model trained on.
 
 | Question | Result on the final set |
 |---|---|
@@ -20,6 +20,7 @@ As of 23 December 2026. The worker uses **v3**. All methods have answered the un
 | Can the change be measured if the original is available? | Yes: tempo within 0.04 % and pitch within 0.01 semitones on average ([section 6](#6-comparing-two-versions-of-a-recording)) |
 | Can the kind of change be named? | On synthetic histories of 20 songs: every cut, replaced part, tempo and pitch change, and for 83.6 % of the pairs exactly the right list of changes. Weak for EQ and reverb on one stem ([section 15](#15-naming-the-changes-between-two-versions)) |
 | Can a language model describe the changes without inventing any? | Mostly: a small local model said 96.0 % of the facts correctly. The rest is replaced by fixed sentences ([section 16](#16-a-text-from-a-language-model-checked-against-the-report)) |
+| Which approach names changes best? | A small learned model: 82.5 % exactly right, hand-written rules 68.6 %, a language model on its own 65.7 %. Anomaly detection notices 99 % of the changes but also flags 19 % of the harmless copies ([section 17](#17-which-approach-is-best)) |
 
 Sections 2 to 4, 8 and 12 are about v1 and v2 on the 50 development songs.
 
@@ -41,6 +42,7 @@ Sections 2 to 4, 8 and 12 are about v1 and v2 on the 50 development songs.
 14. [Final test](#14-final-test)
 15. [Naming the changes between two versions](#15-naming-the-changes-between-two-versions)
 16. [A text from a language model, checked against the report](#16-a-text-from-a-language-model-checked-against-the-report)
+17. [Which approach is best?](#17-which-approach-is-best)
 
 ## 1. Data and method
 
@@ -1032,4 +1034,148 @@ python -m experiments.compare_texts stability qwen3.5:4b http://127.0.0.1:11434
 python -m experiments.compare_texts speed qwen3.5:4b http://127.0.0.1:11434
 python -m experiments.compare_texts mistakes
 python -m experiments.compare_texts score
+```
+
+## 17. Which approach is best?
+
+P5 of the project plan. Every approach answers for the same pairs of files, and none of them had seen the check songs before (methods committed in b5e535a, scored once). Two questions are asked: *was the song changed?* and *what was done?*
+
+### Approaches
+
+| Approach | How it works | Can name the change |
+|---|---|---|
+| any difference | the two files do not hold exactly the same samples; the simplest method | no |
+| rules (`rule_list.py`) | hand-written conditions per type; only the limits are fitted | yes |
+| logistic regression | the program itself (`classify.py`, section 15) | yes |
+| random forest | the same measures, 300 trees per type | yes |
+| learned yes or no | logistic regression, changed against harmless | no |
+| anomaly detection (`unusual.py`) | learns only what harmless copies look like (one-class SVM) | no |
+| language model alone (`llm_alone.py`) | reads the measured numbers and names the changes itself | yes |
+| detector v3 | hears only the new file, for the case without an earlier version | tempo or pitch only |
+
+Embeddings (CLAP) had not helped on the tuning songs (section 15), so they are not in this comparison.
+
+### Data
+
+The 440 pairs of section 15 for each part, and new ones from `experiments/extra_pairs.py`:
+
+- **Harmless copies** sound the same: MP3, AAC, Vorbis or Opus, another sample rate and back, 16 bit. With the MP3 and identical files of section 15 there are 160 for tuning and 160 for checking. The check songs have other bit rates, and Opus is only there.
+- **Unknown changes**, 100 pairs, only for the check songs: saturation, hiss, chorus, tremolo, a fade-out. No approach has a name for them, and none has seen one.
+
+Everything was chosen on the tuning songs (`approaches_tuning.csv`, `approaches_prompts.csv`). For anomaly detection five kinds were compared; four were nearly equal, and the one-class SVM noticed most. Its limit was set for 5 % false alarms.
+
+### Was it changed?
+
+Share of the pairs that are flagged, with a 95 % range from resampling the songs.
+
+| | Known changes (400) | Unknown changes (100) | Harmless copies (160) |
+|---|---|---|---|
+| any difference | 100 % | 100 % | 91.9 % (89.4–94.4) |
+| rules | 84.5 % (81.5–87.3) | 23.0 % (15.0–32.0) | 0.6 % (0.0–1.9) |
+| logistic regression | 89.0 % (86.3–91.5) | 11.0 % (6.0–16.0) | 0.0 % |
+| random forest | 90.0 % (87.8–92.5) | 10.0 % (5.0–16.0) | 0.0 % |
+| **learned yes or no** | 93.5 % (91.5–95.3) | **91.0 %** (85.0–96.0) | **0.6 %** (0.0–1.9) |
+| anomaly detection | **99.5 %** (98.8–100) | **99.0 %** (97.0–100) | 18.8 % (9.4–29.4) |
+| language model alone, qwen3.5:4b | 99.8 % (99.3–100) | 93.0 % (88.0–97.0) | 38.8 % (33.8–44.4) |
+| language model alone, gemma3:4b | 100 % | 100 % | 77.5 % (71.3–84.4) |
+| detector v3 | 4.8 % (2.5–7.0) | 0.0 % | 0.0 % |
+
+- **Approaches that name changes miss the unknown ones**, because they only look for what is on their list.
+- **Anomaly detection notices nearly everything, but accuses too many copies:** 18.8 % instead of the planned 5 %. All of these are lossy formats (MP3 25 to 30 %, AAC 25 %, Opus 40 %); 16 bit and 48 kHz are never flagged. On the tuning songs it was 5.6 %.
+- **This is mostly a matter of the limit.** The rank score, which needs no limit, is 0.978 for this kind and 0.973 to 0.981 for the others (`approaches_anomaly.csv`, looked at afterwards). A limit learned on 20 songs did not fit 20 others.
+- **Learning from both sides worked best.** The yes or no classifier saw known changes and harmless copies, and still recognises 91 % of changes it never saw.
+- **The detector** had a harder task: it gets no original. Of the 80 pairs with a tempo or pitch change it flags 21.3 %. All of them were made with SoX, which it does not know (compare section 14).
+
+### What was done?
+
+The 440 pairs of section 15. *Exactly right* means the right types on the right stems and nothing else. *Correct* is the share of claims that are true, *complete* the share of the 460 true changes that are named.
+
+| | Exactly right | Correct | Complete | Program better by |
+|---|---|---|---|---|
+| **logistic regression (the program)** | **82.5 %** (78.6–86.1) | **91.9 %** | **85.9 %** | – |
+| random forest | 79.3 % (75.2–83.2) | 89.1 % | 85.4 % | 3.2 points (0.5–5.7) |
+| rules | 68.6 % (63.9–73.2) | 81.0 % | 74.1 % | 13.9 points (10.5–17.5) |
+| language model alone, qwen3.5:4b | 65.7 % (60.9–70.2) | 64.0 % | 66.7 % | 16.8 points (13.0–20.7) |
+| language model alone, gemma3:4b | 42.5 % (39.6–45.7) | 38.1 % | 44.8 % | 40.0 points (36.1–43.9) |
+
+Found and wrongly said, for each type (`approaches_types.csv`):
+
+| Change | Pairs | Rules | Regression | Forest | qwen3.5:4b |
+|---|---|---|---|---|---|
+| cut | 27 | 27 / 0 | 27 / 0 | 27 / 0 | 27 / 0 |
+| part_replaced | 33 | 33 / 1 | 33 / 0 | 32 / 0 | 33 / 9 |
+| tempo | 50 | 50 / 0 | 50 / 0 | 50 / 0 | 50 / 0 |
+| pitch | 50 | 50 / 0 | 50 / 0 | 50 / 0 | 50 / 0 |
+| gain | 40 | 37 / 3 | 39 / 1 | 39 / 1 | 29 / 14 |
+| eq | 40 | 26 / 20 | 38 / 4 | 39 / 3 | 8 / 16 |
+| compression | 40 | 12 / 3 | 33 / 1 | 29 / 3 | 15 / 24 |
+| reverb | 20 | 12 / 6 | 17 / 7 | 13 / 6 | 0 / 2 |
+| stem_added | 40 | 23 / 2 | 31 / 2 | 35 / 3 | 30 / 2 |
+| stem_removed | 20 | 14 / 1 | 17 / 1 | 18 / 4 | 16 / 1 |
+| stem_gain | 40 | 33 / 17 | 33 / 4 | 30 / 8 | 38 / 57 |
+| stem_eq | 29 | 17 / 11 | 14 / 3 | 23 / 8 | 14 / 11 |
+| stem_reverb | 31 | 9 / 13 | 16 / 6 | 12 / 3 | 3 / 0 |
+
+- **For cuts, tempo and pitch simple rules are enough.** All approaches except Gemma find every one. Here the work is done by lining up the two files.
+- **Rules break with another tool.** On the tuning songs (pedalboard) they were 78.9 % exactly right, on the check songs (SoX) 68.6 %. Compression fell from 82.5 to 30 %. The regression lost 4 points.
+- **The rules here are much better than the "one threshold" of section 15** (12.3 % by types, now 69.3 %). That method was too easy to beat.
+- **The language model finds the change but adds others.** After a change of the whole mix it often lists every stem as well.
+- **Examples helped it most.** On seven tuning songs `qwen3.5:4b` was exactly right for 37.0 % with an explanation of the numbers, 46.1 % with usual limits, and 66.9 % with seven solved examples. This is the opposite of section 16, where an example in the prompt did harm. There it had to copy, here it has to decide.
+
+### Is the text of the language model right?
+
+Section 16 compared the text with the report. Here the text of `describe.py` is compared with the true list of changes, for the same 440 pairs:
+
+| | Exactly right | Correct | Complete | Amounts that are close |
+|---|---|---|---|---|
+| qwen3.5:4b, its own sentences | 82.5 % | 91.9 % | 85.9 % | 91.2 % |
+| gemma3:4b, its own sentences | 70.9 % | 90.7 % | 74.1 % | 90.9 % |
+| complete text (either model, or none) | 82.5 % | 91.9 % | 85.9 % | 91.2 % |
+
+The numbers for the complete text are those of the program, because every rejected sentence is replaced. So the language model neither adds mistakes nor removes any. **As a writer it is as good as the report, as a judge it is 17 points worse.** *Close* means within 1 dB for volume, 2 dB for an equaliser, 1 % for tempo, 0.25 semitones and 0.5 s; it covers the 284 changes that were found and have an amount.
+
+### Cost
+
+One pair of 40 s versions, RTX 4060 laptop graphics card, median of 20 (`approaches_speed.csv`):
+
+| Step | Time | Needed by |
+|---|---|---|
+| separate both versions | 2.2 s | all but the detector and "any difference" |
+| line up | 0.6 s | the same |
+| measure | 0.2 s | the same |
+| name with rules or regression, or detect anomalies | under 0.001 s | – |
+| language model alone | 1.0 s, 2,600 tokens in | 3.3 GB model; two questions at a time, median of all pairs |
+| language model as writer (section 16) | 0.9 s, 224 tokens in | 3.3 GB model |
+| detector v3 | 0.02 s, 0.2 s on the CPU | only the new file |
+
+The choice between rules, regression and anomaly detection costs nothing. The random forest was not timed.
+
+### What follows
+
+1. Keep the logistic regression for naming the changes, and the language model for wording only.
+2. Add the yes or no classifier as a second opinion. When no change is named but the classifier says *changed*, the report can say "something was changed that we cannot name". Together they notice 98.8 % of the known and 91.0 % of the unknown changes with one false alarm in 160. This combination was put together after the results were seen, so it needs the final songs as a test. It is **not in the program yet**.
+3. Use the detector only when there is no earlier version.
+
+### Limits
+
+- Synthetic pairs, as in section 15. The five unknown changes are our own choice, each with one fixed strength. Weaker ones were not tested.
+- The rules were written by one author in two rounds. An experienced sound engineer might write better ones.
+- Only two small language models (4 billion parameters) were tested as judges. A large one may do better; we had no key for a paid service.
+- The language model got rounded numbers and no comparison between stems, which the other approaches get as ready-made clues.
+- The harmless copies were made with one program per format (FFmpeg).
+- The check songs have now been used for sections 15, 16 and 17. The 25 final songs are still untouched.
+
+Files: `approaches_noticed.csv`, `approaches_named.csv`, `approaches_differences.csv`, `approaches_types.csv`, `approaches_pairs.csv` (every pair with every answer), `approaches_text.csv`, `approaches_anomaly.csv`, `approaches_prompts.csv`, `approaches_tuning.csv`, `approaches_speed.csv`. To repeat, after sections 15 and 16 and with Ollama running with `OLLAMA_CONTEXT_LENGTH=5120`:
+
+```bash
+python -m experiments.extra_pairs make
+python -m experiments.extra_pairs separate   # graphics card, about 15 minutes
+python -m experiments.extra_pairs measure
+python -m experiments.compare_texts reports
+python -m experiments.compare_approaches choose
+python -m experiments.compare_approaches detector
+python -m experiments.compare_approaches llm all qwen3.5:4b http://127.0.0.1:11434 "limits and examples"   # also: tune-sample, gemma3:4b
+python -m experiments.compare_texts write check qwen3.5:4b http://127.0.0.1:11434   # and gemma3:4b
+python -m experiments.compare_approaches speed
+python -m experiments.compare_approaches score
 ```
