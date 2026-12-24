@@ -34,5 +34,6 @@ import { VersionsService } from './versions.service';
     VersionRegistrationService,
     VersionRegistrationProcessor,
   ],
+  exports: [VersionsService, StandardCopyService],
 })
 export class VersionsModule {}
