@@ -119,7 +119,7 @@ The **dashboard** shows the chain status, totals, both forms and the latest resu
 - **Docker Desktop**: enough on its own to run the whole project. Node.js and Python are only needed to run or develop the parts in consoles.
 - **FFmpeg** on your `PATH`, for the API (standard copies of versions, `FFMPEG_PATH` for another place) and for training (`prepare_musdb.py`). The Docker image of the API has its own. The worker itself decodes audio with `soundfile`, so uploads must be in a format it reads, such as WAV, FLAC or MP3.
 - **A browser wallet** such as MetaMask, only to sign versions.
-- **Trained model weights** at `AI/ai-worker/weights/v3/mixauditor-v3.pt` (and `weights/v2/mixauditor-v2.pt` or `weights/v1/mixauditor.pt` for the older models). Weight files are not in Git; train them (see [AI worker](#ai-worker)) or get the file from a teammate. Without them every analysis ends as `failed` with the reason.
+- **Trained model weights** at `AI/ai-worker/weights/v3/mixauditor-v3.pt` (and `weights/v2/mixauditor-v2.pt` or `weights/v1/mixauditor.pt` for the older models). Weight files are not in Git. Download [mixauditor-v3.pt](https://github.com/ArseniMokhau/Who-Changed-My-Mix/releases/download/v1.0-submission/mixauditor-v3.pt) from the [release](https://github.com/ArseniMokhau/Who-Changed-My-Mix/releases/tag/v1.0-submission) and put it in that folder, or train the models yourself (see [AI worker](#ai-worker)). The SHA-256 of the v3 file is `28926464ad3ce93542f6b84b5d0d6f8de78bf9abfdaa8b79353c4d5df260d47a`. Without them every analysis ends as `failed` with the reason.
 
 ---
 
@@ -266,7 +266,7 @@ cp weights/v3/worker_seed0.pt weights/v3/mixauditor-v3.pt      # the file the wo
 python make_examples.py path/to/data/sources/test examples     # optional: example edited clips to try
 ```
 
-The training data is MUSDB18, used for educational purposes only: Z. Rafii, A. Liutkus, F.-R. Stöter, S. I. Mimilakis, R. Bittner, *The MUSDB18 corpus for music separation*, 2017, [doi:10.5281/zenodo.1117372](https://doi.org/10.5281/zenodo.1117372). Neither the audio nor the weights are in Git.
+The training data is MUSDB18, used for educational purposes only: Z. Rafii, A. Liutkus, F.-R. Stöter, S. I. Mimilakis, R. Bittner, *The MUSDB18 corpus for music separation*, 2017, [doi:10.5281/zenodo.1117372](https://doi.org/10.5281/zenodo.1117372). Neither the audio nor the weights are in Git. The trained weights are shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), for educational, non-commercial use only.
 
 ### Frontend
 

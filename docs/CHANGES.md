@@ -432,4 +432,5 @@ It is P8 of the project plan. The code of this repository did not change. The ta
 - **Found, not fixed, in both versions:**
   - Running `docker compose up` or `start` again deploys a new, empty contract on the running chain. Versions registered before show `CHAIN_MISMATCH`.
   - Songs and versions sent right after each other can log `replacement fee too low`. The next try, a few seconds later, works.
-- **Open:** which repository is handed in, how the weights are shared, and whether the short version goes to GitHub.
+- **Weights:** they are shared as a file of the GitHub release `v1.0-submission`, not in Git, under CC BY-NC-SA 4.0. The terms of MUSDB18 allow educational, non-commercial use and do not mention trained models, so this is the careful choice. The READMEs of both versions have the link.
+- **Open:** which repository is handed in, and whether the short version goes to GitHub.
