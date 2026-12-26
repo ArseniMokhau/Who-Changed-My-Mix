@@ -36,7 +36,7 @@ jump = total[best] - JUMP_COST &gt; total      # is it worth jumping there?</cod
 <p>For each kind of change there is one small rule. It multiplies every measure by a weight, adds them up and turns the sum into a probability:</p>
 <pre><code>total = rule["start"] + sum(weight * clues[name] for name, weight in rule["weights"].items())
 return float(1 / (1 + np.exp(-np.clip(total, -30, 30))))</code></pre>
-<p>The weights were found with example songs. They are in <code>change_rules.json</code>, and you can read them. A neural network would hide them.</p>
+<p>The weights were found with example songs. They are in <code>change_rules.json</code>, and you can read them. A neural network would hide them. For versions with several changes at once there is a second set of weights in <code>several_rules.json</code> (change 24).</p>
 <h3>What you get back</h3>
 <pre><code>"changes": [
   { "type": "stem_gain", "scope": "mix", "stem": "vocals",
@@ -44,7 +44,7 @@ return float(1 / (1 + np.exp(-np.clip(total, -30, 30))))</code></pre>
 ]</code></pre>
 <p>In words: probably the vocals were made 3.3 dB louder. The report also has all measures, the loudness in LUFS (the unit of radio and streaming) and the places that differ.</p>
 <h3>How good is it?</h3>
-<p>We tested 440 pairs from 20 songs, with effects from another program than the one used to find the weights.</p>
+<p>We tested 440 pairs from 20 songs, with effects from another program than the one used to find the weights. These numbers are from before the second set of weights.</p>
 <table>
 <tr><th>Question</th><th class="n">Result</th></tr>
 <tr><td>Cuts, replaced parts, tempo and pitch found</td><td class="n">160 of 160, none invented</td></tr>
@@ -56,7 +56,7 @@ return float(1 / (1 + np.exp(-np.clip(total, -30, 30))))</code></pre>
 <tr><td>Reverb on one stem found</td><td class="n">51.6%</td></tr>
 </table>
 <p>The amounts are close: half of the volume changes of a stem are within 0.2 dB, half of the cuts within 0.01 seconds. The confidence can be trusted: of the answers between 70 and 90%, 89% were right.</p>
-<div class="warn"><b>Know the limits.</b> Our test versions were made on a computer from the same recordings. Real studio work is messier, and we have not tested it. With several changes at once the program names fewer than half of them (change 21). Changes between left and right are not seen, because we work in mono. And "nothing found" does not prove that the files are the same.</div>
+<div class="warn"><b>Know the limits.</b> Our test versions were made on a computer from the same recordings. Real studio work is messier, and we have not tested it. With several changes at once the program names about two thirds of them, and about one name in ten is wrong (change 24). Changes between left and right are not seen, because we work in mono. And "nothing found" does not prove that the files are the same.</div>
 <h3>Is this stem in that mix?</h3>
 <pre><code>python find_stem.py mix.wav drums.wav vocals.wav</code></pre>
 <p>If somebody has the single tracks, we can ask directly. The program slides the stem along the mix. If it is inside, everything matches at one exact position, like a key in a lock. In our test it found 99.5% of the stems that were inside and never one that was not. After a tempo or pitch change the key no longer fits, and then "not found" means nothing.</p>

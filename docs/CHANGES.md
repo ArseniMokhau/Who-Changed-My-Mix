@@ -401,3 +401,17 @@ Branch `feat/evaluation`, built on `feat/version-comparison`, not merged. It is 
 - **Moved, same results:** the effects of `experiments/histories.py` are now in one class, so the mixtures can use them. Two histories made again are the same as before.
 - **No new package.**
 - **Open:** the second set of rules; in 15 of 1,650 pairs a report says that a stem was added and removed at once; the study.
+
+---
+
+## Milestone 16: the second set of rules in the program (26 December 2026)
+
+Branch `feat/evaluation`, not merged. It closes the open points of milestone 15 before the code is simplified (P8). Results: section 18 of [EXPERIMENTS.md](../AI/ai-worker/EXPERIMENTS.md).
+
+- **Worker:** `classify.py` first decides whether one step or several lie between two versions, and then uses `change_rules.json` or the new `several_rules.json`. With several steps it names 65 % of the changes instead of 44 %, in random mixtures 58 % instead of 41 %. The price: 91 and 86 % of the names are true instead of 96 and 92 %, and single steps lose half a point.
+- **Fixed:** a report can no longer say that the same stem was added and removed. The surer answer stays; it was the right one in all nine cases on the test songs.
+- **Checked:** the program gives the answers of the last test on all 1,650 pairs, except for the six contradictions that are gone.
+- **Texts and study:** 700 reports of the final songs and their texts were made again. All 1,343 sentences passed the check. The page of the study now shows the new reports.
+- **API, dashboard and format of the report:** unchanged. Comparisons that are already stored keep their old answer, and asking again returns it.
+- **No new package.**
+- **Open:** the study with people. One report of 700 says that the vocals were removed and also made 61 dB quieter; both describe the same thing.

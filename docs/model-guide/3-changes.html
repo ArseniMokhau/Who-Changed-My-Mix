@@ -331,7 +331,7 @@ const found = exact.length &gt; 0
 <pre><code>def two_sets(one, several, gate):
     return lambda p: several if probability(gate, clues(p)) &gt; SURE else one</code></pre>
 <p>In words: "Does this look like one step or like several?" Then the matching set answers. (The code is a little shortened.)</p>
-<div class="idea"><b>Not in the program yet.</b> The second set names more changes, but also makes a few more mistakes. That changes what users see, so it is a decision and not a repair.</div>
+<div class="idea"><b>First only an experiment.</b> The second set names more changes, but also makes a few more mistakes. That changes what users see, so it is a decision and not a repair. We tested it on new songs first (change 22) and then put it into the program (change 24).</div>
 <h3>A crash we found on the way</h3>
 <p>Some far-apart versions had no moment in common. The program then tried to measure nothing at all and stopped. The same happened with two different songs. Now it asks first how much both files share. Below 10% it says: "The two files have too little in common to compare them. They may be different songs." We found the limit by comparing 60 pairs of different songs: none shared more than 8.1%.</p>
 
@@ -339,7 +339,7 @@ const found = exact.length &gt; 0
 <p><b>The problem.</b> We had looked at our test songs many times. Without noticing, one starts to choose what works on exactly these songs.</p>
 <p><b>What we did.</b> When we started to name changes, we locked 25 songs away. (The detector had met them before, but with another question.) We wrote down all methods and the rules for passing, saved this in Git, and only then opened the songs. Every method answered once. The script <code>final_histories.py</code> refuses a second try.</p>
 <table>
-<tr><th>25 new songs</th><th class="n">Program</th><th class="n">With second set</th><th class="n">Hand-written rules</th></tr>
+<tr><th>25 new songs</th><th class="n">Program at that time</th><th class="n">With second set</th><th class="n">Hand-written rules</th></tr>
 <tr><td>One step: list exactly right</td><td class="n">81.6%</td><td class="n">80.5%</td><td class="n">69.5%</td></tr>
 <tr><td>Several steps: changes named</td><td class="n">44.2%</td><td class="n">65.4%</td><td class="n">36.1%</td></tr>
 <tr><td>Mixtures: changes named</td><td class="n">41.1%</td><td class="n">58.4%</td><td class="n">46.0%</td></tr>
@@ -377,6 +377,33 @@ const found = exact.length &gt; 0
 <li>Run <code>python -m experiments.usefulness score</code>.</li>
 </ol>
 <div class="warn"><b>No result yet.</b> We tried the page with made-up answers, but nobody has taken part. Do not put it on the internet: it contains songs from MUSDB18.</div>
+
+<h2>Change 24: The second set of rules moves in</h2>
+<p><b>The problem.</b> With several changes at once the program named fewer than half of them. In change 21 we found a cure, in change 22 it passed the exam. Now it is part of the program.</p>
+<p><b>What we did.</b> Before <code>classify.py</code> names anything, it asks one question: does this look like one step or like several?</p>
+<pre><code>several = load_rules(SEVERAL_RULES)
+if probability(several["several_steps"], difference_clues(song, stems)) &gt; SURE:
+    return several["with_stems"]
+return load_rules()["with_stems"]</code></pre>
+<p>Think of a doctor who first asks: "Does one thing hurt, or everything?" The answer decides which list of questions comes next. Both lists are plain files that you can read: <code>change_rules.json</code> for one step, <code>several_rules.json</code> for several. Without splitting into stems (<code>--no-stems</code>) there is still only one set, because we never tested a second one there.</p>
+<table>
+<tr><th>25 songs of the last exam</th><th class="n">Before</th><th class="n">Now</th></tr>
+<tr><td>One step: list exactly right</td><td class="n">81.6%</td><td class="n">81.1%</td></tr>
+<tr><td>Several steps: changes named</td><td class="n">44.2%</td><td class="n">65.4%</td></tr>
+<tr><td>Several steps: names that are true</td><td class="n">95.8%</td><td class="n">91.4%</td></tr>
+<tr><td>Mixtures: changes named</td><td class="n">41.1%</td><td class="n">58.4%</td></tr>
+<tr><td>Mixtures: names that are true</td><td class="n">92.0%</td><td class="n">86.5%</td></tr>
+</table>
+<h3>Added and removed at the same time</h3>
+<p>A few reports said that the same instrument was added <i>and</i> removed. That cannot be. It happened because every rule answers on its own and does not hear the others. Now the program looks at its answers from the surest to the least sure and drops one that contradicts an earlier one:</p>
+<pre><code>OPPOSITE = {"stem_added": "stem_removed", "stem_removed": "stem_added"}
+
+if (OPPOSITE.get(kind), stem) not in [k[:2] for k in kept]:
+    kept.append((kind, stem, p))</code></pre>
+<p>Is the surer answer the right one? We looked at all nine cases in our test songs that the new rules still had: nine times yes. That is a small number, but there was no case against it.</p>
+<h3>How we know that we built in what we tested</h3>
+<p>The exam was done by a test script, not by the program itself. So we gave the program the same 1,650 pairs. It answers the same, except in six pairs, and those are the contradictions that are now gone. In all six the dropped answer was wrong. We also made 700 real reports from the sound files again, with the same result, and the language model described them in 1,343 sentences. All passed the check. The page for the study with people (change 23) now shows the new reports.</p>
+<div class="warn"><b>Know the limits.</b> The program now says more, so it is also wrong more often: about one name in ten, with several changes. A changed single instrument is still almost never named then. Comparing step by step stays the better way.</div>
 
 <h2>Where the model stands in the app</h2>
 <p>The app uses <b>v3</b>. The pictures in this section were made with v2, but the weak points are the same.</p>

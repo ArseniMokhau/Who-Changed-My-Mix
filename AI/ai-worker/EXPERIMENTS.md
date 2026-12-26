@@ -21,8 +21,8 @@ As of 24 December 2026. The worker uses **v3**. All methods have answered the un
 | Can the kind of change be named? | On synthetic histories of 20 songs: every cut, replaced part, tempo and pitch change, and for 83.6 % of the pairs exactly the right list of changes. Weak for EQ and reverb on one stem ([section 15](#15-naming-the-changes-between-two-versions)) |
 | Can a language model describe the changes without inventing any? | Mostly: a small local model said 96.0 % of the facts correctly. The rest is replaced by fixed sentences ([section 16](#16-a-text-from-a-language-model-checked-against-the-report)) |
 | Which approach names changes best? | A small learned model: 82.5 % exactly right, hand-written rules 68.6 %, a language model on its own 65.7 %. Anomaly detection notices 99 % of the changes but also flags 19 % of the harmless copies ([section 17](#17-which-approach-is-best)) |
-| Does naming hold on 25 untouched songs? | Yes: 81.6 % exactly right (check songs 82.5 %) and 86 % of the changes named ([section 18](#18-last-test-several-changes-new-songs-and-costs)) |
-| What if several things were changed at once? | Weak: 44 % of the changes are named, but 96 % of what is said is true. A second set of rules, not in the program yet, names 65 % ([section 18](#18-last-test-several-changes-new-songs-and-costs)) |
+| Does naming hold on 25 untouched songs? | Yes: 81.6 % exactly right (check songs 82.5 %) and 86 % of the changes named; 81.1 % with the rules of today ([section 18](#18-last-test-several-changes-new-songs-and-costs)) |
+| What if several things were changed at once? | Harder: 65 % of the changes several steps apart are named, and 91 % of the names are true. With one set of rules it was 44 and 96 % ([section 18](#18-last-test-several-changes-new-songs-and-costs)) |
 | Does "something was changed" work on untouched songs? | Mostly: 92 % of the unknown changes are noticed, with 2.5 % false alarms. Weak ones are often missed ([section 18](#18-last-test-several-changes-new-songs-and-costs)) |
 
 Sections 2 to 4, 8 and 12 are about v1 and v2 on the 50 development songs.
@@ -1216,7 +1216,7 @@ P7 of the project plan.
 Written and committed on 24 December 2026, before any method answered for one of them.
 
 - **Songs:** the 25 MUSDB18 test songs that no method, measure, limit or prompt was chosen on. Every song gives 22 pairs of section 15, 21 pairs of versions several steps apart, 8 random mixtures of 2 to 5 changes, 6 harmless copies and 9 unknown changes, 4 of them weaker than before. The effects are made with SoX.
-- **Methods, each asked once:** the program as it is, the program with a second set of rules (`results/several_rules.json`), the hand-written rules and the random forest of section 17, and the yes or no model. `final_histories.py` refuses a second run.
+- **Methods, each asked once:** the program as it is, the program with a second set of rules (`several_rules.json`), the hand-written rules and the random forest of section 17, and the yes or no model. `final_histories.py` refuses a second run.
 - **The second set of rules is worth using** if single steps lose at most 2 points of *exactly right*, and pairs with several changes gain at least 10 points of *complete*, for steps and for mixtures.
 - **Text:** `qwen3.5:4b` as in the program, one answer per report at temperature 0, plus 40 reports five times each. Every sentence that passes the check is read.
 
@@ -1261,7 +1261,7 @@ Run once on 24 December 2026, 25 songs. The range is a 95 % range from resamplin
 
 - **The results of section 15 hold on new songs:** 81.6 % against 82.5 % exactly right. The random forest is as good on single steps and worse on several.
 - **With several changes the program says too little, not something wrong.** It names fewer than half of the changes, but more than nine of ten names are true.
-- **The second set of rules passes the test fixed above:** it loses 1.1 points on single steps (allowed: 2) and gains 21 points of *complete* on several steps and 17 on mixtures (asked for: 10). The price is more wrong names, above all in mixtures. **It is not in the program yet.**
+- **The second set of rules passes the test fixed above:** it loses 1.1 points on single steps (allowed: 2) and gains 21 points of *complete* on several steps and 17 on mixtures (asked for: 10). The price is more wrong names, above all in mixtures. It is in the program since 26 December 2026 ([below](#the-second-set-of-rules-in-the-program)).
 - **"Exactly right" stays rare with several changes**, also with the second set: 21 and 9 %. A complete list needs a comparison step by step, and the registered history allows exactly that.
 - 43 of the 725 pairs with several changes shared too little to be compared, 42 of them start from v1 or v2.
 
@@ -1319,11 +1319,37 @@ A change counts as noticed when it is named, when the yes or no model says *chan
 
 ### The text on the final songs
 
+Measured with one set of rules. For the program of today see [below](#the-second-set-of-rules-in-the-program) or `text_*.csv`.
+
 `qwen3.5:4b` described 610 reports with 1,161 facts, among them 184 of mixtures. **Every sentence passed the check.** Reading all 85 forms of sentence found no wrong one. Three say "replaced with a different part", where the report only knows that it is something else. The reading was done by the AI assistant that wrote the check, not by a second person.
 
 40 reports, five answers each: the same facts every time at temperature 0 (the same words in 72.5 %), and in 96.0 % of the pairs of answers at temperature 0.8.
 
-**One mistake comes from the rules, not from the model.** In 15 of the 1,650 pairs the report says that a stem was added and removed at the same time (6 with the second set). The text then repeats both. The program should keep only the surer one.
+**One mistake comes from the rules, not from the model.** In 15 of the 1,650 pairs the report says that a stem was added and removed at the same time (6 with the second set). The text then repeats both. This is fixed now, see the next part.
+
+### The second set of rules in the program
+
+Added on 26 December 2026, after the test. `classify.py` now asks the rule "one step or several?" and then uses `change_rules.json` or `several_rules.json`. Nothing was fitted again. Without stems (`--no-stems`) there is still one set.
+
+If a stem seems both added and removed, only the surer answer stays. With the second set this happened in 3 pairs of the check songs and in 6 of the final songs, never on the tuning songs. The surer answer was the true one in all nine.
+
+`final_histories.py program` asks the program itself about all 1,650 pairs. Its answers are those of the test above, except for the six contradictions (`final_histories_program.csv`):
+
+| | Exactly right | Complete | Correct |
+|---|---|---|---|
+| single steps | 81.1 % (77.8–84.4) | 85.9 % | 93.2 % |
+| several steps | 21.3 % (17.5–26.1) | 65.4 % | 91.4 % |
+| mixtures | 9.0 % (4.5–14.0) | 58.4 % | 86.5 % |
+
+This is no second exam: the fix for contradictions was made after they had been seen on these songs. It can only remove a claim, never add one. "Something was changed" stays as in the table above (`final_histories_noticed.csv`).
+
+The amounts of the extra names are less exact: with several steps the median error of an equaliser is 3.6 dB instead of 1.9, and the length of a replaced part is off by more than 4.6 s in one of ten cases. The confidence is still close to the truth for several steps (52.4 % true between 0.5 and 0.7, 98.7 % above 0.99) and a little too high for mixtures (85.6 % true between 0.9 and 0.99).
+
+**Real reports.** 700 reports of the final songs (500 single steps, 200 mixtures) were made again from the sound. They name the same changes as the test, again except for the six contradictions. 177 of them differ from the reports with one set of rules.
+
+**Text.** `qwen3.5:4b` described the 617 reports that have something to say, with 1,343 facts. Every sentence passed the check, and reading all 145 forms of sentence found no wrong one; some are clumsy ("a part at 16.1 s was cut out by 7.1 s"). The AI assistant that wrote the check did the reading. 40 reports, five answers each: the same facts every time at temperature 0 (the same words in 77.5 %), and in 95.0 % of the pairs of answers at temperature 0.8. The page of the study was made again with these texts.
+
+**Still open:** one of the 700 reports says that the vocals were removed and also made 61.2 dB quieter. Both describe the same thing. It was there before.
 
 ### Costs
 
@@ -1374,7 +1400,8 @@ python -m experiments.histories path/to/musdb18 --split final
 python -m experiments.compare_histories path/to/musdb18 separate --split final   # then: measure
 python -m experiments.extra_pairs make --split final        # then: separate, measure
 python -m experiments.several_changes make --split final    # then: separate, measure
-python -m experiments.final_histories                       # refuses a second run
+python -m experiments.final_histories test                  # refuses a second run
+python -m experiments.final_histories program               # the program of today on the same pairs
 python -m experiments.compare_texts reports final final-mixed
 python -m experiments.compare_texts write final qwen3.5:4b http://127.0.0.1:11434   # and final-mixed
 python -m experiments.compare_texts stability qwen3.5:4b http://127.0.0.1:11434 final
