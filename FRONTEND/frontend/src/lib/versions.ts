@@ -1,4 +1,4 @@
-import type { ArtifactType, ChangeType, VersionStatus } from '@/api/types';
+import type { ArtifactType, ChangeType, TrackVersion, VersionStatus } from '@/api/types';
 import { songStatusView, type View } from './format';
 
 export const ARTIFACT_NAME: Record<ArtifactType, string> = {
@@ -30,6 +30,15 @@ export function changeTypesFor(parentCount: number): ChangeType[] {
 
 export function canBeParent(status: VersionStatus): boolean {
   return status !== 'AWAITING_SIGNATURE' && status !== 'FAILED';
+}
+
+/** The steps of the history: first the versions without parents, then what was made from them, and so on. */
+export function stepsOf(versions: TrackVersion[]): TrackVersion[][] {
+  const steps: TrackVersion[][] = [];
+  for (const version of versions) {
+    (steps[version.history.generation - 1] ??= []).push(version);
+  }
+  return steps.filter(Boolean);
 }
 
 export function sameAddress(a: string | null, b: string): boolean {

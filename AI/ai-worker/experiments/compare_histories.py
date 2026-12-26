@@ -1,6 +1,6 @@
 """Fits and tests the naming of changes on the version histories of histories.py.
 
-Usage:  python -m experiments.compare_histories path/to/musdb18 separate|measure|fit|score
+Usage:  python -m experiments.compare_histories path/to/musdb18 separate|measure|fit|score [--split tune check]
 
 separate  splits every version into stems and keeps their levels (graphics card, about 50 s per song)
 measure   lines up every version with its parent and saves the clues
@@ -24,7 +24,7 @@ from classify import RULES, SCOPES, SONG_TYPES, STEM_TYPES, SURE, Clues, classif
 from compare import SR, compare_aligned
 from experiments.histories import COUNTS, songs_of
 from experiments.paths import HISTORIES, JOBS, RESULTS
-from report import Analysis, analyse, tables
+from report import MIN_SHARED, Analysis, analyse, tables
 
 LEVELS, CLUES = HISTORIES / "levels", HISTORIES / "clues"
 STEMS = ("drums", "bass", "other", "vocals")
@@ -39,7 +39,7 @@ Pair = dict[str, object]
 
 def used_songs(split: str, musdb: Path) -> list[str]:
     names = (p.name.removesuffix(".stem.mp4") for p in songs_of(split, musdb))
-    return [n for n in names if (HISTORIES / split / n / "history.json").exists()][:COUNTS[split]]
+    return [n for n in names if (HISTORIES / split / n / "history.json").exists()][:COUNTS.get(split)]
 
 
 def separate_song(split: str, song: str) -> None:
@@ -54,26 +54,35 @@ def separate_song(split: str, song: str) -> None:
 
 
 def measure_song(split: str, song: str) -> None:
-    out = CLUES / f"{split}__{song}.json"
+    folder = HISTORIES / split / song
+    versions = json.loads((folder / "history.json").read_text(encoding="utf-8"))["versions"]
+    measure_pairs(split, song, folder, split, [(v["id"], v["parent"], v["id"], v["changes"]) for v in versions if v["parent"]])
+
+
+def measure_pairs(name: str, song: str, folder: Path, levels: str, wanted: list[tuple[str, str, str, list[dict]]]) -> None:
+    """Saves the clues of the wanted pairs (name, old version, new version, true changes) under the name of a split."""
+    out = CLUES / f"{name}__{song}.json"
     if out.exists():
         return
     out.parent.mkdir(parents=True, exist_ok=True)
-    folder = HISTORIES / split / song
     audio, stored = {}, {}
-    with np.load(LEVELS / f"{split}__{song}.npz") as file:
-        for name in file.files:
-            stored[name] = dict(zip(("mix", *STEMS), file[name].astype(np.float64), strict=True))
-            y = sf.read(folder / f"{name}.flac", dtype="float32")[0]
-            audio[name] = librosa.resample(y, orig_sr=measures.SR, target_sr=SR)
+    with np.load(LEVELS / f"{levels}__{song}.npz") as file:
+        for version in {v for _, old, new, _ in wanted for v in (old, new)}:
+            stored[version] = dict(zip(("mix", *STEMS), file[version].astype(np.float64), strict=True))
+            y = sf.read(folder / f"{version}.flac", dtype="float32")[0]
+            audio[version] = librosa.resample(y, orig_sr=measures.SR, target_sr=SR)
     pairs = []
-    for v in json.loads((folder / "history.json").read_text(encoding="utf-8"))["versions"]:
-        if v["parent"] is None:
-            continue
-        comparison, alignment = compare_aligned(audio[v["parent"]], audio[v["id"]])
-        found = analyse(stored[v["parent"]], stored[v["id"]], comparison, alignment)
-        pairs.append({"split": split, "song": song, "version": v["id"], "true": v["changes"], **clues_of(found),
+    for pair, old, new, true in wanted:
+        comparison, alignment = compare_aligned(audio[old], audio[new])
+        found = analyse(stored[old], stored[new], comparison, alignment)
+        pairs.append({"split": name, "song": song, "version": pair, "true": true, "shared": found.shared, **clues_of(found),
                       "measured": measured(found)})
     out.write_text(json.dumps(pairs), encoding="utf-8")
+
+
+def comparable(pair: Pair) -> bool:
+    """Pairs that share too little get no names in the program. The pairs of the first test have no such number."""
+    return float(pair.get("shared", 1.0)) >= MIN_SHARED
 
 
 def clues_of(found: Analysis) -> dict[str, object]:
@@ -85,7 +94,7 @@ def clues_of(found: Analysis) -> dict[str, object]:
 def measured(found: Analysis) -> dict[str, float | None]:
     """The amounts a report would give, for every type, whether or not the change is reported."""
     always = {"start": 9.0, "weights": {}}
-    rules = {"with_stems": dict.fromkeys(SCOPES, always)}
+    rules = dict.fromkeys(SCOPES, always)
     return {f.type if f.stem is None else f"{f.type}:{f.stem}": f.amount
             for f in classify(found.comparison, found.mix, found.stems, rules)}
 
@@ -108,11 +117,11 @@ def examples(pairs: list[Pair], method: str, kind: str) -> tuple[list[Clues], np
     return list(clues), np.array(right), np.array(songs)
 
 
-def fit_rule(clues: list[Clues], right: np.ndarray) -> dict[str, object]:
+def fit_rule(clues: list[Clues], right: np.ndarray, class_weight: str | None = None) -> dict[str, object]:
     names = list(clues[0])
     x = np.array([[c[n] for n in names] for c in clues])
     scaler = StandardScaler().fit(x)
-    model = LogisticRegression(C=1.0, max_iter=5000).fit(scaler.transform(x), right)
+    model = LogisticRegression(C=1.0, max_iter=5000, class_weight=class_weight).fit(scaler.transform(x), right)
     weights = model.coef_[0] / scaler.scale_
     return {"start": round(float(model.intercept_[0] - weights @ scaler.mean_), 5),
             "weights": {n: round(float(w), 5) for n, w in zip(names, weights, strict=True)}}
@@ -264,8 +273,9 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("musdb", type=Path)
     ap.add_argument("step", choices=("separate", "measure", "fit", "score"))
+    ap.add_argument("--split", nargs="+", choices=(*COUNTS, "final"), default=list(COUNTS), help="for separate and measure")
     a = ap.parse_args()
-    songs = [(split, song) for split in COUNTS for song in used_songs(split, a.musdb)]
+    songs = [(split, song) for split in a.split for song in used_songs(split, a.musdb)]
     if a.step == "separate":
         for split, song in songs:
             separate_song(split, song)

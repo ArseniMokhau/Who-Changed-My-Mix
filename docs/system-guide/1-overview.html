@@ -38,12 +38,13 @@
 <div><b>Redis queue</b>Waiting line for the analysis.</div><span>→</span>
 <div><b>AI worker</b>Python. Listens to the file.</div>
 </div>
-<p>The API is in the middle. It also talks to three other places:</p>
+<p>The API is in the middle. It also talks to four other places:</p>
 <table>
 <tr><th>Place</th><th>What is in it</th><th>Why there</th></tr>
 <tr><td>PostgreSQL (database)</td><td>Titles, states, results</td><td>Fast to search</td></tr>
 <tr><td>SeaweedFS (file storage)</td><td>The audio files of versions and their descriptions</td><td>Made for big files</td></tr>
 <tr><td>Blockchain (Hardhat)</td><td>Fingerprints, authors, times</td><td>Cannot be changed unnoticed</td></tr>
+<tr><td>Ollama (language model)</td><td>Nothing. It only turns measured facts into sentences</td><td>Runs on your own computer, and may be switched off</td></tr>
 </table>
 <div class="idea"><b>Why not put the songs on the blockchain?</b> Every computer in a chain keeps a copy of everything, so storage there is extremely expensive. A song has millions of bytes, a fingerprint has 32. The fingerprint is enough to prove later that a file is the same one.</div>
 
@@ -55,6 +56,8 @@
 <tr><td><code>API/main-api/src/storage</code></td><td>The only code that talks to the file storage</td></tr>
 <tr><td><code>API/main-api/src/songs</code></td><td>Registering originals</td></tr>
 <tr><td><code>API/main-api/src/versions</code></td><td>Tracks, versions, signatures, integrity check</td></tr>
+<tr><td><code>API/main-api/src/comparisons</code></td><td>Comparing two versions, and the only code that talks to the language model</td></tr>
+<tr><td><code>API/main-api/scripts</code></td><td>The command line tools</td></tr>
 <tr><td><code>API/main-api/src/audio</code></td><td>Checking a file, the queue, the answers of the worker</td></tr>
 <tr><td><code>AI/ai-worker</code></td><td>The worker, the model, the comparison</td></tr>
 <tr><td><code>FRONTEND/frontend/src</code></td><td>The dashboard</td></tr>

@@ -1,0 +1,4 @@
+device,song_seconds,seconds,idle_watts,mean_watts,watt_hours_above_idle
+cuda,244,40.4,15.8,24.5,0.0974
+cuda,210,33.2,15.8,25.2,0.0868
+cuda,76,13.3,15.8,26.8,0.0404

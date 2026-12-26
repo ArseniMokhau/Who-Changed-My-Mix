@@ -61,6 +61,9 @@ export function Header() {
           <Link href="/versions" className={linkClass}>
             Versions
           </Link>
+          <Link href="/check" className={linkClass}>
+            Check a file
+          </Link>
           <ChainPill />
         </nav>
       </div>

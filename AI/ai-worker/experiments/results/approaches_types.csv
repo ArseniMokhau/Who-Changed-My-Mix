@@ -1,0 +1,66 @@
+approach,type,pairs,found,wrongly_said
+rules,cut,27,27,0
+rules,part_replaced,33,33,1
+rules,tempo,50,50,0
+rules,pitch,50,50,0
+rules,stem_added,40,23,2
+rules,stem_removed,20,14,1
+rules,stem_gain,40,33,17
+rules,stem_eq,29,17,11
+rules,stem_reverb,31,9,13
+rules,gain,40,37,3
+rules,eq,40,26,20
+rules,compression,40,12,3
+rules,reverb,20,12,6
+logistic regression,cut,27,27,0
+logistic regression,part_replaced,33,33,0
+logistic regression,tempo,50,50,0
+logistic regression,pitch,50,50,0
+logistic regression,stem_added,40,31,2
+logistic regression,stem_removed,20,17,1
+logistic regression,stem_gain,40,33,4
+logistic regression,stem_eq,29,14,3
+logistic regression,stem_reverb,31,16,6
+logistic regression,gain,40,39,1
+logistic regression,eq,40,38,4
+logistic regression,compression,40,33,1
+logistic regression,reverb,20,17,7
+random forest,cut,27,27,0
+random forest,part_replaced,33,32,0
+random forest,tempo,50,50,0
+random forest,pitch,50,50,0
+random forest,stem_added,40,35,3
+random forest,stem_removed,20,18,4
+random forest,stem_gain,40,30,8
+random forest,stem_eq,29,23,8
+random forest,stem_reverb,31,12,3
+random forest,gain,40,39,1
+random forest,eq,40,39,3
+random forest,compression,40,29,3
+random forest,reverb,20,13,6
+"language model alone, gemma3_4b",cut,27,27,0
+"language model alone, gemma3_4b",part_replaced,33,33,7
+"language model alone, gemma3_4b",tempo,50,35,0
+"language model alone, gemma3_4b",pitch,50,30,0
+"language model alone, gemma3_4b",stem_added,40,17,15
+"language model alone, gemma3_4b",stem_removed,20,1,0
+"language model alone, gemma3_4b",stem_gain,40,34,110
+"language model alone, gemma3_4b",stem_eq,29,11,33
+"language model alone, gemma3_4b",stem_reverb,31,11,13
+"language model alone, gemma3_4b",gain,40,21,14
+"language model alone, gemma3_4b",eq,40,7,36
+"language model alone, gemma3_4b",compression,40,4,8
+"language model alone, gemma3_4b",reverb,20,4,6
+"language model alone, qwen3.5_4b",cut,27,27,0
+"language model alone, qwen3.5_4b",part_replaced,33,33,9
+"language model alone, qwen3.5_4b",tempo,50,50,0
+"language model alone, qwen3.5_4b",pitch,50,50,0
+"language model alone, qwen3.5_4b",stem_added,40,30,2
+"language model alone, qwen3.5_4b",stem_removed,20,16,1
+"language model alone, qwen3.5_4b",stem_gain,40,38,57
+"language model alone, qwen3.5_4b",stem_eq,29,14,11
+"language model alone, qwen3.5_4b",stem_reverb,31,3,0
+"language model alone, qwen3.5_4b",gain,40,29,14
+"language model alone, qwen3.5_4b",eq,40,8,16
+"language model alone, qwen3.5_4b",compression,40,15,24
+"language model alone, qwen3.5_4b",reverb,20,0,2

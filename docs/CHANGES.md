@@ -351,3 +351,67 @@ Branch `feat/version-comparison`, not merged. It is P3 of the project plan. Resu
 - **Reused** from an earlier project: the notes on Ollama (settings, asking without thinking mode, no examples in the prompt, the most important rule last).
 - **New program, optional:** Ollama with a 3.3 GB model. No new Python package.
 - **Open:** the API and the dashboard do not show the text yet (P6). The worker service itself may not call other services, so this needs a decision there.
+
+---
+
+## Milestone 13: comparing the approaches (24 December 2026)
+
+Branch `feat/version-comparison`, not merged. It is P5 of the project plan. Results: section 17 of [EXPERIMENTS.md](../AI/ai-worker/EXPERIMENTS.md).
+
+- **New, only for experiments:** hand-written rules (`rule_list.py`), anomaly detection (`unusual.py`), a language model as the only judge (`llm_alone.py`), more test pairs (`extra_pairs.py`) and the comparison (`compare_approaches.py`). The program itself did not change.
+- **New test pairs:** 240 harmless copies (120 for tuning, 120 for checking) and 100 changes that no approach has a name for.
+- **Result:** the program (logistic regression) is best at naming changes, 82.5 % exactly right against 68.6 % for rules and 65.7 % for a language model on its own.
+- **Anomaly detection** notices 99 % of the changes but flags 18.8 % of the harmless copies. A learned yes or no classifier flags 0.6 % and still recognises 91 % of the unknown changes.
+- **No new package.**
+- **Open:** a sentence like "something was changed that we cannot name", based on the yes or no classifier. It would come with P6 and has to be tested on the final songs.
+
+---
+
+## Milestone 14: comparisons in the API, the command line and the dashboard (24 December 2026)
+
+Branch `feat/version-comparison`, not merged. It is P6 of the project plan.
+
+- **API:** `POST /api/comparisons` compares two versions of a track, or a version with a file that is not registered. The API gives both sounds to the worker, asks the language model through Ollama and lets the worker check the answer. New module `comparisons`, new table `comparisons`.
+- **Worker:** a second kind of job in the same loop (`comparison_job.py`). It now takes the oldest job first; before, it took the newest one, so an early upload could wait for a long time.
+- **"Something was changed, but the program cannot say what":** the yes or no classifier of milestone 13 is now in the program (`changed.py`, `changed_rule.json`). It gives the same answers as in the experiment on all 660 pairs.
+- **Command line:** `npm run wcmm` lists tracks, shows a history, checks a file, compares and registers.
+- **Dashboard:** the versions page shows the history as a timeline with a button "What changed since …?". New pages: a comparison (`/comparisons/:id`) and *Check a file* (`/check`), which also leads to the detector when there is no earlier version.
+- **Error messages:** a failed comparison no longer shows internal file paths. The reason is in the log of the worker.
+- **Docker:** the image of the worker now contains the model that separates the instruments. Ollama stays outside, on the computer itself.
+- **Tested end to end** with a separate database, storage and chain: eight signed versions of a test song, every step compared, plus files with an unknown change and a harmless MP3 copy. Also Ollama switched off, a missing file, wrong input, dark mode and 360 px.
+  Seven steps: six were named correctly, a louder drum stem was only noticed. Comparing the first with the last version did not name the cut and the tempo change, although both were measured correctly.
+- **Docker images:** the API and the worker were built and run as containers next to the test services. The check of a file (FFmpeg inside the image), a comparison and the text from Ollama on the computer all worked. The whole `docker compose up` was not repeated.
+- **Time:** a song of 3:39 took 16 s with a graphics card and 58 s without; up to 1.6 GB of graphics memory and 3.1 GB of memory.
+- **No new package.**
+- **Open:** the yes or no answer has to be tested on the final songs (P7). A real MetaMask was not tested. Comparisons are not deleted.
+
+---
+
+## Milestone 15: evaluation (24 December 2026)
+
+Branch `feat/evaluation`, built on `feat/version-comparison`, not merged. It is P7 of the project plan. Results: section 18 of [EXPERIMENTS.md](../AI/ai-worker/EXPERIMENTS.md).
+
+- **Last test:** 25 songs that nothing was chosen on, each method asked once, the rules for success written down before. On single steps the program names exactly the right changes in 81.6 % of the pairs, on the check songs it was 82.5 %.
+- **Several changes at once:** only 44 % (several steps) and 41 % (random mixtures) of the changes are named, but 96 and 92 % of what is named is true. A second set of rules names 65 and 58 % and passed the test. **It is not in the program yet**, because it changes what the program answers.
+- **"Something was changed":** 92 % of the unknown changes are noticed on new songs, with 5 false alarms in 200 harmless copies. Weak changes are often missed.
+- **Text:** all 1,161 sentences of the language model passed the check.
+- **Fixed:** comparing two different songs ended in a crash and only said "failed". Now the text says that the files have too little in common, and the comparison page leaves out the measured numbers.
+- **Costs:** `npm run gas` in `BLOCKCHAIN` measures the gas, `experiments/costs.py` the time and the electricity.
+- **Study with people:** the page and the scoring are ready (`experiments/usefulness.py`). **Nobody has taken part yet.**
+- **Moved, same results:** the effects of `experiments/histories.py` are now in one class, so the mixtures can use them. Two histories made again are the same as before.
+- **No new package.**
+- **Open:** the second set of rules; in 15 of 1,650 pairs a report says that a stem was added and removed at once; the study.
+
+---
+
+## Milestone 16: the second set of rules in the program (26 December 2026)
+
+Branch `feat/evaluation`, not merged. It closes the open points of milestone 15 before the code is simplified (P8). Results: section 18 of [EXPERIMENTS.md](../AI/ai-worker/EXPERIMENTS.md).
+
+- **Worker:** `classify.py` first decides whether one step or several lie between two versions, and then uses `change_rules.json` or the new `several_rules.json`. With several steps it names 65 % of the changes instead of 44 %, in random mixtures 58 % instead of 41 %. The price: 91 and 86 % of the names are true instead of 96 and 92 %, and single steps lose half a point.
+- **Fixed:** a report can no longer say that the same stem was added and removed. The surer answer stays; it was the right one in all nine cases on the test songs.
+- **Checked:** the program gives the answers of the last test on all 1,650 pairs, except for the six contradictions that are gone.
+- **Texts and study:** 700 reports of the final songs and their texts were made again. All 1,343 sentences passed the check. The page of the study now shows the new reports.
+- **API, dashboard and format of the report:** unchanged. Comparisons that are already stored keep their old answer, and asking again returns it.
+- **No new package.**
+- **Open:** the study with people. One report of 700 says that the vocals were removed and also made 61 dB quieter; both describe the same thing.

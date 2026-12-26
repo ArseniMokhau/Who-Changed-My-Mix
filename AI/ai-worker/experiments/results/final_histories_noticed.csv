@@ -1,0 +1,139 @@
+rules,group,method,pairs,flagged,low,high
+the program,single steps,a name,500,0.852,0.818,0.886
+the program,single steps,yes or no model,500,0.948,0.93,0.966
+the program,single steps,the program,500,0.98,0.968,0.99
+the program,harmless copies,a name,200,0.02,0.0,0.06
+the program,harmless copies,yes or no model,200,0.005,0.0,0.015
+the program,harmless copies,the program,200,0.025,0.0,0.07
+the program,v3-mp3,a name,25,0.04,0.0,0.12
+the program,v3-mp3,yes or no model,25,0.0,0.0,0.0
+the program,v3-mp3,the program,25,0.04,0.0,0.12
+the program,v3-same,a name,25,0.0,0.0,0.0
+the program,v3-same,yes or no model,25,0.0,0.0,0.0
+the program,v3-same,the program,25,0.0,0.0,0.0
+the program,several steps,a name,525,0.8857,0.84,0.92
+the program,several steps,yes or no model,525,1.0,1.0,1.0
+the program,several steps,the program,525,1.0,1.0,1.0
+the program,mixtures,a name,200,0.92,0.88,0.96
+the program,mixtures,yes or no model,200,1.0,1.0,1.0
+the program,mixtures,the program,200,1.0,1.0,1.0
+the program,harmless-mp3-112,a name,25,0.04,0.0,0.12
+the program,harmless-mp3-112,yes or no model,25,0.0,0.0,0.0
+the program,harmless-mp3-112,the program,25,0.04,0.0,0.12
+the program,harmless-mp3-224,a name,25,0.04,0.0,0.12
+the program,harmless-mp3-224,yes or no model,25,0.0,0.0,0.0
+the program,harmless-mp3-224,the program,25,0.04,0.0,0.12
+the program,harmless-aac-160,a name,25,0.04,0.0,0.12
+the program,harmless-aac-160,yes or no model,25,0.0,0.0,0.0
+the program,harmless-aac-160,the program,25,0.04,0.0,0.12
+the program,harmless-opus-96,a name,25,0.0,0.0,0.0
+the program,harmless-opus-96,yes or no model,25,0.04,0.0,0.12
+the program,harmless-opus-96,the program,25,0.04,0.0,0.12
+the program,harmless-48-khz,a name,25,0.0,0.0,0.0
+the program,harmless-48-khz,yes or no model,25,0.0,0.0,0.0
+the program,harmless-48-khz,the program,25,0.0,0.0,0.0
+the program,harmless-16-bit,a name,25,0.0,0.0,0.0
+the program,harmless-16-bit,yes or no model,25,0.0,0.0,0.0
+the program,harmless-16-bit,the program,25,0.0,0.0,0.0
+the program,unknown,a name,125,0.088,0.048,0.128
+the program,unknown,yes or no model,125,0.92,0.872,0.96
+the program,unknown,the program,125,0.92,0.872,0.96
+the program,unknown-saturation,a name,25,0.04,0.0,0.12
+the program,unknown-saturation,yes or no model,25,1.0,1.0,1.0
+the program,unknown-saturation,the program,25,1.0,1.0,1.0
+the program,unknown-hiss,a name,25,0.12,0.0,0.24
+the program,unknown-hiss,yes or no model,25,0.96,0.88,1.0
+the program,unknown-hiss,the program,25,0.96,0.88,1.0
+the program,unknown-chorus,a name,25,0.28,0.12,0.48
+the program,unknown-chorus,yes or no model,25,1.0,1.0,1.0
+the program,unknown-chorus,the program,25,1.0,1.0,1.0
+the program,unknown-tremolo,a name,25,0.0,0.0,0.0
+the program,unknown-tremolo,yes or no model,25,0.88,0.72,1.0
+the program,unknown-tremolo,the program,25,0.88,0.72,1.0
+the program,unknown-fade-out,a name,25,0.0,0.0,0.0
+the program,unknown-fade-out,yes or no model,25,0.76,0.6,0.92
+the program,unknown-fade-out,the program,25,0.76,0.6,0.92
+the program,"unknown, weak",a name,100,0.01,0.0,0.03
+the program,"unknown, weak",yes or no model,100,0.28,0.24,0.32
+the program,"unknown, weak",the program,100,0.28,0.24,0.32
+the program,unknown-weak-saturation,a name,25,0.04,0.0,0.12
+the program,unknown-weak-saturation,yes or no model,25,0.96,0.88,1.0
+the program,unknown-weak-saturation,the program,25,0.96,0.88,1.0
+the program,unknown-weak-hiss,a name,25,0.0,0.0,0.0
+the program,unknown-weak-hiss,yes or no model,25,0.0,0.0,0.0
+the program,unknown-weak-hiss,the program,25,0.0,0.0,0.0
+the program,unknown-weak-tremolo,a name,25,0.0,0.0,0.0
+the program,unknown-weak-tremolo,yes or no model,25,0.0,0.0,0.0
+the program,unknown-weak-tremolo,the program,25,0.0,0.0,0.0
+the program,unknown-weak-fade-out,a name,25,0.0,0.0,0.0
+the program,unknown-weak-fade-out,yes or no model,25,0.16,0.04,0.32
+the program,unknown-weak-fade-out,the program,25,0.16,0.04,0.32
+with a second set of rules,single steps,a name,500,0.854,0.8219,0.886
+with a second set of rules,single steps,yes or no model,500,0.948,0.93,0.966
+with a second set of rules,single steps,the program,500,0.98,0.968,0.99
+with a second set of rules,harmless copies,a name,200,0.02,0.0,0.06
+with a second set of rules,harmless copies,yes or no model,200,0.005,0.0,0.015
+with a second set of rules,harmless copies,the program,200,0.025,0.0,0.07
+with a second set of rules,v3-mp3,a name,25,0.04,0.0,0.12
+with a second set of rules,v3-mp3,yes or no model,25,0.0,0.0,0.0
+with a second set of rules,v3-mp3,the program,25,0.04,0.0,0.12
+with a second set of rules,v3-same,a name,25,0.0,0.0,0.0
+with a second set of rules,v3-same,yes or no model,25,0.0,0.0,0.0
+with a second set of rules,v3-same,the program,25,0.0,0.0,0.0
+with a second set of rules,several steps,a name,525,0.8857,0.84,0.92
+with a second set of rules,several steps,yes or no model,525,1.0,1.0,1.0
+with a second set of rules,several steps,the program,525,1.0,1.0,1.0
+with a second set of rules,mixtures,a name,200,0.95,0.915,0.98
+with a second set of rules,mixtures,yes or no model,200,1.0,1.0,1.0
+with a second set of rules,mixtures,the program,200,1.0,1.0,1.0
+with a second set of rules,harmless-mp3-112,a name,25,0.04,0.0,0.12
+with a second set of rules,harmless-mp3-112,yes or no model,25,0.0,0.0,0.0
+with a second set of rules,harmless-mp3-112,the program,25,0.04,0.0,0.12
+with a second set of rules,harmless-mp3-224,a name,25,0.04,0.0,0.12
+with a second set of rules,harmless-mp3-224,yes or no model,25,0.0,0.0,0.0
+with a second set of rules,harmless-mp3-224,the program,25,0.04,0.0,0.12
+with a second set of rules,harmless-aac-160,a name,25,0.04,0.0,0.12
+with a second set of rules,harmless-aac-160,yes or no model,25,0.0,0.0,0.0
+with a second set of rules,harmless-aac-160,the program,25,0.04,0.0,0.12
+with a second set of rules,harmless-opus-96,a name,25,0.0,0.0,0.0
+with a second set of rules,harmless-opus-96,yes or no model,25,0.04,0.0,0.12
+with a second set of rules,harmless-opus-96,the program,25,0.04,0.0,0.12
+with a second set of rules,harmless-48-khz,a name,25,0.0,0.0,0.0
+with a second set of rules,harmless-48-khz,yes or no model,25,0.0,0.0,0.0
+with a second set of rules,harmless-48-khz,the program,25,0.0,0.0,0.0
+with a second set of rules,harmless-16-bit,a name,25,0.0,0.0,0.0
+with a second set of rules,harmless-16-bit,yes or no model,25,0.0,0.0,0.0
+with a second set of rules,harmless-16-bit,the program,25,0.0,0.0,0.0
+with a second set of rules,unknown,a name,125,0.088,0.048,0.128
+with a second set of rules,unknown,yes or no model,125,0.92,0.872,0.96
+with a second set of rules,unknown,the program,125,0.92,0.872,0.96
+with a second set of rules,unknown-saturation,a name,25,0.04,0.0,0.12
+with a second set of rules,unknown-saturation,yes or no model,25,1.0,1.0,1.0
+with a second set of rules,unknown-saturation,the program,25,1.0,1.0,1.0
+with a second set of rules,unknown-hiss,a name,25,0.12,0.0,0.24
+with a second set of rules,unknown-hiss,yes or no model,25,0.96,0.88,1.0
+with a second set of rules,unknown-hiss,the program,25,0.96,0.88,1.0
+with a second set of rules,unknown-chorus,a name,25,0.28,0.12,0.48
+with a second set of rules,unknown-chorus,yes or no model,25,1.0,1.0,1.0
+with a second set of rules,unknown-chorus,the program,25,1.0,1.0,1.0
+with a second set of rules,unknown-tremolo,a name,25,0.0,0.0,0.0
+with a second set of rules,unknown-tremolo,yes or no model,25,0.88,0.72,1.0
+with a second set of rules,unknown-tremolo,the program,25,0.88,0.72,1.0
+with a second set of rules,unknown-fade-out,a name,25,0.0,0.0,0.0
+with a second set of rules,unknown-fade-out,yes or no model,25,0.76,0.6,0.92
+with a second set of rules,unknown-fade-out,the program,25,0.76,0.6,0.92
+with a second set of rules,"unknown, weak",a name,100,0.01,0.0,0.03
+with a second set of rules,"unknown, weak",yes or no model,100,0.28,0.24,0.32
+with a second set of rules,"unknown, weak",the program,100,0.28,0.24,0.32
+with a second set of rules,unknown-weak-saturation,a name,25,0.04,0.0,0.12
+with a second set of rules,unknown-weak-saturation,yes or no model,25,0.96,0.88,1.0
+with a second set of rules,unknown-weak-saturation,the program,25,0.96,0.88,1.0
+with a second set of rules,unknown-weak-hiss,a name,25,0.0,0.0,0.0
+with a second set of rules,unknown-weak-hiss,yes or no model,25,0.0,0.0,0.0
+with a second set of rules,unknown-weak-hiss,the program,25,0.0,0.0,0.0
+with a second set of rules,unknown-weak-tremolo,a name,25,0.0,0.0,0.0
+with a second set of rules,unknown-weak-tremolo,yes or no model,25,0.0,0.0,0.0
+with a second set of rules,unknown-weak-tremolo,the program,25,0.0,0.0,0.0
+with a second set of rules,unknown-weak-fade-out,a name,25,0.0,0.0,0.0
+with a second set of rules,unknown-weak-fade-out,yes or no model,25,0.16,0.04,0.32
+with a second set of rules,unknown-weak-fade-out,the program,25,0.16,0.04,0.32

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useTrackHistory } from '@/api/hooks';
 import { useStoredValue } from '@/lib/use-stored-value';
 import { connectWallet, getWallet } from '@/lib/wallet';
+import { CompareForm } from './CompareForm';
 import { Header } from './Header';
 import { TrackPicker } from './TrackPicker';
 import { buttonClass, EmptyState, ErrorState, LoadingState } from './ui';
@@ -44,13 +45,16 @@ function TrackVersions({ trackId, address }: { trackId: string; address: string 
   if (track.isError) return <ErrorState error={track.error} onRetry={() => track.refetch()} />;
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-      <VersionForm key={trackId} track={track.data} address={address} />
+      <div className="min-w-0 space-y-8">
+        <VersionForm key={trackId} track={track.data} address={address} />
+        {track.data.versions.length > 0 && <CompareForm key={`compare-${trackId}`} track={track.data} />}
+      </div>
       <VersionList track={track.data} address={address} />
     </div>
   );
 }
 
-/** Registering versions of a track, signed by their authors. */
+/** The history of a track: registering versions, signed by their authors, and comparing them. */
 export function Versions() {
   const [address, setAddress] = useState<string | null>(null);
   const [trackId, setTrackId] = useStoredValue('audio-vips:track');

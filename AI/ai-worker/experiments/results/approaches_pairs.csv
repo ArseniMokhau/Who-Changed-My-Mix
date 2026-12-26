@@ -1,0 +1,661 @@
+song,version,true,rules,logistic regression,random forest,"language model alone, gemma3_4b","language model alone, qwen3.5_4b",any difference in the samples,anomaly detection,learned yes or no,"detector v3, without the old version","regression, then yes or no"
+Al James - Schoolboy Facination,v2,stem_added:other,stem_added:other; stem_added:vocals,stem_added:other; stem_added:vocals,stem_added:other; stem_added:vocals,stem_added:vocals; stem_eq:other; stem_eq:vocals; stem_gain:other; stem_gain:vocals,stem_added:other,1,1,1,0,1
+Al James - Schoolboy Facination,v3,stem_added:vocals,stem_gain:vocals,stem_added:vocals,stem_added:vocals,stem_gain:vocals,stem_added:vocals,1,1,1,0,1
+Al James - Schoolboy Facination,v4,stem_gain:bass,stem_gain:bass; stem_reverb:bass,stem_gain:bass,stem_eq:bass; stem_gain:bass,stem_eq:bass,stem_gain:bass,1,1,1,0,1
+Al James - Schoolboy Facination,v5,stem_eq:vocals,stem_eq:vocals,stem_eq:vocals,stem_eq:vocals,eq,stem_eq:vocals,1,1,0,0,1
+Al James - Schoolboy Facination,v6,compression; eq; gain,gain,compression; eq; gain,compression; eq; gain,stem_gain:vocals,stem_gain:bass; stem_gain:drums; stem_gain:other; stem_gain:vocals,1,1,1,0,1
+Al James - Schoolboy Facination,v7,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+Al James - Schoolboy Facination,v8,pitch,pitch,pitch,pitch,pitch,pitch,1,1,1,1,1
+Al James - Schoolboy Facination,v3-stem-gain,stem_gain:drums,stem_gain:drums,,stem_gain:drums,stem_gain:vocals,stem_gain:drums,1,1,1,0,1
+Al James - Schoolboy Facination,v3-stem-reverb,stem_reverb:drums,,,,eq; stem_gain:drums; stem_gain:vocals,stem_gain:drums,1,1,1,0,1
+Al James - Schoolboy Facination,v3-stem-eq,stem_eq:bass,,,stem_eq:bass; stem_gain:bass,eq; stem_gain:vocals,stem_gain:bass,1,1,1,0,1
+Al James - Schoolboy Facination,v3-stem-removed,stem_removed:drums,stem_removed:drums,stem_removed:drums,stem_removed:drums,stem_added:drums; stem_gain:vocals,stem_removed:drums,1,1,1,0,1
+Al James - Schoolboy Facination,v3-gain,gain,gain,gain,gain,gain,gain,1,1,0,0,1
+Al James - Schoolboy Facination,v3-eq,eq,,eq,eq,stem_eq:vocals,eq,1,1,1,0,1
+Al James - Schoolboy Facination,v3-compression,compression,,compression,compression,compression,compression,1,1,1,0,1
+Al James - Schoolboy Facination,v3-reverb,reverb,,reverb,,stem_gain:vocals,compression,1,1,1,0,1
+Al James - Schoolboy Facination,v3-cut,cut,cut,cut,cut,cut,cut,1,1,1,0,1
+Al James - Schoolboy Facination,v3-replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+Al James - Schoolboy Facination,v3-tempo,tempo,tempo,tempo,tempo,tempo,tempo,1,1,1,0,1
+Al James - Schoolboy Facination,v3-pitch,pitch,pitch,pitch,pitch,pitch,pitch,1,1,1,0,1
+Al James - Schoolboy Facination,v3-speed,pitch; tempo,pitch; tempo,pitch; tempo,pitch; tempo,tempo,pitch; tempo,1,1,1,0,1
+Al James - Schoolboy Facination,v3-mp3,,,,,stem_gain:vocals,gain,1,0,0,0,0
+Al James - Schoolboy Facination,v3-same,,,,,,,0,0,0,0,0
+AM Contra - Heart Peripheral,v2,stem_added:other,compression,compression; reverb,reverb,stem_added:vocals,stem_added:vocals,1,1,1,0,1
+AM Contra - Heart Peripheral,v3,stem_added:vocals,stem_added:vocals,stem_added:vocals,stem_added:vocals,stem_gain:vocals,stem_added:vocals,1,1,1,0,1
+AM Contra - Heart Peripheral,v4,stem_gain:vocals,stem_gain:vocals,stem_gain:vocals,stem_gain:vocals,stem_gain:vocals,stem_gain:vocals,1,1,1,0,1
+AM Contra - Heart Peripheral,v5,stem_eq:drums,eq; stem_reverb:bass,,eq,stem_eq:drums; stem_gain:bass; stem_gain:other,stem_eq:bass; stem_gain:drums,1,1,1,0,1
+AM Contra - Heart Peripheral,v6,compression; eq; gain,compression; gain,compression; eq; gain,compression; gain,stem_gain:bass; stem_gain:other; stem_gain:vocals,gain,1,1,1,0,1
+AM Contra - Heart Peripheral,v7,cut,cut; stem_reverb:other,cut; stem_reverb:other,cut,cut,cut,1,1,1,0,1
+AM Contra - Heart Peripheral,v8,pitch,pitch,pitch,pitch,pitch,pitch,1,1,1,1,1
+AM Contra - Heart Peripheral,v3-stem-gain,stem_gain:drums,,,,stem_gain:vocals,stem_gain:bass; stem_gain:drums; stem_gain:other,1,1,1,0,1
+AM Contra - Heart Peripheral,v3-stem-reverb,stem_reverb:vocals,,stem_reverb:other,stem_reverb:other,stem_eq:other; stem_reverb:other,stem_reverb:other,1,1,1,0,1
+AM Contra - Heart Peripheral,v3-stem-eq,stem_eq:vocals,stem_eq:vocals,,stem_eq:vocals,eq,stem_eq:other,1,0,0,0,0
+AM Contra - Heart Peripheral,v3-stem-removed,stem_removed:bass,,,,stem_eq:bass; stem_gain:other; stem_reverb:vocals,compression,1,1,1,0,1
+AM Contra - Heart Peripheral,v3-gain,gain,gain,gain,gain,gain,gain,1,1,1,0,1
+AM Contra - Heart Peripheral,v3-eq,eq,eq,eq,eq,stem_gain:vocals,gain,1,1,1,0,1
+AM Contra - Heart Peripheral,v3-compression,compression,,compression,compression,compression,compression,1,1,1,0,1
+AM Contra - Heart Peripheral,v3-reverb,reverb,,reverb,,stem_reverb:other,compression,1,1,1,0,1
+AM Contra - Heart Peripheral,v3-cut,cut,cut; stem_reverb:other,cut,cut,cut; stem_eq:other; stem_eq:vocals,cut,1,1,1,0,1
+AM Contra - Heart Peripheral,v3-replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+AM Contra - Heart Peripheral,v3-tempo,tempo,tempo,tempo,tempo,tempo,tempo,1,1,0,0,1
+AM Contra - Heart Peripheral,v3-pitch,pitch,pitch,pitch,pitch,pitch,eq; pitch,1,1,1,0,1
+AM Contra - Heart Peripheral,v3-speed,pitch; tempo,pitch; tempo,pitch; tempo,pitch; tempo,tempo,pitch; tempo,1,1,1,0,1
+AM Contra - Heart Peripheral,v3-mp3,,,,,stem_gain:vocals,gain,1,1,0,0,0
+AM Contra - Heart Peripheral,v3-same,,,,,,,0,0,0,0,0
+BKS - Bulldozer,v2,stem_added:other,,stem_added:other,stem_added:other,part_replaced,part_replaced,1,1,1,0,1
+BKS - Bulldozer,v3,stem_added:vocals,stem_added:vocals,stem_added:vocals,stem_added:vocals; stem_reverb:other,part_replaced,part_replaced,1,1,1,0,1
+BKS - Bulldozer,v4,stem_gain:drums,stem_gain:drums,,,stem_gain:vocals,stem_gain:drums,1,1,1,0,1
+BKS - Bulldozer,v5,stem_reverb:other,stem_reverb:other,stem_reverb:other,stem_reverb:other,stem_added:other,stem_gain:other,1,1,1,0,1
+BKS - Bulldozer,v6,compression; eq; gain,eq; gain,compression; eq; gain,eq; gain,stem_gain:vocals,stem_gain:bass; stem_gain:drums; stem_gain:other; stem_gain:vocals,1,1,1,0,1
+BKS - Bulldozer,v7,cut,cut,cut,cut,cut,cut,1,1,1,0,1
+BKS - Bulldozer,v8,tempo,tempo,tempo,tempo,tempo,tempo,1,1,1,0,1
+BKS - Bulldozer,v3-stem-gain,stem_gain:vocals,stem_eq:vocals; stem_gain:vocals,stem_gain:vocals,,stem_gain:vocals,stem_gain:vocals,1,1,1,0,1
+BKS - Bulldozer,v3-stem-reverb,stem_reverb:other,stem_reverb:other,,,stem_eq:other,stem_gain:other,1,1,1,0,1
+BKS - Bulldozer,v3-stem-eq,stem_eq:other,stem_eq:other,stem_eq:other,stem_eq:other,eq,stem_eq:other,1,1,0,0,1
+BKS - Bulldozer,v3-stem-removed,stem_removed:bass,stem_removed:bass,stem_removed:bass,stem_removed:bass,stem_gain:bass; stem_gain:other; stem_gain:vocals,stem_removed:bass,1,1,1,0,1
+BKS - Bulldozer,v3-gain,gain,gain,gain,gain,gain,gain,1,1,1,0,1
+BKS - Bulldozer,v3-eq,eq,,eq,eq,eq,eq,1,1,1,0,1
+BKS - Bulldozer,v3-compression,compression,,compression,compression,stem_gain:vocals,stem_gain:vocals,1,1,1,0,1
+BKS - Bulldozer,v3-reverb,reverb,reverb,reverb,reverb,reverb,compression,1,1,1,0,1
+BKS - Bulldozer,v3-cut,cut,cut,cut,cut,cut,cut,1,1,1,0,1
+BKS - Bulldozer,v3-replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+BKS - Bulldozer,v3-tempo,tempo,tempo,tempo,tempo,tempo,tempo,1,1,1,0,1
+BKS - Bulldozer,v3-pitch,pitch,pitch,pitch,pitch,pitch,pitch,1,1,1,0,1
+BKS - Bulldozer,v3-speed,pitch; tempo,pitch; tempo,pitch; tempo,pitch; tempo,tempo,pitch; tempo,1,1,1,0,1
+BKS - Bulldozer,v3-mp3,,,,,stem_gain:vocals,gain,1,0,0,0,0
+BKS - Bulldozer,v3-same,,,,,gain,,0,0,0,0,0
+Bobby Nobody - Stitch Up,v2,stem_added:other,,stem_added:other,stem_added:other,eq; gain,gain; stem_added:other,1,1,1,0,1
+Bobby Nobody - Stitch Up,v3,stem_added:vocals,stem_added:vocals,stem_added:vocals,stem_added:vocals,stem_added:vocals,stem_added:vocals,1,1,1,0,1
+Bobby Nobody - Stitch Up,v4,stem_gain:vocals,stem_gain:vocals,stem_gain:vocals,stem_gain:vocals,stem_gain:vocals,stem_gain:vocals,1,1,1,0,1
+Bobby Nobody - Stitch Up,v5,stem_eq:other,stem_eq:other,stem_eq:other,stem_eq:other,eq; reverb,stem_eq:other,1,1,1,0,1
+Bobby Nobody - Stitch Up,v6,compression; eq; gain,eq; gain,compression; eq; gain,compression; eq; gain,stem_gain:vocals,stem_gain:vocals,1,1,1,0,1
+Bobby Nobody - Stitch Up,v7,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+Bobby Nobody - Stitch Up,v8,tempo,tempo,tempo,tempo,tempo,tempo,1,1,1,0,1
+Bobby Nobody - Stitch Up,v3-stem-gain,stem_gain:vocals,stem_gain:vocals,stem_gain:vocals,stem_gain:vocals,stem_gain:vocals,stem_gain:vocals,1,1,1,0,1
+Bobby Nobody - Stitch Up,v3-stem-reverb,stem_reverb:vocals,,stem_reverb:vocals,stem_reverb:vocals,stem_reverb:vocals,compression,1,1,1,0,1
+Bobby Nobody - Stitch Up,v3-stem-eq,stem_eq:bass,,,,stem_gain:bass; stem_gain:other; stem_gain:vocals,stem_gain:bass,1,1,1,0,1
+Bobby Nobody - Stitch Up,v3-stem-removed,stem_removed:bass,eq; stem_eq:bass,stem_removed:bass,stem_removed:bass,stem_eq:bass; stem_gain:other; stem_gain:vocals,stem_removed:bass,1,1,1,0,1
+Bobby Nobody - Stitch Up,v3-gain,gain,gain,gain,gain,gain,gain,1,1,0,0,1
+Bobby Nobody - Stitch Up,v3-eq,eq,eq,eq,eq,stem_eq:other,stem_gain:other,1,1,1,0,1
+Bobby Nobody - Stitch Up,v3-compression,compression,,,,stem_gain:vocals,compression,1,1,1,0,1
+Bobby Nobody - Stitch Up,v3-reverb,reverb,compression; reverb,,,stem_reverb:other,compression,1,1,1,0,1
+Bobby Nobody - Stitch Up,v3-cut,cut,cut,cut,cut,cut,cut,1,1,1,0,1
+Bobby Nobody - Stitch Up,v3-replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+Bobby Nobody - Stitch Up,v3-tempo,tempo,tempo,tempo,tempo,tempo,tempo,1,1,1,0,1
+Bobby Nobody - Stitch Up,v3-pitch,pitch,pitch,pitch,pitch,pitch,pitch,1,1,1,1,1
+Bobby Nobody - Stitch Up,v3-speed,pitch; tempo,pitch; tempo,pitch; tempo,pitch; tempo,tempo,pitch; tempo,1,1,1,1,1
+Bobby Nobody - Stitch Up,v3-mp3,,,,,stem_gain:vocals,gain,1,1,0,0,0
+Bobby Nobody - Stitch Up,v3-same,,,,,,,0,0,0,0,0
+Detsky Sad - Walkie Talkie,v2,stem_added:vocals,,,stem_added:vocals,eq,stem_eq:vocals,1,1,1,0,1
+Detsky Sad - Walkie Talkie,v3,stem_added:other,eq; stem_gain:other,stem_added:other,stem_added:other,stem_added:other,stem_added:other,1,1,1,0,1
+Detsky Sad - Walkie Talkie,v4,stem_gain:other,stem_eq:other; stem_gain:other,,stem_gain:other,stem_eq:other,stem_gain:other,1,1,1,0,1
+Detsky Sad - Walkie Talkie,v5,stem_reverb:vocals,,,,stem_reverb:vocals,stem_gain:vocals,1,1,0,0,0
+Detsky Sad - Walkie Talkie,v6,compression; eq; gain,eq; gain; stem_reverb:bass,eq; gain,eq; gain,stem_gain:bass; stem_gain:other; stem_gain:vocals,stem_gain:bass,1,1,1,0,1
+Detsky Sad - Walkie Talkie,v7,cut,cut,cut,cut,cut,cut,1,1,1,0,1
+Detsky Sad - Walkie Talkie,v8,pitch,pitch,pitch,pitch,pitch,pitch,1,1,1,0,1
+Detsky Sad - Walkie Talkie,v3-stem-gain,stem_gain:bass,stem_eq:bass,stem_gain:bass; stem_reverb:bass,stem_eq:bass,stem_gain:bass; stem_gain:other,stem_gain:bass,1,1,1,0,1
+Detsky Sad - Walkie Talkie,v3-stem-reverb,stem_reverb:other,stem_reverb:other,,,stem_eq:other,stem_gain:other,1,1,1,0,1
+Detsky Sad - Walkie Talkie,v3-stem-eq,stem_eq:vocals,stem_eq:vocals,,stem_eq:vocals,eq,stem_eq:vocals,1,1,1,0,1
+Detsky Sad - Walkie Talkie,v3-stem-removed,stem_removed:bass,stem_removed:bass,stem_removed:bass,stem_removed:bass,stem_gain:vocals; stem_removed:bass,stem_removed:bass,1,1,1,0,1
+Detsky Sad - Walkie Talkie,v3-gain,gain,gain,gain,gain,gain,gain,1,1,1,0,1
+Detsky Sad - Walkie Talkie,v3-eq,eq,stem_reverb:bass,eq,eq,stem_eq:bass,stem_gain:bass,1,1,1,0,1
+Detsky Sad - Walkie Talkie,v3-compression,compression,compression,compression,compression,stem_gain:bass,compression,1,1,1,0,1
+Detsky Sad - Walkie Talkie,v3-reverb,reverb,reverb,reverb,reverb,reverb,compression,1,1,1,0,1
+Detsky Sad - Walkie Talkie,v3-cut,cut,cut,cut,cut,cut,cut,1,1,1,0,1
+Detsky Sad - Walkie Talkie,v3-replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+Detsky Sad - Walkie Talkie,v3-tempo,tempo,tempo,tempo,tempo,eq; stem_gain:bass,tempo,1,1,1,0,1
+Detsky Sad - Walkie Talkie,v3-pitch,pitch,pitch,pitch,pitch,pitch,pitch,1,1,1,0,1
+Detsky Sad - Walkie Talkie,v3-speed,pitch; tempo,pitch; tempo,pitch; tempo,pitch; tempo,tempo,pitch; tempo,1,1,1,0,1
+Detsky Sad - Walkie Talkie,v3-mp3,,,,,stem_reverb:vocals,stem_gain:bass,1,0,0,0,0
+Detsky Sad - Walkie Talkie,v3-same,,,,,compression,,1,0,0,0,0
+Enda Reilly - Cur An Long Ag Seol,v2,stem_added:other,stem_added:other,stem_added:other,stem_added:drums; stem_added:other; stem_added:vocals,eq; gain,eq; stem_added:other,1,1,1,0,1
+Enda Reilly - Cur An Long Ag Seol,v3,stem_added:vocals,stem_added:vocals,stem_added:vocals,stem_added:vocals,compression; eq; stem_gain:vocals,stem_added:vocals,1,1,1,0,1
+Enda Reilly - Cur An Long Ag Seol,v4,stem_gain:bass,,stem_gain:bass,,stem_added:drums,stem_gain:bass,1,1,1,0,1
+Enda Reilly - Cur An Long Ag Seol,v5,stem_reverb:vocals,stem_reverb:vocals,stem_reverb:vocals,stem_reverb:vocals,stem_reverb:vocals,stem_reverb:vocals,1,1,0,0,1
+Enda Reilly - Cur An Long Ag Seol,v6,compression; eq; gain,compression; eq; gain,compression; eq; gain,compression; eq; gain,stem_gain:bass; stem_gain:other; stem_gain:vocals,stem_gain:bass; stem_gain:drums; stem_gain:other; stem_gain:vocals,1,1,1,0,1
+Enda Reilly - Cur An Long Ag Seol,v7,cut,cut,cut,cut,cut,cut,1,1,1,0,1
+Enda Reilly - Cur An Long Ag Seol,v8,tempo,tempo,tempo,tempo,tempo,tempo,1,1,1,0,1
+Enda Reilly - Cur An Long Ag Seol,v3-stem-gain,stem_gain:other,stem_gain:other,stem_gain:other,stem_gain:other,stem_gain:other; stem_gain:vocals,eq,1,1,1,0,1
+Enda Reilly - Cur An Long Ag Seol,v3-stem-reverb,stem_reverb:drums,stem_reverb:bass,stem_reverb:bass,stem_reverb:bass,stem_added:drums,compression,1,1,1,0,1
+Enda Reilly - Cur An Long Ag Seol,v3-stem-eq,stem_eq:other,stem_eq:other,stem_eq:other,stem_eq:other,stem_gain:other,stem_gain:other,1,1,1,0,1
+Enda Reilly - Cur An Long Ag Seol,v3-stem-removed,stem_removed:other,stem_removed:other,stem_removed:other,stem_removed:other,compression; eq; stem_added:other,stem_removed:other,1,1,1,0,1
+Enda Reilly - Cur An Long Ag Seol,v3-gain,gain,gain,gain,gain,gain,gain,1,1,1,0,1
+Enda Reilly - Cur An Long Ag Seol,v3-eq,eq,eq,eq,eq,stem_gain:vocals,eq,1,1,1,0,1
+Enda Reilly - Cur An Long Ag Seol,v3-compression,compression,compression,compression,compression,stem_gain:vocals,compression,1,1,1,0,1
+Enda Reilly - Cur An Long Ag Seol,v3-reverb,reverb,,reverb,,stem_added:drums; stem_added:vocals,compression,1,1,1,0,1
+Enda Reilly - Cur An Long Ag Seol,v3-cut,cut,cut,cut,cut,cut,cut,1,1,1,0,1
+Enda Reilly - Cur An Long Ag Seol,v3-replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+Enda Reilly - Cur An Long Ag Seol,v3-tempo,tempo,tempo,tempo,tempo,tempo,tempo,1,1,1,0,1
+Enda Reilly - Cur An Long Ag Seol,v3-pitch,pitch,pitch,pitch,pitch,pitch,eq; pitch,1,1,1,1,1
+Enda Reilly - Cur An Long Ag Seol,v3-speed,pitch; tempo,pitch; tempo,pitch; tempo,pitch; tempo,tempo,pitch; tempo,1,1,1,1,1
+Enda Reilly - Cur An Long Ag Seol,v3-mp3,,,,,stem_added:drums,stem_eq:drums,1,1,0,0,0
+Enda Reilly - Cur An Long Ag Seol,v3-same,,,,,compression,,0,0,0,0,0
+Georgia Wonder - Siren,v2,stem_added:vocals,stem_added:vocals,stem_added:vocals,stem_added:vocals,eq; stem_gain:vocals,stem_added:vocals,1,1,1,0,1
+Georgia Wonder - Siren,v3,stem_added:other,stem_added:other,stem_added:other,stem_added:other,stem_added:other,stem_added:other,1,1,1,0,1
+Georgia Wonder - Siren,v4,stem_gain:drums,stem_gain:drums,stem_gain:drums,stem_gain:drums,stem_gain:vocals,stem_gain:drums,1,1,1,0,1
+Georgia Wonder - Siren,v5,stem_reverb:vocals,,stem_reverb:vocals,,stem_gain:vocals,stem_gain:vocals,1,1,0,0,1
+Georgia Wonder - Siren,v6,compression; eq; gain,eq; gain,compression; eq; gain,compression; eq; gain,stem_gain:vocals,gain,1,1,1,0,1
+Georgia Wonder - Siren,v7,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+Georgia Wonder - Siren,v8,pitch,pitch,pitch,pitch,pitch,pitch,1,1,1,1,1
+Georgia Wonder - Siren,v3-stem-gain,stem_gain:bass,,stem_gain:bass,stem_gain:bass,eq,stem_gain:bass,1,1,1,0,1
+Georgia Wonder - Siren,v3-stem-reverb,stem_reverb:drums,,stem_reverb:drums,stem_reverb:drums,stem_reverb:vocals,reverb,1,1,1,0,1
+Georgia Wonder - Siren,v3-stem-eq,stem_eq:vocals,stem_eq:vocals,stem_eq:vocals,stem_eq:vocals,stem_gain:vocals,stem_gain:vocals,1,1,0,0,1
+Georgia Wonder - Siren,v3-stem-removed,stem_removed:other,stem_removed:other,stem_removed:other,stem_removed:other,stem_added:other,stem_removed:other,1,1,1,0,1
+Georgia Wonder - Siren,v3-gain,gain,gain,gain,gain,gain,gain,1,1,1,0,1
+Georgia Wonder - Siren,v3-eq,eq,eq,eq,eq,stem_gain:bass; stem_gain:other; stem_gain:vocals,eq,1,1,1,0,1
+Georgia Wonder - Siren,v3-compression,compression,,compression,compression,gain,compression,1,1,1,0,1
+Georgia Wonder - Siren,v3-reverb,reverb,reverb,reverb,reverb,stem_reverb:vocals,compression,1,1,1,0,1
+Georgia Wonder - Siren,v3-cut,cut,cut; stem_eq:vocals,cut,cut,cut,cut,1,1,1,0,1
+Georgia Wonder - Siren,v3-replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+Georgia Wonder - Siren,v3-tempo,tempo,tempo,tempo,tempo,tempo,tempo,1,1,1,0,1
+Georgia Wonder - Siren,v3-pitch,pitch,pitch,pitch,pitch,pitch,pitch,1,1,1,0,1
+Georgia Wonder - Siren,v3-speed,pitch; tempo,pitch; tempo,pitch; tempo,pitch; tempo,stem_eq:vocals,pitch; tempo,1,1,1,0,1
+Georgia Wonder - Siren,v3-mp3,,,,,stem_gain:vocals,gain,1,0,0,0,0
+Georgia Wonder - Siren,v3-same,,,,,,,1,0,0,0,0
+Girls Under Glass - We Feel Alright,v2,stem_added:vocals,stem_added:vocals,stem_added:vocals,stem_added:vocals,stem_gain:vocals,stem_added:vocals,1,1,1,0,1
+Girls Under Glass - We Feel Alright,v3,stem_added:other,reverb,reverb,reverb,eq; gain,eq; stem_gain:other,1,1,1,0,1
+Girls Under Glass - We Feel Alright,v4,stem_gain:bass,stem_gain:bass,stem_gain:bass,stem_gain:bass,stem_gain:vocals,stem_gain:bass,1,1,1,0,1
+Girls Under Glass - We Feel Alright,v5,stem_reverb:vocals,,stem_reverb:vocals,stem_reverb:vocals,stem_gain:vocals,stem_gain:vocals,1,1,0,0,1
+Girls Under Glass - We Feel Alright,v6,compression; eq; gain,compression; eq,compression; eq; gain,compression; eq; gain,stem_gain:vocals,stem_gain:other; stem_gain:vocals,1,1,1,0,1
+Girls Under Glass - We Feel Alright,v7,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+Girls Under Glass - We Feel Alright,v8,tempo,tempo,tempo,tempo,tempo,tempo,1,1,1,1,1
+Girls Under Glass - We Feel Alright,v3-stem-gain,stem_gain:vocals,stem_gain:vocals,stem_gain:vocals,stem_gain:vocals,stem_gain:vocals,stem_gain:vocals,1,1,1,0,1
+Girls Under Glass - We Feel Alright,v3-stem-reverb,stem_reverb:drums,eq,,,stem_eq:drums; stem_eq:other; stem_eq:vocals,eq,1,1,1,0,1
+Girls Under Glass - We Feel Alright,v3-stem-eq,stem_eq:bass,stem_gain:bass,stem_gain:bass,stem_eq:bass; stem_gain:bass,stem_gain:bass; stem_gain:other,stem_gain:bass,1,1,1,0,1
+Girls Under Glass - We Feel Alright,v3-stem-removed,stem_removed:other,,,stem_removed:other,stem_eq:other; stem_gain:other,stem_removed:other,1,1,1,0,1
+Girls Under Glass - We Feel Alright,v3-gain,gain,gain,gain,gain,gain,gain,1,1,1,0,1
+Girls Under Glass - We Feel Alright,v3-eq,eq,,eq,eq,stem_eq:vocals,stem_gain:other; stem_gain:vocals,1,1,1,0,1
+Girls Under Glass - We Feel Alright,v3-compression,compression,,,,stem_gain:bass,compression,1,1,1,0,1
+Girls Under Glass - We Feel Alright,v3-reverb,reverb,,reverb,,eq,compression,1,1,1,0,1
+Girls Under Glass - We Feel Alright,v3-cut,cut,cut,cut,cut,cut,cut,1,1,1,0,1
+Girls Under Glass - We Feel Alright,v3-replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+Girls Under Glass - We Feel Alright,v3-tempo,tempo,tempo,tempo,tempo,stem_eq:other,tempo,1,1,1,0,1
+Girls Under Glass - We Feel Alright,v3-pitch,pitch,pitch,pitch,pitch,pitch,pitch,1,1,1,0,1
+Girls Under Glass - We Feel Alright,v3-speed,pitch; tempo,pitch; tempo,pitch; tempo,pitch; tempo,tempo,pitch; tempo,1,1,1,0,1
+Girls Under Glass - We Feel Alright,v3-mp3,,,,,stem_gain:none,gain,1,0,0,0,0
+Girls Under Glass - We Feel Alright,v3-same,,,,,,,1,0,0,0,0
+Louis Cressy Band - Good Time,v2,stem_added:vocals,stem_added:vocals,stem_added:vocals,stem_added:vocals,stem_gain:vocals,stem_added:vocals,1,1,1,0,1
+Louis Cressy Band - Good Time,v3,stem_added:other,stem_added:other,stem_added:other,stem_added:other,stem_added:other,stem_added:other,1,1,1,0,1
+Louis Cressy Band - Good Time,v4,stem_gain:bass,stem_gain:bass,stem_gain:bass,stem_gain:bass,stem_gain:bass; stem_gain:vocals,stem_gain:bass,1,1,1,0,1
+Louis Cressy Band - Good Time,v5,stem_eq:bass,,stem_gain:bass,stem_eq:bass,stem_eq:bass; stem_eq:other,stem_gain:bass,1,1,1,0,1
+Louis Cressy Band - Good Time,v6,compression; eq; gain,compression; eq; gain,compression; eq; gain,compression; eq; gain,stem_gain:vocals,gain,1,1,1,0,1
+Louis Cressy Band - Good Time,v7,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+Louis Cressy Band - Good Time,v8,tempo,tempo,tempo,tempo,tempo,tempo,1,1,1,0,1
+Louis Cressy Band - Good Time,v3-stem-gain,stem_gain:drums,stem_gain:drums,stem_gain:drums,stem_gain:drums,stem_gain:bass; stem_gain:drums; stem_gain:other,stem_gain:drums,1,1,1,0,1
+Louis Cressy Band - Good Time,v3-stem-reverb,stem_reverb:drums,stem_reverb:drums,stem_reverb:drums,,stem_eq:drums,stem_gain:drums,1,1,1,0,1
+Louis Cressy Band - Good Time,v3-stem-eq,stem_eq:drums,stem_eq:drums,stem_eq:drums,stem_eq:drums,stem_eq:drums; stem_gain:other; stem_gain:vocals,stem_gain:drums,1,1,1,0,1
+Louis Cressy Band - Good Time,v3-stem-removed,stem_removed:vocals,stem_removed:vocals,stem_removed:vocals,stem_removed:vocals,stem_gain:vocals,stem_removed:vocals,1,1,1,0,1
+Louis Cressy Band - Good Time,v3-gain,gain,gain,gain,gain,gain,gain,1,1,1,0,1
+Louis Cressy Band - Good Time,v3-eq,eq,,eq,eq,eq,eq,1,1,1,0,1
+Louis Cressy Band - Good Time,v3-compression,compression,,,,stem_gain:bass,gain,1,1,1,0,1
+Louis Cressy Band - Good Time,v3-reverb,reverb,eq; reverb,reverb,reverb,stem_gain:other; stem_gain:vocals,compression,1,1,1,0,1
+Louis Cressy Band - Good Time,v3-cut,cut,cut,cut,cut,cut,cut,1,1,1,0,1
+Louis Cressy Band - Good Time,v3-replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+Louis Cressy Band - Good Time,v3-tempo,tempo,tempo,tempo,tempo,tempo,tempo,1,1,0,0,1
+Louis Cressy Band - Good Time,v3-pitch,pitch,pitch,pitch,pitch,pitch,pitch,1,1,1,0,1
+Louis Cressy Band - Good Time,v3-speed,pitch; tempo,pitch; tempo,pitch; tempo,pitch; tempo,tempo,pitch; tempo,1,1,1,0,1
+Louis Cressy Band - Good Time,v3-mp3,,,,,stem_gain:none,gain,1,0,0,0,0
+Louis Cressy Band - Good Time,v3-same,,,,,,,1,0,0,0,0
+Moosmusic - Big Dummy Shake,v2,stem_added:other,,stem_added:other,stem_added:other,stem_added:other,stem_added:other,1,1,1,0,1
+Moosmusic - Big Dummy Shake,v3,stem_added:vocals,stem_added:vocals,stem_added:vocals,stem_added:vocals,stem_added:vocals,stem_added:vocals,1,1,1,0,1
+Moosmusic - Big Dummy Shake,v4,stem_gain:drums,stem_gain:drums,,stem_gain:drums,stem_gain:other; stem_gain:vocals,stem_gain:drums,1,1,1,0,1
+Moosmusic - Big Dummy Shake,v5,stem_eq:vocals,stem_eq:vocals,stem_eq:vocals,stem_eq:vocals,stem_eq:vocals,stem_eq:vocals,1,1,1,0,1
+Moosmusic - Big Dummy Shake,v6,compression; eq; gain,compression; eq; gain,compression; eq; gain,compression; eq; gain,stem_gain:vocals,gain,1,1,1,0,1
+Moosmusic - Big Dummy Shake,v7,cut,cut,cut,cut,cut,cut,1,1,1,0,1
+Moosmusic - Big Dummy Shake,v8,pitch,pitch,pitch,pitch,pitch,pitch,1,1,1,0,1
+Moosmusic - Big Dummy Shake,v3-stem-gain,stem_gain:vocals,stem_gain:vocals,stem_gain:vocals,stem_gain:vocals,stem_gain:vocals,stem_gain:vocals,1,1,1,0,1
+Moosmusic - Big Dummy Shake,v3-stem-reverb,stem_reverb:vocals,,stem_reverb:vocals,stem_reverb:vocals,stem_reverb:vocals,stem_reverb:vocals,1,1,1,0,1
+Moosmusic - Big Dummy Shake,v3-stem-eq,stem_eq:vocals,stem_eq:vocals,,stem_eq:vocals,stem_gain:vocals,stem_eq:vocals,1,1,1,0,1
+Moosmusic - Big Dummy Shake,v3-stem-removed,stem_removed:vocals,stem_removed:vocals,stem_removed:vocals,stem_removed:vocals,stem_gain:vocals,stem_removed:vocals,1,1,1,0,1
+Moosmusic - Big Dummy Shake,v3-gain,gain,gain,gain,gain,gain,gain,1,1,1,0,1
+Moosmusic - Big Dummy Shake,v3-eq,eq,eq,eq,compression; eq,stem_gain:bass; stem_gain:other,eq,1,1,1,0,1
+Moosmusic - Big Dummy Shake,v3-compression,compression,,compression,compression,stem_gain:other; stem_gain:vocals,compression,1,1,1,0,1
+Moosmusic - Big Dummy Shake,v3-reverb,reverb,reverb,reverb,reverb,stem_reverb:other,compression,1,1,1,0,1
+Moosmusic - Big Dummy Shake,v3-cut,cut,cut,cut,cut,cut,cut,1,1,1,0,1
+Moosmusic - Big Dummy Shake,v3-replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+Moosmusic - Big Dummy Shake,v3-tempo,tempo,tempo,tempo,tempo,tempo,tempo,1,1,1,0,1
+Moosmusic - Big Dummy Shake,v3-pitch,pitch,pitch,pitch,pitch,pitch,pitch,1,1,1,0,1
+Moosmusic - Big Dummy Shake,v3-speed,pitch; tempo,pitch; tempo,pitch; tempo,pitch; tempo,pitch,pitch; tempo,1,1,1,0,1
+Moosmusic - Big Dummy Shake,v3-mp3,,,,,stem_gain:vocals,gain,1,0,0,0,0
+Moosmusic - Big Dummy Shake,v3-same,,,,,,,0,0,0,0,0
+PR - Happy Daze,v2,stem_added:other,eq,stem_added:other,stem_added:other; stem_removed:other,compression; eq; stem_gain:vocals,stem_added:other,1,1,1,0,1
+PR - Happy Daze,v3,stem_added:vocals,stem_eq:other,stem_reverb:other,,eq,stem_eq:other,1,1,1,0,1
+PR - Happy Daze,v4,stem_gain:other,stem_added:vocals; stem_gain:other,stem_added:vocals,stem_added:vocals,stem_gain:vocals,stem_added:vocals,1,1,1,1,1
+PR - Happy Daze,v5,stem_reverb:vocals,,stem_reverb:vocals,stem_reverb:vocals,stem_gain:vocals,stem_gain:vocals,1,1,0,0,1
+PR - Happy Daze,v6,compression; eq; gain,eq; gain; stem_reverb:vocals,compression; eq; gain,compression; eq; gain,stem_gain:vocals,stem_gain:bass; stem_gain:drums; stem_gain:other; stem_gain:vocals,1,1,1,0,1
+PR - Happy Daze,v7,cut,cut,cut,cut,cut,cut,1,1,1,0,1
+PR - Happy Daze,v8,tempo,tempo,tempo,tempo,gain,tempo,1,1,1,0,1
+PR - Happy Daze,v3-stem-gain,stem_gain:other,stem_gain:other,stem_gain:other,stem_eq:other,stem_gain:vocals,stem_eq:vocals; stem_gain:other,1,1,1,0,1
+PR - Happy Daze,v3-stem-reverb,stem_reverb:drums,reverb,reverb,,stem_reverb:vocals,compression,1,1,1,0,1
+PR - Happy Daze,v3-stem-eq,stem_eq:vocals,,,,stem_gain:vocals,,1,0,0,0,0
+PR - Happy Daze,v3-stem-removed,stem_removed:drums,stem_added:vocals,eq; gain; stem_added:other; stem_added:vocals,reverb; stem_added:vocals,gain,part_replaced,1,1,1,1,1
+PR - Happy Daze,v3-gain,gain,gain,gain,gain,gain,gain,1,1,1,0,1
+PR - Happy Daze,v3-eq,eq,,eq; stem_reverb:other,eq; stem_reverb:other,eq,stem_eq:vocals,1,1,0,0,1
+PR - Happy Daze,v3-compression,compression,gain,,stem_added:vocals,stem_added:vocals,stem_added:vocals,1,1,1,0,1
+PR - Happy Daze,v3-reverb,reverb,reverb,reverb,reverb,reverb,stem_eq:vocals,1,1,1,0,1
+PR - Happy Daze,v3-cut,cut,cut,cut,cut,cut,cut,1,1,1,0,1
+PR - Happy Daze,v3-replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+PR - Happy Daze,v3-tempo,tempo,tempo,tempo,tempo,stem_eq:vocals,tempo,1,1,1,0,1
+PR - Happy Daze,v3-pitch,pitch,pitch,pitch,pitch,pitch,eq; pitch,1,1,1,1,1
+PR - Happy Daze,v3-speed,pitch; tempo,pitch; tempo,pitch; tempo,pitch; tempo,tempo,pitch; tempo,1,1,1,0,1
+PR - Happy Daze,v3-mp3,,,,,eq,stem_eq:vocals,1,1,0,0,0
+PR - Happy Daze,v3-same,,,,,gain,,0,0,0,0,0
+PR - Oh No,v2,stem_added:other,stem_gain:other,stem_added:other,stem_added:other,compression; eq; stem_added:other,stem_added:other,1,1,1,0,1
+PR - Oh No,v3,stem_added:vocals,stem_added:vocals,stem_added:vocals,stem_added:vocals,stem_gain:vocals,stem_added:vocals,1,1,1,0,1
+PR - Oh No,v4,stem_gain:drums,stem_gain:drums,stem_gain:drums,,eq; stem_gain:vocals,stem_eq:vocals; stem_gain:drums,1,1,1,0,1
+PR - Oh No,v5,stem_eq:other,stem_eq:other,,stem_eq:other,stem_eq:vocals,stem_eq:vocals,1,1,1,0,1
+PR - Oh No,v6,compression; eq; gain,eq; gain,compression; eq; gain,eq; gain,stem_gain:bass; stem_gain:other; stem_gain:vocals,gain,1,1,1,0,1
+PR - Oh No,v7,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+PR - Oh No,v8,pitch,pitch,pitch,pitch,pitch,pitch,1,1,1,0,1
+PR - Oh No,v3-stem-gain,stem_gain:bass,eq; stem_gain:bass,,,stem_eq:vocals,stem_eq:vocals; stem_gain:bass,1,1,1,0,1
+PR - Oh No,v3-stem-reverb,stem_reverb:drums,reverb; stem_reverb:drums,reverb,reverb,stem_added:vocals,compression,1,1,1,0,1
+PR - Oh No,v3-stem-eq,stem_eq:drums,eq,eq; stem_eq:drums,eq,eq; stem_gain:vocals,eq,1,1,1,0,1
+PR - Oh No,v3-stem-removed,stem_removed:bass,stem_removed:bass,stem_removed:bass,stem_removed:bass,stem_added:bass; stem_added:other; stem_added:vocals,stem_removed:bass,1,1,1,0,1
+PR - Oh No,v3-gain,gain,gain,gain,gain,gain,gain,1,1,1,0,1
+PR - Oh No,v3-eq,eq,eq,eq; stem_eq:drums,eq,eq,stem_gain:drums,1,1,1,0,1
+PR - Oh No,v3-compression,compression,eq; gain,compression,gain,stem_gain:vocals,stem_gain:bass; stem_gain:drums; stem_gain:other; stem_gain:vocals,1,1,1,0,1
+PR - Oh No,v3-reverb,reverb,reverb,reverb,reverb,compression; eq; stem_added:other,eq,1,1,1,0,1
+PR - Oh No,v3-cut,cut,cut,cut,cut,cut,cut,1,1,1,0,1
+PR - Oh No,v3-replaced,part_replaced,part_replaced,part_replaced,,part_replaced,part_replaced,1,1,1,0,1
+PR - Oh No,v3-tempo,tempo,tempo,tempo,tempo,tempo,tempo,1,1,1,0,1
+PR - Oh No,v3-pitch,pitch,pitch,pitch,pitch,pitch,compression; eq; pitch,1,1,1,0,1
+PR - Oh No,v3-speed,pitch; tempo,pitch; tempo,pitch; tempo,pitch; tempo,tempo,pitch; tempo,1,1,1,0,1
+PR - Oh No,v3-mp3,,,,,stem_reverb:vocals,stem_eq:bass,1,1,0,0,0
+PR - Oh No,v3-same,,,,,gain,,0,0,0,0,0
+Secretariat - Over The Top,v2,stem_added:vocals,stem_added:vocals,stem_added:vocals,stem_added:vocals,eq; stem_added:other; stem_gain:vocals,part_replaced,1,1,1,0,1
+Secretariat - Over The Top,v3,stem_added:other,stem_added:other,stem_added:other,stem_added:other,eq; part_replaced; stem_gain:other,part_replaced,1,1,1,0,1
+Secretariat - Over The Top,v4,stem_gain:other,stem_gain:other,stem_gain:other,stem_gain:other,stem_gain:other,stem_gain:other,1,1,1,0,1
+Secretariat - Over The Top,v5,stem_reverb:drums,,,stem_reverb:bass,eq; reverb,eq,1,1,1,0,1
+Secretariat - Over The Top,v6,compression; eq; gain,compression; eq; gain,compression; eq; gain,compression; eq; gain,gain,gain,1,1,1,0,1
+Secretariat - Over The Top,v7,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+Secretariat - Over The Top,v8,pitch,pitch,pitch,pitch,pitch,pitch,1,1,1,0,1
+Secretariat - Over The Top,v3-stem-gain,stem_gain:bass,stem_gain:bass,stem_gain:bass,stem_eq:bass; stem_gain:bass,stem_gain:bass; stem_gain:other; stem_gain:vocals,stem_gain:bass,1,1,1,0,1
+Secretariat - Over The Top,v3-stem-reverb,stem_reverb:other,,,stem_reverb:other,stem_eq:other,stem_gain:other,1,1,1,0,1
+Secretariat - Over The Top,v3-stem-eq,stem_eq:vocals,stem_eq:vocals,stem_eq:vocals,stem_eq:vocals,eq,stem_eq:vocals,1,1,0,0,1
+Secretariat - Over The Top,v3-stem-removed,stem_removed:other,stem_removed:other,stem_removed:other,stem_removed:other,part_replaced,part_replaced,1,1,1,0,1
+Secretariat - Over The Top,v3-gain,gain,gain,gain,gain,gain,gain,1,1,1,0,1
+Secretariat - Over The Top,v3-eq,eq,,eq,eq,stem_eq:other; stem_gain:vocals,stem_gain:other,1,1,1,0,1
+Secretariat - Over The Top,v3-compression,compression,compression,compression,compression,gain,compression,1,1,1,0,1
+Secretariat - Over The Top,v3-reverb,reverb,eq,,,stem_eq:bass,eq,1,1,1,0,1
+Secretariat - Over The Top,v3-cut,cut,cut,cut,cut,cut,cut,1,1,1,0,1
+Secretariat - Over The Top,v3-replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+Secretariat - Over The Top,v3-tempo,tempo,tempo,tempo,tempo,tempo,tempo,1,1,1,0,1
+Secretariat - Over The Top,v3-pitch,pitch,pitch,pitch,pitch,pitch,pitch,1,1,1,0,1
+Secretariat - Over The Top,v3-speed,pitch; tempo,pitch; tempo,pitch; tempo,pitch; tempo,tempo,pitch; tempo,1,1,1,0,1
+Secretariat - Over The Top,v3-mp3,,,,,reverb,,1,0,0,0,0
+Secretariat - Over The Top,v3-same,,,,,,,1,0,0,0,0
+Side Effects Project - Sing With Me,v2,stem_added:other,,,stem_added:other,part_replaced,part_replaced,1,1,1,0,1
+Side Effects Project - Sing With Me,v3,stem_added:vocals,stem_added:vocals; stem_gain:vocals,stem_added:vocals,stem_added:vocals; stem_removed:vocals,stem_added:vocals,stem_added:vocals,1,1,1,0,1
+Side Effects Project - Sing With Me,v4,stem_gain:drums,stem_gain:drums,stem_gain:drums,stem_gain:drums,stem_gain:other; stem_gain:vocals,stem_gain:drums,1,1,1,0,1
+Side Effects Project - Sing With Me,v5,stem_eq:drums,stem_gain:drums,,stem_gain:drums,stem_eq:other,stem_gain:drums,1,1,1,0,1
+Side Effects Project - Sing With Me,v6,compression; eq; gain,eq; gain,compression; eq; gain,compression; eq; gain,stem_gain:vocals,stem_gain:bass; stem_gain:drums; stem_gain:other; stem_gain:vocals,1,1,1,0,1
+Side Effects Project - Sing With Me,v7,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+Side Effects Project - Sing With Me,v8,pitch,pitch,pitch,pitch,pitch,pitch,1,1,1,0,1
+Side Effects Project - Sing With Me,v3-stem-gain,stem_gain:drums,stem_gain:drums,stem_gain:drums,stem_gain:drums,stem_gain:other; stem_gain:vocals,stem_gain:drums,1,1,1,0,1
+Side Effects Project - Sing With Me,v3-stem-reverb,stem_reverb:drums,reverb,reverb,reverb,stem_reverb:other,compression,1,1,1,0,1
+Side Effects Project - Sing With Me,v3-stem-eq,stem_eq:vocals,stem_eq:vocals,stem_eq:vocals,stem_eq:vocals,stem_eq:vocals,stem_eq:vocals,1,1,1,0,1
+Side Effects Project - Sing With Me,v3-stem-removed,stem_removed:vocals,eq; stem_gain:vocals; stem_removed:vocals,stem_removed:vocals,stem_removed:vocals,stem_gain:vocals,stem_removed:vocals,1,1,1,0,1
+Side Effects Project - Sing With Me,v3-gain,gain,gain,gain,gain,gain,gain,1,1,1,0,1
+Side Effects Project - Sing With Me,v3-eq,eq,,,eq,eq,stem_gain:vocals,1,1,1,0,1
+Side Effects Project - Sing With Me,v3-compression,compression,eq; gain,compression,compression; eq,stem_gain:other,stem_gain:bass; stem_gain:drums; stem_gain:other,1,1,1,0,1
+Side Effects Project - Sing With Me,v3-reverb,reverb,reverb,reverb,reverb,eq; reverb; stem_gain:other,eq,1,1,1,0,1
+Side Effects Project - Sing With Me,v3-cut,cut,cut,cut,cut,cut,cut,1,1,1,0,1
+Side Effects Project - Sing With Me,v3-replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+Side Effects Project - Sing With Me,v3-tempo,tempo,tempo,tempo,tempo,gain,tempo,1,1,1,0,1
+Side Effects Project - Sing With Me,v3-pitch,pitch,pitch,pitch,pitch,pitch,pitch,1,1,1,0,1
+Side Effects Project - Sing With Me,v3-speed,pitch; tempo,pitch; tempo,pitch; tempo,pitch; tempo,tempo,pitch; tempo,1,1,1,0,1
+Side Effects Project - Sing With Me,v3-mp3,,,,,stem_gain:none,gain,1,0,0,0,0
+Side Effects Project - Sing With Me,v3-same,,,,,gain,,0,0,0,0,0
+Skelpolu - Resurrection,v2,stem_added:vocals,stem_added:vocals,stem_added:vocals,stem_added:other; stem_added:vocals,stem_added:other; stem_eq:other; stem_eq:vocals; stem_gain:other; stem_gain:vocals,stem_added:other,1,1,1,0,1
+Skelpolu - Resurrection,v3,stem_added:other,reverb; stem_gain:other,reverb,stem_added:other,stem_added:other,stem_added:other,1,1,1,0,1
+Skelpolu - Resurrection,v4,stem_gain:bass,,stem_gain:bass,stem_gain:bass,stem_gain:vocals,stem_gain:bass,1,1,1,0,1
+Skelpolu - Resurrection,v5,stem_eq:vocals,stem_reverb:vocals,,stem_eq:vocals,stem_eq:vocals,stem_gain:vocals,1,1,1,0,1
+Skelpolu - Resurrection,v6,compression; eq; gain,eq; gain,eq; gain; stem_gain:bass,eq; gain; stem_gain:bass,stem_gain:bass; stem_gain:other; stem_gain:vocals,gain,1,1,1,0,1
+Skelpolu - Resurrection,v7,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+Skelpolu - Resurrection,v8,tempo,tempo,tempo,tempo,tempo,tempo,1,1,1,0,1
+Skelpolu - Resurrection,v3-stem-gain,stem_gain:bass,,stem_gain:bass,stem_gain:bass,stem_gain:vocals,stem_gain:bass,1,1,1,0,1
+Skelpolu - Resurrection,v3-stem-reverb,stem_reverb:drums,stem_reverb:drums,,reverb,stem_reverb:vocals,compression,1,1,1,0,1
+Skelpolu - Resurrection,v3-stem-eq,stem_eq:other,eq; stem_gain:other,eq,stem_gain:other,eq,stem_eq:other,1,1,1,0,1
+Skelpolu - Resurrection,v3-stem-removed,stem_removed:drums,stem_removed:drums,stem_removed:drums,stem_removed:drums,stem_added:drums,stem_removed:drums,1,1,1,0,1
+Skelpolu - Resurrection,v3-gain,gain,gain,gain,gain,gain,gain,1,1,0,0,1
+Skelpolu - Resurrection,v3-eq,eq,eq,eq,compression; eq; stem_gain:bass,stem_gain:vocals,eq,1,1,1,0,1
+Skelpolu - Resurrection,v3-compression,compression,,compression,compression,compression,compression,1,1,1,0,1
+Skelpolu - Resurrection,v3-reverb,reverb,reverb,reverb,reverb,eq; stem_gain:vocals,compression,1,1,1,0,1
+Skelpolu - Resurrection,v3-cut,cut,cut; stem_eq:bass,cut,cut,cut,cut,1,1,1,0,1
+Skelpolu - Resurrection,v3-replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+Skelpolu - Resurrection,v3-tempo,tempo,tempo,tempo,tempo,stem_eq:other; stem_reverb:vocals,tempo,1,1,1,0,1
+Skelpolu - Resurrection,v3-pitch,pitch,pitch,pitch,pitch,pitch,pitch,1,1,1,0,1
+Skelpolu - Resurrection,v3-speed,pitch; tempo,pitch; tempo,pitch; tempo,pitch; tempo,stem_gain:vocals,pitch; tempo,1,1,1,0,1
+Skelpolu - Resurrection,v3-mp3,,,,,stem_gain:vocals,gain,1,0,0,0,0
+Skelpolu - Resurrection,v3-same,,,,,gain,,1,0,0,0,0
+Speak Softly - Like Horses,v2,stem_added:other,stem_added:other; stem_removed:vocals,stem_added:other,stem_added:other; stem_removed:vocals,stem_added:vocals,stem_added:other; stem_removed:vocals,1,1,1,0,1
+Speak Softly - Like Horses,v3,stem_added:vocals,stem_added:vocals,stem_added:vocals,stem_added:vocals,stem_gain:vocals,stem_added:vocals,1,1,1,0,1
+Speak Softly - Like Horses,v4,stem_gain:vocals,stem_eq:vocals; stem_gain:vocals,stem_gain:vocals,stem_eq:vocals; stem_gain:vocals,stem_gain:vocals,stem_gain:vocals,1,1,1,0,1
+Speak Softly - Like Horses,v5,stem_eq:bass,stem_gain:bass; stem_reverb:bass,stem_eq:bass; stem_gain:bass,stem_eq:bass; stem_gain:bass,stem_gain:bass; stem_gain:vocals,stem_gain:bass,1,1,1,0,1
+Speak Softly - Like Horses,v6,compression; eq; gain,compression; eq; gain,compression; eq; gain,compression; eq; gain,stem_gain:bass; stem_gain:other; stem_gain:vocals,stem_gain:bass; stem_gain:drums; stem_gain:other; stem_gain:vocals,1,1,1,0,1
+Speak Softly - Like Horses,v7,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+Speak Softly - Like Horses,v8,tempo,tempo,tempo,tempo,stem_gain:vocals,tempo,1,1,1,0,1
+Speak Softly - Like Horses,v3-stem-gain,stem_gain:bass,stem_gain:bass,stem_eq:bass; stem_gain:bass,stem_gain:bass,stem_gain:vocals,stem_gain:bass,1,1,1,0,1
+Speak Softly - Like Horses,v3-stem-reverb,stem_reverb:drums,,,,stem_reverb:other,reverb,1,1,1,0,1
+Speak Softly - Like Horses,v3-stem-eq,stem_eq:vocals,stem_eq:vocals,,stem_eq:vocals,stem_eq:vocals,stem_eq:vocals,1,1,1,0,1
+Speak Softly - Like Horses,v3-stem-removed,stem_removed:drums,stem_removed:drums,stem_removed:drums,stem_removed:drums,part_replaced,part_replaced,1,1,1,0,1
+Speak Softly - Like Horses,v3-gain,gain,gain,gain,gain,gain,gain,1,1,0,0,1
+Speak Softly - Like Horses,v3-eq,eq,eq,eq,eq; stem_eq:drums,eq; stem_gain:vocals,stem_eq:drums; stem_eq:vocals,1,1,1,0,1
+Speak Softly - Like Horses,v3-compression,compression,stem_gain:bass,compression,compression; stem_gain:bass,stem_gain:vocals,compression,1,1,1,0,1
+Speak Softly - Like Horses,v3-reverb,reverb,reverb,reverb,reverb,stem_reverb:other,compression,1,1,1,0,1
+Speak Softly - Like Horses,v3-cut,cut,cut,cut,cut,cut,cut,1,1,1,0,1
+Speak Softly - Like Horses,v3-replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+Speak Softly - Like Horses,v3-tempo,tempo,tempo,tempo,tempo,gain,tempo,1,1,1,0,1
+Speak Softly - Like Horses,v3-pitch,pitch,pitch,pitch,pitch,eq,pitch,1,1,1,0,1
+Speak Softly - Like Horses,v3-speed,pitch; tempo,pitch; tempo,pitch; tempo,pitch; tempo,tempo,pitch; tempo,1,1,1,0,1
+Speak Softly - Like Horses,v3-mp3,,,,,stem_gain:vocals,gain,1,0,0,0,0
+Speak Softly - Like Horses,v3-same,,,,,,,0,0,0,0,0
+The Easton Ellises (Baumi) - SDRNR,v2,stem_added:other,part_replaced,stem_added:vocals,stem_added:vocals,part_replaced,part_replaced,1,1,1,0,1
+The Easton Ellises (Baumi) - SDRNR,v3,stem_added:vocals,eq; stem_reverb:vocals,stem_removed:vocals,stem_removed:vocals,stem_gain:vocals,stem_gain:vocals,1,1,1,0,1
+The Easton Ellises (Baumi) - SDRNR,v4,stem_gain:vocals,stem_eq:vocals; stem_gain:vocals,stem_gain:vocals,stem_gain:vocals,stem_gain:vocals,stem_gain:vocals,1,1,1,0,1
+The Easton Ellises (Baumi) - SDRNR,v5,stem_reverb:other,,,,stem_reverb:vocals,stem_gain:other,1,1,1,0,1
+The Easton Ellises (Baumi) - SDRNR,v6,compression; eq; gain,gain,compression; eq; gain,eq; gain,stem_gain:none,gain,1,1,1,0,1
+The Easton Ellises (Baumi) - SDRNR,v7,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+The Easton Ellises (Baumi) - SDRNR,v8,pitch,pitch,pitch,pitch,pitch,pitch,1,1,1,1,1
+The Easton Ellises (Baumi) - SDRNR,v3-stem-gain,stem_gain:drums,stem_gain:drums,stem_gain:drums,,stem_gain:bass; stem_gain:drums; stem_gain:other; stem_gain:vocals,stem_gain:drums,1,1,1,0,1
+The Easton Ellises (Baumi) - SDRNR,v3-stem-reverb,stem_reverb:drums,stem_reverb:drums,,,stem_gain:bass; stem_gain:drums; stem_gain:other,compression,1,1,1,0,1
+The Easton Ellises (Baumi) - SDRNR,v3-stem-eq,stem_eq:bass,stem_eq:bass,,stem_eq:bass,stem_gain:bass; stem_gain:other,stem_gain:bass,1,1,1,0,1
+The Easton Ellises (Baumi) - SDRNR,v3-stem-removed,stem_removed:vocals,eq; stem_gain:vocals,stem_removed:vocals,stem_removed:vocals,stem_gain:bass; stem_gain:other; stem_gain:vocals,stem_removed:vocals,1,1,1,0,1
+The Easton Ellises (Baumi) - SDRNR,v3-gain,gain,gain,gain,gain,gain,gain,1,1,0,0,1
+The Easton Ellises (Baumi) - SDRNR,v3-eq,eq,,eq,eq,stem_eq:bass,stem_gain:bass,1,1,1,0,1
+The Easton Ellises (Baumi) - SDRNR,v3-compression,compression,,compression,compression,compression,compression,1,1,1,0,1
+The Easton Ellises (Baumi) - SDRNR,v3-reverb,reverb,eq,reverb,reverb,stem_gain:vocals,compression,1,1,1,0,1
+The Easton Ellises (Baumi) - SDRNR,v3-cut,cut,cut,cut,cut,cut,cut,1,1,1,0,1
+The Easton Ellises (Baumi) - SDRNR,v3-replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+The Easton Ellises (Baumi) - SDRNR,v3-tempo,tempo,tempo,tempo,tempo,stem_gain:other,tempo,1,1,1,1,1
+The Easton Ellises (Baumi) - SDRNR,v3-pitch,pitch,pitch,pitch,pitch,pitch,pitch,1,1,1,1,1
+The Easton Ellises (Baumi) - SDRNR,v3-speed,pitch; tempo,pitch; tempo,pitch; tempo,pitch; tempo,tempo,pitch; tempo,1,1,1,0,1
+The Easton Ellises (Baumi) - SDRNR,v3-mp3,,,,,stem_gain:vocals,stem_gain:bass,1,0,0,0,0
+The Easton Ellises (Baumi) - SDRNR,v3-same,,,,,,,0,0,0,0,0
+The Mountaineering Club - Mallory,v2,stem_added:vocals,stem_added:vocals,stem_added:vocals,stem_added:vocals,stem_added:vocals,stem_added:vocals,1,1,1,0,1
+The Mountaineering Club - Mallory,v3,stem_added:other,reverb; stem_gain:other,reverb,stem_added:other,stem_added:other,stem_added:other,1,1,1,0,1
+The Mountaineering Club - Mallory,v4,stem_gain:drums,stem_eq:drums; stem_gain:drums,stem_eq:drums; stem_gain:drums,stem_eq:drums; stem_gain:drums,stem_gain:drums,stem_gain:drums,1,1,1,0,1
+The Mountaineering Club - Mallory,v5,stem_reverb:other,,stem_reverb:other,,stem_gain:other,stem_gain:other,1,1,0,0,1
+The Mountaineering Club - Mallory,v6,compression; eq; gain,compression; eq; gain,compression; eq; gain,compression; eq; gain,stem_eq:vocals; stem_gain:other; stem_gain:vocals,gain,1,1,1,0,1
+The Mountaineering Club - Mallory,v7,cut,cut,cut,cut,cut,cut,1,1,1,0,1
+The Mountaineering Club - Mallory,v8,pitch,pitch,pitch,pitch,pitch,pitch,1,1,1,0,1
+The Mountaineering Club - Mallory,v3-stem-gain,stem_gain:other,stem_gain:other,stem_gain:other,stem_gain:other,stem_gain:other,stem_gain:other,1,1,1,0,1
+The Mountaineering Club - Mallory,v3-stem-reverb,stem_reverb:other,,stem_reverb:other,,stem_eq:other,stem_gain:other,1,1,0,0,1
+The Mountaineering Club - Mallory,v3-stem-eq,stem_eq:vocals,stem_eq:vocals,stem_eq:vocals,stem_eq:vocals,stem_eq:vocals,stem_eq:vocals,1,1,1,0,1
+The Mountaineering Club - Mallory,v3-stem-removed,stem_removed:bass,eq; stem_gain:bass; stem_reverb:bass,stem_removed:bass,stem_removed:bass,eq; stem_gain:bass,stem_removed:bass,1,1,1,0,1
+The Mountaineering Club - Mallory,v3-gain,gain,gain,gain,gain,gain,gain,1,1,1,0,1
+The Mountaineering Club - Mallory,v3-eq,eq,,eq,eq,stem_gain:bass; stem_gain:drums; stem_gain:other,stem_gain:bass; stem_gain:drums,1,1,1,0,1
+The Mountaineering Club - Mallory,v3-compression,compression,compression,compression,compression; stem_eq:drums,stem_gain:other; stem_gain:vocals,compression,1,1,1,0,1
+The Mountaineering Club - Mallory,v3-reverb,reverb,eq; reverb,reverb; stem_reverb:drums,reverb,eq,eq,1,1,1,0,1
+The Mountaineering Club - Mallory,v3-cut,cut,cut,cut,cut,cut,cut,1,1,1,0,1
+The Mountaineering Club - Mallory,v3-replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+The Mountaineering Club - Mallory,v3-tempo,tempo,tempo,tempo,tempo,stem_gain:vocals,tempo,1,1,1,1,1
+The Mountaineering Club - Mallory,v3-pitch,pitch,pitch,pitch,pitch,pitch,pitch,1,1,1,1,1
+The Mountaineering Club - Mallory,v3-speed,pitch; tempo,pitch; tempo,pitch; tempo,pitch; tempo,tempo,pitch; tempo,1,1,1,0,1
+The Mountaineering Club - Mallory,v3-mp3,,,,,reverb,,1,1,0,0,0
+The Mountaineering Club - Mallory,v3-same,,,,,,,1,0,0,0,0
+Triviul feat. The Fiend - Widow,v2,stem_added:other,stem_added:vocals,stem_added:other; stem_added:vocals,stem_added:other; stem_added:vocals,stem_gain:bass; stem_gain:other; stem_gain:vocals,stem_added:other,1,1,1,0,1
+Triviul feat. The Fiend - Widow,v3,stem_added:vocals,stem_gain:vocals,,,stem_added:vocals,stem_added:vocals,1,1,1,0,1
+Triviul feat. The Fiend - Widow,v4,stem_gain:other,stem_gain:other,stem_gain:other,stem_gain:other,compression,stem_gain:other,1,1,1,0,1
+Triviul feat. The Fiend - Widow,v5,stem_reverb:other,,stem_reverb:other,stem_reverb:other,stem_eq:other,compression,1,1,1,0,1
+Triviul feat. The Fiend - Widow,v6,compression; eq; gain,,compression; eq; gain,compression; eq; gain,stem_gain:vocals,stem_gain:other; stem_gain:vocals,1,1,1,0,1
+Triviul feat. The Fiend - Widow,v7,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+Triviul feat. The Fiend - Widow,v8,tempo,tempo,tempo,tempo,tempo,tempo,1,1,1,0,1
+Triviul feat. The Fiend - Widow,v3-stem-gain,stem_gain:bass,,stem_gain:bass,stem_gain:bass,stem_gain:bass,stem_gain:bass,1,1,1,0,1
+Triviul feat. The Fiend - Widow,v3-stem-reverb,stem_reverb:other,,stem_reverb:other,,eq; reverb,stem_gain:other,1,1,0,0,1
+Triviul feat. The Fiend - Widow,v3-stem-eq,stem_eq:other,stem_eq:other; stem_gain:other,stem_eq:other,stem_eq:other,stem_eq:other,stem_gain:other,1,1,1,0,1
+Triviul feat. The Fiend - Widow,v3-stem-removed,stem_removed:other,stem_removed:other,stem_removed:other,stem_removed:other,stem_added:other,stem_removed:other,1,1,1,0,1
+Triviul feat. The Fiend - Widow,v3-gain,gain,gain,gain,gain,gain,gain,1,1,1,0,1
+Triviul feat. The Fiend - Widow,v3-eq,eq,eq,eq,eq,eq,eq,1,1,1,0,1
+Triviul feat. The Fiend - Widow,v3-compression,compression,,,,stem_gain:vocals,stem_gain:vocals,1,1,0,0,0
+Triviul feat. The Fiend - Widow,v3-reverb,reverb,eq,reverb,reverb,stem_eq:other,compression,1,1,1,0,1
+Triviul feat. The Fiend - Widow,v3-cut,cut,cut; stem_eq:vocals; stem_reverb:other,cut; stem_reverb:other,cut; stem_reverb:other,cut,cut,1,1,1,0,1
+Triviul feat. The Fiend - Widow,v3-replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+Triviul feat. The Fiend - Widow,v3-tempo,tempo,tempo,tempo,tempo,stem_reverb:other,tempo,1,1,0,0,1
+Triviul feat. The Fiend - Widow,v3-pitch,pitch,pitch,pitch,pitch,pitch,pitch,1,1,1,0,1
+Triviul feat. The Fiend - Widow,v3-speed,pitch; tempo,compression; pitch; tempo,pitch; tempo,compression; pitch; tempo,tempo,pitch; tempo,1,1,1,1,1
+Triviul feat. The Fiend - Widow,v3-mp3,,,,,reverb,,1,0,0,0,0
+Triviul feat. The Fiend - Widow,v3-same,,,,,,,0,0,0,0,0
+Zeno - Signs,v2,stem_added:other,stem_added:other,stem_added:other,stem_added:other,stem_eq:vocals; stem_gain:other; stem_reverb:vocals,eq; stem_added:other,1,1,1,0,1
+Zeno - Signs,v3,stem_added:vocals,stem_added:vocals; stem_gain:vocals,stem_added:vocals,stem_added:vocals,stem_gain:vocals,stem_added:vocals,1,1,1,0,1
+Zeno - Signs,v4,stem_gain:drums,stem_gain:drums,stem_gain:drums,stem_gain:drums,stem_gain:other; stem_gain:vocals,stem_gain:drums,1,1,1,0,1
+Zeno - Signs,v5,stem_reverb:vocals,,stem_reverb:vocals,,stem_gain:vocals,stem_gain:vocals,1,1,0,0,1
+Zeno - Signs,v6,compression; eq; gain,eq,compression,compression; eq,stem_reverb:vocals,compression,1,1,1,0,1
+Zeno - Signs,v7,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+Zeno - Signs,v8,tempo,tempo,tempo,tempo,tempo,tempo,1,1,1,1,1
+Zeno - Signs,v3-stem-gain,stem_gain:drums,stem_gain:drums,stem_gain:drums,stem_gain:drums,stem_gain:drums,stem_gain:drums,1,1,1,0,1
+Zeno - Signs,v3-stem-reverb,stem_reverb:vocals,,,,stem_gain:vocals,stem_gain:vocals,1,1,0,0,0
+Zeno - Signs,v3-stem-eq,stem_eq:drums,eq,eq; stem_eq:drums,stem_eq:drums,eq,eq,1,1,1,0,1
+Zeno - Signs,v3-stem-removed,stem_removed:other,stem_removed:other,stem_removed:other,stem_removed:other,stem_added:other,stem_removed:other,1,1,1,0,1
+Zeno - Signs,v3-gain,gain,gain,gain,gain,gain,gain,1,1,1,0,1
+Zeno - Signs,v3-eq,eq,eq,eq,eq,stem_eq:other,stem_gain:other; stem_gain:vocals,1,1,1,0,1
+Zeno - Signs,v3-compression,compression,,compression,compression,stem_gain:vocals,compression,1,1,1,0,1
+Zeno - Signs,v3-reverb,reverb,stem_reverb:other,,,stem_eq:other,stem_gain:other,1,1,1,0,1
+Zeno - Signs,v3-cut,cut,cut,cut,cut,cut,cut,1,1,1,0,1
+Zeno - Signs,v3-replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,part_replaced,1,1,1,0,1
+Zeno - Signs,v3-tempo,tempo,tempo,tempo,tempo,tempo,tempo,1,1,1,0,1
+Zeno - Signs,v3-pitch,pitch,pitch,pitch,pitch,pitch,pitch,1,1,1,1,1
+Zeno - Signs,v3-speed,pitch; tempo,pitch; tempo,pitch; tempo,pitch; tempo,stem_gain:vocals,pitch; tempo,1,1,1,0,1
+Zeno - Signs,v3-mp3,,,,,stem_reverb:vocals,,1,0,0,0,0
+Zeno - Signs,v3-same,,,,,,,0,0,0,0,0
+Al James - Schoolboy Facination,harmless-mp3-112,,,,,stem_gain:vocals,gain,1,0,0,0,0
+Al James - Schoolboy Facination,harmless-mp3-224,,,,,stem_gain:vocals,,1,0,0,0,0
+Al James - Schoolboy Facination,harmless-aac-160,,,,,gain,,1,0,0,0,0
+Al James - Schoolboy Facination,harmless-opus-96,,,,,reverb,,1,0,0,0,0
+Al James - Schoolboy Facination,harmless-48-khz,,,,,,,1,0,0,0,0
+Al James - Schoolboy Facination,harmless-16-bit,,,,,,,1,0,0,0,0
+Al James - Schoolboy Facination,unknown-saturation,unknown-saturation,,,,stem_gain:vocals,eq,1,1,1,0,1
+Al James - Schoolboy Facination,unknown-hiss,unknown-hiss,,,,stem_reverb:vocals,,1,1,1,0,1
+Al James - Schoolboy Facination,unknown-chorus,unknown-chorus,,,,stem_reverb:vocals,compression,1,1,1,0,1
+Al James - Schoolboy Facination,unknown-tremolo,unknown-tremolo,,,,eq; stem_gain:vocals,stem_gain:other,1,1,1,0,1
+Al James - Schoolboy Facination,unknown-fade-out,unknown-fade-out,stem_eq:bass,,,reverb,eq,1,1,1,0,1
+AM Contra - Heart Peripheral,harmless-mp3-112,,,,,stem_gain:vocals,gain,1,0,0,0,0
+AM Contra - Heart Peripheral,harmless-mp3-224,,,,,stem_gain:vocals,compression,1,1,0,0,0
+AM Contra - Heart Peripheral,harmless-aac-160,,,,,stem_gain:vocals,,1,0,0,0,0
+AM Contra - Heart Peripheral,harmless-opus-96,,,,,stem_gain:vocals,,1,0,0,0,0
+AM Contra - Heart Peripheral,harmless-48-khz,,,,,,,1,0,0,0,0
+AM Contra - Heart Peripheral,harmless-16-bit,,,,,,,1,0,0,0,0
+AM Contra - Heart Peripheral,unknown-saturation,unknown-saturation,,,,stem_gain:vocals,gain,1,1,1,0,1
+AM Contra - Heart Peripheral,unknown-hiss,unknown-hiss,,,,stem_reverb:vocals,stem_reverb:vocals,1,1,1,0,1
+AM Contra - Heart Peripheral,unknown-chorus,unknown-chorus,,reverb,,stem_reverb:other,compression,1,1,1,0,1
+AM Contra - Heart Peripheral,unknown-tremolo,unknown-tremolo,stem_reverb:other,,,stem_eq:other; stem_gain:other,stem_gain:other,1,1,1,0,1
+AM Contra - Heart Peripheral,unknown-fade-out,unknown-fade-out,,,,reverb,eq,1,1,1,0,1
+BKS - Bulldozer,harmless-mp3-112,,,,,stem_gain:vocals,gain,1,0,0,0,0
+BKS - Bulldozer,harmless-mp3-224,,,,,stem_gain:vocals,,1,0,0,0,0
+BKS - Bulldozer,harmless-aac-160,,,,,stem_gain:vocals,,1,0,0,0,0
+BKS - Bulldozer,harmless-opus-96,,,,,stem_reverb:vocals,,1,0,0,0,0
+BKS - Bulldozer,harmless-48-khz,,,,,gain,,1,0,0,0,0
+BKS - Bulldozer,harmless-16-bit,,,,,gain,,1,0,0,0,0
+BKS - Bulldozer,unknown-saturation,unknown-saturation,,,,stem_gain:vocals,gain,1,1,1,0,1
+BKS - Bulldozer,unknown-hiss,unknown-hiss,stem_reverb:vocals,,,stem_reverb:vocals,stem_gain:vocals,1,1,1,0,1
+BKS - Bulldozer,unknown-chorus,unknown-chorus,,,,stem_gain:vocals,compression,1,1,1,0,1
+BKS - Bulldozer,unknown-tremolo,unknown-tremolo,,,,stem_reverb:vocals,stem_gain:bass,1,1,1,0,1
+BKS - Bulldozer,unknown-fade-out,unknown-fade-out,stem_eq:vocals,,,reverb,reverb,1,1,1,0,1
+Bobby Nobody - Stitch Up,harmless-mp3-112,,,,,stem_gain:vocals,gain,1,1,0,0,0
+Bobby Nobody - Stitch Up,harmless-mp3-224,,,,,stem_gain:vocals,gain,1,1,0,0,0
+Bobby Nobody - Stitch Up,harmless-aac-160,,,,,reverb,,1,0,0,0,0
+Bobby Nobody - Stitch Up,harmless-opus-96,,,,,reverb,,1,1,0,0,0
+Bobby Nobody - Stitch Up,harmless-48-khz,,,,,gain,,1,0,0,0,0
+Bobby Nobody - Stitch Up,harmless-16-bit,,,,,,,1,0,0,0,0
+Bobby Nobody - Stitch Up,unknown-saturation,unknown-saturation,,,,stem_gain:vocals,stem_gain:other,1,1,1,0,1
+Bobby Nobody - Stitch Up,unknown-hiss,unknown-hiss,,,,reverb,,1,1,1,0,1
+Bobby Nobody - Stitch Up,unknown-chorus,unknown-chorus,,reverb,,stem_eq:drums; stem_eq:other; stem_eq:vocals,compression,1,1,1,0,1
+Bobby Nobody - Stitch Up,unknown-tremolo,unknown-tremolo,,,,stem_eq:bass,eq,1,1,1,0,1
+Bobby Nobody - Stitch Up,unknown-fade-out,unknown-fade-out,,,,reverb,reverb,1,1,1,0,1
+Detsky Sad - Walkie Talkie,harmless-mp3-112,,,,,stem_gain:vocals,gain,1,1,0,0,0
+Detsky Sad - Walkie Talkie,harmless-mp3-224,,,,,stem_gain:vocals,gain,1,0,0,0,0
+Detsky Sad - Walkie Talkie,harmless-aac-160,,,,,stem_reverb:vocals,stem_gain:bass,1,1,0,0,0
+Detsky Sad - Walkie Talkie,harmless-opus-96,,,,,stem_gain:other,stem_reverb:vocals,1,0,0,0,0
+Detsky Sad - Walkie Talkie,harmless-48-khz,,,,,gain,,1,0,0,0,0
+Detsky Sad - Walkie Talkie,harmless-16-bit,,,,,,,1,0,0,0,0
+Detsky Sad - Walkie Talkie,unknown-saturation,unknown-saturation,,,,stem_gain:vocals,stem_gain:other,1,1,1,0,1
+Detsky Sad - Walkie Talkie,unknown-hiss,unknown-hiss,,,,reverb,reverb,1,1,1,0,1
+Detsky Sad - Walkie Talkie,unknown-chorus,unknown-chorus,,reverb,stem_removed:bass,stem_eq:other; stem_eq:vocals; stem_gain:bass,eq; stem_gain:bass,1,1,1,0,1
+Detsky Sad - Walkie Talkie,unknown-tremolo,unknown-tremolo,,,,stem_eq:other,stem_gain:bass,1,1,1,0,1
+Detsky Sad - Walkie Talkie,unknown-fade-out,unknown-fade-out,stem_eq:vocals,,,stem_gain:vocals,stem_gain:vocals,1,1,1,0,1
+Enda Reilly - Cur An Long Ag Seol,harmless-mp3-112,,,,,stem_gain:bass; stem_gain:drums; stem_gain:other; stem_gain:vocals,eq,1,1,0,0,0
+Enda Reilly - Cur An Long Ag Seol,harmless-mp3-224,,,,,stem_gain:drums,eq,1,1,0,0,0
+Enda Reilly - Cur An Long Ag Seol,harmless-aac-160,,,,,stem_added:drums,stem_eq:drums,1,1,0,0,0
+Enda Reilly - Cur An Long Ag Seol,harmless-opus-96,,,,,stem_gain:drums,stem_added:drums,1,1,0,0,0
+Enda Reilly - Cur An Long Ag Seol,harmless-48-khz,,,,,stem_gain:drums,,1,0,0,0,0
+Enda Reilly - Cur An Long Ag Seol,harmless-16-bit,,,,,stem_removed:vocals,,1,0,0,0,0
+Enda Reilly - Cur An Long Ag Seol,unknown-saturation,unknown-saturation,,,,stem_gain:vocals,gain,1,1,1,0,1
+Enda Reilly - Cur An Long Ag Seol,unknown-hiss,unknown-hiss,stem_eq:other,,,stem_added:drums,reverb,1,1,1,0,1
+Enda Reilly - Cur An Long Ag Seol,unknown-chorus,unknown-chorus,,,,stem_added:drums,compression,1,1,1,0,1
+Enda Reilly - Cur An Long Ag Seol,unknown-tremolo,unknown-tremolo,,,,stem_gain:drums,stem_gain:drums,1,1,0,0,0
+Enda Reilly - Cur An Long Ag Seol,unknown-fade-out,unknown-fade-out,,,,stem_removed:vocals,,1,1,0,0,0
+Georgia Wonder - Siren,harmless-mp3-112,,,,,stem_gain:none,gain,1,0,0,0,0
+Georgia Wonder - Siren,harmless-mp3-224,,,,,stem_gain:vocals,,1,0,0,0,0
+Georgia Wonder - Siren,harmless-aac-160,,,,,reverb,,1,0,0,0,0
+Georgia Wonder - Siren,harmless-opus-96,,,,,reverb,,1,0,0,0,0
+Georgia Wonder - Siren,harmless-48-khz,,,,,,,1,0,0,0,0
+Georgia Wonder - Siren,harmless-16-bit,,,,,stem_reverb:vocals,,1,0,0,0,0
+Georgia Wonder - Siren,unknown-saturation,unknown-saturation,,,,stem_gain:vocals,gain,1,1,1,0,1
+Georgia Wonder - Siren,unknown-hiss,unknown-hiss,,,,reverb,,1,1,0,0,0
+Georgia Wonder - Siren,unknown-chorus,unknown-chorus,,reverb,,stem_eq:bass,stem_reverb:drums,1,1,1,0,1
+Georgia Wonder - Siren,unknown-tremolo,unknown-tremolo,,,,stem_eq:bass,stem_gain:other,1,1,1,0,1
+Georgia Wonder - Siren,unknown-fade-out,unknown-fade-out,,,,reverb,reverb,1,1,1,0,1
+Girls Under Glass - We Feel Alright,harmless-mp3-112,,,,,stem_gain:none,gain,1,0,0,0,0
+Girls Under Glass - We Feel Alright,harmless-mp3-224,,,,,stem_gain:none,gain,1,0,0,0,0
+Girls Under Glass - We Feel Alright,harmless-aac-160,,,,,stem_reverb:none,,1,0,0,0,0
+Girls Under Glass - We Feel Alright,harmless-opus-96,,,,,stem_reverb:none,,1,0,0,0,0
+Girls Under Glass - We Feel Alright,harmless-48-khz,,,,,,,1,0,0,0,0
+Girls Under Glass - We Feel Alright,harmless-16-bit,,,,,,,1,0,0,0,0
+Girls Under Glass - We Feel Alright,unknown-saturation,unknown-saturation,,,,stem_eq:vocals,compression,1,1,1,0,1
+Girls Under Glass - We Feel Alright,unknown-hiss,unknown-hiss,,,,stem_reverb:vocals,,1,1,1,0,1
+Girls Under Glass - We Feel Alright,unknown-chorus,unknown-chorus,,reverb,reverb,stem_gain:vocals,compression,1,1,1,0,1
+Girls Under Glass - We Feel Alright,unknown-tremolo,unknown-tremolo,,,,stem_eq:other,stem_gain:bass,1,1,1,0,1
+Girls Under Glass - We Feel Alright,unknown-fade-out,unknown-fade-out,stem_eq:bass,,,reverb,eq,1,1,1,0,1
+Louis Cressy Band - Good Time,harmless-mp3-112,,,,,stem_gain:none,gain,1,0,0,0,0
+Louis Cressy Band - Good Time,harmless-mp3-224,,,,,stem_gain:none,gain,1,0,0,0,0
+Louis Cressy Band - Good Time,harmless-aac-160,,,,,reverb,,1,0,0,0,0
+Louis Cressy Band - Good Time,harmless-opus-96,,,,,stem_reverb:vocals,,1,0,0,0,0
+Louis Cressy Band - Good Time,harmless-48-khz,,,,,,,1,0,0,0,0
+Louis Cressy Band - Good Time,harmless-16-bit,,,,,,,1,0,0,0,0
+Louis Cressy Band - Good Time,unknown-saturation,unknown-saturation,,,,stem_gain:bass; stem_gain:drums; stem_gain:other; stem_gain:vocals,gain,1,1,1,0,1
+Louis Cressy Band - Good Time,unknown-hiss,unknown-hiss,stem_eq:other,,,reverb,reverb,1,1,1,0,1
+Louis Cressy Band - Good Time,unknown-chorus,unknown-chorus,,,,eq,compression,1,1,1,0,1
+Louis Cressy Band - Good Time,unknown-tremolo,unknown-tremolo,stem_eq:other,,,eq,stem_gain:bass,1,1,1,0,1
+Louis Cressy Band - Good Time,unknown-fade-out,unknown-fade-out,,,,reverb,stem_eq:vocals,1,1,1,0,1
+Moosmusic - Big Dummy Shake,harmless-mp3-112,,,,,stem_gain:vocals,gain,1,0,0,0,0
+Moosmusic - Big Dummy Shake,harmless-mp3-224,,,,,stem_gain:none,gain,1,0,0,0,0
+Moosmusic - Big Dummy Shake,harmless-aac-160,,,,,reverb,,1,0,0,0,0
+Moosmusic - Big Dummy Shake,harmless-opus-96,,,,,stem_reverb:other,,1,0,0,0,0
+Moosmusic - Big Dummy Shake,harmless-48-khz,,,,,gain,,1,0,0,0,0
+Moosmusic - Big Dummy Shake,harmless-16-bit,,,,,,,1,0,0,0,0
+Moosmusic - Big Dummy Shake,unknown-saturation,unknown-saturation,,,,stem_eq:bass; stem_gain:vocals,stem_gain:other,1,1,1,0,1
+Moosmusic - Big Dummy Shake,unknown-hiss,unknown-hiss,stem_reverb:vocals,,,stem_reverb:vocals,stem_reverb:vocals,1,1,1,0,1
+Moosmusic - Big Dummy Shake,unknown-chorus,unknown-chorus,,,reverb,stem_gain:bass; stem_gain:vocals,compression,1,1,1,0,1
+Moosmusic - Big Dummy Shake,unknown-tremolo,unknown-tremolo,,,,eq,eq,1,1,1,0,1
+Moosmusic - Big Dummy Shake,unknown-fade-out,unknown-fade-out,,,,reverb,reverb,1,1,1,0,1
+PR - Happy Daze,harmless-mp3-112,,,,,compression; eq,stem_eq:vocals,1,1,0,0,0
+PR - Happy Daze,harmless-mp3-224,,,,,eq,stem_eq:vocals,1,1,0,0,0
+PR - Happy Daze,harmless-aac-160,,,,,stem_reverb:vocals,stem_gain:vocals,1,1,0,0,0
+PR - Happy Daze,harmless-opus-96,,,,,stem_gain:vocals,stem_eq:vocals,1,1,0,0,0
+PR - Happy Daze,harmless-48-khz,,,,,stem_removed:vocals,,1,0,0,0,0
+PR - Happy Daze,harmless-16-bit,,,,,gain,,1,0,0,0,0
+PR - Happy Daze,unknown-saturation,unknown-saturation,,,stem_eq:bass,eq; reverb; stem_gain:vocals,stem_eq:vocals,1,1,1,0,1
+PR - Happy Daze,unknown-hiss,unknown-hiss,stem_reverb:other,,,eq; stem_gain:vocals,stem_eq:vocals; stem_gain:vocals,1,1,1,0,1
+PR - Happy Daze,unknown-chorus,unknown-chorus,reverb,reverb,reverb,stem_eq:vocals; stem_gain:other; stem_gain:vocals,compression; eq,1,1,1,0,1
+PR - Happy Daze,unknown-tremolo,unknown-tremolo,,,,stem_gain:vocals,stem_gain:vocals,1,1,0,0,0
+PR - Happy Daze,unknown-fade-out,unknown-fade-out,,,,reverb,reverb,1,1,1,0,1
+PR - Oh No,harmless-mp3-112,,,,,stem_gain:vocals,gain,1,1,0,0,0
+PR - Oh No,harmless-mp3-224,,,,,stem_gain:vocals,stem_gain:bass,1,0,0,0,0
+PR - Oh No,harmless-aac-160,,,,,stem_reverb:vocals,stem_gain:bass,1,1,0,0,0
+PR - Oh No,harmless-opus-96,,,,,stem_reverb:vocals,,1,1,0,0,0
+PR - Oh No,harmless-48-khz,,,,,stem_added:vocals,,1,0,0,0,0
+PR - Oh No,harmless-16-bit,,,,,gain,,1,0,0,0,0
+PR - Oh No,unknown-saturation,unknown-saturation,gain,,eq,stem_gain:vocals,stem_gain:bass; stem_gain:drums; stem_gain:other; stem_gain:vocals,1,1,1,0,1
+PR - Oh No,unknown-hiss,unknown-hiss,part_replaced; stem_eq:vocals,part_replaced,,part_replaced,part_replaced,1,1,1,0,1
+PR - Oh No,unknown-chorus,unknown-chorus,reverb,reverb,reverb,eq,eq,1,1,1,0,1
+PR - Oh No,unknown-tremolo,unknown-tremolo,,,,stem_gain:vocals,compression,1,1,1,0,1
+PR - Oh No,unknown-fade-out,unknown-fade-out,,,,stem_gain:vocals,,1,0,0,0,0
+Secretariat - Over The Top,harmless-mp3-112,,,,,stem_gain:vocals,gain,1,0,0,0,0
+Secretariat - Over The Top,harmless-mp3-224,,,,,stem_gain:none,,1,0,0,0,0
+Secretariat - Over The Top,harmless-aac-160,,,,,stem_gain:vocals,eq,1,0,0,0,0
+Secretariat - Over The Top,harmless-opus-96,,,,,stem_gain:drums,stem_gain:drums,1,1,0,0,0
+Secretariat - Over The Top,harmless-48-khz,,,,,,,1,0,0,0,0
+Secretariat - Over The Top,harmless-16-bit,,,,,,,1,0,0,0,0
+Secretariat - Over The Top,unknown-saturation,unknown-saturation,,,,stem_gain:vocals,gain,1,1,1,0,1
+Secretariat - Over The Top,unknown-hiss,unknown-hiss,,,,reverb,stem_reverb:vocals,1,1,1,0,1
+Secretariat - Over The Top,unknown-chorus,unknown-chorus,,,,eq; reverb,eq,1,1,1,0,1
+Secretariat - Over The Top,unknown-tremolo,unknown-tremolo,,,,eq,eq,1,1,1,0,1
+Secretariat - Over The Top,unknown-fade-out,unknown-fade-out,,,,reverb,reverb,1,1,1,0,1
+Side Effects Project - Sing With Me,harmless-mp3-112,,,,,stem_gain:none,gain,1,0,0,0,0
+Side Effects Project - Sing With Me,harmless-mp3-224,,,,,stem_gain:other,gain,1,0,0,0,0
+Side Effects Project - Sing With Me,harmless-aac-160,,,,,stem_reverb:other,,1,0,0,0,0
+Side Effects Project - Sing With Me,harmless-opus-96,,,,,stem_reverb:other,,1,0,0,0,0
+Side Effects Project - Sing With Me,harmless-48-khz,,,,,gain,,1,0,0,0,0
+Side Effects Project - Sing With Me,harmless-16-bit,,,,,stem_added:other,,1,0,0,0,0
+Side Effects Project - Sing With Me,unknown-saturation,unknown-saturation,,,,stem_gain:other,gain,1,1,1,0,1
+Side Effects Project - Sing With Me,unknown-hiss,unknown-hiss,,,,reverb,reverb,1,1,1,0,1
+Side Effects Project - Sing With Me,unknown-chorus,unknown-chorus,,reverb,reverb,stem_gain:other,compression,1,1,1,0,1
+Side Effects Project - Sing With Me,unknown-tremolo,unknown-tremolo,,,,stem_eq:other,stem_gain:vocals,1,1,1,0,1
+Side Effects Project - Sing With Me,unknown-fade-out,unknown-fade-out,,,,reverb,,1,1,0,0,0
+Skelpolu - Resurrection,harmless-mp3-112,,,,,stem_gain:vocals,gain,1,0,0,0,0
+Skelpolu - Resurrection,harmless-mp3-224,,,,,stem_gain:other,,1,0,0,0,0
+Skelpolu - Resurrection,harmless-aac-160,,,,,stem_gain:other,,1,0,0,0,0
+Skelpolu - Resurrection,harmless-opus-96,,,,,stem_gain:vocals,stem_gain:other,1,1,0,0,0
+Skelpolu - Resurrection,harmless-48-khz,,,,,,,1,0,0,0,0
+Skelpolu - Resurrection,harmless-16-bit,,,,,gain,,1,0,0,0,0
+Skelpolu - Resurrection,unknown-saturation,unknown-saturation,,,,stem_gain:vocals,stem_gain:vocals,1,1,1,0,1
+Skelpolu - Resurrection,unknown-hiss,unknown-hiss,,,,eq,stem_eq:vocals,1,1,1,0,1
+Skelpolu - Resurrection,unknown-chorus,unknown-chorus,,,,stem_gain:vocals,compression,1,1,1,0,1
+Skelpolu - Resurrection,unknown-tremolo,unknown-tremolo,,,,eq; stem_gain:vocals,stem_eq:other; stem_gain:vocals,1,1,1,0,1
+Skelpolu - Resurrection,unknown-fade-out,unknown-fade-out,,,,reverb,reverb,1,1,1,0,1
+Speak Softly - Like Horses,harmless-mp3-112,,,,,stem_gain:vocals,gain,1,0,0,0,0
+Speak Softly - Like Horses,harmless-mp3-224,,,,,stem_gain:none,gain,1,0,0,0,0
+Speak Softly - Like Horses,harmless-aac-160,,,,,reverb,,1,0,0,0,0
+Speak Softly - Like Horses,harmless-opus-96,,,,,stem_gain:vocals,,1,1,0,0,0
+Speak Softly - Like Horses,harmless-48-khz,,,,,,,1,0,0,0,0
+Speak Softly - Like Horses,harmless-16-bit,,,,,,,1,0,0,0,0
+Speak Softly - Like Horses,unknown-saturation,unknown-saturation,stem_reverb:bass,stem_reverb:bass,stem_eq:bass,stem_eq:bass; stem_gain:vocals,stem_gain:bass,1,1,1,0,1
+Speak Softly - Like Horses,unknown-hiss,unknown-hiss,stem_reverb:vocals,,,eq,stem_eq:vocals,1,1,1,0,1
+Speak Softly - Like Horses,unknown-chorus,unknown-chorus,,,,eq,stem_eq:vocals,1,1,1,0,1
+Speak Softly - Like Horses,unknown-tremolo,unknown-tremolo,,,,eq,eq,1,1,0,0,0
+Speak Softly - Like Horses,unknown-fade-out,unknown-fade-out,,,,reverb,reverb,1,1,0,0,0
+The Easton Ellises (Baumi) - SDRNR,harmless-mp3-112,,,,,stem_gain:vocals,gain,1,0,0,0,0
+The Easton Ellises (Baumi) - SDRNR,harmless-mp3-224,,,,,stem_gain:none,gain,1,0,0,0,0
+The Easton Ellises (Baumi) - SDRNR,harmless-aac-160,,,,,reverb,,1,0,0,0,0
+The Easton Ellises (Baumi) - SDRNR,harmless-opus-96,,,,,reverb,,1,0,0,0,0
+The Easton Ellises (Baumi) - SDRNR,harmless-48-khz,,,,,gain,,1,0,0,0,0
+The Easton Ellises (Baumi) - SDRNR,harmless-16-bit,,,,,,,1,0,0,0,0
+The Easton Ellises (Baumi) - SDRNR,unknown-saturation,unknown-saturation,,,,stem_gain:vocals,gain,1,1,1,0,1
+The Easton Ellises (Baumi) - SDRNR,unknown-hiss,unknown-hiss,,,,reverb,reverb,1,1,1,0,1
+The Easton Ellises (Baumi) - SDRNR,unknown-chorus,unknown-chorus,,,,stem_eq:bass; stem_eq:other; stem_eq:vocals; stem_gain:drums,compression,1,1,1,0,1
+The Easton Ellises (Baumi) - SDRNR,unknown-tremolo,unknown-tremolo,stem_reverb:other,,,stem_eq:other; stem_gain:other,stem_gain:other,1,1,1,0,1
+The Easton Ellises (Baumi) - SDRNR,unknown-fade-out,unknown-fade-out,,,,reverb,eq,1,1,1,0,1
+The Mountaineering Club - Mallory,harmless-mp3-112,,,,,stem_gain:vocals,gain,1,1,0,0,0
+The Mountaineering Club - Mallory,harmless-mp3-224,,,,,stem_gain:vocals,gain,1,1,0,0,0
+The Mountaineering Club - Mallory,harmless-aac-160,,,,,reverb,,1,1,0,0,0
+The Mountaineering Club - Mallory,harmless-opus-96,,,,,stem_reverb:drums,,1,0,0,0,0
+The Mountaineering Club - Mallory,harmless-48-khz,,,,,gain,,1,0,0,0,0
+The Mountaineering Club - Mallory,harmless-16-bit,,,,,,,1,0,0,0,0
+The Mountaineering Club - Mallory,unknown-saturation,unknown-saturation,,,,stem_gain:vocals,stem_gain:other,1,1,1,0,1
+The Mountaineering Club - Mallory,unknown-hiss,unknown-hiss,,,,reverb,reverb,1,1,1,0,1
+The Mountaineering Club - Mallory,unknown-chorus,unknown-chorus,,,,stem_eq:other,eq,1,1,1,0,1
+The Mountaineering Club - Mallory,unknown-tremolo,unknown-tremolo,,,,eq,stem_eq:other,1,1,1,0,1
+The Mountaineering Club - Mallory,unknown-fade-out,unknown-fade-out,,,,reverb,eq,1,1,1,0,1
+Triviul feat. The Fiend - Widow,harmless-mp3-112,,,,,stem_gain:vocals,gain,1,0,0,0,0
+Triviul feat. The Fiend - Widow,harmless-mp3-224,,,,,stem_gain:vocals,gain,1,0,0,0,0
+Triviul feat. The Fiend - Widow,harmless-aac-160,,,,,reverb,,1,0,0,0,0
+Triviul feat. The Fiend - Widow,harmless-opus-96,,stem_eq:bass,,,eq,stem_eq:bass,1,1,1,0,1
+Triviul feat. The Fiend - Widow,harmless-48-khz,,,,,,,1,0,0,0,0
+Triviul feat. The Fiend - Widow,harmless-16-bit,,,,,,,1,0,0,0,0
+Triviul feat. The Fiend - Widow,unknown-saturation,unknown-saturation,stem_eq:bass,,stem_eq:bass,eq,stem_eq:bass,1,1,1,0,1
+Triviul feat. The Fiend - Widow,unknown-hiss,unknown-hiss,,,,stem_reverb:vocals,stem_reverb:vocals,1,1,0,0,0
+Triviul feat. The Fiend - Widow,unknown-chorus,unknown-chorus,,,,stem_gain:vocals,compression,1,1,1,0,1
+Triviul feat. The Fiend - Widow,unknown-tremolo,unknown-tremolo,stem_eq:other,,,eq,stem_eq:other,1,1,1,0,1
+Triviul feat. The Fiend - Widow,unknown-fade-out,unknown-fade-out,stem_eq:vocals,,,reverb,stem_eq:vocals,1,1,1,0,1
+Zeno - Signs,harmless-mp3-112,,,,,stem_gain:vocals,gain,1,0,0,0,0
+Zeno - Signs,harmless-mp3-224,,,,,stem_gain:vocals,gain,1,0,0,0,0
+Zeno - Signs,harmless-aac-160,,,,,stem_reverb:none,,1,0,0,0,0
+Zeno - Signs,harmless-opus-96,,,,,stem_reverb:other,,1,0,0,0,0
+Zeno - Signs,harmless-48-khz,,,,,,,1,0,0,0,0
+Zeno - Signs,harmless-16-bit,,,,,,,1,0,0,0,0
+Zeno - Signs,unknown-saturation,unknown-saturation,,,,stem_gain:other; stem_gain:vocals,stem_gain:other; stem_gain:vocals,1,1,1,0,1
+Zeno - Signs,unknown-hiss,unknown-hiss,,,,eq; reverb,compression,1,1,1,0,1
+Zeno - Signs,unknown-chorus,unknown-chorus,,reverb,,stem_eq:other; stem_eq:vocals,compression,1,1,1,0,1
+Zeno - Signs,unknown-tremolo,unknown-tremolo,stem_reverb:other,,,eq; reverb,eq,1,1,1,0,1
+Zeno - Signs,unknown-fade-out,unknown-fade-out,stem_eq:vocals,,,eq,stem_eq:vocals,1,1,1,0,1

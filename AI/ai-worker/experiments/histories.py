@@ -131,73 +131,87 @@ def crossfaded(parts: list[np.ndarray], fade_sec: float = 0.01) -> np.ndarray:
     return out
 
 
+class Workshop:
+    """Makes one random change after another. The same song always gets the same changes."""
+
+    def __init__(self, stems: dict[str, np.ndarray], other_song: np.ndarray, rng: random.Random, tool: str) -> None:
+        self.stems, self.other_song, self.rng, self.tool = stems, other_song, rng, tool
+
+    def signed(self, low: float, high: float) -> float:
+        return round(self.rng.choice((-1, 1)) * self.rng.uniform(low, high), 1)
+
+    def mix_of(self, changed: dict[str, np.ndarray]) -> np.ndarray:
+        return sum({**self.stems, **changed}.values())
+
+    def stem_gain(self) -> tuple[dict[str, np.ndarray], Change]:
+        stem, db = self.rng.choice(STEMS), self.signed(2, 6)
+        return {stem: self.stems[stem] * 10 ** (db / 20)}, Change("stem_gain", db, stem)
+
+    def stem_reverb(self) -> tuple[dict[str, np.ndarray], Change]:
+        stem, room = self.rng.choice(("drums", "other", "vocals")), round(self.rng.uniform(0.4, 0.9), 2)
+        return {stem: reverberate(self.stems[stem], self.tool, room)}, Change("stem_reverb", room, stem)
+
+    def stem_eq(self) -> tuple[dict[str, np.ndarray], Change]:
+        stem, kind, db = self.rng.choice(STEMS), self.rng.choice(("bass", "mid", "treble")), self.signed(4, 9)
+        if stem == "bass":
+            kind = "bass"  # it has hardly any treble to change
+        return {stem: equalise(self.stems[stem], self.tool, kind, db)}, Change("stem_eq", f"{kind} {db:+}", stem)
+
+    def stem_removed(self) -> tuple[dict[str, np.ndarray], Change]:
+        stem = self.rng.choice(STEMS)
+        return {stem: np.zeros_like(self.stems[stem])}, Change("stem_removed", stem=stem)
+
+    def eq(self, y: np.ndarray) -> tuple[np.ndarray, Change]:
+        kind, db = self.rng.choice(("bass", "mid", "treble")), self.signed(2, 6)
+        return equalise(y, self.tool, kind, db), Change("eq", f"{kind} {db:+}")
+
+    def compression(self, y: np.ndarray) -> tuple[np.ndarray, Change]:
+        depth, ratio = round(self.rng.uniform(12, 24), 1), round(self.rng.uniform(2, 5), 1)
+        return compress(y, self.tool, depth, ratio), Change("compression", f"{depth} dB {ratio}:1")
+
+    def gain(self, y: np.ndarray, db: float | None = None) -> tuple[np.ndarray, Change]:
+        db = self.signed(1, 6) if db is None else db
+        return y * 10 ** (db / 20), Change("gain", db)
+
+    def reverb(self, y: np.ndarray) -> tuple[np.ndarray, Change]:
+        room = round(self.rng.uniform(0.4, 0.9), 2)
+        return reverberate(y, self.tool, room), Change("reverb", room)
+
+    def cut(self, y: np.ndarray) -> tuple[np.ndarray, Change]:
+        length = round(self.rng.uniform(2, 8), 1)
+        start = round(self.rng.uniform(6, len(y) / SOURCE_SR - length - 6), 1)
+        a, b = int(start * SOURCE_SR), int((start + length) * SOURCE_SR)
+        return crossfaded([y[:a], y[b:]]), Change("cut", length, start=start, end=start)
+
+    def replaced(self, y: np.ndarray) -> tuple[np.ndarray, Change]:
+        length = round(self.rng.uniform(3, 8), 1)
+        start = round(self.rng.uniform(4, len(y) / SOURCE_SR - length - 4), 1)
+        a, b = int(start * SOURCE_SR), int((start + length) * SOURCE_SR)
+        other = self.other_song[a:b]
+        louder = 10 ** ((level_db(y) - level_db(other)) / 20)
+        louder = min(louder, 0.9 / float(np.abs(other).max() + 1e-9))  # must not clip
+        return (crossfaded([y[:a], other * louder, y[b:]])[:len(y)],
+                Change("part_replaced", length, start=start, end=round(start + length, 1)))
+
+    def tempo(self, y: np.ndarray) -> tuple[np.ndarray, Change]:
+        ratio = round(1 + self.signed(2, 20) / 100, 3)
+        return time_stretch(y, SOURCE_SR, ratio, self.tool), Change("tempo", ratio)
+
+    def pitch(self, y: np.ndarray) -> tuple[np.ndarray, Change]:
+        semitones = self.rng.choice((-4, -3, -2, -1, 1, 2, 3, 4))
+        return pitch_shift(y, SOURCE_SR, semitones, self.tool), Change("pitch", semitones)
+
+    def speed(self, y: np.ndarray) -> tuple[np.ndarray, list[Change]]:
+        ratio = round(1 + self.signed(2, 12) / 100, 3)
+        faster = change_speed(y, SOURCE_SR, ratio, self.tool if self.tool == HELD_OUT_TOOL else "librosa")
+        return faster, [Change("tempo", ratio), Change("pitch", round(12 * float(np.log2(ratio)), 2))]
+
+
 def make_history(stems: dict[str, np.ndarray], other_song: np.ndarray, name: str,
                  tool: str) -> list[tuple[Entry, np.ndarray]]:
     rng = random.Random(f"{SEED}:{name}")
     full = sum(stems.values())
-
-    def signed(low: float, high: float) -> float:
-        return round(rng.choice((-1, 1)) * rng.uniform(low, high), 1)
-
-    def mix_of(changed: dict[str, np.ndarray]) -> np.ndarray:
-        return sum({**stems, **changed}.values())
-
-    def stem_gain() -> tuple[dict[str, np.ndarray], Change]:
-        stem, db = rng.choice(STEMS), signed(2, 6)
-        return {stem: stems[stem] * 10 ** (db / 20)}, Change("stem_gain", db, stem)
-
-    def stem_reverb() -> tuple[dict[str, np.ndarray], Change]:
-        stem, room = rng.choice(("drums", "other", "vocals")), round(rng.uniform(0.4, 0.9), 2)
-        return {stem: reverberate(stems[stem], tool, room)}, Change("stem_reverb", room, stem)
-
-    def stem_eq() -> tuple[dict[str, np.ndarray], Change]:
-        stem, kind, db = rng.choice(STEMS), rng.choice(("bass", "mid", "treble")), signed(4, 9)
-        if stem == "bass":
-            kind = "bass"  # it has hardly any treble to change
-        return {stem: equalise(stems[stem], tool, kind, db)}, Change("stem_eq", f"{kind} {db:+}", stem)
-
-    def eq(y: np.ndarray) -> tuple[np.ndarray, Change]:
-        kind, db = rng.choice(("bass", "mid", "treble")), signed(2, 6)
-        return equalise(y, tool, kind, db), Change("eq", f"{kind} {db:+}")
-
-    def compression(y: np.ndarray) -> tuple[np.ndarray, Change]:
-        depth, ratio = round(rng.uniform(12, 24), 1), round(rng.uniform(2, 5), 1)
-        return compress(y, tool, depth, ratio), Change("compression", f"{depth} dB {ratio}:1")
-
-    def gain(y: np.ndarray, db: float) -> tuple[np.ndarray, Change]:
-        return y * 10 ** (db / 20), Change("gain", db)
-
-    def reverb(y: np.ndarray) -> tuple[np.ndarray, Change]:
-        room = round(rng.uniform(0.4, 0.9), 2)
-        return reverberate(y, tool, room), Change("reverb", room)
-
-    def cut(y: np.ndarray) -> tuple[np.ndarray, Change]:
-        length = round(rng.uniform(2, 8), 1)
-        start = round(rng.uniform(6, len(y) / SOURCE_SR - length - 6), 1)
-        a, b = int(start * SOURCE_SR), int((start + length) * SOURCE_SR)
-        return crossfaded([y[:a], y[b:]]), Change("cut", length, start=start, end=start)
-
-    def replaced(y: np.ndarray) -> tuple[np.ndarray, Change]:
-        length = round(rng.uniform(3, 8), 1)
-        start = round(rng.uniform(4, len(y) / SOURCE_SR - length - 4), 1)
-        a, b = int(start * SOURCE_SR), int((start + length) * SOURCE_SR)
-        louder = 10 ** ((level_db(y) - level_db(other_song[a:b])) / 20)
-        louder = min(louder, 0.9 / float(np.abs(other_song[a:b]).max() + 1e-9))  # must not clip
-        return (crossfaded([y[:a], other_song[a:b] * louder, y[b:]])[:len(y)],
-                Change("part_replaced", length, start=start, end=round(start + length, 1)))
-
-    def tempo(y: np.ndarray) -> tuple[np.ndarray, Change]:
-        ratio = round(1 + signed(2, 20) / 100, 3)
-        return time_stretch(y, SOURCE_SR, ratio, tool), Change("tempo", ratio)
-
-    def pitch(y: np.ndarray) -> tuple[np.ndarray, Change]:
-        semitones = rng.choice((-4, -3, -2, -1, 1, 2, 3, 4))
-        return pitch_shift(y, SOURCE_SR, semitones, tool), Change("pitch", semitones)
-
-    def speed(y: np.ndarray) -> tuple[np.ndarray, list[Change]]:
-        ratio = round(1 + signed(2, 12) / 100, 3)
-        faster = change_speed(y, SOURCE_SR, ratio, tool if tool == HELD_OUT_TOOL else "librosa")
-        return faster, [Change("tempo", ratio), Change("pitch", round(12 * float(np.log2(ratio)), 2))]
+    make = Workshop(stems, other_song, rng, tool)
 
     versions: list[tuple[Entry, np.ndarray]] = []
 
@@ -210,34 +224,34 @@ def make_history(stems: dict[str, np.ndarray], other_song: np.ndarray, name: str
     draft = add("v1", None, stems["drums"] + stems["bass"], [])
     more = add("v2", "v1", draft + stems[third], [Change("stem_added", stem=third)])
     add("v3", "v2", more + stems[fourth], [Change("stem_added", stem=fourth)])
-    balanced, change = stem_gain()
-    add("v4", "v3", mix_of(balanced), [change])
-    effect, change = rng.choice((stem_reverb, stem_eq))()
+    balanced, change = make.stem_gain()
+    add("v4", "v3", make.mix_of(balanced), [change])
+    effect, change = rng.choice((make.stem_reverb, make.stem_eq))()
     # the effect goes on the stem as it was before v4, so its new loudness has to be put on again
     louder = {s: 10 ** ((level_db(y) - level_db(stems[s])) / 20) for s, y in balanced.items()}
-    v5 = add("v5", "v4", mix_of({**balanced, **{s: y * louder.get(s, 1.0) for s, y in effect.items()}}), [change])
-    y, eq_change = eq(v5)
-    y, compression_change = compression(y)
-    y, gain_change = gain(y, round(rng.uniform(2, 6), 1))
+    v5 = add("v5", "v4", make.mix_of({**balanced, **{s: y * louder.get(s, 1.0) for s, y in effect.items()}}), [change])
+    y, eq_change = make.eq(v5)
+    y, compression_change = make.compression(y)
+    y, gain_change = make.gain(y, round(rng.uniform(2, 6), 1))
     v6 = add("v6", "v5", y, [eq_change, compression_change, gain_change])
-    y, change = rng.choice((cut, replaced))(v6)
+    y, change = rng.choice((make.cut, make.replaced))(v6)
     v7 = add("v7", "v6", y, [change])
-    y, change = rng.choice((tempo, pitch))(v7)
+    y, change = rng.choice((make.tempo, make.pitch))(v7)
     add("v8", "v7", y, [change])
 
     # one change each to the full mix
-    for kind, make in (("gain", stem_gain), ("reverb", stem_reverb), ("eq", stem_eq)):
-        changed, change = make()
-        add(f"v3-stem-{kind}", "v3", mix_of(changed), [change])
-    gone = rng.choice(STEMS)
-    add("v3-stem-removed", "v3", mix_of({gone: np.zeros_like(full)}), [Change("stem_removed", stem=gone)])
+    for kind, draw in (("gain", make.stem_gain), ("reverb", make.stem_reverb), ("eq", make.stem_eq)):
+        changed, change = draw()
+        add(f"v3-stem-{kind}", "v3", make.mix_of(changed), [change])
+    changed, change = make.stem_removed()
+    add("v3-stem-removed", "v3", make.mix_of(changed), [change])
     whole: dict[str, Callable[[np.ndarray], tuple[np.ndarray, Change]]] = {
-        "gain": lambda y: gain(y, signed(1, 6)), "eq": eq, "compression": compression, "reverb": reverb, "cut": cut,
-        "replaced": replaced, "tempo": tempo, "pitch": pitch}
+        "gain": make.gain, "eq": make.eq, "compression": make.compression, "reverb": make.reverb, "cut": make.cut,
+        "replaced": make.replaced, "tempo": make.tempo, "pitch": make.pitch}
     for kind, edit in whole.items():
         y, change = edit(full)
         add(f"v3-{kind}", "v3", y, [change])
-    y, changes = speed(full)
+    y, changes = make.speed(full)
     add("v3-speed", "v3", y, changes)
     add("v3-mp3", "v3", encode_mp3(full, SOURCE_SR, rng.choice((128, 192, 256)))[:len(full)], [])
     add("v3-same", "v3", full, [])

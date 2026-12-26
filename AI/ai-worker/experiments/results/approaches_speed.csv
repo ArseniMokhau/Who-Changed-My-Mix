@@ -1,0 +1,9 @@
+step,pairs,median_seconds,slowest_seconds
+separate both versions (graphics card),20,2.231,2.2713
+line up,20,0.5726,0.6423
+measure,20,0.1585,0.184
+name: rules,20,0.0,0.0
+name: logistic regression,20,0.0002,0.0004
+anomaly detection,20,0.0003,0.0005
+detector v3 (cpu),20,0.2015,0.2197
+detector v3 (cuda),20,0.0177,0.0199

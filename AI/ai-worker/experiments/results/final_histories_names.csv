@@ -1,0 +1,17 @@
+songs,way,group,pairs,false_alarms,exactly_right,low,high,types_exactly_right,changes,said,said_and_true,correct,complete
+final,the program,single steps,550,,0.8164,0.7836,0.8509,0.8182,575,525,494,0.941,0.8591
+final,the program,steps,525,,0.1371,0.1105,0.1657,0.1505,2417,1114,1067,0.9578,0.4415
+final,the program,mixtures,200,,0.06,0.025,0.105,0.06,700,313,288,0.9201,0.4114
+final,the program,harmless copies,150,0.02,,0.0,0.06,,,,,,
+final,with a second set of rules,single steps,550,,0.8055,0.7709,0.8418,0.8073,575,533,494,0.9268,0.8591
+final,with a second set of rules,steps,525,,0.2133,0.1752,0.261,0.2381,2417,1729,1581,0.9144,0.6541
+final,with a second set of rules,mixtures,200,,0.09,0.045,0.14,0.1,700,476,409,0.8592,0.5843
+final,with a second set of rules,harmless copies,150,0.02,,0.0,0.06,,,,,,
+final,hand-written rules,single steps,550,,0.6945,0.6545,0.7327,0.6982,575,532,436,0.8195,0.7583
+final,hand-written rules,steps,525,,0.141,0.1143,0.1714,0.1676,2417,928,873,0.9407,0.3612
+final,hand-written rules,mixtures,200,,0.08,0.045,0.12,0.08,700,372,322,0.8656,0.46
+final,hand-written rules,harmless copies,150,0.0133,,0.0,0.04,,,,,,
+final,random forest,single steps,550,,0.8218,0.7909,0.8545,0.8255,575,525,496,0.9448,0.8626
+final,random forest,steps,525,,0.0933,0.0648,0.1257,0.1086,2417,854,828,0.9696,0.3426
+final,random forest,mixtures,200,,0.045,0.02,0.07,0.045,700,282,267,0.9468,0.3814
+final,random forest,harmless copies,150,0.0333,,0.0,0.0867,,,,,,

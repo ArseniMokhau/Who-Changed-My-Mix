@@ -1,0 +1,6 @@
+model,prompt,pairs,exactly_right,median_seconds,median_tokens_in,median_tokens_out
+gemma3_4b,limits-and-examples,154,0.4416,0.71,2756.0,19.0
+gemma3_4b,meanings-and-limits,154,0.0455,2.22,767.0,82.0
+qwen3.5_4b,limits-and-examples,154,0.6688,1.01,2616.0,18.0
+qwen3.5_4b,meanings-and-limits,154,0.461,1.46,742.0,58.0
+qwen3.5_4b,meanings,154,0.3701,1.53,607.0,59.0

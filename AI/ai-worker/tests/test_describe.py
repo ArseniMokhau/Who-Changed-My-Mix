@@ -7,7 +7,7 @@ import requests
 
 from check_text import Sentence, problems
 from classify import SCOPES
-from describe import NOTHING, describe, schema_for
+from describe import NOTHING, UNNAMED, describe, schema_for
 from facts import facts_of
 from language_model import Answer, LanguageModelError, LlmSettings, ask, load_llm_settings
 
@@ -188,3 +188,8 @@ def test_llm_settings_come_from_the_environment() -> None:
         LlmSettings("http://ollama:11434", "x", 9)
     with pytest.raises(ValueError, match="LLM_TIMEOUT_SEC"):
         load_llm_settings({"LLM_TIMEOUT_SEC": "soon"})
+
+
+def test_a_change_without_a_name_is_admitted() -> None:
+    assert describe(report_with() | {"unnamed_change": True})["text"] == UNNAMED
+    assert describe(report_with() | {"unnamed_change": False})["text"] == NOTHING

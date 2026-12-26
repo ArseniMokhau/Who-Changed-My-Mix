@@ -5,8 +5,9 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from classify import SCOPES, StemChange, classify, load_rules, probability
+from classify import SCOPES, SEVERAL_RULES, StemChange, classify, load_rules, probability
 from compare import Comparison
+from describe import TOO_DIFFERENT, describe
 from measures import SEMITONES, SR, Change
 from report import report, scopes
 
@@ -47,6 +48,33 @@ def test_every_type_has_a_rule_for_both_methods() -> None:
     assert set(rules["with_stems"]) == set(rules["mix_only"]) == set(SCOPES)
 
 
+def test_the_second_set_has_a_rule_for_every_type() -> None:
+    assert set(load_rules(SEVERAL_RULES)["with_stems"]) == set(SCOPES)
+
+
+def test_several_changes_at_once_are_all_named() -> None:
+    """The rules for a single step miss the replaced part here, because so much else is different."""
+    much = replace(NOTHING, level_db=-6, gain_db=-6, eq_db=4, tone_db=FLAT + np.linspace(-6, 6, len(FLAT)), unexplained_db=2,
+                   squeeze=-0.3, squeeze_fit=-0.3, fill_db=1)
+    comparison = replace(STILL, tempo_ratio=1.06, different=[(10.0, 16.0)])
+    versions = stems(drums=much, bass=much, other=much, vocals=much)
+
+    one_step = {f.type for f in classify(comparison, much, versions, load_rules()["with_stems"])}
+    found = {f.type for f in classify(comparison, much, versions)}
+
+    assert "part_replaced" not in one_step
+    assert {"part_replaced", "tempo", "gain", "eq"} <= found
+
+
+def test_a_stem_is_not_added_and_removed_at_once() -> None:
+    never = {"start": -9.0, "weights": {}}
+    rules = dict.fromkeys(SCOPES, never) | {"stem_added": {"start": 1.0, "weights": {}}, "stem_removed": {"start": 2.0, "weights": {}}}
+
+    found = classify(STILL, NOTHING, stems(), rules)
+
+    assert [(f.type, f.stem) for f in found] == [("stem_removed", s) for s in ("drums", "bass", "other", "vocals")]
+
+
 def test_a_rule_turns_clues_into_a_probability() -> None:
     rule = {"start": -2.0, "weights": {"gain": 1.0}}
 
@@ -77,3 +105,17 @@ def test_a_scope_is_as_sure_as_its_surest_change() -> None:
     found = classify(STILL, quieter, stems(drums=quieter, bass=quieter, other=quieter, vocals=quieter))
 
     assert scopes(found) == {"master": found[0].confidence}
+
+
+def test_two_different_songs_are_not_compared() -> None:
+    """Nothing matches here. Before, this ended in a crash."""
+    seconds = np.arange(12 * SR) / SR
+    clicks = np.sin(2 * np.pi * 330 * seconds) * (seconds % 0.5 < 0.1)
+    noise = np.random.default_rng(0).standard_normal(len(seconds)) * (seconds % 0.7 < 0.3)
+
+    found = report((0.2 * clicks).astype(np.float32), (0.05 * noise).astype(np.float32), with_stems=False)
+
+    assert not found["comparable"]
+    assert found["changes"] == [] and found["scopes"] == {} and not found["unnamed_change"]
+    assert not any(np.isnan(v) for v in found["metrics"]["mix"].values())
+    assert describe(found)["text"] == TOO_DIFFERENT

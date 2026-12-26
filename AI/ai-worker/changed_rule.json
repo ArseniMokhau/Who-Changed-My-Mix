@@ -1,0 +1,30 @@
+{
+ "start": -3.16529,
+ "weights": {
+  "tempo": 0.31717,
+  "pitch": 0.20225,
+  "cut": 1.78605,
+  "replaced": 1.15483,
+  "gain": 0.52125,
+  "stems_gain": 0.73655,
+  "shared_gain": 0.64799,
+  "gain_spread": 0.33095,
+  "eq": 1.30522,
+  "stems_eq": 1.86469,
+  "own_tone": 0.63625,
+  "unexplained": 0.69174,
+  "squeeze": -1.59909,
+  "squeeze_fit": 4.08985,
+  "stems_squeeze": -3.7671,
+  "stems_squeeze_fit": 3.84405,
+  "fill": 1.43204,
+  "stems_fill": -1.40424,
+  "least_fill": -0.43861,
+  "stem_came_or_went": 0.09373,
+  "largest_gain": 0.33089,
+  "largest_own_tone": 0.63625,
+  "largest_eq": 1.1984,
+  "largest_fill": 0.63242,
+  "largest_unexplained": -0.21359
+ }
+}

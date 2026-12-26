@@ -1,0 +1,6 @@
+approach,exactly_right,low,high,types_exactly_right,changes,said,said_and_true,correct,complete
+rules,0.6864,0.6386,0.7319,0.6932,460,421,341,0.81,0.7413
+logistic regression,0.825,0.7864,0.8614,0.8364,460,430,395,0.9186,0.8587
+random forest,0.7932,0.7523,0.8318,0.8114,460,441,393,0.8912,0.8543
+"language model alone, gemma3_4b",0.425,0.3955,0.4568,0.4955,460,540,206,0.3815,0.4478
+"language model alone, qwen3.5_4b",0.6568,0.6091,0.7023,0.6705,460,480,307,0.6396,0.6674

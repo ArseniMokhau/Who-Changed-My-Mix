@@ -2,6 +2,8 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { isSongSettled, songsInFlight } from '@/lib/format';
 import { aiOutcome } from '@/lib/headline';
 import { getChainStatus } from './blockchain';
+import { createComparison, getComparison } from './comparisons';
+import { checkIntegrity } from './integrity';
 import { getSong, listSongs, registerSong } from './songs';
 import {
   createTrack,
@@ -26,6 +28,7 @@ const keys = {
   chain: ['blockchain'] as const,
   tracks: ['tracks'] as const,
   track: (id: string) => ['tracks', id] as const,
+  comparison: (id: string) => ['comparisons', id] as const,
 };
 
 export function useChainStatus() {
@@ -130,4 +133,24 @@ export function useSignVersion() {
       sendSignature(version.id, await requestSignature(version, file)),
     onSuccess: (version) => queryClient.invalidateQueries({ queryKey: keys.track(version.trackId) }),
   });
+}
+
+/** The report comes first. The text of the language model may follow a little later. */
+export function useComparison(id: string) {
+  return useQuery({
+    queryKey: keys.comparison(id),
+    queryFn: () => getComparison(id),
+    refetchInterval: (query) => {
+      const data = query.state.data;
+      return !data || data.status === 'PENDING' || data.textStatus === 'WRITING' ? FAST_MS : false;
+    },
+  });
+}
+
+export function useCreateComparison() {
+  return useMutation({ mutationFn: createComparison });
+}
+
+export function useCheckIntegrity() {
+  return useMutation({ mutationFn: checkIntegrity });
 }

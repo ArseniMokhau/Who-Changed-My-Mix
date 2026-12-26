@@ -271,6 +271,140 @@ const found = exact.length &gt; 0
 </table>
 <div class="idea"><b>What we take from it.</b> A number can be right and the sentence still wrong. So read the texts yourself, not only the score.</div>
 
+<h2>Change 19: Is our way really the best one?</h2>
+<p><b>The problem.</b> Our program names the changes with a small learned model. That is only one way to do it. Maybe simple rules are enough, or a language model could do the whole job. We only know if we try them all on the same songs.</p>
+<p><b>The candidates.</b> Imagine five people at a border who check suitcases:</p>
+<table>
+<tr><th style="width:30%">Approach</th><th>How it thinks</th></tr>
+<tr><td><b>Rules</b></td><td>Follows a written list: "if the volume of one stem moved much more than that of the others, somebody turned it up or down."</td></tr>
+<tr><td><b>Learned model</b> (ours)</td><td>Has seen 440 solved cases and learned how much each clue counts.</td></tr>
+<tr><td><b>Anomaly detection</b></td><td>Has only seen harmless suitcases. Anything that looks different is suspicious, but it cannot say why.</td></tr>
+<tr><td><b>Yes or no model</b></td><td>Has seen harmless and suspicious suitcases, and only says "changed" or "not changed".</td></tr>
+<tr><td><b>Language model</b></td><td>Reads the measured numbers and says what it thinks happened.</td></tr>
+</table>
+<p><b>New test files.</b> Two kinds were missing. <b>Harmless copies</b>, such as the same song as an MP3: here the right answer is "nothing was changed". And <b>unknown changes</b>, such as hiss or a fade-out, which are on nobody's list.</p>
+<h3>Who names the changes best?</h3>
+<table>
+<tr><th>440 pairs of songs that were not used for learning</th><th class="n">Exactly right</th></tr>
+<tr><td><b>Learned model (ours)</b></td><td class="n"><b>82.5%</b></td></tr>
+<tr><td>Rules</td><td class="n">68.6%</td></tr>
+<tr><td>Language model Qwen 3.5</td><td class="n">65.7%</td></tr>
+<tr><td>Language model Gemma 3</td><td class="n">42.5%</td></tr>
+</table>
+<p>"Exactly right" is strict: every change, on the right stem, and nothing extra. The rules were good on the practice songs (78.9%), but the test songs were made with another program. A fixed limit that fits one compressor does not fit the next one.</p>
+<h3>Who notices that something is wrong?</h3>
+<table>
+<tr><th>Share of files called "changed"</th><th class="n">Known changes</th><th class="n">Unknown changes</th><th class="n">Harmless copies</th></tr>
+<tr><td>Learned model (ours)</td><td class="n">89.0%</td><td class="n">11.0%</td><td class="n">0.0%</td></tr>
+<tr><td>Anomaly detection</td><td class="n">99.5%</td><td class="n">99.0%</td><td class="n">18.8%</td></tr>
+<tr><td>Yes or no model</td><td class="n">93.5%</td><td class="n">91.0%</td><td class="n">0.6%</td></tr>
+<tr><td>Language model Qwen 3.5</td><td class="n">99.8%</td><td class="n">93.0%</td><td class="n">38.8%</td></tr>
+</table>
+<p>The first two columns should be high and the last one low. Our model has a blind spot: it can only find what it has a name for. Anomaly detection has almost no blind spot, but it is a nervous guard that stops about every fifth honest traveller. The yes or no model is the best mix.</p>
+<div class="idea"><b>What we take from it.</b> Each approach gets the job it is good at. The learned model names the changes and the language model only writes. The yes or no model can add one honest sentence when no name fits. Change 20 puts it into the program.</div>
+<div class="warn"><b>Know the limits.</b> We made all test files ourselves. We also tested only two small language models. A much larger one may judge better, but we had no access to a paid service.</div>
+
+<h2>Change 20: "Something was changed, but the program cannot say what"</h2>
+<p><b>The problem.</b> The program can only find changes it has a name for. If somebody added hiss or a fade-out, it said "No changes were found". That sounds like an all-clear, and it was wrong.</p>
+<p><b>What we did.</b> The yes or no model from change 19 is now a second opinion. It is asked in every report, but its answer only counts when no change was named:</p>
+<pre><code>"unnamed_change": not changes and changed is not None and changed &gt; SURE</code></pre>
+<table>
+<tr><th style="width:34%">Decision</th><th>Why</th></tr>
+<tr><td>It gets the same clues as the naming model</td><td>Nothing new has to be measured, so it costs almost no time.</td></tr>
+<tr><td>Yes or no model, not anomaly detection</td><td>Anomaly detection flagged 18.8% of the harmless copies, this one 0.6%. A warning that is often wrong is soon ignored.</td></tr>
+<tr><td>Its numbers are in a small file, <code>changed_rule.json</code></td><td>They can be read, and learned again with one command. On all 660 pairs the program gives the same answers as the experiment.</td></tr>
+<tr><td>Not asked when the instruments are not separated</td><td>It learned with the clues of all four instrument groups. Without them it would only guess.</td></tr>
+</table>
+<p><b>A first try.</b> We compared a song with copies of itself. Saturation (a warm distortion), a fade-out and drums that were 4.5 dB louder all gave "Something was changed". The same song as an MP3 gave "No changes were found".</p>
+<div class="warn"><b>Know the limits.</b> We decided to combine both models after we had seen the results on the check songs. That is a little like choosing the questions after reading the answers. The fair test on 25 untouched songs is in change 22. And we saw a new weak point: with eight steps between two versions, the cut and the tempo change were measured but not named.</div>
+
+<h2>Change 21: Several changes at once</h2>
+<p><b>The problem.</b> Our program learned like a pupil who only ever got exercises with one question. When we compared the first with the eighth version of a song, seven steps lay in between. The program measured the cut and the new tempo correctly and still did not name them.</p>
+<p><b>What we did first.</b> One example proves nothing, so we made a test (<code>several_changes.py</code>):</p>
+<ul>
+<li><b>Several steps:</b> versions that are far apart in a history, such as 1 and 8.</li>
+<li><b>Mixtures:</b> two to five random changes at once. Without them the program could learn the usual order by heart.</li>
+</ul>
+<p>The weak point was real. Of the changes between far-apart versions it named fewer than half. What it did name was nearly always true. So it is a careful pupil who leaves answers blank, not one who guesses.</p>
+<h3>Can it learn this?</h3>
+<p>Yes, but there is a catch. When we also gave it the hard exercises, it got better at those and worse at the easy ones. So we keep <b>two sets of rules</b> and one question in front:</p>
+<pre><code>def two_sets(one, several, gate):
+    return lambda p: several if probability(gate, clues(p)) &gt; SURE else one</code></pre>
+<p>In words: "Does this look like one step or like several?" Then the matching set answers. (The code is a little shortened.)</p>
+<div class="idea"><b>First only an experiment.</b> The second set names more changes, but also makes a few more mistakes. That changes what users see, so it is a decision and not a repair. We tested it on new songs first (change 22) and then put it into the program (change 24).</div>
+<h3>A crash we found on the way</h3>
+<p>Some far-apart versions had no moment in common. The program then tried to measure nothing at all and stopped. The same happened with two different songs. Now it asks first how much both files share. Below 10% it says: "The two files have too little in common to compare them. They may be different songs." We found the limit by comparing 60 pairs of different songs: none shared more than 8.1%.</p>
+
+<h2>Change 22: The last exam</h2>
+<p><b>The problem.</b> We had looked at our test songs many times. Without noticing, one starts to choose what works on exactly these songs.</p>
+<p><b>What we did.</b> When we started to name changes, we locked 25 songs away. (The detector had met them before, but with another question.) We wrote down all methods and the rules for passing, saved this in Git, and only then opened the songs. Every method answered once. The script <code>final_histories.py</code> refuses a second try.</p>
+<table>
+<tr><th>25 new songs</th><th class="n">Program at that time</th><th class="n">With second set</th><th class="n">Hand-written rules</th></tr>
+<tr><td>One step: list exactly right</td><td class="n">81.6%</td><td class="n">80.5%</td><td class="n">69.5%</td></tr>
+<tr><td>Several steps: changes named</td><td class="n">44.2%</td><td class="n">65.4%</td><td class="n">36.1%</td></tr>
+<tr><td>Mixtures: changes named</td><td class="n">41.1%</td><td class="n">58.4%</td><td class="n">46.0%</td></tr>
+<tr><td>Several steps: names that are true</td><td class="n">95.8%</td><td class="n">91.4%</td><td class="n">94.1%</td></tr>
+</table>
+<p>On the old test songs the first number was 82.5%. Nearly the same on new songs means that the program did not just learn the old ones by heart.</p>
+<h3>Does "Something was changed" hold?</h3>
+<table>
+<tr><th>What the files were</th><th class="n">Called "changed"</th></tr>
+<tr><td>A change the program knows</td><td class="n">98.0%</td></tr>
+<tr><td>A clear change without a name, such as hiss</td><td class="n">92.0%</td></tr>
+<tr><td>The same, but weak</td><td class="n">28.0%</td></tr>
+<tr><td>A harmless copy, such as an MP3</td><td class="n">2.5%</td></tr>
+</table>
+<p>The first two should be high and the last one low, and they are. Weak changes are the blind spot: very quiet hiss was never noticed. Four of the five false alarms were the same song in four formats.</p>
+<p>The language model wrote 1,161 sentences about these songs, and every one passed the check.</p>
+<div class="warn"><b>Know the limits.</b> We made these versions ourselves too, on a computer. With several changes at once, a change to a single instrument is almost never named. If you have the versions in between, compare step by step. And the 25 songs are now used up: whoever changes the rules later needs new ones.</div>
+
+<h2>Change 23: Asking people</h2>
+<p><b>The question.</b> A report can be right and still useless. Does it really help somebody to find out what was changed and who did it?</p>
+<p><b>What we prepared.</b> <code>usefulness.py</code> makes a page with six short histories. For three of them you see the reports, for the other three you only have your ears. Then you answer: who did this, and what was changed?</p>
+<table>
+<tr><th style="width:38%">Decision</th><th>Why</th></tr>
+<tr><td>Two groups swap the songs with reports</td><td>If one song is easy, it helps both sides equally.</td></tr>
+<tr><td>Songs and questions are drawn</td><td>We cannot pick the ones where the program looks good.</td></tr>
+<tr><td>The mistakes of the program stay in</td><td>People should trust a report only as much as it deserves.</td></tr>
+<tr><td>The right answers are in another file</td><td>Nobody can peek in the page.</td></tr>
+<tr><td>Only a number, no name</td><td>We do not need to know who somebody is.</td></tr>
+</table>
+<p><b>How to run it:</b></p>
+<ol>
+<li>Give every person a number: 1, 2, 3 and so on. Use as many odd as even ones.</li>
+<li>Open <code>usefulness/page/index.html</code> in the folder with the training data, on this computer, with headphones. It takes about 20 to 30 minutes, which is our guess.</li>
+<li>Put the saved file of each person into <code>usefulness/answers</code>.</li>
+<li>Run <code>python -m experiments.usefulness score</code>.</li>
+</ol>
+<div class="warn"><b>No result yet.</b> We tried the page with made-up answers, but nobody has taken part. Do not put it on the internet: it contains songs from MUSDB18.</div>
+
+<h2>Change 24: The second set of rules moves in</h2>
+<p><b>The problem.</b> With several changes at once the program named fewer than half of them. In change 21 we found a cure, in change 22 it passed the exam. Now it is part of the program.</p>
+<p><b>What we did.</b> Before <code>classify.py</code> names anything, it asks one question: does this look like one step or like several?</p>
+<pre><code>several = load_rules(SEVERAL_RULES)
+if probability(several["several_steps"], difference_clues(song, stems)) &gt; SURE:
+    return several["with_stems"]
+return load_rules()["with_stems"]</code></pre>
+<p>Think of a doctor who first asks: "Does one thing hurt, or everything?" The answer decides which list of questions comes next. Both lists are plain files that you can read: <code>change_rules.json</code> for one step, <code>several_rules.json</code> for several. Without splitting into stems (<code>--no-stems</code>) there is still only one set, because we never tested a second one there.</p>
+<table>
+<tr><th>25 songs of the last exam</th><th class="n">Before</th><th class="n">Now</th></tr>
+<tr><td>One step: list exactly right</td><td class="n">81.6%</td><td class="n">81.1%</td></tr>
+<tr><td>Several steps: changes named</td><td class="n">44.2%</td><td class="n">65.4%</td></tr>
+<tr><td>Several steps: names that are true</td><td class="n">95.8%</td><td class="n">91.4%</td></tr>
+<tr><td>Mixtures: changes named</td><td class="n">41.1%</td><td class="n">58.4%</td></tr>
+<tr><td>Mixtures: names that are true</td><td class="n">92.0%</td><td class="n">86.5%</td></tr>
+</table>
+<h3>Added and removed at the same time</h3>
+<p>A few reports said that the same instrument was added <i>and</i> removed. That cannot be. It happened because every rule answers on its own and does not hear the others. Now the program looks at its answers from the surest to the least sure and drops one that contradicts an earlier one:</p>
+<pre><code>OPPOSITE = {"stem_added": "stem_removed", "stem_removed": "stem_added"}
+
+if (OPPOSITE.get(kind), stem) not in [k[:2] for k in kept]:
+    kept.append((kind, stem, p))</code></pre>
+<p>Is the surer answer the right one? We looked at all nine cases in our test songs that the new rules still had: nine times yes. That is a small number, but there was no case against it.</p>
+<h3>How we know that we built in what we tested</h3>
+<p>The exam was done by a test script, not by the program itself. So we gave the program the same 1,650 pairs. It answers the same, except in six pairs, and those are the contradictions that are now gone. In all six the dropped answer was wrong. We also made 700 real reports from the sound files again, with the same result, and the language model described them in 1,343 sentences. All passed the check. The page for the study with people (change 23) now shows the new reports.</p>
+<div class="warn"><b>Know the limits.</b> The program now says more, so it is also wrong more often: about one name in ten, with several changes. A changed single instrument is still almost never named then. Comparing step by step stays the better way.</div>
+
 <h2>Where the model stands in the app</h2>
 <p>The app uses <b>v3</b>. The pictures in this section were made with v2, but the weak points are the same.</p>
 <figure><img src="strength.png" alt="Share of files flagged against the size of the edit"><figcaption>How many files are flagged (up) for small and large edits (sideways). Orange is v2, grey is v1. The coloured band shows the best and the worst of the three models. The dashed line marks 90%.</figcaption></figure>

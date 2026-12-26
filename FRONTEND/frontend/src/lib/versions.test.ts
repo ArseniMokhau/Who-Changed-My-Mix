@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { canBeParent, changeTypesFor, sameAddress, versionStatusView } from './versions';
+import type { TrackVersion } from '@/api/types';
+import { canBeParent, changeTypesFor, sameAddress, stepsOf, versionStatusView } from './versions';
 
 describe('versions', () => {
   it('offers only change types that the API accepts', () => {
@@ -17,6 +18,13 @@ describe('versions', () => {
   it('says clearly when a version is not signed', () => {
     expect(versionStatusView('AWAITING_SIGNATURE').label).toBe('Not signed');
     expect(versionStatusView('CONFIRMED').label).toBe('Confirmed');
+  });
+
+  it('puts stems first, then the mix that was made from them', () => {
+    const at = (id: string, generation: number) => ({ id, history: { generation } }) as TrackVersion;
+    const steps = stepsOf([at('drums', 1), at('mix', 2), at('bass', 1), at('master', 3)]);
+
+    expect(steps.map((step) => step.map((v) => v.id))).toEqual([['drums', 'bass'], ['mix'], ['master']]);
   });
 
   it('compares addresses without their checksum', () => {

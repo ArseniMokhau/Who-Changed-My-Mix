@@ -1,0 +1,4 @@
+device,song_seconds,seconds,idle_watts,mean_watts,watt_hours_above_idle
+cpu,244,178.0,,,
+cpu,210,152.9,,,
+cpu,76,62.6,,,

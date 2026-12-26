@@ -40,7 +40,7 @@ export function ErrorState({ error, onRetry }: { error: Error; onRetry?: () => v
   return (
     <div role="alert" className="flex items-start gap-2 rounded-xl bg-error-bg p-4 text-sm text-error-fg">
       <Icon name="error" />
-      <div>
+      <div className="min-w-0 break-words">
         <p>{error.message}</p>
         {onRetry && (
           <button
@@ -81,6 +81,8 @@ export const inputClass = `block min-h-11 w-full rounded-lg border border-border
 export const fileInputClass = `block min-h-11 w-full cursor-pointer rounded-lg border border-border-strong bg-surface text-sm text-muted file:mr-3 file:min-h-11 file:cursor-pointer file:border-0 file:border-r file:border-border file:bg-surface-muted file:px-4 file:text-sm file:font-semibold file:text-foreground ${focusRing}`;
 
 export const buttonClass = `inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-accent px-5 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50 ${focusRing}`;
+
+export const secondaryButtonClass = `inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border-strong px-4 text-left text-sm font-semibold hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-50 ${focusRing}`;
 
 export const linkClass = `inline-flex min-h-11 items-center rounded-md px-3 text-sm text-muted hover:text-foreground ${focusRing}`;
 

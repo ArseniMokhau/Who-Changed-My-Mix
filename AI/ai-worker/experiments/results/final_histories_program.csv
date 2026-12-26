@@ -1,0 +1,5 @@
+songs,way,group,pairs,false_alarms,exactly_right,low,high,types_exactly_right,changes,said,said_and_true,correct,complete
+final,the program now,single steps,550,,0.8109,0.7782,0.8436,0.8127,575,530,494,0.9321,0.8591
+final,the program now,steps,525,,0.2133,0.1752,0.261,0.2381,2417,1729,1581,0.9144,0.6541
+final,the program now,mixtures,200,,0.09,0.045,0.14,0.1,700,473,409,0.8647,0.5843
+final,the program now,harmless copies,150,0.02,,0.0,0.06,,,,,,

@@ -1,0 +1,48 @@
+rules,group,split,type,changes,unit,median_error,error_90_percent
+the program,single steps,final,stem_gain,33,dB,0.3,1.0
+the program,single steps,final,stem_eq,22,dB,1.9,11.18
+the program,single steps,final,gain,50,dB,0.05,1.41
+the program,single steps,final,part_replaced,40,seconds,0.03,0.092
+the program,single steps,final,tempo,65,percent,0.009,0.02
+the program,single steps,final,eq,48,dB,0.7,1.9
+the program,single steps,final,cut,35,seconds,0.01,0.01
+the program,single steps,final,pitch,60,semitones,0.0,0.01
+the program,steps,final,gain,236,dB,1.4,3.95
+the program,steps,final,tempo,62,percent,0.034,0.077
+the program,steps,final,eq,143,dB,1.9,11.58
+the program,steps,final,part_replaced,8,seconds,0.62,1.161
+the program,steps,final,cut,59,seconds,0.01,0.03
+the program,steps,final,pitch,49,semitones,0.01,0.02
+the program,steps,final,stem_gain,3,dB,0.5,1.06
+the program,steps,final,stem_eq,3,dB,14.3,15.26
+the program,mixtures,final,stem_gain,2,dB,0.35,0.39
+the program,mixtures,final,cut,34,seconds,0.01,0.01
+the program,mixtures,final,tempo,43,percent,0.023,0.074
+the program,mixtures,final,pitch,60,semitones,0.0,0.03
+the program,mixtures,final,gain,23,dB,1.0,3.28
+the program,mixtures,final,eq,15,dB,0.5,8.82
+the program,mixtures,final,part_replaced,7,seconds,0.11,1.334
+with a second set of rules,single steps,final,stem_gain,33,dB,0.3,1.0
+with a second set of rules,single steps,final,stem_eq,22,dB,1.9,11.18
+with a second set of rules,single steps,final,gain,50,dB,0.05,1.41
+with a second set of rules,single steps,final,part_replaced,40,seconds,0.03,0.092
+with a second set of rules,single steps,final,tempo,65,percent,0.009,0.02
+with a second set of rules,single steps,final,eq,48,dB,0.7,1.9
+with a second set of rules,single steps,final,cut,35,seconds,0.01,0.01
+with a second set of rules,single steps,final,pitch,60,semitones,0.0,0.01
+with a second set of rules,steps,final,eq,295,dB,3.6,12.4
+with a second set of rules,steps,final,gain,307,dB,1.2,3.64
+with a second set of rules,steps,final,part_replaced,139,seconds,0.15,4.594
+with a second set of rules,steps,final,stem_eq,8,dB,1.75,14.66
+with a second set of rules,steps,final,tempo,74,percent,0.037,0.079
+with a second set of rules,steps,final,cut,99,seconds,0.01,0.03
+with a second set of rules,steps,final,pitch,51,semitones,0.01,0.02
+with a second set of rules,steps,final,stem_gain,10,dB,1.75,2.4
+with a second set of rules,mixtures,final,stem_gain,4,dB,1.25,2.1
+with a second set of rules,mixtures,final,cut,40,seconds,0.01,0.02
+with a second set of rules,mixtures,final,tempo,59,percent,0.025,0.075
+with a second set of rules,mixtures,final,pitch,60,semitones,0.0,0.03
+with a second set of rules,mixtures,final,gain,36,dB,0.9,2.4
+with a second set of rules,mixtures,final,eq,31,dB,0.9,10.3
+with a second set of rules,mixtures,final,part_replaced,44,seconds,0.14,1.117
+with a second set of rules,mixtures,final,stem_eq,1,dB,2.0,2.0
