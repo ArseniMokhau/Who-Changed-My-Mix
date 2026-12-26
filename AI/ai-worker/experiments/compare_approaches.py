@@ -31,8 +31,7 @@ from sklearn.preprocessing import StandardScaler
 import measures
 from analysis_result import detected_edits, file_probabilities
 from changed import RULE as CHANGED_RULE
-from changed import difference_clues
-from classify import RULES, SCOPES, SONG_TYPES, STEM_TYPES, SURE, Clues, probability
+from classify import RULES, SCOPES, SONG_TYPES, STEM_TYPES, SURE, Clues, difference_clues, probability
 from compare import SR as COMPARE_SR
 from compare import compare_aligned
 from detector import THRESHOLD, Detector
@@ -253,7 +252,7 @@ def check_answers() -> tuple[list[Pair], dict[str, list[Names]], dict[str, np.nd
     learn, extra = load_pairs("tune"), load_pairs("tune-extra")
     pairs = load_pairs("check") + load_pairs("check-extra")
     rules, saved = fit_rules(learn), json.loads(RULES.read_text(encoding="utf-8"))["with_stems"]
-    regression = named_by(lambda kind, clues: probability(saved[kind], clues) > SURE)  # the program as it is
+    regression = named_by(lambda kind, clues: probability(saved[kind], clues) > SURE)  # the program at that time: one set of rules
     names = {"rules": [rules(p) for p in pairs], "logistic regression": [regression(p) for p in pairs],
              "random forest": fit_forest(learn)(pairs)}
     for file in sorted(ANSWERS.glob("all__*.json")):

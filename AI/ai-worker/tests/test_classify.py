@@ -5,7 +5,7 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from classify import SCOPES, StemChange, classify, load_rules, probability
+from classify import SCOPES, SEVERAL_RULES, StemChange, classify, load_rules, probability
 from compare import Comparison
 from describe import TOO_DIFFERENT, describe
 from measures import SEMITONES, SR, Change
@@ -46,6 +46,33 @@ def test_every_type_has_a_rule_for_both_methods() -> None:
     rules = load_rules()
 
     assert set(rules["with_stems"]) == set(rules["mix_only"]) == set(SCOPES)
+
+
+def test_the_second_set_has_a_rule_for_every_type() -> None:
+    assert set(load_rules(SEVERAL_RULES)["with_stems"]) == set(SCOPES)
+
+
+def test_several_changes_at_once_are_all_named() -> None:
+    """The rules for a single step miss the replaced part here, because so much else is different."""
+    much = replace(NOTHING, level_db=-6, gain_db=-6, eq_db=4, tone_db=FLAT + np.linspace(-6, 6, len(FLAT)), unexplained_db=2,
+                   squeeze=-0.3, squeeze_fit=-0.3, fill_db=1)
+    comparison = replace(STILL, tempo_ratio=1.06, different=[(10.0, 16.0)])
+    versions = stems(drums=much, bass=much, other=much, vocals=much)
+
+    one_step = {f.type for f in classify(comparison, much, versions, load_rules()["with_stems"])}
+    found = {f.type for f in classify(comparison, much, versions)}
+
+    assert "part_replaced" not in one_step
+    assert {"part_replaced", "tempo", "gain", "eq"} <= found
+
+
+def test_a_stem_is_not_added_and_removed_at_once() -> None:
+    never = {"start": -9.0, "weights": {}}
+    rules = dict.fromkeys(SCOPES, never) | {"stem_added": {"start": 1.0, "weights": {}}, "stem_removed": {"start": 2.0, "weights": {}}}
+
+    found = classify(STILL, NOTHING, stems(), rules)
+
+    assert [(f.type, f.stem) for f in found] == [("stem_removed", s) for s in ("drums", "bass", "other", "vocals")]
 
 
 def test_a_rule_turns_clues_into_a_probability() -> None:

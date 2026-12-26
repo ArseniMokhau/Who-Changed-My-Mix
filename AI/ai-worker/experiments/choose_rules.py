@@ -4,7 +4,7 @@ Usage:  python -m experiments.choose_rules choose|fit
 
 choose  answers for the tuning songs, always with rules fitted without the song, and for the check songs with rules
         fitted on all tuning songs
-fit     saves the second set and the rule that picks it as results/several_rules.json, before the final songs are opened
+fit     saves the second set and the rule that picks it as several_rules.json for the program. Run before the final songs were opened
 
 Five ways to fit the same kind of rule:
 as it is                  learned from single steps only (section 15 of EXPERIMENTS.md)
@@ -19,13 +19,11 @@ from collections.abc import Callable
 
 import numpy as np
 
-from changed import difference_clues
-from classify import SCOPES, SURE, Clues, probability
+from classify import SCOPES, SEVERAL_RULES, SURE, Clues, difference_clues, probability
 from experiments.compare_approaches import Judge, Names, exactness, kind_of, named_by, share
 from experiments.compare_histories import FOLDS, Pair, comparable, examples, fit_rule, load_pairs, write_csv
 from experiments.paths import RESULTS
 
-SEVERAL_RULES = RESULTS / "several_rules.json"
 OWN_MEASURE = {"cut": "cut", "part_replaced": "replaced", "tempo": "tempo", "pitch": "pitch"}
 WAYS = {"as it is": (False, False), "edits from their measure": (True, False), "all pairs": (False, True), "both": (True, True)}
 TWO_SETS = "two sets"

@@ -8,17 +8,11 @@ import json
 from functools import cache
 from pathlib import Path
 
-from classify import Clues, StemChange, probability, song_clues, stem_clues
+from classify import StemChange, difference_clues, probability, song_clues, stem_clues
 from compare import Comparison
 from measures import Change
 
 RULE = Path(__file__).parent / "changed_rule.json"
-STEM_CLUES = ("gain", "own_tone", "eq", "fill", "unexplained")  # the largest over the stems
-
-
-def difference_clues(song: Clues, stems: dict[str, Clues]) -> Clues:
-    largest = {f"largest_{name}": max(abs(s[name]) for s in stems.values()) for name in STEM_CLUES} if stems else {}
-    return {name: value for name, value in song.items() if not name.startswith("log_")} | largest
 
 
 @cache

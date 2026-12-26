@@ -2,7 +2,9 @@
 
 Every type of change has its own yes/no rule: a weighted sum of clues, turned into a probability (logistic
 regression). The weights are fitted on version histories with known changes by experiments/compare_histories.py
-and stored in change_rules.json, where they can be read. A change to all stems alike is mastering, a change to
+and stored in change_rules.json, where they can be read. When several things were changed at once, the clues look
+different, so there is a second set, learned from such pairs too. It is in several_rules.json, fitted by
+experiments/choose_rules.py, with one more yes/no rule that picks the set. A change to all stems alike is mastering, a change to
 one stem is mixing, and cuts, replaced parts, tempo and pitch are edits."""
 
 import json
@@ -16,6 +18,7 @@ from compare import Comparison
 from measures import ABSENT_DB, SEMITONES, Change
 
 RULES = Path(__file__).parent / "change_rules.json"
+SEVERAL_RULES = RULES.with_name("several_rules.json")
 SCOPES = {"cut": "edit", "part_replaced": "edit", "tempo": "edit", "pitch": "edit", "stem_added": "mix",
           "stem_removed": "mix", "stem_gain": "mix", "stem_eq": "mix", "stem_reverb": "mix", "gain": "master",
           "eq": "master", "compression": "master", "reverb": "master"}
@@ -23,6 +26,8 @@ STEM_TYPES = tuple(t for t in SCOPES if t.startswith("stem_"))
 SONG_TYPES = tuple(t for t in SCOPES if t not in STEM_TYPES)
 PRESENT_DB = -25.0  # a stem this far below the mix counts as silent; separation always leaves a little
 SURE = 0.5
+LARGEST = ("gain", "own_tone", "eq", "fill", "unexplained")  # clues whose largest value over the stems counts
+OPPOSITE = {"stem_added": "stem_removed", "stem_removed": "stem_added"}
 Clues = dict[str, float]
 
 
@@ -140,6 +145,12 @@ def stem_clues(name: str, comparison: Comparison, mix: Change, stems: dict[str, 
                  ("gain", "level", "own_tone", "eq", "fill", "unexplained", "others_unexplained", "tempo_or_pitch"))
 
 
+def difference_clues(song: Clues, stems: dict[str, Clues]) -> Clues:
+    """How different two versions are as a whole, whatever the change is."""
+    largest = {f"largest_{name}": max(abs(s[name]) for s in stems.values()) for name in LARGEST} if stems else {}
+    return {name: value for name, value in song.items() if not name.startswith("log_")} | largest
+
+
 @cache
 def load_rules(path: Path = RULES) -> dict[str, dict]:
     return json.loads(path.read_text(encoding="utf-8"))
@@ -151,6 +162,28 @@ def probability(rule: dict, clues: Clues) -> float:
     return float(1 / (1 + np.exp(-np.clip(total, -30, 30))))
 
 
+def rules_for(song: Clues, stems: dict[str, Clues]) -> dict[str, dict]:
+    """The rules that fit these versions: one step apart or several. The second set needs the stems."""
+    if not stems:
+        return load_rules()["mix_only"]
+    several = load_rules(SEVERAL_RULES)
+    if probability(several["several_steps"], difference_clues(song, stems)) > SURE:
+        return several["with_stems"]
+    return load_rules()["with_stems"]
+
+
+def named_changes(song: Clues, stems: dict[str, Clues], rules: dict[str, dict] | None = None) -> list[tuple[str, str | None, float]]:
+    """Type, stem and confidence of every change above one half, the surest first."""
+    rules = rules or rules_for(song, stems)
+    named = [(kind, None, probability(rules[kind], song)) for kind in (SONG_TYPES if stems else SCOPES)]
+    named += [(kind, name, probability(rules[kind], clues)) for name, clues in stems.items() for kind in STEM_TYPES]
+    kept: list[tuple[str, str | None, float]] = []
+    for kind, stem, p in sorted((n for n in named if n[2] > SURE), key=lambda n: -n[2]):
+        if (OPPOSITE.get(kind), stem) not in [k[:2] for k in kept]:  # a stem cannot be added and removed at once
+            kept.append((kind, stem, p))
+    return kept
+
+
 def _tone_detail(change: Change) -> tuple[float, str]:
     """The strongest point of the tone curve among the pitches that carry sound."""
     heard = np.where(change.weight > np.percentile(change.weight, 20), change.tone_db, 0)
@@ -158,13 +191,19 @@ def _tone_detail(change: Change) -> tuple[float, str]:
     return round(float(heard[top]), 1), f"strongest around {round(float(SEMITONES[top]), -1):.0f} Hz"
 
 
+def _stem_amount(kind: str, name: str, mix: Change, stems: dict[str, StemChange]) -> tuple[float | None, str | None]:
+    change = stems[name].change
+    if kind == "stem_gain":
+        others = [s.change for n, s in stems.items() if n != name and s.present] or [mix]
+        return round(change.gain_db - _middle(others, "gain_db"), 1), None
+    return _tone_detail(change) if kind == "stem_eq" else (None, None)
+
+
 def classify(comparison: Comparison, mix: Change, stems: dict[str, StemChange],
              rules: dict[str, dict] | None = None) -> list[Found]:
     """All changes with a confidence above one half, the surest first. Without stems, a change to one of them is
-    only reported as a change to some stem."""
-    rules = rules or load_rules()
-    found = []
-    clues = song_clues(comparison, mix, stems)
+    only reported as a change to some stem. `rules` has one rule per type and is only given in experiments and tests."""
+    each = {name: stem_clues(name, comparison, mix, stems) for name in stems}
     usual_gain = _middle([s.change for s in stems.values() if s.present] or [mix], "gain_db")
     amounts: dict[str, tuple[float | None, str | None]] = {
         "tempo": (comparison.tempo_ratio, None), "pitch": (comparison.pitch_semitones, None),
@@ -172,20 +211,8 @@ def classify(comparison: Comparison, mix: Change, stems: dict[str, StemChange],
         "part_replaced": (round(sum(b - a for a, b in comparison.different), 2), None),
         "gain": (round(usual_gain, 1), None), "eq": _tone_detail(mix),
     }
-    chosen = rules["with_stems"] if stems else rules["mix_only"]
-    for kind in (SONG_TYPES if stems else SCOPES):
-        p = probability(chosen[kind], clues)
-        if p > SURE:
-            amount, detail = amounts.get(kind, (None, None))
-            found.append(Found(kind, SCOPES[kind], round(p, 3), amount=amount, detail=detail))
-    for name, stem in stems.items():
-        clues = stem_clues(name, comparison, mix, stems)
-        for kind in STEM_TYPES:
-            p = probability(chosen[kind], clues)
-            if p <= SURE:
-                continue
-            others = [s.change for n, s in stems.items() if n != name and s.present] or [mix]
-            amount, detail = (round(stem.change.gain_db - _middle(others, "gain_db"), 1), None) if kind == "stem_gain" else \
-                _tone_detail(stem.change) if kind == "stem_eq" else (None, None)
-            found.append(Found(kind, SCOPES[kind], round(p, 3), stem=name, amount=amount, detail=detail))
-    return sorted(found, key=lambda f: -f.confidence)
+    found = []
+    for kind, stem, p in named_changes(song_clues(comparison, mix, stems), each, rules):
+        amount, detail = _stem_amount(kind, stem, mix, stems) if stem else amounts.get(kind, (None, None))
+        found.append(Found(kind, SCOPES[kind], round(p, 3), stem=stem, amount=amount, detail=detail))
+    return found

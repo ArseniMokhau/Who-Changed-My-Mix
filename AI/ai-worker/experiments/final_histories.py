@@ -1,21 +1,23 @@
 """The last test of the comparison of two versions, on songs that nothing was chosen or fitted on.
 
-Usage:  python -m experiments.final_histories
+Usage:  python -m experiments.final_histories test|program
 
-Every method answers once. The script refuses to run again, so nobody can tune on these songs afterwards.
+test     every method answers once. It refuses to run again, so nobody can tune on these songs afterwards.
+program  asks the program of today and shows where it differs from the answers of the test. Nothing is chosen here.
 
 names    what was changed: the program, the rules of choose_rules.py, and the two best other methods of section 17
 notices  whether anything was changed at all: a name, or the yes or no model of changed.py. "Too little in common" counts
          as noticed."""
 
+import argparse
+import csv
 import json
 
 import numpy as np
 
 from changed import RULE as CHANGED_RULE
-from changed import difference_clues
-from classify import RULES, SURE, probability
-from experiments.choose_rules import GROUPS, SEVERAL_RULES, RulesFor, by_type, group_rows, judge_with, several_of, two_sets
+from classify import RULES, SEVERAL_RULES, SURE, difference_clues, named_changes, probability
+from experiments.choose_rules import GROUPS, RulesFor, by_type, group_rows, judge_with, several_of, two_sets
 from experiments.compare_approaches import Names, fit_forest, fit_rules, kind_of, share, true_names
 from experiments.compare_histories import Pair, amounts, answer, comparable, confidence, load_pairs, write_csv
 from experiments.extra_pairs import WEAK
@@ -54,7 +56,7 @@ def notices(pairs: list[Pair], named: list[Names]) -> list[dict[str, object]]:
     return rows
 
 
-def main() -> None:
+def test() -> None:
     if FIRST.exists():
         raise SystemExit(f"{FIRST.name} exists: the final songs have been used.")
     pairs = load_pairs("final") + several_of("final") + load_pairs("final-extra")
@@ -97,6 +99,30 @@ def main() -> None:
     for row in names:
         print(row)
     print("songs:", len(np.unique([p["song"] for p in pairs])))
+
+
+def program() -> None:
+    pairs = load_pairs("final") + several_of("final") + load_pairs("final-extra")
+    found = [{f"{kind}:{stem}" if stem else kind for kind, stem, _ in named_changes(p["with_stems"], p["stems"])} if comparable(p)
+             else set() for p in pairs]
+    rows = group_rows("the program now", "final", list(zip(pairs, found, strict=True)))
+    columns = list(dict.fromkeys(name for row in rows for name in row))
+    write_csv(RESULTS / "final_histories_program.csv", [{c: row.get(c, "") for c in columns} for row in rows])
+    print(*rows, sep="\n")
+    with (RESULTS / "final_histories_pairs.csv").open(encoding="utf-8", newline="") as file:
+        tested = [set(filter(None, row[NEW_RULES].split("; "))) for row in csv.DictReader(file)]
+    for p, now, then in zip(pairs, found, tested, strict=True):
+        if now != then:
+            print(p["split"], p["song"], p["version"], "no longer said:", sorted(then - now), "new:", sorted(now - then))
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("step", choices=("test", "program"))
+    if ap.parse_args().step == "test":
+        test()
+    else:
+        program()
 
 
 if __name__ == "__main__":

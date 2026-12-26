@@ -94,7 +94,7 @@ def clues_of(found: Analysis) -> dict[str, object]:
 def measured(found: Analysis) -> dict[str, float | None]:
     """The amounts a report would give, for every type, whether or not the change is reported."""
     always = {"start": 9.0, "weights": {}}
-    rules = {"with_stems": dict.fromkeys(SCOPES, always)}
+    rules = dict.fromkeys(SCOPES, always)
     return {f.type if f.stem is None else f"{f.type}:{f.stem}": f.amount
             for f in classify(found.comparison, found.mix, found.stems, rules)}
 
