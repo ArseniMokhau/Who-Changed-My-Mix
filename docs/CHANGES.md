@@ -415,3 +415,22 @@ Branch `feat/evaluation`, not merged. It closes the open points of milestone 15 
 - **API, dashboard and format of the report:** unchanged. Comparisons that are already stored keep their old answer, and asking again returns it.
 - **No new package.**
 - **Open:** the study with people. One report of 700 says that the vocals were removed and also made 61 dB quieter; both describe the same thing.
+
+---
+
+## Milestone 17: the short version (26 December 2026)
+
+It is P8 of the project plan. The code of this repository did not change. The tag `v1.0-submission` marks the full version (commit `6924d1f`).
+
+- **New, separate repository:** `Who-Changed-My-Mix-simple`, made from the tag, with its own history. Only the code that runs, simplified, with a short README in Polish and English.
+- **Removed there:** training, experiments, models v1 and v2, comparing without stems, `find_stem.py`, the Python command line tools, the script that registers a folder, the routes `/audio/verify` and `/audio/status/:id`, `isRegistered` in the contract, the gas script, FastAPI and uvicorn (the worker had no endpoints), unused packages and the second Docker Compose file.
+- **Size without tests:** 131 source files instead of 197, 9,956 lines instead of 15,529. Most of the difference is in the worker.
+- **Same results:** 170 comparisons with their texts and 156 detector answers on real files, 1,800 reports turned into text, 1,601 language model answers and 20,418 sentence checks. No difference in any field that is still there.
+- **Same speed:** 3.17 and 3.18 s for a comparison against 3.22 and 3.21 s, 0.22 s for the detector, memory within 1 %.
+- **Tests there:** 75 worker, 107 API, 17 contract and 116 dashboard tests pass, with lint.
+- **Tested end to end** from a fresh clone with `docker compose up`: three signed versions, history, two comparisons, integrity check, verification, wrong input, the pages in a browser, with and without Ollama. The wallet in a browser was not tested; the command line tool signed.
+- **Found, not fixed, in both versions:**
+  - Running `docker compose up` or `start` again deploys a new, empty contract on the running chain. Versions registered before show `CHAIN_MISMATCH`.
+  - Songs and versions sent right after each other can log `replacement fee too low`. The next try, a few seconds later, works.
+- **Weights:** they are shared as a file of the GitHub release `v1.0-submission`, not in Git, under CC BY-NC-SA 4.0. The terms of MUSDB18 allow educational, non-commercial use and do not mention trained models, so this is the careful choice. The READMEs of both versions have the link.
+- **Open:** which repository is handed in, and whether the short version goes to GitHub.

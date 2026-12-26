@@ -119,7 +119,7 @@ Utwór o długości 3:39 zajął 16 s z kartą graficzną (RTX 4060) i 58 s bez 
 - **Docker Desktop**: wystarczy sam, żeby uruchomić cały projekt. Node.js i Python są potrzebne tylko do uruchamiania lub rozwijania części w konsolach.
 - **FFmpeg** w `PATH`, dla API (standardowe kopie wersji, inne miejsce podaje `FFMPEG_PATH`) i do treningu (`prepare_musdb.py`). Obraz Dockera z API ma własny. Sam worker dekoduje dźwięk biblioteką `soundfile`, więc przesyłane pliki muszą być w obsługiwanym przez nią formacie, np. WAV, FLAC lub MP3.
 - **Portfel w przeglądarce**, np. MetaMask, tylko do podpisywania wersji.
-- **Wytrenowane wagi modelu** w `AI/ai-worker/weights/v3/mixauditor-v3.pt` (oraz `weights/v2/mixauditor-v2.pt` lub `weights/v1/mixauditor.pt` dla starszych modeli). Plików wag nie ma w Git; trzeba je wytrenować (zob. [Worker AI](#worker-ai)) albo dostać od kogoś z zespołu. Bez nich każda analiza kończy się stanem `failed` z podaną przyczyną.
+- **Wytrenowane wagi modelu** w `AI/ai-worker/weights/v3/mixauditor-v3.pt` (oraz `weights/v2/mixauditor-v2.pt` lub `weights/v1/mixauditor.pt` dla starszych modeli). Plików wag nie ma w Git. Pobierz [mixauditor-v3.pt](https://github.com/ArseniMokhau/Who-Changed-My-Mix/releases/download/v1.0-submission/mixauditor-v3.pt) z [wydania](https://github.com/ArseniMokhau/Who-Changed-My-Mix/releases/tag/v1.0-submission) i umieść go w tym folderze albo wytrenuj modele samodzielnie (zob. [Worker AI](#worker-ai)). SHA-256 pliku v3 to `28926464ad3ce93542f6b84b5d0d6f8de78bf9abfdaa8b79353c4d5df260d47a`. Bez nich każda analiza kończy się stanem `failed` z podaną przyczyną.
 
 ---
 
@@ -266,7 +266,7 @@ cp weights/v3/worker_seed0.pt weights/v3/mixauditor-v3.pt      # plik, który wc
 python make_examples.py ścieżka/do/data/sources/test examples  # opcjonalnie: przykładowe zmienione fragmenty do testów
 ```
 
-Dane treningowe to MUSDB18, używany wyłącznie w celach edukacyjnych: Z. Rafii, A. Liutkus, F.-R. Stöter, S. I. Mimilakis, R. Bittner, *The MUSDB18 corpus for music separation*, 2017, [doi:10.5281/zenodo.1117372](https://doi.org/10.5281/zenodo.1117372). W Git nie ma ani nagrań, ani wag.
+Dane treningowe to MUSDB18, używany wyłącznie w celach edukacyjnych: Z. Rafii, A. Liutkus, F.-R. Stöter, S. I. Mimilakis, R. Bittner, *The MUSDB18 corpus for music separation*, 2017, [doi:10.5281/zenodo.1117372](https://doi.org/10.5281/zenodo.1117372). W Git nie ma ani nagrań, ani wag. Wytrenowane wagi udostępniamy na licencji [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), wyłącznie do użytku edukacyjnego i niekomercyjnego.
 
 ### Frontend
 

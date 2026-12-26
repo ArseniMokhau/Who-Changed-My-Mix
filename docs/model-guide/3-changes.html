@@ -405,6 +405,22 @@ if (OPPOSITE.get(kind), stem) not in [k[:2] for k in kept]:
 <p>The exam was done by a test script, not by the program itself. So we gave the program the same 1,650 pairs. It answers the same, except in six pairs, and those are the contradictions that are now gone. In all six the dropped answer was wrong. We also made 700 real reports from the sound files again, with the same result, and the language model described them in 1,343 sentences. All passed the check. The page for the study with people (change 23) now shows the new reports.</p>
 <div class="warn"><b>Know the limits.</b> The program now says more, so it is also wrong more often: about one name in ten, with several changes. A changed single instrument is still almost never named then. Comparing step by step stays the better way.</div>
 
+<h2>Change 25: The same worker, easier to read</h2>
+<p><b>The problem.</b> The worker grew with every experiment. Many files could do two or three things: an old model or a new one, with stems or without, as a program or as a test.</p>
+<p><b>What we did.</b> We made a short version of the whole project (see change 15 in the system guide). In its worker every choice that is already made is gone: one model (v3), always with stems. What is left is sorted into small files:</p>
+<table>
+<tr><th style="width:36%">In the short version</th><th>What changed</th></tr>
+<tr><td><code>clues.py</code></td><td>New file. It turns measurements into the clues for the rules. Before, this was mixed with the naming in <code>classify.py</code>.</td></tr>
+<tr><td><code>rules.json</code></td><td>One file for all rules instead of three.</td></tr>
+<tr><td><code>detection_job.py</code></td><td>The whole path of "Verify a file" in one file instead of three.</td></tr>
+<tr><td><code>comparison_job.py</code></td><td>Returns its answer instead of calling another function with it. That is easier to follow and to test.</td></tr>
+</table>
+<p>The rule itself now reads almost like a sentence:</p>
+<pre><code>several = probability(RULES["is_several"], total) &gt; SURE
+rules = RULES["several_steps"] if several else RULES["one_step"]</code></pre>
+<p><b>Did the results change?</b> No. We compared 170 pairs of files and let the model listen to 156 files, in both versions. Every number that both versions report is the same.</p>
+<div class="warn"><b>Which version is this guide about?</b> The full one. File names in the other chapters belong to it. Training and experiments only exist there.</div>
+
 <h2>Where the model stands in the app</h2>
 <p>The app uses <b>v3</b>. The pictures in this section were made with v2, but the weak points are the same.</p>
 <figure><img src="strength.png" alt="Share of files flagged against the size of the edit"><figcaption>How many files are flagged (up) for small and large edits (sideways). Orange is v2, grey is v1. The coloured band shows the best and the worst of the three models. The dashed line marks 90%.</figcaption></figure>
