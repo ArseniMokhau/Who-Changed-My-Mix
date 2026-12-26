@@ -1,0 +1,11 @@
+song,set,true_edit,prediction,score,loudness_db,onset_sharpness
+Louis Cressy Band - Good Time,resample,resample 1.5 sox,original,0.02264,-20.1,5.3
+Speak Softly - Broken Man,resample,resample 1.5 sox,original,0.02616,-18.7,7.7
+The Doppler Shift - Atrophy,resample,resample 1.5 sox,original,0.03422,-17.5,6.6
+Speak Softly - Like Horses,strength,time_stretch 1.05 sox,original,0.03711,-16.3,6.5
+Nerve 9 - Pray For The Rain,resample,resample 1.5 sox,original,0.03999,-17.2,4.8
+Lyndsey Ollard - Catching Up,resample,resample 0.67 sox,original,0.04089,-29.5,5.6
+Signe Jakobsen - What Have You Done To Me,resample,resample 1.5 sox,original,0.04103,-18.7,6.7
+James Elder & Mark M Thompson - The English Actor,resample,resample 0.67 sox,original,0.0423,-19.0,7.4
+Enda Reilly - Cur An Long Ag Seol,resample,resample 0.67 sox,original,0.04362,-17.6,7.5
+Ben Carrigan - We'll Talk About It All Tonight,resample,resample 1.5 sox,original,0.04451,-22.1,5.1

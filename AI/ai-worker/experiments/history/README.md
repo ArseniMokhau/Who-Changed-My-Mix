@@ -23,7 +23,8 @@ Mean rank score over the seeds, on 15 validation songs. *Unknown tool* is AudioS
 | `v3b_steady` | v3a | half the learning rate, averaged weights | 1 | 0.897 | 0.890 | 0.839 | 0.876 | yes, with a faster average |
 | `v3c_pitch` | v3b | a third picture made for pitch | 1 | 0.909 | 0.937 | 0.898 | 0.913 | yes |
 | `v3d_long` | v3c | 16 epochs instead of 8, faster average | 1 | 0.912 | 0.925 | 0.910 | 0.937 | average yes, 16 epochs no |
-| **`v3`** | v3c | 8 epochs, faster average | 3 | **0.917** | **0.934** | **0.898** | **0.933** | **recommended** |
+| **`v3`** | v3c | 8 epochs, faster average | 3 | **0.917** | **0.934** | **0.898** | **0.933** | **used by the worker** |
+| `v3_without_audiotsm` | v3 | v3's clips without audiotsm | 3 | 0.905 | 0.937 | 0.869 | 0.870 | only a question |
 | `v4_phase` | v3 | two phase pictures | 3 | 0.922 | 0.940 | 0.905 | 0.933 | no |
 | `v5_engines` | v3 | clips from two more edit engines | 3 | 0.921 | 0.942 | 0.900 | 0.911 | no |
 | `v6_phase_engines` | v4, v5 | both | 3 | 0.917 | 0.940 | 0.897 | 0.906 | no |
@@ -36,6 +37,7 @@ Mean rank score over the seeds, on 15 validation songs. *Unknown tool* is AudioS
 - **v3b_steady.** The average of the weights calms the validation curve, but at 0.998 it lags behind. 0.99 is used from v3d on. Measured by rank score, this step changed little.
 - **v3c_pitch.** The biggest single step in the church and for the unknown tool.
 - **v3d_long.** The training loss keeps falling (0.274), the validation loss is best at epoch 9 (0.370) and then rises. The model memorises its songs. The rank score is no worse, so the extra time brings neither harm nor a clear gain. This run kept its last epoch; since then `lab.py` keeps the best one.
+- **v3_without_audiotsm.** audiotsm works like SoX, so v3's gain on SoX could be mere similarity. Without it the rank score falls by 0.029 for the unknown tool (range 0.018 to 0.040), still 0.106 above v2. Whole semitones lose the most (-0.063). On the development files about three fifths of the gain in rank score on SoX and Audacity remain, but only a third of the extra files flagged.
 - **v4_phase.** Ahead of v3 by 0.005 on edited clips (95 % range 0.001 to 0.010). Too small to matter, and it does not appear on the development files.
 - **v5_engines.** More tools did not help with the unknown tool (+0.002, range -0.010 to +0.017). Whole semitones got worse (-0.022).
 - **v6_phase_engines.** Two ideas that bring nothing alone bring nothing together.

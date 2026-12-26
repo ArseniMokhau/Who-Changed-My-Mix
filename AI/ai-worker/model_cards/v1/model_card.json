@@ -99,6 +99,96 @@
       "flagged": 0.0,
       "right_edits": 1.0,
       "segments_flagged": 0.0207
+    },
+    "audacity": {
+      "flagged": 0.0015,
+      "right_edits": 0.0769,
+      "segments_flagged": 0.026
+    }
+  },
+  "final_test": {
+    "held-out tools": {
+      "flagged": 0.0362,
+      "right_edits": 0.0181,
+      "rank": 0.5091
+    },
+    "tools, librosa": {
+      "flagged": 0.3463,
+      "right_edits": 0.1625,
+      "rank": 0.9049
+    },
+    "tools, pedalboard": {
+      "flagged": 0.045,
+      "right_edits": 0.0238,
+      "rank": 0.5861
+    },
+    "tools, ffmpeg": {
+      "flagged": 0.04,
+      "right_edits": 0.02,
+      "rank": 0.507
+    },
+    "tools, sox": {
+      "flagged": 0.0387,
+      "right_edits": 0.02,
+      "rank": 0.5166
+    },
+    "Audacity, tempo or pitch": {
+      "flagged": 0.0338,
+      "right_edits": 0.0163,
+      "rank": 0.5015
+    },
+    "Audacity, speed change": {
+      "flagged": 0.0425,
+      "right_edits": 0.0,
+      "rank": 0.4923
+    },
+    "SoX, speed change": {
+      "flagged": 0.042,
+      "right_edits": 0.0,
+      "rank": 0.4892
+    },
+    "two edits, librosa": {
+      "flagged": 0.95,
+      "right_edits": 0.0,
+      "rank": 0.9894
+    },
+    "two edits, sox": {
+      "flagged": 0.045,
+      "right_edits": 0.0,
+      "rank": 0.5361
+    },
+    "edited, minster": {
+      "flagged": 0.7575,
+      "right_edits": 0.3675,
+      "rank": 0.9665,
+      "rank_same_room": 0.5719
+    },
+    "edited, cathedral": {
+      "flagged": 0.995,
+      "right_edits": 0.4975,
+      "rank": 0.9832,
+      "rank_same_room": 0.6023
+    },
+    "unedited, original": {
+      "flagged": 0.04
+    },
+    "unedited, MP3 and export": {
+      "flagged": 0.04
+    },
+    "unedited, mixing": {
+      "flagged": 0.04
+    },
+    "unedited, reverb 0.9": {
+      "flagged": 0.04
+    },
+    "unedited, minster_near": {
+      "flagged": 0.72
+    },
+    "unedited, minster_far": {
+      "flagged": 1.0
+    },
+    "unedited, cathedral": {
+      "flagged": 1.0
     }
   }
 }

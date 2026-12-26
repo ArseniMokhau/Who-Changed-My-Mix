@@ -22,6 +22,22 @@ services:
       interval: 3s
       retries: 20
 
+  # Off-chain storage for versions, S3-compatible. Files, standard copies and metadata.
+  storage:
+    image: chrislusf/seaweedfs:4.59
+    command: ["server", "-dir=/data", "-s3", "-ip.bind=0.0.0.0", "-volume.max=0", "-master.telemetry=false"]
+    environment:
+      AWS_ACCESS_KEY_ID: ${STORAGE_ACCESS_KEY:-wcmm}
+      AWS_SECRET_ACCESS_KEY: ${STORAGE_SECRET_KEY:-wcmm-local-secret}
+    ports:
+      - "8333:8333"
+    volumes:
+      - storage:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8333/healthz"]
+      interval: 3s
+      retries: 20
+
   # Local test blockchain. State is in memory: restarting it wipes the chain,
   # and blockchain-deploy must run again (docker compose up does that).
   blockchain:
@@ -49,3 +65,6 @@ services:
       blockchain:
         condition: service_healthy
     restart: "no"
+
+volumes:
+  storage:

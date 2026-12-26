@@ -1,6 +1,7 @@
 """Compares versions on the development test files.
 
 Usage:  python -m experiments.development v2 v3 v4_phase v5_engines     (every seed with saved predictions)
+        python -m experiments.development rules svm forest v1 v2 v3   (methods without seeds work too)
 
 `flagged` and `right_edits` use each model's own thresholds. `rank` does not depend on them: the chance that an edited
 file scores higher than an unedited one. Unedited are the originals, MP3 copies, Audacity exports, mixing and ordinary
@@ -63,7 +64,8 @@ def accused_songs(rows: list[Row]) -> set[str]:
 def main() -> None:
     table = []
     for version in sys.argv[1:]:
-        seeds = [read_predictions(p.stem) for p in sorted(PREDICTIONS.glob(f"{version}_seed*.csv"))]
+        names = sorted(p.stem for p in PREDICTIONS.glob(f"{version}_seed*.csv")) or [version]
+        seeds = [read_predictions(name) for name in names]
         results = [rates(rows) for rows in seeds]
         for group in GROUPS:
             values = np.array([r[group] for r in results])

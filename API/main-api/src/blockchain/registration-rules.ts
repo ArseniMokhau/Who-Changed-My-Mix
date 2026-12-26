@@ -1,4 +1,4 @@
-import { SongStatus } from './song.entity';
+import { RegistrationStatus } from './chain-entry.entity';
 
 export type SubmissionStep = 'WAIT' | 'CONFIRM' | 'RETRY' | 'FAIL';
 
@@ -24,7 +24,7 @@ export function retryOrFail(
   return attempts < maxAttempts ? 'RETRY' : 'FAIL';
 }
 
-/** Decides what to do with a submitted song on each tick. */
+/** Decides what to do with a submitted entry on each tick. */
 export function nextSubmissionStep(input: {
   mined: { blockNumber: number; succeeded: boolean } | null;
   currentBlock: number;
@@ -56,17 +56,17 @@ export function nextSubmissionStep(input: {
  * checked on the chain, the source of truth.
  */
 export function resolveBlockchainMatch(
-  songStatus: SongStatus | null,
+  songStatus: RegistrationStatus | null,
   chain?: ChainCheck,
 ): BlockchainMatch {
   switch (songStatus) {
     case null:
-    case SongStatus.Failed:
+    case RegistrationStatus.Failed:
       return 'NOT_REGISTERED';
-    case SongStatus.Pending:
-    case SongStatus.Submitted:
+    case RegistrationStatus.Pending:
+    case RegistrationStatus.Submitted:
       return 'PENDING';
-    case SongStatus.Confirmed:
+    case RegistrationStatus.Confirmed:
       if (chain === 'registered') return 'REGISTERED';
       if (chain === 'not-registered') return 'CHAIN_MISMATCH';
       return 'CHAIN_UNAVAILABLE';

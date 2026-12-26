@@ -25,11 +25,14 @@
   },
   "edits": {
     "tools": [
+      "ffmpeg",
       "librosa",
-      "pedalboard",
-      "ffmpeg"
+      "pedalboard"
     ],
-    "never_in_training": "sox",
+    "never_in_training": [
+      "sox",
+      "audacity"
+    ],
     "speed_ratio": [
       0.667,
       1.5
@@ -123,7 +126,97 @@
       "flagged": 0.0,
       "right_edits": 1.0,
       "segments_flagged": 0.0527
+    },
+    "audacity": {
+      "flagged": 0.0369,
+      "right_edits": 0.1031,
+      "segments_flagged": 0.1087
     }
   },
-  "results_of_all_seeds": "experiments/results/methods.csv"
+  "results_of_all_seeds": "experiments/results/development.csv",
+  "final_test": {
+    "held-out tools": {
+      "flagged": 0.0306,
+      "right_edits": 0.016,
+      "rank": 0.6114
+    },
+    "tools, librosa": {
+      "flagged": 0.92,
+      "right_edits": 0.3408,
+      "rank": 0.9946
+    },
+    "tools, pedalboard": {
+      "flagged": 0.5396,
+      "right_edits": 0.2396,
+      "rank": 0.9489
+    },
+    "tools, ffmpeg": {
+      "flagged": 0.15,
+      "right_edits": 0.0917,
+      "rank": 0.756
+    },
+    "tools, sox": {
+      "flagged": 0.0383,
+      "right_edits": 0.0204,
+      "rank": 0.6631
+    },
+    "Audacity, tempo or pitch": {
+      "flagged": 0.0229,
+      "right_edits": 0.0117,
+      "rank": 0.5596
+    },
+    "Audacity, speed change": {
+      "flagged": 0.1842,
+      "right_edits": 0.1558,
+      "rank": 0.8666
+    },
+    "SoX, speed change": {
+      "flagged": 0.1233,
+      "right_edits": 0.0993,
+      "rank": 0.7973
+    },
+    "two edits, librosa": {
+      "flagged": 0.9867,
+      "right_edits": 0.6658,
+      "rank": 0.999
+    },
+    "two edits, sox": {
+      "flagged": 0.1275,
+      "right_edits": 0.0025,
+      "rank": 0.8225
+    },
+    "edited, minster": {
+      "flagged": 0.4271,
+      "right_edits": 0.1496,
+      "rank": 0.9014,
+      "rank_same_room": 0.8666
+    },
+    "edited, cathedral": {
+      "flagged": 0.4067,
+      "right_edits": 0.1325,
+      "rank": 0.8887,
+      "rank_same_room": 0.8583
+    },
+    "unedited, original": {
+      "flagged": 0.0167
+    },
+    "unedited, MP3 and export": {
+      "flagged": 0.02
+    },
+    "unedited, mixing": {
+      "flagged": 0.0162
+    },
+    "unedited, reverb 0.9": {
+      "flagged": 0.0067
+    },
+    "unedited, minster_near": {
+      "flagged": 0.0167
+    },
+    "unedited, minster_far": {
+      "flagged": 0.0133
+    },
+    "unedited, cathedral": {
+      "flagged": 0.0133
+    }
+  }
 }

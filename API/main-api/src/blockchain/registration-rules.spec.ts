@@ -4,7 +4,7 @@ import {
   resolveBlockchainMatch,
   retryOrFail,
 } from './registration-rules';
-import { SongStatus } from './song.entity';
+import { RegistrationStatus } from './chain-entry.entity';
 
 describe('confirmationsOf', () => {
   it('counts the mining block as the first confirmation', () => {
@@ -78,31 +78,35 @@ describe('resolveBlockchainMatch', () => {
   });
 
   it('is PENDING while the registration is on its way to the chain', () => {
-    expect(resolveBlockchainMatch(SongStatus.Pending)).toBe('PENDING');
-    expect(resolveBlockchainMatch(SongStatus.Submitted)).toBe('PENDING');
+    expect(resolveBlockchainMatch(RegistrationStatus.Pending)).toBe('PENDING');
+    expect(resolveBlockchainMatch(RegistrationStatus.Submitted)).toBe(
+      'PENDING',
+    );
   });
 
   it('is NOT_REGISTERED when the registration failed', () => {
-    expect(resolveBlockchainMatch(SongStatus.Failed)).toBe('NOT_REGISTERED');
+    expect(resolveBlockchainMatch(RegistrationStatus.Failed)).toBe(
+      'NOT_REGISTERED',
+    );
   });
 
   it('is REGISTERED when the chain confirms a confirmed song', () => {
-    expect(resolveBlockchainMatch(SongStatus.Confirmed, 'registered')).toBe(
-      'REGISTERED',
-    );
+    expect(
+      resolveBlockchainMatch(RegistrationStatus.Confirmed, 'registered'),
+    ).toBe('REGISTERED');
   });
 
   it('is CHAIN_MISMATCH when the chain does not know a confirmed song', () => {
-    expect(resolveBlockchainMatch(SongStatus.Confirmed, 'not-registered')).toBe(
-      'CHAIN_MISMATCH',
-    );
+    expect(
+      resolveBlockchainMatch(RegistrationStatus.Confirmed, 'not-registered'),
+    ).toBe('CHAIN_MISMATCH');
   });
 
   it('is CHAIN_UNAVAILABLE when the chain cannot be asked', () => {
-    expect(resolveBlockchainMatch(SongStatus.Confirmed, 'unavailable')).toBe(
-      'CHAIN_UNAVAILABLE',
-    );
-    expect(resolveBlockchainMatch(SongStatus.Confirmed)).toBe(
+    expect(
+      resolveBlockchainMatch(RegistrationStatus.Confirmed, 'unavailable'),
+    ).toBe('CHAIN_UNAVAILABLE');
+    expect(resolveBlockchainMatch(RegistrationStatus.Confirmed)).toBe(
       'CHAIN_UNAVAILABLE',
     );
   });

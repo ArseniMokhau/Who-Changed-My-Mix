@@ -93,3 +93,56 @@ export interface ChainStatus {
   blockNumber: number | null;
   error: string | null;
 }
+
+export type ArtifactType = 'stem' | 'mix' | 'master' | 'draft';
+
+export type ChangeType = 'initial' | 'edit' | 'mix' | 'master' | 'metadata' | 'other';
+
+export type VersionStatus = 'AWAITING_SIGNATURE' | SongStatus;
+
+/** What the wallet signs (EIP-712), without the EIP712Domain type. */
+export interface SignatureRequest {
+  domain: { name: string; version: string; chainId: number; verifyingContract: string };
+  types: Record<string, { name: string; type: string }[]>;
+  primaryType: string;
+  message: { fileHash: string; parents: string[]; metadataHash: string; author: string };
+}
+
+export interface Track {
+  id: string;
+  title: string;
+  artist: string | null;
+  createdAt: string;
+}
+
+export interface Version {
+  id: string;
+  trackId: string;
+  artifactType: ArtifactType;
+  changeType: ChangeType;
+  description: string | null;
+  source: string | null;
+  author: { name: string; address: string };
+  fileName: string;
+  fileHash: string;
+  audioHash: string;
+  metadataHash: string;
+  durationSec: number;
+  parentHashes: string[];
+  status: VersionStatus;
+  signatureRequest: SignatureRequest | null;
+  signedAt: string | null;
+  txHash: string | null;
+  blockNumber: number | null;
+  confirmations: number | null;
+  requiredConfirmations: number;
+  registeredAt: string | null;
+  lastError: string | null;
+  createdAt: string;
+}
+
+export interface TrackHistory extends Track {
+  versions: (Version & {
+    history: { generation: number; parentIds: string[]; childIds: string[]; isLatest: boolean };
+  })[];
+}

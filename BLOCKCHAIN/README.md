@@ -2,7 +2,8 @@
 
 A local test blockchain (Hardhat 3) with one contract, `AudioRegistry`, that stores the
 SHA-256 hash of each original song. The chain is the source of truth for "this exact file
-was registered, at this time, by this account". Song details (title, artist) stay in the
+was registered, at this time, by this account". It also stores **versions** of a track (stems,
+mixes, masters) with their parents, signed by their authors. Song details (title, artist) stay in the
 backend database, which also keeps an index of the hashes for fast lookups.
 
 For a full walkthrough of the contract and the backend code that uses it, see
@@ -16,8 +17,23 @@ For a full walkthrough of the contract and the backend code that uses it, see
 | `isRegistered(bytes32 hash)` | anyone, free | `true` if the hash is registered. |
 | `getRecord(bytes32 hash)` | anyone, free | `(registeredAt, registrant)`. `(0, 0x0)` if not registered. |
 | event `SongRegistered(hash, registrant, registeredAt)` | | One per newly registered hash. Lets a backend rebuild its index from the chain. |
+| `registerVersions(Version[] versions, bytes[] signatures)` | registrar only | Registers signed versions. Registered ones are skipped. A version with a wrong signature or an unknown parent is left out with an event, and the others go on. |
+| `getVersion(bytes32 hash)` | anyone, free | `(registeredAt, author, metadataHash, parents)`. All zero if not registered. |
+| event `VersionRegistered(hash, author, metadataHash, parents, registeredAt)` | | One per new version. |
+| event `VersionRejected(hash, reason)` | | 0 = zero hash, 1 = unknown parent, 2 = wrong signature. |
 
 The registrar is the backend's wallet, set once at deployment.
+
+## Who made a version
+
+The backend sends the transaction and pays for it, but it cannot invent an author. The author's
+wallet signs four fields (EIP-712): the file hash, the hashes of the parents, the hash of the
+metadata and the author's address. The contract recovers the signer and compares it with the author.
+If any field changes after signing, the signature no longer fits. The signature is also tied to this
+contract and chain. Only ordinary wallets are supported, not wallets that are contracts themselves.
+
+The signature check comes from OpenZeppelin Contracts (`EIP712`, `ECDSA`), because this code is
+audited and easy to get wrong by hand.
 
 ## A slow chain on purpose
 

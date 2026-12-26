@@ -9,7 +9,7 @@ import {
   BlockchainMatch,
   ChainCheck,
   resolveBlockchainMatch,
-} from './registration-rules';
+} from '../blockchain/registration-rules';
 import { countByStatus, SongCounts } from './song-counts';
 import { toSongResponse } from './song.dto';
 import type { SongResponse } from './song.dto';

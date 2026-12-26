@@ -1,5 +1,5 @@
-import { confirmationsOf } from '../songs/registration-rules';
-import type { BlockchainMatch } from '../songs/registration-rules';
+import { confirmationsOf } from '../blockchain/registration-rules';
+import type { BlockchainMatch } from '../blockchain/registration-rules';
 import type { Song } from '../songs/song.entity';
 import type { AiLabel, AiSegment } from './ai-result';
 import type { AudioMetadata } from './audio.entity';

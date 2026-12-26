@@ -1,4 +1,4 @@
-import { confirmationsOf } from './registration-rules';
+import { confirmationsOf } from '../blockchain/registration-rules';
 import type { SongCounts } from './song-counts';
 import { Song, SongStatus } from './song.entity';
 

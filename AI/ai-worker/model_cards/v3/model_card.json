@@ -1,0 +1,225 @@
+{
+  "model": "v3",
+  "weights": "mixauditor-v3.pt",
+  "sha256": "28926464ad3ce93542f6b84b5d0d6f8de78bf9abfdaa8b79353c4d5df260d47a",
+  "classes": [
+    "original",
+    "time_stretch",
+    "pitch_shift",
+    "resample"
+  ],
+  "output": "one yes/no answer per edit and 3 s segment (sigmoid), moved so that every threshold is 0.5",
+  "thresholds_before_calibration": {
+    "time_stretch": 0.6445640810439793,
+    "pitch_shift": 0.6397895775454508,
+    "resample": 0.8478532139615199
+  },
+  "threshold": 0.5,
+  "threshold_rule": "at most 1 % of unedited validation segments flagged",
+  "training_data": {
+    "source": "MUSDB18, for educational use only (DSD100, MedleyDB CC BY-NC-SA and others). https://doi.org/10.5281/zenodo.1117372",
+    "songs": 81,
+    "artists": 54,
+    "validation_songs": 15,
+    "note": "Split by artist."
+  },
+  "edits": {
+    "tools": [
+      "audiotsm",
+      "audiotsm_long",
+      "ffmpeg",
+      "librosa",
+      "pedalboard",
+      "polyphase",
+      "soxr_mq"
+    ],
+    "never_in_training": [
+      "sox",
+      "audacity"
+    ],
+    "speed_ratio": [
+      0.667,
+      1.5
+    ],
+    "pitch_semitones": [
+      -6.0,
+      6.0
+    ]
+  },
+  "ignored_on_purpose": "reverb and strong echoes (30% of clips, edited or not), EQ, compression, MP3",
+  "training": {
+    "seed": 0,
+    "epochs": 8,
+    "train_pool": "pools-v3",
+    "n_mels": 0,
+    "segment_sec": 3.0
+  },
+  "all_seeds": {
+    "worker_seed0.pt": "28926464ad3ce93542f6b84b5d0d6f8de78bf9abfdaa8b79353c4d5df260d47a",
+    "worker_seed1.pt": "76d746090b7420b5e3d940cf110867b344e9d5c9d6c9da099f8ff6e6ecacdfb4",
+    "worker_seed2.pt": "c247fe53b4078607a1dc57bb0558f30425c91e1a62bdbf1dddefdb119deb393d"
+  },
+  "results": {
+    "indist": {
+      "flagged": 0.2775,
+      "right_edits": 0.15,
+      "segments_flagged": 0.3417
+    },
+    "tools": {
+      "flagged": 0.4975,
+      "right_edits": 0.2044,
+      "segments_flagged": 0.5265
+    },
+    "tools: librosa": {
+      "flagged": 0.88,
+      "right_edits": 0.2775,
+      "segments_flagged": 0.8217
+    },
+    "tools: pedalboard": {
+      "flagged": 0.485,
+      "right_edits": 0.215,
+      "segments_flagged": 0.5301
+    },
+    "tools: ffmpeg": {
+      "flagged": 0.3125,
+      "right_edits": 0.1625,
+      "segments_flagged": 0.3815
+    },
+    "tools: sox": {
+      "flagged": 0.3125,
+      "right_edits": 0.1625,
+      "segments_flagged": 0.3729
+    },
+    "strength": {
+      "flagged": 0.542,
+      "right_edits": 0.244,
+      "segments_flagged": 0.5604
+    },
+    "combined": {
+      "flagged": 0.8775,
+      "right_edits": 0.595,
+      "segments_flagged": 0.8554
+    },
+    "combined: librosa": {
+      "flagged": 0.995,
+      "right_edits": 0.84,
+      "segments_flagged": 0.9786
+    },
+    "combined: sox": {
+      "flagged": 0.76,
+      "right_edits": 0.35,
+      "segments_flagged": 0.7323
+    },
+    "resample": {
+      "flagged": 0.062,
+      "right_edits": 0.054,
+      "segments_flagged": 0.1535
+    },
+    "mixing": {
+      "flagged": 0.02,
+      "right_edits": 0.98,
+      "segments_flagged": 0.038
+    },
+    "rooms": {
+      "flagged": 0.599,
+      "right_edits": 0.372,
+      "segments_flagged": 0.5947
+    },
+    "originals": {
+      "flagged": 0.02,
+      "right_edits": 0.98,
+      "segments_flagged": 0.0393
+    },
+    "audacity": {
+      "flagged": 0.1185,
+      "right_edits": 0.14,
+      "segments_flagged": 0.2185
+    }
+  },
+  "results_of_all_seeds": "experiments/results/development.csv",
+  "final_test": {
+    "held-out tools": {
+      "flagged": 0.2365,
+      "right_edits": 0.1229,
+      "rank": 0.8639
+    },
+    "tools, librosa": {
+      "flagged": 0.7571,
+      "right_edits": 0.3092,
+      "rank": 0.9841
+    },
+    "tools, pedalboard": {
+      "flagged": 0.3775,
+      "right_edits": 0.1713,
+      "rank": 0.9442
+    },
+    "tools, ffmpeg": {
+      "flagged": 0.3292,
+      "right_edits": 0.1458,
+      "rank": 0.9044
+    },
+    "tools, sox": {
+      "flagged": 0.2962,
+      "right_edits": 0.1471,
+      "rank": 0.8889
+    },
+    "Audacity, tempo or pitch": {
+      "flagged": 0.1767,
+      "right_edits": 0.0988,
+      "rank": 0.8389
+    },
+    "Audacity, speed change": {
+      "flagged": 0.2733,
+      "right_edits": 0.2558,
+      "rank": 0.9264
+    },
+    "SoX, speed change": {
+      "flagged": 0.2277,
+      "right_edits": 0.214,
+      "rank": 0.8619
+    },
+    "two edits, librosa": {
+      "flagged": 0.9475,
+      "right_edits": 0.5942,
+      "rank": 0.9964
+    },
+    "two edits, sox": {
+      "flagged": 0.7367,
+      "right_edits": 0.28,
+      "rank": 0.9825
+    },
+    "edited, minster": {
+      "flagged": 0.5671,
+      "right_edits": 0.1525,
+      "rank": 0.9668,
+      "rank_same_room": 0.9269
+    },
+    "edited, cathedral": {
+      "flagged": 0.5325,
+      "right_edits": 0.1283,
+      "rank": 0.9532,
+      "rank_same_room": 0.9459
+    },
+    "unedited, original": {
+      "flagged": 0.0067
+    },
+    "unedited, MP3 and export": {
+      "flagged": 0.01
+    },
+    "unedited, mixing": {
+      "flagged": 0.0071
+    },
+    "unedited, reverb 0.9": {
+      "flagged": 0.0
+    },
+    "unedited, minster_near": {
+      "flagged": 0.02
+    },
+    "unedited, minster_far": {
+      "flagged": 0.0
+    },
+    "unedited, cathedral": {
+      "flagged": 0.0
+    }
+  }
+}

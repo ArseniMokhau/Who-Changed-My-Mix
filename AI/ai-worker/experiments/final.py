@@ -2,7 +2,9 @@
 
 Usage:  python -m experiments.final
 
-The ranges come from drawing the 100 songs again and again, because the files of one song succeed and fail together."""
+The ranges come from drawing the 100 songs again and again, because the files of one song succeed and fail together.
+Added after the results were seen: `rank_same_room`, because `rank` also rewards a method that only hears the room, and
+`final_songs.csv`, the share of edits with held-out tools found in each song."""
 
 import csv
 from collections.abc import Callable
@@ -20,6 +22,7 @@ REFERENCE = "v2"
 DRAWS = 1000
 HELD_OUT = "held-out tools"  # the primary group
 ROOMS = ("minster_near", "minster_far", "cathedral")
+SAME_ROOM = {"edited, minster": "unedited, minster_near", "edited, cathedral": "unedited, cathedral"}
 
 
 def is_single(row: Row) -> bool:
@@ -79,6 +82,9 @@ def measures(a: Answers, weights: np.ndarray) -> dict[tuple[str, str], float]:
         if name in EDITED:
             out[name, "right_edits"] = float(np.average(a.right[m], weights=weights[m]))
             out[name, "rank"] = ranked_above(a.score[m], a.score[a.clean], weights[m], weights[a.clean])
+        if name in SAME_ROOM:
+            room = a.groups[SAME_ROOM[name]]
+            out[name, "rank_same_room"] = ranked_above(a.score[m], a.score[room], weights[m], weights[room])
     return out
 
 
@@ -96,10 +102,21 @@ def read_seeds(method: str) -> list[list[Row]]:
     return seeds
 
 
+def write_songs(methods: dict[str, list[Answers]], names: np.ndarray, index: np.ndarray) -> None:
+    held_out = methods[REFERENCE][0].groups[HELD_OUT]
+    with (RESULTS / "final_songs.csv").open("w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["song", *METHODS])
+        for i, name in enumerate(names):
+            files = held_out[index[held_out] == i]
+            writer.writerow([name, *(round(float(np.mean([a.found[files] for a in methods[m]])), 4) for m in METHODS)])
+
+
 def main() -> None:
     song = np.array([r["song"] for r in read_seeds("v1")[0]])
     methods = {m: [prepare(rows) for rows in read_seeds(m)] for m in METHODS}
     names, index = np.unique(song, return_inverse=True)
+    write_songs(methods, names, index)
     means = {m: method_measures(seeds, np.ones(len(song))) for m, seeds in methods.items()}
     rng = np.random.default_rng(0)
     draws: dict[str, list[dict[tuple[str, str], float]]] = {m: [] for m in METHODS}
@@ -122,7 +139,7 @@ def main() -> None:
         writer = csv.DictWriter(f, table[0].keys())
         writer.writeheader()
         writer.writerows(table)
-    for measure in ("flagged", "right_edits", "rank"):
+    for measure in ("flagged", "right_edits", "rank", "rank_same_room"):
         print(f"\n{measure:28s}" + "".join(f"{m:>10}" for m in METHODS))
         for group in EDITED | UNEDITED:
             if (group, measure) in means["v3"]:
