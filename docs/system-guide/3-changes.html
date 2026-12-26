@@ -219,3 +219,35 @@ npm run gas</code></pre>
 </table>
 <p><b>What is gas in money?</b> On our own test chain nothing. On the public Ethereum network the price changes every hour. An example: with 1 gwei and 1,500 dollars per ether, one version costs about 12 cents. When the network is busy it can be many times more.</p>
 <div class="warn"><b>Times depend on the computer.</b> Earlier we measured 16 s for a song of similar length. This time the laptop ran in its balanced mode with other programs open, so everything took more than twice as long. Expect something in between.</div>
+
+<h2>Change 15: A short version of the project</h2>
+<p><b>The problem.</b> This project also holds everything we tried: old models, the training, dozens of experiments. That is good evidence for the reports, but somebody who only wants to understand the program gets lost in it.</p>
+<p><b>What we did.</b> We made a second, separate project, <code>Who-Changed-My-Mix-simple</code>. It holds only what the running program needs, and we wrote that part more simply. The full project stays as it was. The Git tag <code>v1.0-submission</code> marks its state, like a bookmark that nobody moves.</p>
+<table>
+<tr><th>Program code, without tests</th><th class="n">Full</th><th class="n">Short</th></tr>
+<tr><td>AI worker, with training and experiments</td><td class="n">7,109 lines</td><td class="n">1,828 lines</td></tr>
+<tr><td>API</td><td class="n">4,533 lines</td><td class="n">4,392 lines</td></tr>
+<tr><td>Contract and its scripts</td><td class="n">311 lines</td><td class="n">245 lines</td></tr>
+<tr><td>Dashboard</td><td class="n">3,509 lines</td><td class="n">3,491 lines</td></tr>
+</table>
+<h3>What is gone, and why</h3>
+<table>
+<tr><th style="width:42%">Removed</th><th>Why nobody misses it</th></tr>
+<tr><td>Training, experiments, models v1 and v2</td><td>The program only uses the finished model v3. How it was made stays in the full project.</td></tr>
+<tr><td>The web server inside the worker</td><td>The worker had one, but no address to call. It only waits for jobs, so <code>python main.py</code> is enough. Two packages less.</td></tr>
+<tr><td>The old addresses <code>/audio/verify</code> and <code>/audio/status</code></td><td><code>/api/verifications</code> does the same, and the dashboard uses only that.</td></tr>
+<tr><td><code>isRegistered</code> in the contract</td><td>The API only asks <code>getRecord</code>, which says the same and more.</td></tr>
+<tr><td>The second Docker file in <code>API/</code></td><td>One file starts everything.</td></tr>
+<tr><td>Numbers in a report that no page shows</td><td>The worker still measures them. It just does not send them.</td></tr>
+</table>
+<h3>How do we know that nothing broke?</h3>
+<p>Think of moving house: you count the boxes before and after. We gave both versions the same files and compared every answer.</p>
+<table>
+<tr><th>Same input for both versions</th><th class="n">Compared</th><th class="n">Different</th></tr>
+<tr><td>Comparisons of real files, with their texts</td><td class="n">170</td><td class="n">0</td></tr>
+<tr><td>Files the audio model listened to</td><td class="n">156</td><td class="n">0</td></tr>
+<tr><td>Reports turned into sentences</td><td class="n">1,800</td><td class="n">0</td></tr>
+<tr><td>Checks of single sentences</td><td class="n">20,418</td><td class="n">0</td></tr>
+</table>
+<p>Time and memory stayed the same too: 3.2 seconds for a comparison of 40-second clips, 2.2 GB of memory and 1.2 GB on the graphics card. Then we made a fresh copy, started it with one command and went through the whole demo: register three versions, look at the history, compare, check a file, listen to a file. It worked with the language model and without it.</p>
+<div class="warn"><b>Found on the way, in both versions.</b> If you run <code>docker compose up</code> or <code>docker compose start</code> again while the project is running, Docker also repeats the step that puts the contract on the chain. The new contract is empty, so versions registered before show "Chain mismatch". For a presentation: start once, then register, and do not start parts again.</div>
