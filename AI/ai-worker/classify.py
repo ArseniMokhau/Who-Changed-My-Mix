@@ -1,0 +1,191 @@
+"""Names the changes between two versions and says how sure it is.
+
+Every type of change has its own yes/no rule: a weighted sum of clues, turned into a probability (logistic
+regression). The weights are fitted on version histories with known changes by experiments/compare_histories.py
+and stored in change_rules.json, where they can be read. A change to all stems alike is mastering, a change to
+one stem is mixing, and cuts, replaced parts, tempo and pitch are edits."""
+
+import json
+from dataclasses import dataclass
+from functools import cache
+from pathlib import Path
+
+import numpy as np
+
+from compare import Comparison
+from measures import ABSENT_DB, SEMITONES, Change
+
+RULES = Path(__file__).parent / "change_rules.json"
+SCOPES = {"cut": "edit", "part_replaced": "edit", "tempo": "edit", "pitch": "edit", "stem_added": "mix",
+          "stem_removed": "mix", "stem_gain": "mix", "stem_eq": "mix", "stem_reverb": "mix", "gain": "master",
+          "eq": "master", "compression": "master", "reverb": "master"}
+STEM_TYPES = tuple(t for t in SCOPES if t.startswith("stem_"))
+SONG_TYPES = tuple(t for t in SCOPES if t not in STEM_TYPES)
+PRESENT_DB = -25.0  # a stem this far below the mix counts as silent; separation always leaves a little
+SURE = 0.5
+Clues = dict[str, float]
+
+
+@dataclass(frozen=True)
+class StemChange:
+    before_db: float  # level against the mix in the original
+    after_db: float  # and in the suspect
+    change: Change
+
+    @property
+    def present(self) -> bool:
+        return min(self.before_db, self.after_db) > PRESENT_DB
+
+
+@dataclass(frozen=True)
+class Found:
+    type: str
+    scope: str
+    confidence: float
+    stem: str | None = None
+    amount: float | None = None  # tempo ratio, semitones, dB, or seconds for cuts and replaced parts
+    detail: str | None = None
+
+
+def share_db(part: float, whole: float) -> float:
+    return max(part - whole, ABSENT_DB)
+
+
+def _log(value: float) -> float:
+    """Small differences count when everything else is still."""
+    return float(np.log2(max(value, 0.0) + 0.05))
+
+
+def _logs(clues: Clues, names: tuple[str, ...]) -> Clues:
+    return {**clues, **{f"log_{n}": _log(clues[n]) for n in names}}
+
+
+def _own_tone(stem: Change, mix: Change) -> float:
+    """How much the tone curve of a stem differs from that of the whole mix."""
+    return float(np.sqrt(np.average((stem.tone_db - mix.tone_db) ** 2, weights=stem.weight)))
+
+
+def _middle(stems: list[Change], name: str) -> float:
+    return float(np.median([getattr(s, name) for s in stems]))
+
+
+def song_clues(comparison: Comparison, mix: Change, stems: dict[str, StemChange]) -> Clues:
+    """Clues for the changes that concern the whole song. Without stems, the mix stands in for them."""
+    parts = [s.change for s in stems.values() if s.present] or [mix]
+    gains = [p.gain_db for p in parts]
+    clues = {
+        "tempo": 100 * abs(float(np.log(comparison.tempo_ratio))),
+        "pitch": abs(comparison.pitch_semitones),
+        "cut": max((abs(c.missing) for c in comparison.cuts), default=0.0),
+        "replaced": max((b - a for a, b in comparison.different), default=0.0),
+        "gain": abs(mix.gain_db),
+        "stems_gain": abs(_middle(parts, "gain_db")),
+        "shared_gain": min(abs(g) for g in gains) if min(gains) * max(gains) > 0 else 0.0,
+        "gain_spread": max(gains) - min(gains),
+        "eq": mix.eq_db,
+        "stems_eq": _middle(parts, "eq_db"),
+        "own_tone": max(_own_tone(p, mix) for p in parts),
+        "unexplained": mix.unexplained_db,
+        "squeeze": -mix.squeeze,
+        "squeeze_fit": -mix.squeeze_fit,
+        "stems_squeeze": -_middle(parts, "squeeze"),
+        "stems_squeeze_fit": -_middle(parts, "squeeze_fit"),
+        "fill": mix.fill_db,
+        "stems_fill": _middle(parts, "fill_db"),
+        "least_fill": min(p.fill_db for p in parts),
+        "stem_came_or_went": max((abs(s.after_db - s.before_db) for s in stems.values() if not s.present), default=0.0),
+    }
+    return _logs(clues, ("tempo", "pitch", "cut", "replaced", "gain", "stems_gain", "gain_spread", "eq", "stems_eq",
+                         "own_tone", "unexplained", "squeeze", "stems_squeeze", "fill", "stems_fill", "least_fill"))
+
+
+def stem_clues(name: str, comparison: Comparison, mix: Change, stems: dict[str, StemChange]) -> Clues:
+    """Clues for a change to this stem alone: how it differs from the middle and from the strongest other stem."""
+    stem, me = stems[name], stems[name].change
+    others = [s.change for n, s in stems.items() if n != name and s.present]
+    clues = {
+        "before": stem.before_db,
+        "after": stem.after_db,
+        "came": max(0.0, stem.after_db - stem.before_db) if stem.before_db < PRESENT_DB + 8 else 0.0,
+        "went": max(0.0, stem.before_db - stem.after_db) if stem.after_db < PRESENT_DB + 8 else 0.0,
+        "tempo_or_pitch": min(100 * abs(float(np.log(comparison.tempo_ratio))), 5) + 2 * min(abs(comparison.pitch_semitones), 2),
+        "stem_came_or_went": max((abs(s.after_db - s.before_db) for s in stems.values() if not s.present), default=0.0),
+        "others_unexplained": _middle(others or [mix], "unexplained_db"),
+    }
+    here = stem.present and bool(others)
+    compared = dict.fromkeys(("gain", "level", "own_tone", "eq", "fill", "unexplained", "eq_above", "fill_above",
+                              "unexplained_above", "gain_lead", "tone_lead", "eq_lead", "fill_lead", "unexplained_lead",
+                              "tone_to_noise", "gain_to_noise", "fill_to_noise", "gain_to_tone"), 0.0)
+    if here:
+        usual_gain = _middle(others, "gain_db")
+        gain, tone = abs(me.gain_db - usual_gain), _own_tone(me, mix)
+
+        def lead(mine: float, theirs: list[float]) -> float:
+            return _log(mine) - _log(max(theirs))
+
+        compared = {
+            "gain": gain, "level": abs(me.level_db - _middle(others, "level_db")), "own_tone": tone,
+            "eq": me.eq_db, "fill": me.fill_db, "unexplained": me.unexplained_db,
+            "eq_above": me.eq_db - _middle(others, "eq_db"), "fill_above": me.fill_db - _middle(others, "fill_db"),
+            "unexplained_above": me.unexplained_db - _middle(others, "unexplained_db"),
+            "gain_lead": lead(gain, [abs(o.gain_db - usual_gain) for o in others]),
+            "tone_lead": lead(tone, [_own_tone(o, mix) for o in others]),
+            "eq_lead": lead(me.eq_db, [o.eq_db for o in others]),
+            "fill_lead": lead(me.fill_db, [o.fill_db for o in others]),
+            "unexplained_lead": lead(me.unexplained_db, [o.unexplained_db for o in others]),
+            "tone_to_noise": _log(tone) - _log(me.unexplained_db), "gain_to_noise": _log(gain) - _log(me.unexplained_db),
+            "fill_to_noise": _log(me.fill_db) - _log(me.unexplained_db), "gain_to_tone": _log(gain) - _log(tone),
+        }
+    return _logs({**clues, **compared, "compared": float(here)},
+                 ("gain", "level", "own_tone", "eq", "fill", "unexplained", "others_unexplained", "tempo_or_pitch"))
+
+
+@cache
+def load_rules(path: Path = RULES) -> dict[str, dict]:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def probability(rule: dict, clues: Clues) -> float:
+    """`rule` has a start value and a weight per clue."""
+    total = rule["start"] + sum(weight * clues[name] for name, weight in rule["weights"].items())
+    return float(1 / (1 + np.exp(-np.clip(total, -30, 30))))
+
+
+def _tone_detail(change: Change) -> tuple[float, str]:
+    """The strongest point of the tone curve among the pitches that carry sound."""
+    heard = np.where(change.weight > np.percentile(change.weight, 20), change.tone_db, 0)
+    top = int(np.abs(heard).argmax())
+    return round(float(heard[top]), 1), f"strongest around {round(float(SEMITONES[top]), -1):.0f} Hz"
+
+
+def classify(comparison: Comparison, mix: Change, stems: dict[str, StemChange],
+             rules: dict[str, dict] | None = None) -> list[Found]:
+    """All changes with a confidence above one half, the surest first. Without stems, a change to one of them is
+    only reported as a change to some stem."""
+    rules = rules or load_rules()
+    found = []
+    clues = song_clues(comparison, mix, stems)
+    usual_gain = _middle([s.change for s in stems.values() if s.present] or [mix], "gain_db")
+    amounts: dict[str, tuple[float | None, str | None]] = {
+        "tempo": (comparison.tempo_ratio, None), "pitch": (comparison.pitch_semitones, None),
+        "cut": (max((c.missing for c in comparison.cuts), key=abs, default=None), None),
+        "part_replaced": (round(sum(b - a for a, b in comparison.different), 2), None),
+        "gain": (round(usual_gain, 1), None), "eq": _tone_detail(mix),
+    }
+    chosen = rules["with_stems"] if stems else rules["mix_only"]
+    for kind in (SONG_TYPES if stems else SCOPES):
+        p = probability(chosen[kind], clues)
+        if p > SURE:
+            amount, detail = amounts.get(kind, (None, None))
+            found.append(Found(kind, SCOPES[kind], round(p, 3), amount=amount, detail=detail))
+    for name, stem in stems.items():
+        clues = stem_clues(name, comparison, mix, stems)
+        for kind in STEM_TYPES:
+            p = probability(chosen[kind], clues)
+            if p <= SURE:
+                continue
+            others = [s.change for n, s in stems.items() if n != name and s.present] or [mix]
+            amount, detail = (round(stem.change.gain_db - _middle(others, "gain_db"), 1), None) if kind == "stem_gain" else \
+                _tone_detail(stem.change) if kind == "stem_eq" else (None, None)
+            found.append(Found(kind, SCOPES[kind], round(p, 3), stem=name, amount=amount, detail=detail))
+    return sorted(found, key=lambda f: -f.confidence)

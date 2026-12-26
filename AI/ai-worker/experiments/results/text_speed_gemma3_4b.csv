@@ -1,0 +1,2 @@
+model,reports,median_seconds,median_tokens_in,median_tokens_out,slowest_seconds
+gemma3:4b,20,0.77,220.5,41.0,0.98

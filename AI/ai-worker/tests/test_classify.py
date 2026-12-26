@@ -1,0 +1,79 @@
+"""Naming changes: which stem, which scope (hand-made measures and generated sound, tests only)."""
+
+from dataclasses import replace
+
+import numpy as np
+import pytest
+
+from classify import SCOPES, StemChange, classify, load_rules, probability
+from compare import Comparison
+from measures import SEMITONES, SR, Change
+from report import report, scopes
+
+STILL = Comparison(tempo_ratio=1.0, pitch_semitones=0.0, gain_db=0.0, eq_db={}, dynamics_ratio=1.0, different=[], cuts=[],
+                   similarity=1.0)
+FLAT = np.zeros(len(SEMITONES))
+NOTHING = Change(level_db=0, gain_db=0, tone_db=FLAT, weight=FLAT + 1, eq_db=0, unexplained_db=0, squeeze=0, squeeze_fit=0,
+                 fill_db=0)
+
+
+def stems(**changes: Change) -> dict[str, StemChange]:
+    return {name: StemChange(-6, -6, changes.get(name, NOTHING)) for name in ("drums", "bass", "other", "vocals")}
+
+
+def test_nothing_changed_nothing_said() -> None:
+    assert classify(STILL, NOTHING, stems()) == []
+
+
+def test_all_stems_quieter_is_mastering() -> None:
+    quieter = replace(NOTHING, level_db=-4, gain_db=-4)
+
+    (found,) = classify(STILL, quieter, stems(drums=quieter, bass=quieter, other=quieter, vocals=quieter))
+
+    assert (found.type, found.scope, found.stem, found.amount) == ("gain", "master", None, -4)
+
+
+def test_one_stem_quieter_is_mixing_and_names_the_stem() -> None:
+    mix = replace(NOTHING, level_db=-0.8, unexplained_db=0.6, eq_db=0.5)
+    found = classify(STILL, mix, stems(vocals=replace(NOTHING, level_db=-5, gain_db=-5, unexplained_db=0.7, eq_db=0.3)))
+
+    assert ("stem_gain", "mix", "vocals", -5) in [(f.type, f.scope, f.stem, f.amount) for f in found]
+    assert {f.stem for f in found} == {"vocals"}
+
+
+def test_every_type_has_a_rule_for_both_methods() -> None:
+    rules = load_rules()
+
+    assert set(rules["with_stems"]) == set(rules["mix_only"]) == set(SCOPES)
+
+
+def test_a_rule_turns_clues_into_a_probability() -> None:
+    rule = {"start": -2.0, "weights": {"gain": 1.0}}
+
+    assert probability(rule, {"gain": 2.0, "other": 9.0}) == pytest.approx(0.5)
+    assert probability(rule, {"gain": 1e9}) == pytest.approx(1.0)
+
+
+def test_the_report_lists_changes_regions_and_metrics() -> None:
+    rng = np.random.default_rng(0)
+    y = np.zeros(20 * SR, dtype=np.float32)
+    for start in range(0, len(y) - SR, SR // 4):  # plucked notes
+        t = np.arange(SR) / SR
+        y[start:start + SR] += 0.05 * np.sin(2 * np.pi * 110 * 2 ** (rng.integers(0, 36) / 12) * t) * np.exp(-5 * t)
+    shorter = np.concatenate([y[:7 * SR], y[11 * SR:]])
+
+    result = report(y, shorter, with_stems=False)
+
+    assert "cut" in [c["type"] for c in result["changes"]]
+    assert result["scopes"]["edit"] > 0.5
+    (cut,) = result["regions"]["cuts"]
+    assert cut["missing"] == pytest.approx(4, abs=0.1)
+    assert result["metrics"]["loudness"]["original"]["lufs"] < 0
+    assert result["method"] == "mix_only"
+
+
+def test_a_scope_is_as_sure_as_its_surest_change() -> None:
+    quieter = replace(NOTHING, level_db=-4, gain_db=-4)
+    found = classify(STILL, quieter, stems(drums=quieter, bass=quieter, other=quieter, vocals=quieter))
+
+    assert scopes(found) == {"master": found[0].confidence}

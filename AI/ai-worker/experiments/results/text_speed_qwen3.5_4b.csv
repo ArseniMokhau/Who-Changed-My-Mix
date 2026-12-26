@@ -1,0 +1,2 @@
+model,reports,median_seconds,median_tokens_in,median_tokens_out,slowest_seconds
+qwen3.5:4b,20,0.91,223.5,45.0,1.18

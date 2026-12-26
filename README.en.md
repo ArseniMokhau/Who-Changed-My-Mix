@@ -93,6 +93,8 @@ The **dashboard** shows the chain status, totals, both forms and the latest resu
 │   └── frontend/            # Next.js dashboard (src/app, src/api, src/components, src/lib)
 ├── docs/
 │   ├── blockchain.pdf       # How the blockchain part works, with the code explained
+│   ├── system-guide.pdf     # How the whole system works and why, for beginners
+│   ├── model-guide.pdf      # The same for the audio model
 │   ├── design-b-verdict-first.png  # The dashboard design
 │   └── CHANGES.md           # Every change made between 20 and 29 November 2026
 ├── docker-compose.yml       # The whole project in one command (includes API/docker-compose.yml)
@@ -210,7 +212,11 @@ TypeORM creates and updates the tables itself (`synchronize: true`, development 
 
 The model (`model.py`, version v3) listens to 3-second segments and gives one yes/no answer per edit: `time_stretch`, `pitch_shift` and `resample` (a plain speed change, pitch included). It sees each segment as two spectrograms and a picture made for pitch. Reverb, strong echo, EQ, compression and MP3 are added to its training clips at random, so that it learns to ignore them. Each answer is averaged over up to 20 segments; above 0.5 the edit counts as found, so one file can have several. The `label` is the most likely edit and the score its average probability. The model often confuses the three edits, so the dashboard says "speed or pitch probably changed" and names the type only as the closest match. The older v2 (without the pitch picture) and v1 (one class per segment, only time-stretching and pitch-shifting) are still available with `MODEL_VERSION=v2` or `v1`. Results, methods and limits are in [EXPERIMENTS.md](AI/ai-worker/EXPERIMENTS.md); [docs/model-guide.pdf](docs/model-guide.pdf) explains the model and its code to beginners.
 
-`compare.py` compares a suspect file with its original and estimates the tempo, pitch, volume, EQ and dynamics changes and the parts that differ: `python compare.py original.wav suspect.wav`. It is not connected to the dashboard, because the registry stores only hashes, not audio.
+`compare.py` compares a suspect file with its original and estimates the tempo, pitch, volume, EQ and dynamics changes and the parts that differ: `python compare.py original.wav suspect.wav`. It is not connected to the dashboard yet.
+
+`report.py` goes further and names what was done between two versions: `python report.py original.wav suspect.wav`. It splits both files into drums, bass, vocals and the rest, compares each part and returns JSON with every change (type, stem, amount, confidence), the places that differ and all measures. `--no-stems` is much faster but cannot name the stem. On first use it downloads the separation model (Hybrid Demucs, 320 MB). `python find_stem.py mix.wav drums.wav` checks whether a stem is really in a mix. Methods and results: [EXPERIMENTS.md, section 15](AI/ai-worker/EXPERIMENTS.md#15-naming-the-changes-between-two-versions).
+
+`describe.py` turns such a report into sentences: `python report.py a.wav b.wav > report.json`, then `python describe.py report.json`. A small language model on your own computer words them, and a script checks every sentence against the report. A sentence that fails is replaced by a fixed one. It needs [Ollama](https://ollama.com) and once `ollama pull qwen3.5:4b` (3.3 GB). Without Ollama, or with `--no-llm`, the whole text consists of fixed sentences. Methods and results: [section 16](AI/ai-worker/EXPERIMENTS.md#16-a-text-from-a-language-model-checked-against-the-report).
 
 With the result the worker sends every analysed segment (`index`, `startSec`, `endSec` and the probability of each class) and the `modelVersion` (weights file name and when it was written). The summary logic is in `analysis_result.py`.
 
@@ -297,6 +303,9 @@ All settings are optional for local use.
 | `REDIS_HOST`, `REDIS_PORT` | API, AI worker | `localhost`, `6379` | Redis connection. |
 | `API_URL` | AI worker | `http://localhost:3000` | Where the worker posts its results. |
 | `MODEL_VERSION` | AI worker | `v3` | Which model to use: `v1`, `v2` or `v3`. |
+| `LLM_URL` | AI worker | `http://127.0.0.1:11434` | Where Ollama answers. Only for `describe.py`. |
+| `LLM_MODEL` | AI worker | `qwen3.5:4b` | Language model that words the report. |
+| `LLM_TIMEOUT_SEC` | AI worker | `120` | Longest wait for an answer. The first one also loads the model. |
 | `BLOCKCHAIN_RPC_URL` | API | `http://127.0.0.1:8545` | Chain node. |
 | `BLOCKCHAIN_DEPLOYMENT_FILE` | API | `../../BLOCKCHAIN/deployments/localhost.json` | Deployment file, relative to `API/main-api`. Reloaded when it changes. |
 | `BLOCKCHAIN_PRIVATE_KEY` | API | Hardhat test account #0, chain 31337 only | Registrar wallet. Required on any other chain. |
@@ -324,7 +333,7 @@ All settings are optional for local use.
 |---|---|---|
 | Blockchain | `cd BLOCKCHAIN` · `npm test` · `npm run typecheck` | 17 contract tests |
 | API | `cd API/main-api` · `npx jest` · `npm run build` | 91 unit tests. The standard copy tests need FFmpeg. |
-| AI worker | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `pip install -r requirements-train.txt` · `python -m pytest` · `python -m ruff check --line-length 125 analysis_result.py settings.py webhook.py detector.py edits.py dataset.py make_pool.py compare.py experiments tests` | 93 tests (webhook payload, segment summary, settings, detector, edit generator, test sets, thresholds, comparison, ranking of experiments). The edit tests need FFmpeg and SoX. |
+| AI worker | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `pip install -r requirements-train.txt` · `python -m pytest` · `python -m ruff check --line-length 125 analysis_result.py settings.py webhook.py detector.py edits.py dataset.py make_pool.py compare.py alignment.py loudness.py measures.py stems.py classify.py report.py find_stem.py facts.py describe.py check_text.py language_model.py experiments tests` | 165 tests (webhook payload, segment summary, settings, detector, edit generator, test sets, thresholds, comparison, loudness, naming changes, checked texts, version histories, ranking of experiments). The edit tests need FFmpeg and SoX. |
 | Frontend | `cd FRONTEND/frontend` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build` | 102 tests (headline, segment chart, result steps, stepper, formatting, wallet, checks before signing) |
 
 Run the frontend tests from PowerShell or cmd. From Git Bash the lower-case drive letter in the path makes Vitest load itself twice and fail.
@@ -335,6 +344,8 @@ Run the frontend tests from PowerShell or cmd. From Git Bash the lower-case driv
 
 - **Exact copies only on the chain.** The fingerprint is the SHA-256 of the file bytes, so re-encoding or trimming gives a different hash. Recognising edited versions is the AI's job.
 - **The AI misses many edits.** It listens only for speed and pitch changes. In our final test on 100 new songs it flagged 76% of files edited with librosa, 38% with pedalboard and 33% with ffmpeg. Of the files edited with two tools it was not trained on, it flagged 30% (SoX) and 18% (Audacity). It found about a quarter of the plain speed changes. The results differ a lot from song to song. So "no signs found" does not prove that a file is original.
+- **Naming changes was tested on synthetic versions only.** On 20 songs `report.py` found every cut, replaced part, tempo and pitch change, and the exact list of changes for 84% of the pairs. An equaliser or reverb on a single stem is found only about half of the time. Real studio sessions and stereo changes were not tested.
+- **The text can only be as good as the report.** `describe.py` checks its sentences against the report, not against the sound. On its own the language model worded 96% of the facts correctly. The text is in English.
 - **False alarms are rare but happen.** In the final test about 1% of the unedited files were flagged by mistake, nearly always the same one or two songs, and 0–2% in the strong echo of two churches. In an earlier test in a train station it was 5%. Real live recordings were not tested.
 - **A signature proves an account, not a person.** Whoever has the wallet's key can sign. The author's name is only text. Wallets that are contracts themselves are not supported.
 - **First come, first served.** A file can be registered once, in one track, by whoever signs it first.
@@ -353,6 +364,7 @@ Run the frontend tests from PowerShell or cmd. From Git Bash the lower-case driv
 
 ## Further documentation
 
+- [docs/system-guide.pdf](docs/system-guide.pdf): how the whole system works (contract, API, storage, signatures, dashboard, worker), then every change with the reasons, for beginners.
 - [docs/blockchain.pdf](docs/blockchain.pdf): how the blockchain part works, with the code explained, gas measurements and failure cases. It describes the state before the dashboard endpoints were added.
 - [docs/design-b-verdict-first.png](docs/design-b-verdict-first.png): the design the dashboard follows.
 - [docs/CHANGES.md](docs/CHANGES.md): every change made between 20 and 29 November 2026, with the reasons, tests and open items.

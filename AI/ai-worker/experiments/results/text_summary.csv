@@ -1,0 +1,5 @@
+split,model,reports,no_usable_answer,sentences,facts,facts_said_correctly,texts_without_any_problem,low,high
+branches,gemma3_4b,229,0,347,347,0.8905,0.8341,0.8043,0.8633
+branches,qwen3.5_4b,229,0,347,347,1.0,1.0,1.0,1.0
+tune,gemma3_4b,136,0,261,261,0.9617,0.9265,0.8947,0.9565
+tune,qwen3.5_4b,136,0,261,261,1.0,1.0,1.0,1.0

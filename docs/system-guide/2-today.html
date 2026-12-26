@@ -1,0 +1,170 @@
+<h2>What happens when you check a file</h2>
+<p>You drop a file on the dashboard. Two things start at once, one fast and one slow.</p>
+<ol>
+<li>The API saves the file and calculates its hash.</li>
+<li><b>Fast:</b> it looks the hash up among the registered songs. If the database says "registered", it also asks the blockchain, because the database could be wrong.</li>
+<li><b>Slow:</b> it puts a job in the queue. The job only says where the file is and which record it belongs to.</li>
+<li>You already get an answer, with the slow part marked as pending.</li>
+<li>The worker takes the job, listens to the song and sends the result back to the API.</li>
+<li>The dashboard asks again every few seconds until the result is there.</li>
+</ol>
+<pre><code>const fileHash = sha256Hex(file.buffer);
+const { match, song } = await this.songsService.findMatch(fileHash);
+...
+await this.audioQueue.add('analyze-mix', {
+  metadataId: savedMetadata.id,
+  filePath: storagePath,
+});</code></pre>
+<p>This is from <code>audio.service.ts</code>. The API does not wait for the worker. If ten people upload at once, the jobs line up and nobody's browser hangs.</p>
+
+<h3>The five possible answers of the chain check</h3>
+<table>
+<tr><th>Answer</th><th>Meaning</th></tr>
+<tr><td><code>REGISTERED</code></td><td>The chain confirms this exact file</td></tr>
+<tr><td><code>PENDING</code></td><td>Registered, but not on the chain yet</td></tr>
+<tr><td><code>NOT_REGISTERED</code></td><td>Nobody registered this exact file</td></tr>
+<tr><td><code>CHAIN_MISMATCH</code></td><td>The database says yes, the chain says no</td></tr>
+<tr><td><code>CHAIN_UNAVAILABLE</code></td><td>The chain does not answer right now</td></tr>
+</table>
+<p>The last two are separate on purpose. "The chain disagrees" is a warning. "The chain is asleep" only means: try again later.</p>
+
+<h2>The smart contract</h2>
+<p><code>AudioRegistry.sol</code> is one file with two lists: songs and versions. For a song it keeps the time and the account. For a version it keeps more:</p>
+<pre><code>struct VersionRecord {
+    uint64 registeredAt;    // time of the block, 0 = not registered
+    address author;         // the person who signed
+    bytes32 metadataHash;   // fingerprint of the description
+    bytes32[] parents;      // fingerprints of the versions it was made from
+}</code></pre>
+<p>Only one account may write: the <b>registrar</b>, which belongs to our API. Everybody can read.</p>
+<h3>The rules for a version</h3>
+<p>For each version in a transaction, the contract asks:</p>
+<ol>
+<li>Is it registered already? Then skip it.</li>
+<li>Is its fingerprint empty? Then reject it.</li>
+<li>Is every parent registered? If not, reject it.</li>
+<li>Was it really signed by the author it names? If not, reject it.</li>
+</ol>
+<pre><code>(address signer, ECDSA.RecoverError error, ) = ECDSA.tryRecover(digest, signature);
+if (error != ECDSA.RecoverError.NoError || signer != version.author) {
+    return (false, Rejection.WrongSignature);
+}</code></pre>
+<p><code>tryRecover</code> calculates from a signature which account made it. The result must be the author. So even our own server cannot write that somebody else made a version.</p>
+
+<h2>How something gets onto the chain</h2>
+<p>Our test chain makes a block every 12 seconds, like Ethereum. A web page must not wait that long. So the API saves the entry, answers at once, and a background job does the rest.</p>
+<div class="flow">
+<div><b>PENDING</b>Saved, waiting for the next transaction.</div><span>→</span>
+<div><b>SUBMITTED</b>Sent. Waiting for a block.</div><span>→</span>
+<div><b>CONFIRMED</b>Two blocks deep, and the chain knows it.</div>
+</div>
+<p>If a transaction gets lost, the entry goes back to PENDING. After three attempts it becomes FAILED, with the reason.</p>
+<p>The job is in <code>registration-batcher.ts</code>. It wakes up every five seconds and does two small things:</p>
+<pre><code>async tick(now = new Date()): Promise&lt;void&gt; {
+  await this.checkSubmitted(now);   // what happened to the transactions we sent?
+  await this.submitPending(now);    // send at most one new one
+}</code></pre>
+<h3>Why in groups?</h3>
+<p>Every transaction has a basic fee. Fifty versions in one transaction pay it once.</p>
+<table>
+<tr><th>Measured on our test chain</th><th class="n">Gas each</th></tr>
+<tr><td>One song</td><td class="n">47,113</td></tr>
+<tr><td>One version without parents, sent alone</td><td class="n">82,688</td></tr>
+<tr><td>The same in a group of 50</td><td class="n">60,603</td></tr>
+<tr><td>One version with one parent</td><td class="n">128,322</td></tr>
+<tr><td>One version with four parents</td><td class="n">205,408</td></tr>
+</table>
+<p>Parents cost storage on the chain, so the group size counts a version and each of its parents as one.</p>
+<h3>Children wait for their parents</h3>
+<p>If you register a mix and its master within a second, the master must not arrive first. <code>pickBatch</code> in <code>version-rules.ts</code> takes a version only if all its parents are already sent or stand earlier in the same group.</p>
+
+<h2>Tracks and versions</h2>
+<p>A <b>track</b> is a song as a project. It has <b>versions</b>. Each version is one file plus a description:</p>
+<table>
+<tr><th style="width:26%">Field</th><th>Example</th></tr>
+<tr><td>What it is</td><td><code>stem</code>, <code>mix</code>, <code>master</code> or <code>draft</code></td></tr>
+<tr><td>What changed</td><td><code>initial</code>, <code>edit</code>, <code>mix</code>, <code>master</code>, <code>metadata</code> or <code>other</code></td></tr>
+<tr><td>Parents</td><td>A mix can have four: drums, bass, guitar and vocals</td></tr>
+<tr><td>Author</td><td>A name and a wallet address</td></tr>
+<tr><td>Source, description</td><td>Free text, for example "Studio B, vocals 2 dB louder"</td></tr>
+</table>
+<p>The parents turn a list of files into a family tree. <code>history.ts</code> uses them to say "this is generation 3 of 5, and a newer version exists".</p>
+<h3>Two fingerprints per version</h3>
+<p>An MP3 contains sound and also labels: title, artist, cover picture. If somebody corrects a typo in the title, the file changes but the sound does not. So we calculate two hashes:</p>
+<ul>
+<li>the hash of the <b>file</b>, for "is this exactly the same file?"</li>
+<li>the hash of the <b>sound</b>. FFmpeg first turns every file into the same format (WAV, 44.1 kHz, 24 bit, no labels). We call this the <b>standard copy</b>.</li>
+</ul>
+<table>
+<tr><th>File hash</th><th>Sound hash</th><th>Conclusion</th></tr>
+<tr><td>same</td><td>same</td><td>The same file</td></tr>
+<tr><td>different</td><td>same</td><td>Only labels or packaging changed</td></tr>
+<tr><td>different</td><td>different</td><td>The sound changed</td></tr>
+</table>
+
+<h2>Signing a version</h2>
+<p>Signing takes two steps, because the server and the author each know something the other needs.</p>
+<ol>
+<li><b>Upload.</b> The author sends the file and the description. The API stores them and answers: "please sign this". The version now has the state <code>AWAITING_SIGNATURE</code> and counts for nothing yet.</li>
+<li><b>Sign.</b> The wallet shows the fields and the author agrees. The API checks the signature, and the version joins the waiting line for the chain.</li>
+</ol>
+<p>This is what gets signed (<code>version-signature.ts</code>):</p>
+<pre><code>Version: [
+  { name: 'fileHash', type: 'bytes32' },
+  { name: 'parents', type: 'bytes32[]' },
+  { name: 'metadataHash', type: 'bytes32' },
+  { name: 'author', type: 'address' },
+]</code></pre>
+<p>The description itself is not in the list, but its fingerprint is. If anybody later changes one letter of the description, the fingerprint no longer fits.</p>
+<div class="idea"><b>The browser checks before it signs.</b> The page calculates the hash of your file and of the description itself and compares them with what the server wants signed (<code>signing.ts</code>). If a broken or dishonest server asked for a signature under another file, the page would stop: "The server wants a signature for a different file. Nothing was signed."</div>
+<p>Signing is free. The author needs no coins, because our server sends the transaction and pays the gas.</p>
+
+<h2>The file storage</h2>
+<p>For each version we keep three objects: the uploaded file, the standard copy and the description as JSON. Each is <b>named after its own fingerprint</b>:</p>
+<pre><code>originals/3f9a…c1        the file as it was uploaded
+standard/77b0…e4.wav     the standard copy
+metadata/a215…90.json    the description</code></pre>
+<p>This simple idea does three jobs. The same file is never stored twice. Nothing gets overwritten by something with the same name. And anybody can check an object: calculate its hash and compare it with its name.</p>
+
+<h2>The integrity check</h2>
+<p>You upload any file, and the API tells you what it knows about it. Nothing is saved.</p>
+<ol>
+<li>Is there a signed version with this file hash? Answer: <code>EXACT_FILE</code>.</li>
+<li>If not, one with the same sound? Answer: <code>SAME_AUDIO</code>.</li>
+<li>If not: <code>NONE</code>.</li>
+</ol>
+<p>For each match it also tells who signed it, when, its place in the family tree, and then checks the evidence again:</p>
+<ul>
+<li>Does the chain say the same as our database, including author, description and parents? If somebody edits the database, this shows it.</li>
+<li>Are the three stored objects still <code>VALID</code>, or <code>CHANGED</code>, <code>MISSING</code> or <code>UNAVAILABLE</code>?</li>
+</ul>
+<p>We tested each of these cases by breaking things on purpose: we changed the author in the database, changed a stored file, deleted one and stopped the storage.</p>
+
+<h2>The dashboard and the worker</h2>
+<h3>Dashboard</h3>
+<p>There are two pages. The first checks files and registers originals. The second, <i>Versions</i>, creates tracks, uploads versions and signs them. All requests to the API are in <code>src/api</code>, the rules for texts and states in <code>src/lib</code>, and what you see in <code>src/components</code>. The rules are separate because they can then be tested without a browser.</p>
+<h3>Worker</h3>
+<p>The worker waits at the queue, analyses one file at a time and reports back:</p>
+<pre><code>job = redis_client.blpop(QUEUE_NAME, timeout=2)
+...
+analysis_result = await asyncio.to_thread(analyze_audio, file_path)
+...
+requests.post(settings.webhook_url, json=webhook_payload)</code></pre>
+<p>It reports failures too. Otherwise a broken file would stay "in progress" forever.</p>
+<p>The worker never touches the database, the storage or the chain. It gets a file and returns numbers. This keeps it easy to replace.</p>
+
+<h2>All addresses of the API</h2>
+<table>
+<tr><th style="width:46%">Address</th><th>What it does</th></tr>
+<tr><td><code>POST /api/songs</code>, <code>GET /api/songs</code>, <code>GET /api/songs/:id</code></td><td>Register and list originals</td></tr>
+<tr><td><code>POST /api/verifications</code>, <code>GET …</code>, <code>GET …/:id</code></td><td>Check a file with chain and model</td></tr>
+<tr><td><code>POST /api/tracks</code>, <code>GET /api/tracks</code></td><td>Create and list tracks</td></tr>
+<tr><td><code>GET /api/tracks/:id</code></td><td>A track with its family tree</td></tr>
+<tr><td><code>POST /api/tracks/:id/versions</code></td><td>Upload a version, get back what to sign</td></tr>
+<tr><td><code>PUT /api/versions/:id/signature</code></td><td>Hand in the signature</td></tr>
+<tr><td><code>GET /api/versions/:id</code>, <code>…/metadata</code></td><td>One version and its signed description</td></tr>
+<tr><td><code>POST /api/integrity-checks</code></td><td>Which version is this file?</td></tr>
+<tr><td><code>GET /api/blockchain</code></td><td>Is the chain awake?</td></tr>
+<tr><td><code>POST /audio/webhook/ai-result</code></td><td>Only for the worker</td></tr>
+</table>
+<p>Wrong input gives error 400 with a list of <i>all</i> problems, so you do not have to fix them one by one. An unknown id gives 404. If the storage, FFmpeg or the contract is missing, it is 503.</p>

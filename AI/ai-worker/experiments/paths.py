@@ -12,6 +12,7 @@ V3_POOLS = DATA / "pools-v3"
 ROOMS = DATA / "rooms" / "Audio"
 ECHOES = DATA / "echoes"
 FINAL_DATA = DATA / "final"
+HISTORIES = DATA / "histories"  # version histories with known changes
 RESULTS = WORKER / "experiments" / "results"
 PREDICTIONS = RESULTS / "predictions"
 FINAL_PREDICTIONS = RESULTS / "final"

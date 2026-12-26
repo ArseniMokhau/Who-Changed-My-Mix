@@ -1,0 +1,63 @@
+<section class="cover">
+<h1>How the system works</h1>
+<p>A guide to everything around the audio model of <i>Who changed my mix?</i>: the blockchain, the API, the file storage, signatures, the dashboard and the worker. It is written for someone who has not built such a system before. It first explains what exists today, then every change and why we made it that way.</p>
+<p>The audio model has its own guide, <code>docs/model-guide.pdf</code>.</p>
+<div class="toc"><!--TOC--></div>
+</section>
+
+<h2>What the system is for</h2>
+<p>A song is rarely finished in one step. Somebody records drums and bass, somebody adds vocals, somebody makes them louder, somebody masters the result. Weeks later there are twenty files with names like <code>final_v3_new.wav</code>, and nobody can say who changed what.</p>
+<p>The system answers three questions:</p>
+<table>
+<tr><th style="width:36%">Question</th><th>What answers it</th></tr>
+<tr><td>Which version is this file, who made it, and when?</td><td>The version registry: fingerprints and signatures on a blockchain</td></tr>
+<tr><td>What changed between two versions?</td><td>The comparison: it measures both files</td></tr>
+<tr><td>Was this file edited, if nobody has an earlier version?</td><td>The audio model. It listens to one file and makes a guess.</td></tr>
+</table>
+<div class="idea"><b>The main idea.</b> A blockchain can prove who registered a file and when. It cannot hear. A comparison can hear what changed, but it cannot prove who did it. The project needs both.</div>
+
+<h3>Words you will meet</h3>
+<table>
+<tr><th style="width:24%">Word</th><th>Meaning</th></tr>
+<tr><td>Hash, fingerprint</td><td>A short code calculated from a file. We use SHA-256. Change one bit of the file and the code is completely different. Nobody can calculate the file back from it.</td></tr>
+<tr><td>Blockchain, chain</td><td>A shared list of records. New ones are added in blocks, and old ones cannot be changed unnoticed.</td></tr>
+<tr><td>Smart contract</td><td>A small program that lives on the chain. Ours is called <code>AudioRegistry</code>.</td></tr>
+<tr><td>Transaction</td><td>A request that changes something on the chain. It costs a fee, called <b>gas</b>. Reading is free.</td></tr>
+<tr><td>Wallet</td><td>A program that keeps a secret key and signs with it, for example MetaMask.</td></tr>
+<tr><td>Signature</td><td>Proof that the owner of a key agreed to exactly this text.</td></tr>
+<tr><td>API</td><td>The program the dashboard talks to. It has fixed addresses such as <code>/api/tracks</code>.</td></tr>
+<tr><td>Queue</td><td>A waiting line for slow work.</td></tr>
+<tr><td>Off-chain</td><td>Stored somewhere else than on the blockchain.</td></tr>
+<tr><td>Parent</td><td>The version another version was made from.</td></tr>
+</table>
+
+<h2>The parts and how they talk</h2>
+<div class="flow">
+<div><b>Dashboard</b>Next.js, port 3001. What people see.</div><span>→</span>
+<div><b>API</b>NestJS, port 3000. Checks input and decides.</div><span>→</span>
+<div><b>Redis queue</b>Waiting line for the analysis.</div><span>→</span>
+<div><b>AI worker</b>Python. Listens to the file.</div>
+</div>
+<p>The API is in the middle. It also talks to three other places:</p>
+<table>
+<tr><th>Place</th><th>What is in it</th><th>Why there</th></tr>
+<tr><td>PostgreSQL (database)</td><td>Titles, states, results</td><td>Fast to search</td></tr>
+<tr><td>SeaweedFS (file storage)</td><td>The audio files of versions and their descriptions</td><td>Made for big files</td></tr>
+<tr><td>Blockchain (Hardhat)</td><td>Fingerprints, authors, times</td><td>Cannot be changed unnoticed</td></tr>
+</table>
+<div class="idea"><b>Why not put the songs on the blockchain?</b> Every computer in a chain keeps a copy of everything, so storage there is extremely expensive. A song has millions of bytes, a fingerprint has 32. The fingerprint is enough to prove later that a file is the same one.</div>
+
+<h3>Where to find what</h3>
+<table>
+<tr><th style="width:42%">Folder</th><th>Content</th></tr>
+<tr><td><code>BLOCKCHAIN/contracts</code></td><td>The smart contract, one file</td></tr>
+<tr><td><code>API/main-api/src/blockchain</code></td><td>The only code that talks to the chain</td></tr>
+<tr><td><code>API/main-api/src/storage</code></td><td>The only code that talks to the file storage</td></tr>
+<tr><td><code>API/main-api/src/songs</code></td><td>Registering originals</td></tr>
+<tr><td><code>API/main-api/src/versions</code></td><td>Tracks, versions, signatures, integrity check</td></tr>
+<tr><td><code>API/main-api/src/audio</code></td><td>Checking a file, the queue, the answers of the worker</td></tr>
+<tr><td><code>AI/ai-worker</code></td><td>The worker, the model, the comparison</td></tr>
+<tr><td><code>FRONTEND/frontend/src</code></td><td>The dashboard</td></tr>
+<tr><td><code>docker-compose.yml</code></td><td>Starts everything with one command</td></tr>
+</table>
+<p>Each outside system has exactly one folder that talks to it. If we change the storage tomorrow, we change one folder.</p>

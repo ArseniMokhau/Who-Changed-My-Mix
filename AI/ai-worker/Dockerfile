@@ -7,7 +7,7 @@ RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu 
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY *.py ./
+COPY *.py change_rules.json ./
 
 # Trained weights are not in Git; docker-compose.yml mounts AI/ai-worker/weights here.
 VOLUME /app/weights
