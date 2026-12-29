@@ -421,6 +421,55 @@ rules = RULES["several_steps"] if several else RULES["one_step"]</code></pre>
 <p><b>Did the results change?</b> No. We compared 170 pairs of files and let the model listen to 156 files, in both versions. Every number that both versions report is the same.</p>
 <div class="warn"><b>Which version is this guide about?</b> The full one. File names in the other chapters belong to it. Training and experiments only exist there.</div>
 
+<h2>Change 26: More questions before the article</h2>
+<p><b>The problem.</b> Our exams say <i>how often</i> the program is right. A reader of the article will ask more: how small may a change be? Does the program point to the right place? Does it only know the tools we tested with?</p>
+<p><b>What we did.</b> Five more tests in an own folder, <code>AI/ai-worker/article/</code>. For each one we first wrote down what we would do and what we would count, and only then started it. <b>The program itself was not touched.</b> The songs are old acquaintances, so this is no new exam. It is more like measuring a finished car: how fast, how far, how much fuel. All numbers are in <code>REPORT.md</code> in that folder.</p>
+<h3>How small may a change be?</h3>
+<p>Think of an eye test: the letters get smaller until you cannot read them. We took 45 songs and made the same change again and again, a little weaker each time: 97 versions of every song.</p>
+<pre><code># article/strength.py, from the weakest to the strongest
+"gain": (0.25, 0.5, 1, 2, 3, 6),        # dB, louder and quieter
+"tempo": (0.1, 0.25, 0.5, 1, 2),        # percent, faster and slower
+"cut": (0.1, 0.25, 0.5, 1, 2, 4),       # seconds</code></pre>
+<figure><img src="../../AI/ai-worker/article/results/strength_changes.png" alt="Share of pairs that are noticed and named, against the strength of the change"><figcaption>Every small picture is one kind of change, weak on the left and strong on the right. Blue: the right name. Orange: "something was changed". The dotted line is 90%.</figcaption></figure>
+<table>
+<tr><th>Nine of ten get the right name from</th><th class="n">Strength</th></tr>
+<tr><td>Volume of the song</td><td class="n">1 dB</td></tr>
+<tr><td>Equaliser on the song</td><td class="n">3 dB</td></tr>
+<tr><td>Cut or replaced part</td><td class="n">2 s</td></tr>
+<tr><td>Tempo</td><td class="n">2%</td></tr>
+<tr><td>Pitch</td><td class="n">half a semitone</td></tr>
+<tr><td>Reverb, and any change to one instrument</td><td class="n">never</td></tr>
+</table>
+<p><b>The surprise:</b> the program can <i>measure</i> much smaller changes. A cut of half a second was measured in all 45 songs, exact to a hundredth of a second. But in 44 of them the program said nothing about it, and once something wrong. Why? The rules that give the names learned from examples, and our examples were all clear ones: cuts of two seconds or more. It is like a guard who was only shown pictures of big dogs. A small dog walks past. He sees it, but he does not call it a dog.</p>
+<p>The same happens at the other end. One instrument made 9 dB louder or quieter is named less often (27%) than one changed by 3 dB (72%), probably because the examples ended at 6 dB.</p>
+<div class="idea"><b>What this is good for.</b> It shows where to improve next: give the rules examples with small and very large changes. For small cuts, tempo, pitch and volume the measuring is already good enough.</div>
+<h3>Does it point to the right place?</h3>
+<p>When one thing was cut or replaced, yes: the start is off by 0.05 seconds or less in the middle, and nothing was missed in 135 pairs. When several steps lie between two versions, 86% of the cuts and 75% of the replaced parts are placed within half a second. The others are missed or wrong, mostly when we compare with a very early version that has only some of the instruments.</p>
+<h3>Does it know other programs?</h3>
+<p>Our rules learned from one program (pedalboard) and were tested with another (SoX). So we made the same changes once more, with FFmpeg and with Audacity.</p>
+<table>
+<tr><th>Right name</th><th class="n">SoX</th><th class="n">FFmpeg</th><th class="n">Audacity</th></tr>
+<tr><td>Volume, equaliser, tempo and pitch of the song</td><td class="n">98 to 100%</td><td class="n">100%</td><td class="n">96 to 100%</td></tr>
+<tr><td>Compression</td><td class="n">76%</td><td class="n">89%</td><td class="n">69%</td></tr>
+<tr><td>Reverb</td><td class="n">67%</td><td class="n"><b>13%</b></td><td class="n">82%</td></tr>
+<tr><td>All nine kinds together</td><td class="n">78%</td><td class="n">70%</td><td class="n">78%</td></tr>
+</table>
+<p>The reverb of FFmpeg was special: we used the recorded echo of a real church. The program noticed it in every song, but called it reverb in only 6 of 45. All reverbs it had learned from came out of a computer.</p>
+<div class="warn"><b>We made a mistake here, and a strange number showed it.</b> In the first run FFmpeg's reverb was noticed in 0 of 90 pairs. Not even once, that cannot be. We opened the files and found no echo in them: one wrong setting (<code>dry=0</code>) had switched off the sound that goes into the filter. The program was right, nothing was changed! We repaired the script, wrote a test for it, made these 90 files again and kept the first answers. <b>When a result looks strange, check your own test first.</b></div>
+<h3>Other kinds of tempo and pitch tools</h3>
+<p>This part is about the listening model (v3), not about the comparison. Most programs change the tempo by cutting the sound into short pieces and overlapping them. Some work in another way: they take the sound apart into waves. We tried two of those, which no model had learned from.</p>
+<table>
+<tr><th>Edits by</th><th class="n">Found by v3</th><th class="n">Found by v2</th></tr>
+<tr><td>SoX (overlaps pieces)</td><td class="n">30%</td><td class="n">4%</td></tr>
+<tr><td>Audacity, normal (overlaps pieces)</td><td class="n">18%</td><td class="n">2%</td></tr>
+<tr><td>Audacity, high quality (waves)</td><td class="n">29%</td><td class="n">34%</td></tr>
+<tr><td>Signalsmith Stretch (waves)</td><td class="n">14%</td><td class="n">24%</td></tr>
+</table>
+<p><b>What this means.</b> We said that v3 is better with unknown tools. That is true for tools that overlap pieces, because v3 had one of that kind in its lessons. For the other kind it is not better than v2. We have to say it like that in the article.</p>
+<h3>A test that was no test</h3>
+<p>A plain speed change is like playing a record faster. We had listed SoX and Audacity as "unknown tools" for this too. Now we subtracted their files from each other, and nearly nothing was left: both programs make the same file. The one that v3 learned from was the same as well. So for speed changes these tools were never unknown. The numbers stay right, but they only show that v3 works on new <i>songs</i>.</p>
+<div class="warn"><b>Know the limits.</b> Every test here has exactly one change, made by a program on 40 seconds of music. Real sessions are messier. And the sentences of the language model still have to be read by two people; the sheets are ready in <code>article/readers/</code>.</div>
+
 <h2>Where the model stands in the app</h2>
 <p>The app uses <b>v3</b>. The pictures in this section were made with v2, but the weak points are the same.</p>
 <figure><img src="strength.png" alt="Share of files flagged against the size of the edit"><figcaption>How many files are flagged (up) for small and large edits (sideways). Orange is v2, grey is v1. The coloured band shows the best and the worst of the three models. The dashed line marks 90%.</figcaption></figure>

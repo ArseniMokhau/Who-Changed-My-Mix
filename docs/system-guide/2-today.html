@@ -135,7 +135,7 @@ metadata/a215…90.json    the description</code></pre>
 </ol>
 <p>For each match it also tells who signed it, when, its place in the family tree, and then checks the evidence again:</p>
 <ul>
-<li>Does the chain say the same as our database, including author, description and parents? If somebody edits the database, this shows it.</li>
+<li>Does the chain say the same as our database about the author, the parents and the <b>fingerprint</b> of the description? If somebody edits one of these, this shows it. If somebody edits only the <b>text</b> of the description in the database, it does not (see change 16).</li>
 <li>Are the three stored objects still <code>VALID</code>, or <code>CHANGED</code>, <code>MISSING</code> or <code>UNAVAILABLE</code>?</li>
 </ul>
 <p>We tested each of these cases by breaking things on purpose: we changed the author in the database, changed a stored file, deleted one and stopped the storage.</p>

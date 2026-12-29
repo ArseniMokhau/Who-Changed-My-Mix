@@ -4,7 +4,7 @@
 <tr><td>Contract</td><td class="n">17</td><td>Foreign signature, unknown parent, one bad version among good ones</td></tr>
 <tr><td>API</td><td class="n">111</td><td>Rules, batches, signatures, standard copies, integrity check, comparisons</td></tr>
 <tr><td>Dashboard</td><td class="n">117</td><td>Texts for every state, checks before signing, history, comparison page</td></tr>
-<tr><td>Worker</td><td class="n">197</td><td>Edits, model, lining up two versions, naming changes, checking texts, comparing approaches, comparison jobs</td></tr>
+<tr><td>Worker</td><td class="n">214</td><td>Edits, model, lining up two versions, naming changes, checking texts, comparing approaches, comparison jobs</td></tr>
 </table>
 <p>These tests check single parts. We also ran the whole path once with real signatures: upload, sign, wait for the chain, check, then break things and check again. For the comparisons we registered eight versions of a test song with three authors and looked at every page in a real browser: light, dark and as narrow as a phone.</p>
 <p>Business rules are plain functions without database or network. <code>pickBatch</code>, for example, gets a list and returns a list. That is why they are easy to test.</p>
@@ -12,6 +12,7 @@
 <h2>What the system cannot do</h2>
 <ul>
 <li><b>First come, first served.</b> Whoever signs a file first is its author for the system. The chain proves the time, not the truth.</li>
+<li><b>An edited text in the database is not noticed.</b> The check looks at the fingerprint of the description and at the stored original of it, not at the copy of the text in the database (change 16).</li>
 <li><b>No accounts.</b> Everybody who reaches the API can upload. Uploads that are never signed are not cleaned up.</li>
 <li><b>The test chain forgets.</b> It lives in memory. After a restart everything shows <code>CHAIN_MISMATCH</code> until it is registered again.</li>
 <li><b>Public test key.</b> The server uses a key that every Hardhat user knows. That is fine on a laptop and nowhere else.</li>
