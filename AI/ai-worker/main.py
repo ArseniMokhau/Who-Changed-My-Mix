@@ -9,6 +9,7 @@ import requests
 from webhook import build_webhook_payload
 from settings import load_settings
 from comparison_job import run_comparison_job
+from heartbeat import start_heartbeat
 
 
 settings = load_settings()
@@ -84,6 +85,7 @@ async def process_queue():
 @asynccontextmanager
 async def lifespan(app: FastAPI):
 
+    start_heartbeat(redis_client, settings.weights)
     asyncio.create_task(process_queue())
 
     yield

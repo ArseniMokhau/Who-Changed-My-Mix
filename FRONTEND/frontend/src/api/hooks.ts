@@ -12,6 +12,7 @@ import {
   proposeVersion,
   sendSignature,
 } from './versions';
+import { getWorkerStatus } from './worker';
 import { requestSignature } from '@/lib/signing';
 import type { Version } from './types';
 import { createVerification, getVerification, listVerifications } from './verifications';
@@ -29,10 +30,15 @@ const keys = {
   tracks: ['tracks'] as const,
   track: (id: string) => ['tracks', id] as const,
   comparison: (id: string) => ['comparisons', id] as const,
+  worker: ['worker'] as const,
 };
 
 export function useChainStatus() {
   return useQuery({ queryKey: keys.chain, queryFn: getChainStatus, refetchInterval: 5_000 });
+}
+
+export function useWorkerStatus() {
+  return useQuery({ queryKey: keys.worker, queryFn: getWorkerStatus, refetchInterval: 5_000 });
 }
 
 export function useSongs() {

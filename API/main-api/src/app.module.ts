@@ -5,6 +5,7 @@ import { AudioModule } from './audio/audio.module';
 import { ComparisonsModule } from './comparisons/comparisons.module';
 import { SongsModule } from './songs/songs.module';
 import { VersionsModule } from './versions/versions.module';
+import { WorkerModule } from './worker/worker.module';
 import { loadConnectionSettings } from './config/connections';
 
 const connections = loadConnectionSettings();
@@ -26,6 +27,7 @@ const connections = loadConnectionSettings();
     SongsModule,
     VersionsModule,
     ComparisonsModule,
+    WorkerModule,
   ],
 })
 export class AppModule {}

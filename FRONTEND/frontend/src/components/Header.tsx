@@ -1,9 +1,23 @@
 'use client';
 
 import Link from 'next/link';
-import { useChainStatus } from '@/api/hooks';
+import { useChainStatus, useWorkerStatus } from '@/api/hooks';
+import { workerPill, type PillView } from '@/lib/worker';
 import { Logo } from './icons';
 import { linkClass } from './ui';
+
+function Pill({ tone, text, title, busy = false }: PillView & { busy?: boolean }) {
+  return (
+    <p
+      role="status"
+      title={title}
+      className={`inline-flex min-h-9 items-center gap-2 rounded-full px-3 text-sm font-medium ${tone}`}
+    >
+      <span aria-hidden="true" className={`h-2 w-2 rounded-full bg-current ${busy ? 'animate-pulse' : ''}`} />
+      {text}
+    </p>
+  );
+}
 
 function ChainPill() {
   const { data, isPending, isError, error } = useChainStatus();
@@ -28,19 +42,14 @@ function ChainPill() {
     title = data.contractAddress ? `AudioRegistry ${data.contractAddress} on chain ${data.chainId}` : undefined;
   }
 
-  return (
-    <p
-      role="status"
-      title={title}
-      className={`inline-flex min-h-9 items-center gap-2 rounded-full px-3 text-sm font-medium ${tone}`}
-    >
-      <span
-        aria-hidden="true"
-        className={`h-2 w-2 rounded-full bg-current ${isPending ? 'animate-pulse' : ''}`}
-      />
-      {text}
-    </p>
-  );
+  return <Pill tone={tone} text={text} title={title} busy={isPending} />;
+}
+
+function WorkerPill() {
+  const { data, isPending, isError } = useWorkerStatus();
+  if (isError) return null; // the chain already says that the API is unreachable
+  const view = data ? workerPill(data) : { tone: 'bg-neutral-bg text-neutral-fg', text: 'Checking AI worker…' };
+  return <Pill {...view} busy={isPending} />;
 }
 
 export function Header() {
@@ -65,6 +74,7 @@ export function Header() {
             Check a file
           </Link>
           <ChainPill />
+          <WorkerPill />
         </nav>
       </div>
     </header>

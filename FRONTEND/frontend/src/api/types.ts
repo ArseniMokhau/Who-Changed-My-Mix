@@ -94,6 +94,15 @@ export interface ChainStatus {
   error: string | null;
 }
 
+export interface WorkerStatus {
+  alive: boolean;
+  /** Null when the worker never ran, or when the queue cannot be reached. */
+  lastSeenAt: string | null;
+  modelVersion: string | null;
+  jobsWaiting: number | null;
+  error: string | null;
+}
+
 export type ArtifactType = 'stem' | 'mix' | 'master' | 'draft';
 
 export type ChangeType = 'initial' | 'edit' | 'mix' | 'master' | 'metadata' | 'other';
