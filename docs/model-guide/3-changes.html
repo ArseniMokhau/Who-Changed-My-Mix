@@ -470,6 +470,33 @@ rules = RULES["several_steps"] if several else RULES["one_step"]</code></pre>
 <p>A plain speed change is like playing a record faster. We had listed SoX and Audacity as "unknown tools" for this too. Now we subtracted their files from each other, and nearly nothing was left: both programs make the same file. The one that v3 learned from was the same as well. So for speed changes these tools were never unknown. The numbers stay right, but they only show that v3 works on new <i>songs</i>.</p>
 <div class="warn"><b>Know the limits.</b> Every test here has exactly one change, made by a program on 40 seconds of music. Real sessions are messier. And the sentences of the language model still have to be read by two people; the sheets are ready in <code>article/readers/</code>.</div>
 
+<h2>Change 27: The guard learns about small dogs</h2>
+<p><b>The problem.</b> Change 26 showed that the program sees small changes but says nothing about them. A cut of half a second was measured to a hundredth of a second, and the text still said "No changes were found".</p>
+<p><b>What we did.</b> The learned rules stay as they are. Behind them we put one very simple rule: if the measured value is too big to be an accident, say it.</p>
+<pre><code># classify.py: percent, semitones, seconds
+MEASURED_LIMITS = {"tempo": 0.3, "pitch": 0.15, "cut": 0.3}</code></pre>
+<h3>The logic behind it</h3>
+<table>
+<tr><th style="width:36%">Decision</th><th>Why</th></tr>
+<tr><td>Only tempo, pitch and cuts</td><td>An untouched copy measures 0 here. Volume is different: a song that is only saved as MP3 already seems 0.5 dB quieter. A rule for volume would accuse innocent copies.</td></tr>
+<tr><td>The limits come from the 20 practice songs</td><td>We looked for the biggest value that appears although nothing of this kind was changed (0.27% and 0.10 semitones), and went a bit above it.</td></tr>
+<tr><td>"measured" instead of "87% sure"</td><td>The percentage belongs to the learned rule, and this rule stayed silent. A made-up number would be a lie.</td></tr>
+<tr><td>Written down before the test: what makes us stop</td><td>If more than 1% of the harmless copies had been flagged on top, we would have thrown the idea away. It is easy to like your own idea too much afterwards.</td></tr>
+</table>
+<h3>The test</h3>
+<p>100 songs that this part of the program had never heard, 33 versions of each, 3,300 pairs.</p>
+<table>
+<tr><th>Right name</th><th class="n">Before</th><th class="n">Now</th></tr>
+<tr><td>Cut of 0.5 s</td><td class="n">0%</td><td class="n"><b>100%</b></td></tr>
+<tr><td>Cut of 1 s</td><td class="n">68%</td><td class="n"><b>100%</b></td></tr>
+<tr><td>Tempo, 0.5%</td><td class="n">0%</td><td class="n"><b>100%</b></td></tr>
+<tr><td>Tempo, 1%</td><td class="n">1.5%</td><td class="n"><b>100%</b></td></tr>
+<tr><td>Pitch, a quarter of a semitone</td><td class="n">5%</td><td class="n"><b>100%</b></td></tr>
+<tr><td>Harmless copies that are flagged</td><td class="n">19.7%</td><td class="n">19.7%</td></tr>
+</table>
+<div class="warn"><b>One new mistake.</b> A cut of only 0.1 s is called "tempo" in 77 of 100 songs. Think of a film that lost a few pictures: if you only look at the total length, it seems to run a little faster. Before, the program said nothing here. We could move the limit now, but then we would fit it to the exam, and the exam would be worth nothing.</div>
+<div class="warn"><b>And an old one that we did not know.</b> Look at the last row. One of five harmless copies is flagged, before and now. In our last exam it was 2.5%. The difference is the music: the rules learned from MUSDB18, and these songs are from another collection. Maybe the reason is that our MUSDB18 files were compressed before, so saving them again changes little. We did not test that. The lesson: <b>a good number holds for the kind of data it was measured on.</b></div>
+
 <h2>Where the model stands in the app</h2>
 <p>The app uses <b>v3</b>. The pictures in this section were made with v2, but the weak points are the same.</p>
 <figure><img src="strength.png" alt="Share of files flagged against the size of the edit"><figcaption>How many files are flagged (up) for small and large edits (sideways). Orange is v2, grey is v1. The coloured band shows the best and the worst of the three models. The dashed line marks 90%.</figcaption></figure>
