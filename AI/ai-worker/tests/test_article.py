@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 from article.common import drawn_again
-from article.engines import share_found
+from article.engines import differences, share_found
 from article.places import moved, overlap
 from article.readers import kappa, spread
 from article.second_tool import CURVE_HZ, curve_of_sox
@@ -133,3 +133,9 @@ def test_the_share_found_keeps_to_the_allowed_false_alarms() -> None:
     assert share_found(edited, unedited, 0.05, np.ones(5), ones) == pytest.approx(3 / 5)  # the limit is 0.94
     assert share_found(edited, unedited, 0.01, np.ones(5), ones) == pytest.approx(2 / 5)  # 0.98
     assert share_found(np.full(5, 0.99), np.full(100, 0.99), 0.05, np.ones(5), ones) == 0.0
+
+
+def test_a_difference_keeps_its_group_and_its_range() -> None:
+    draws = np.linspace(-1, 3, 101).reshape(-1, 1, 1)
+    assert differences([{"engine": "sox"}], ("rank",), np.array([[1.0]]), draws) == [
+        {"engine": "sox", "rank": 1.0, "rank_low95": -0.9, "rank_high95": 2.9}]

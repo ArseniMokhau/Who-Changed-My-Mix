@@ -227,9 +227,17 @@ def measures(a: Answers, weights: np.ndarray) -> np.ndarray:
                      for m in a.groups.values()])
 
 
+def differences(groups: list[dict], names: tuple[str, ...], value: np.ndarray, draws: np.ndarray) -> list[dict]:
+    """Every draw has the same songs for both models. Added after the answers were seen."""
+    low, high = np.percentile(draws, [2.5, 97.5], axis=0)
+    return [group | {k: v for j, name in enumerate(names) for k, v in ((name, round(value[i, j], 4)), (f"{name}_low95", round(low[i, j], 4)),
+                                                                       (f"{name}_high95", round(high[i, j], 4)))}
+            for i, group in enumerate(groups)]
+
+
 def score() -> None:
     names = ("rank", "flagged", "right_edits", *(f"found_at_{100 * rate:.0f}_percent_false_alarms" for rate in FALSE_ALARMS))
-    table = []
+    table, whole, drawn = [], {}, {}
     for method in METHODS:
         rows = [old + new for old, new in zip(read_seeds(method), new_answers(method), strict=True)]
         seeds = [prepare(r) for r in rows]
@@ -240,6 +248,7 @@ def score() -> None:
         for _ in range(DRAWS):
             weights = np.bincount(rng.integers(0, len(which), len(which)), minlength=len(which))[index].astype(float)
             draws.append(np.mean([measures(a, weights) for a in seeds], axis=0))
+        whole[method], drawn[method] = value, np.array(draws)
         low, high = np.percentile(draws, [2.5, 97.5], axis=0)
         for i, ((tool, edits), files) in enumerate(seeds[0].groups.items()):
             line = {"method": method, "seeds": len(seeds), "engine": tool, "edits": edits, "songs": len(which), "files": len(files)}
@@ -248,6 +257,8 @@ def score() -> None:
             table.append(line)
         print(json.dumps([{k: r[k] for k in ("method", "engine", "edits", *names)} for r in table if r["method"] == method], indent=0))
     write_csv(RESULTS / "engines_summary.csv", table)
+    groups = [{k: r[k] for k in ("engine", "edits")} for r in table if r["method"] == "v3"]
+    write_csv(RESULTS / "engines_v3_minus_v2.csv", differences(groups, names, whole["v3"] - whole["v2"], drawn["v3"] - drawn["v2"]))
 
 
 def main() -> None:
