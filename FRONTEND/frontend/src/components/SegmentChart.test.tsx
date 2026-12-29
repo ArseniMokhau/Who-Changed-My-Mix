@@ -25,7 +25,7 @@ describe('SegmentChart', () => {
   it('describes every bar in text: time range, class and confidence', () => {
     const html = renderToStaticMarkup(<SegmentChart segments={SEGMENTS} score={0.6} />);
 
-    expect(html).toContain('0:00–0:03: Original, 90% confidence');
+    expect(html).toContain('0:00–0:03: No signs found, 90% confidence');
     expect(html).toContain('0:03–0:06: Time-stretch, 90% confidence');
     expect(html).toContain('0:06–0:09: Pitch-shift, 80% confidence');
   });
@@ -40,9 +40,16 @@ describe('SegmentChart', () => {
   it('shows a text legend for the three classes', () => {
     const html = renderToStaticMarkup(<SegmentChart segments={SEGMENTS} score={0.6} />);
 
-    for (const name of ['Original', 'Time-stretch', 'Pitch-shift', 'Bar height = model confidence']) {
+    for (const name of ['– = No signs found', 'Time-stretch', 'Pitch-shift', 'Bar height = model confidence']) {
       expect(html).toContain(name);
     }
+  });
+
+  it('never calls a file an original, because the model does not know what is registered', () => {
+    const html = renderToStaticMarkup(<SegmentChart segments={SEGMENTS} score={0.6} />);
+
+    expect(html).not.toContain('Original');
+    expect(html).not.toContain('>O<');
   });
 
   it('lists only the classes the model knows in the legend', () => {
