@@ -6,7 +6,51 @@ Written on 29 December 2026. The protocol of every part was committed before its
 
 <!-- SUMMARY -->
 
-<!-- A1 -->
+## A1. How small may a change be and still be named?
+
+**From about 1 dB of volume, 3 dB of equaliser, a 2 s cut, 2 % of tempo or half a semitone of pitch, nine of ten changes get the right name. Reverb and changes to one stem never reach that share.** 4,365 new pairs of 45 songs, each with exactly one change to the full mix, made with SoX.
+
+The smallest strength from which at least 90 % (50 %) of the pairs succeed, at this and every larger strength. "–" means not reached at any tested strength.
+
+| Change | Tested | Right name, 90 % | Right name, 50 % | Noticed at all, 90 % |
+|---|---|---|---|---|
+| Volume, up and down | 0.25–6 dB | 1 dB | 1 dB | 1 dB |
+| Equaliser, up / down | 0.5–6 dB | 3 / 3 dB | 2 / 2 dB | 2 / 3 dB |
+| Compression 1.5:1 | threshold 6–24 dB below the peak | – | – | 12 dB |
+| Compression 2:1 | the same | 24 dB | 18 dB | 12 dB |
+| Compression 4:1 | the same | 18 dB | 18 dB | 12 dB |
+| Reverb | 30–6 dB below the dry sound | – | 6 dB | 12 dB |
+| Volume of a stem, up / down | 0.5–9 dB | – / – | – / – | 2 / 2 dB |
+| Equaliser on a stem, up / down | 2–12 dB | – / – | 6 dB / – | 6 / 12 dB |
+| Reverb on a stem | 30–6 dB below the dry stem | – | 6 dB | 6 dB |
+| Cut | 0.1–4 s | 2 s | 1 s | 2 s |
+| Replaced part | 0.25–4 s | 2 s | 1 s | 2 s |
+| Tempo, up and down | 0.1–2 % | 2 % | 2 % | 2 % |
+| Pitch, up and down | 5–100 cents | 50 cents | 50 cents | 25 cents |
+
+*Right name:* the right type, and for a stem the right stem. *Noticed:* any name, or the yes-or-no model says "changed". The strengths are steps, so the true limit lies between a step and the one before it.
+
+![Share of the pairs that are noticed and named, for every strength](results/strength_changes.png)
+
+- **The program measures much smaller changes than it names.** This was looked at after the results were seen (`article.reasons`, 990 pairs):
+
+  | Change | Error of the measured value, median (90 % within) | Got the right name |
+  |---|---|---|
+  | Volume, 0.5 dB | 0.0 dB (0.0) | 0 of 90 |
+  | Cut, 0.5 s | 0.01 s (0.01) | 0 of 45 |
+  | Tempo, 0.5 % | 0.00 points (0.01) | 0 of 90 |
+  | Tempo, 1 % | 0.00 points (0.01) | 4 of 90 |
+  | Pitch, 10 cents | 1 cent (2) | 0 of 90 |
+
+  The reason is not the measuring but the learned rules. They saw only clear changes: cuts from 2 s, equalisers from 2 dB, whole semitones. Below that they stay silent. The numbers are in the report of the program, but no name points to them.
+- **A cut of half a second is the worst case:** it is measured in all 45 songs, but the program names something in only one, and there the wrong thing. Shorter cuts are noticed more often (78 % at 0.1 s, 98 % at 0.25 s), because the program does not recognise them as cuts, and the shifted sound then looks changed. At 0.25 s it often gives a wrong name, mostly "part replaced" (16 of 45).
+- **A very strong volume change of a stem is named less often than a medium one:** 72 % at 3 dB, 27 % at 9 dB (both directions together). It is still noticed (98 %). The rules learned from 2 to 6 dB. The program measures the 9 dB, with a median error of 1.0 dB, but no rule fits. In 10 of the 90 pairs it also wrongly thought that several steps lie in between. One stem is much weaker than the others: "other" was named in 1 of 22 pairs at 9 dB.
+- **Equaliser on a stem** hardly gets better with strength (33 % at 2 dB, about 50 % from 6 dB). It depends on the stem: 19 of 22 for the vocals, 9 of 22 for "other" (at 6, 9 and 12 dB alike).
+- **Places in this test:** the start of cuts of 1, 2 and 4 s has a median error of 0.08, 0.06 and 0.04 s, that of replaced parts 0.03, 0.02 and 0.02 s. 90 % are within 0.12 and 0.05 s.
+- **Amounts:** volume, tempo, pitch and cuts are exact when they are named. An equaliser on the mix is off by 1.2 to 1.4 dB in the middle at 6 dB, one on a stem by 3.2 to 3.5 dB at 12 dB.
+- **Always one clear change to a finished mix.** With several changes at once the program finds fewer (section 18 of EXPERIMENTS.md).
+
+Files: `strength_changes_limits.csv`, `strength_changes_summary.csv` (every strength with its range), `strength_changes_pairs.csv`, `strength_changes_reasons.csv`. Commands: `python -m article.strength make`, then `separate`, `measure`, `score`; `python -m article.reasons`; `python -m article.figures`.
 
 ## A2. Is the place of a change right?
 
