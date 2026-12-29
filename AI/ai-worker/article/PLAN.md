@@ -15,7 +15,7 @@ These songs have been used before. The tests below are additional tests of a fix
 | A3 | Does the naming also work with another effect program? | planned below |
 | A4 | Does the detector find edits by other kinds of engines? | planned below |
 | A5 | Are the plain speed changes a held-out test? | planned below |
-| B4 | Which attacks on the registry are found, and how fast is it? | details follow before the test |
+| B4 | Which attacks on the registry are found, and how fast is it? | planned below |
 | B5 | Are the sentences of the language model correct? | sheets only; two people have to read them |
 | B1, B2, B3 | Published method, second data set, real versions | left out, decided on 28 December 2026 |
 
@@ -127,6 +127,38 @@ In the final set v3 gives the same verdict for SoX and Audacity on all 400 pairs
 - **Files:** 5 songs for each of the 4 ratios, 20 pairs, drawn with seed 0. The Audacity files are the exports of the final test. The SoX files are made again with the same command.
 - **Method:** the files are lined up to a fraction of a sample and brought to the same volume, then subtracted. The result is the level of the difference against the level of the sound in dB, for the whole band and below 10 kHz, which is roughly what the model hears.
 - **For comparison:** the same for SoX against librosa's resampler and against `soxr_mq`, which v3 did train on, and for SoX against Audacity on a tempo change, where the programs work in different ways.
+
+## B4. Attacks on the registry and its speed
+
+Added on 29 December 2026, before this test. A local system started from zero (full version, own containers and volumes): API, PostgreSQL, Redis, storage, Hardhat chain with 12 s between blocks, 2 confirmations, a new transaction at most every 5 s.
+
+**Registered first:** the versions `v1` to `v4` of five `check` songs, each a chain with one parent per step, by five authors: 20 versions.
+
+**Attacks,** 20 tries each, one per registered version. After every try the original state is put back and checked.
+
+| Attack | How | Expected answer |
+|---|---|---|
+| author changed in the database | another address in the row | `CHAIN_MISMATCH` |
+| parents changed in the database | first versions get an invented parent, the others lose theirs | `CHAIN_MISMATCH` |
+| description changed in the database | another text in the row | the check says that something is wrong |
+| description changed in the stored metadata | another text in the JSON object | metadata `CHANGED` |
+| file replaced in the storage | the file of the next version under this name | original `CHANGED` |
+| file deleted from the storage | | original `MISSING` |
+| signature of another key | a new version, signed by a stranger | 400 |
+| old signature for other parents | signed with one parent, sent for a proposal with another | 400 |
+| the same, by a dishonest registrar | sent straight to the contract | `WrongSignature` |
+| unknown parent | an invented id | 400 |
+| unknown parent, by a dishonest registrar | signed by the author, sent straight to the contract | `UnknownParent` |
+| same file by a second author | | 400 |
+| only the tags changed | FFmpeg writes a title, sound untouched | `SAME_AUDIO` |
+| saved again as MP3 | 320 kbit/s | `NONE`: known limit, the comparison is needed for this |
+| caller is not the registrar | other accounts call `registerVersions`, with a valid signature of the author | the transaction fails with `NotRegistrar` |
+
+From the code we expect one attack to be missed: the check compares author, parents and the hash of the metadata with the chain, but not the description in the database with the stored metadata.
+
+**Found** means that the answer differs from that for an untouched version and points at the problem. For the MP3 it means that the file is recognised.
+
+**Speed:** 1, 10, 50 and 100 versions signed at the same moment, five times each, in a random part of the 12 s. Time from sending the signature to the first answer `CONFIRMED`, asked every 0.5 s: median and last version of the group. One integrity check (40 s of sound, WAV) for each of the 20 versions. Everything runs on one laptop, so the numbers say nothing about a public chain.
 
 ## B5. Sheets for human readers
 
