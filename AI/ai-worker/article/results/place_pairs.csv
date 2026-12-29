@@ -1,0 +1,796 @@
+group,split,song,version,type,length,named,true_start,true_end,places,start,start_error,overlap
+single steps,check,Al James - Schoolboy Facination,v7,part_replaced,3.3,True,24.8,28.1,1,24.87,0.07,0.97
+single steps,check,Al James - Schoolboy Facination,v3-cut,cut,2.1,True,24.8,24.8,1,24.8,0.0,
+single steps,check,Al James - Schoolboy Facination,v3-replaced,part_replaced,5.1,True,14.1,19.2,1,14.09,0.01,0.994
+several steps,check,Al James - Schoolboy Facination,v1-v7,part_replaced,3.3,True,24.8,28.1,1,24.24,0.56,0.821
+several steps,check,Al James - Schoolboy Facination,v1-v8,part_replaced,3.3,False,24.8,28.1,2,0.0,24.8,0.083
+several steps,check,Al James - Schoolboy Facination,v2-v7,part_replaced,3.3,True,24.8,28.1,1,24.73,0.07,0.968
+several steps,check,Al James - Schoolboy Facination,v2-v8,part_replaced,3.3,True,24.8,28.1,2,23.08,1.72,0.363
+several steps,check,Al James - Schoolboy Facination,v3-v7,part_replaced,3.3,True,24.8,28.1,1,24.87,0.07,0.97
+several steps,check,Al James - Schoolboy Facination,v3-v8,part_replaced,3.3,True,24.8,28.1,1,24.75,0.05,0.979
+several steps,check,Al James - Schoolboy Facination,v4-v7,part_replaced,3.3,True,24.8,28.1,1,24.87,0.07,0.97
+several steps,check,Al James - Schoolboy Facination,v4-v8,part_replaced,3.3,True,24.8,28.1,1,24.75,0.05,0.973
+several steps,check,Al James - Schoolboy Facination,v5-v7,part_replaced,3.3,True,24.8,28.1,1,24.87,0.07,0.97
+several steps,check,Al James - Schoolboy Facination,v5-v8,part_replaced,3.3,True,24.8,28.1,1,24.75,0.05,0.973
+several steps,check,Al James - Schoolboy Facination,v6-v8,part_replaced,3.3,False,24.8,28.1,1,24.75,0.05,0.973
+mixtures,check,Al James - Schoolboy Facination,mixed-0,cut,6.6,True,16.1,16.1,1,16.25,0.15,
+mixtures,check,Al James - Schoolboy Facination,mixed-2,cut,4.2,True,6.0,6.0,1,5.94,0.06,
+mixtures,check,Al James - Schoolboy Facination,mixed-6,cut,4.4,True,17.9,17.9,1,17.93,0.03,
+mixtures,check,Al James - Schoolboy Facination,mixed-7,cut,7.9,True,12.6,12.6,1,12.63,0.03,
+single steps,check,AM Contra - Heart Peripheral,v7,cut,5.3,True,12.1,12.1,1,12.26,0.16,
+single steps,check,AM Contra - Heart Peripheral,v3-cut,cut,7.1,True,6.1,6.1,1,6.13,0.03,
+single steps,check,AM Contra - Heart Peripheral,v3-replaced,part_replaced,5.3,True,28.2,33.5,1,28.26,0.06,0.987
+several steps,check,AM Contra - Heart Peripheral,v1-v7,cut,5.3,True,12.1,12.1,1,12.07,0.03,
+several steps,check,AM Contra - Heart Peripheral,v1-v8,cut,5.3,False,12.1,12.1,1,12.07,0.03,
+several steps,check,AM Contra - Heart Peripheral,v2-v7,cut,5.3,True,12.1,12.1,1,12.07,0.03,
+several steps,check,AM Contra - Heart Peripheral,v2-v8,cut,5.3,True,12.1,12.1,1,12.17,0.07,
+several steps,check,AM Contra - Heart Peripheral,v3-v7,cut,5.3,True,12.1,12.1,1,12.26,0.16,
+several steps,check,AM Contra - Heart Peripheral,v3-v8,cut,5.3,True,12.1,12.1,1,12.26,0.16,
+several steps,check,AM Contra - Heart Peripheral,v4-v7,cut,5.3,True,12.1,12.1,1,12.26,0.16,
+several steps,check,AM Contra - Heart Peripheral,v4-v8,cut,5.3,True,12.1,12.1,1,12.26,0.16,
+several steps,check,AM Contra - Heart Peripheral,v5-v7,cut,5.3,True,12.1,12.1,1,12.26,0.16,
+several steps,check,AM Contra - Heart Peripheral,v5-v8,cut,5.3,True,12.1,12.1,1,12.26,0.16,
+several steps,check,AM Contra - Heart Peripheral,v6-v8,cut,5.3,True,12.1,12.1,1,12.26,0.16,
+mixtures,check,AM Contra - Heart Peripheral,mixed-1,cut,4.7,True,20.1,20.1,1,20.15,0.05,
+mixtures,check,AM Contra - Heart Peripheral,mixed-6,part_replaced,7.7,True,22.7,30.4,1,22.69,0.01,0.997
+mixtures,check,AM Contra - Heart Peripheral,mixed-7,part_replaced,3.9,True,21.849,25.945,1,21.76,0.089,0.964
+single steps,check,BKS - Bulldozer,v7,cut,6.9,True,25.4,25.4,1,25.45,0.05,
+single steps,check,BKS - Bulldozer,v3-cut,cut,7.2,True,16.5,16.5,1,16.53,0.03,
+single steps,check,BKS - Bulldozer,v3-replaced,part_replaced,6.9,True,6.4,13.3,1,6.46,0.06,0.987
+several steps,check,BKS - Bulldozer,v1-v7,cut,6.9,True,25.4,25.4,1,25.63,0.23,
+several steps,check,BKS - Bulldozer,v1-v8,cut,6.9,True,23.26,23.26,1,24.89,1.63,
+several steps,check,BKS - Bulldozer,v2-v7,cut,6.9,True,25.4,25.4,1,25.54,0.14,
+several steps,check,BKS - Bulldozer,v2-v8,cut,6.9,True,23.26,23.26,1,24.8,1.54,
+several steps,check,BKS - Bulldozer,v3-v7,cut,6.9,True,25.4,25.4,1,25.45,0.05,
+several steps,check,BKS - Bulldozer,v3-v8,cut,6.9,True,23.26,23.26,1,23.31,0.05,
+several steps,check,BKS - Bulldozer,v4-v7,cut,6.9,True,25.4,25.4,1,25.45,0.05,
+several steps,check,BKS - Bulldozer,v4-v8,cut,6.9,True,23.26,23.26,1,23.31,0.05,
+several steps,check,BKS - Bulldozer,v5-v7,cut,6.9,True,25.4,25.4,1,25.45,0.05,
+several steps,check,BKS - Bulldozer,v5-v8,cut,6.9,True,23.26,23.26,1,23.31,0.05,
+several steps,check,BKS - Bulldozer,v6-v8,cut,6.9,True,23.26,23.26,1,23.31,0.05,
+mixtures,check,BKS - Bulldozer,mixed-0,cut,6.7,True,7.4,7.4,1,7.43,0.03,
+mixtures,check,BKS - Bulldozer,mixed-3,part_replaced,6.0,False,15.4,21.4,1,15.33,0.07,0.976
+mixtures,check,BKS - Bulldozer,mixed-4,cut,3.0,True,12.204,12.204,1,12.17,0.034,
+mixtures,check,BKS - Bulldozer,mixed-5,part_replaced,3.3,True,31.2,34.5,1,31.07,0.13,0.899
+mixtures,check,BKS - Bulldozer,mixed-7,cut,4.7,True,18.5,18.5,1,18.48,0.02,
+single steps,check,Bobby Nobody - Stitch Up,v7,part_replaced,6.2,True,22.9,29.1,1,22.94,0.04,0.992
+single steps,check,Bobby Nobody - Stitch Up,v3-cut,cut,4.5,True,6.7,6.7,1,6.69,0.01,
+single steps,check,Bobby Nobody - Stitch Up,v3-replaced,part_replaced,3.4,True,24.6,28.0,1,24.64,0.04,0.974
+several steps,check,Bobby Nobody - Stitch Up,v1-v7,part_replaced,6.2,False,22.9,29.1,1,21.2,1.7,0.763
+several steps,check,Bobby Nobody - Stitch Up,v1-v8,part_replaced,6.2,False,19.606,24.914,1,0.0,19.606,0.155
+several steps,check,Bobby Nobody - Stitch Up,v2-v7,part_replaced,6.2,False,22.9,29.1,1,22.92,0.02,0.99
+several steps,check,Bobby Nobody - Stitch Up,v2-v8,part_replaced,6.2,True,19.606,24.914,2,19.16,0.446,0.536
+several steps,check,Bobby Nobody - Stitch Up,v3-v7,part_replaced,6.2,True,22.9,29.1,1,22.92,0.02,0.994
+several steps,check,Bobby Nobody - Stitch Up,v3-v8,part_replaced,6.2,True,19.606,24.914,1,19.57,0.036,0.963
+several steps,check,Bobby Nobody - Stitch Up,v4-v7,part_replaced,6.2,True,22.9,29.1,1,22.94,0.04,0.992
+several steps,check,Bobby Nobody - Stitch Up,v4-v8,part_replaced,6.2,True,19.606,24.914,1,19.57,0.036,0.972
+several steps,check,Bobby Nobody - Stitch Up,v5-v7,part_replaced,6.2,True,22.9,29.1,1,22.94,0.04,0.992
+several steps,check,Bobby Nobody - Stitch Up,v5-v8,part_replaced,6.2,True,19.606,24.914,1,19.57,0.036,0.972
+several steps,check,Bobby Nobody - Stitch Up,v6-v8,part_replaced,6.2,True,19.606,24.914,1,19.57,0.036,0.963
+mixtures,check,Bobby Nobody - Stitch Up,mixed-1,part_replaced,4.7,False,14.2,18.9,1,14.23,0.03,0.751
+mixtures,check,Bobby Nobody - Stitch Up,mixed-2,cut,6.1,True,24.4,24.4,1,24.52,0.12,
+mixtures,check,Bobby Nobody - Stitch Up,mixed-4,part_replaced,4.5,True,22.8,27.3,1,22.83,0.03,0.991
+mixtures,check,Bobby Nobody - Stitch Up,mixed-5,cut,2.9,True,25.2,25.2,1,25.36,0.16,
+mixtures,check,Bobby Nobody - Stitch Up,mixed-6,cut,3.6,True,20.2,20.2,1,20.15,0.05,
+mixtures,check,Bobby Nobody - Stitch Up,mixed-7,part_replaced,4.4,True,12.847,17.94,1,12.79,0.057,0.97
+single steps,check,Detsky Sad - Walkie Talkie,v7,cut,2.3,True,16.5,16.5,1,16.63,0.13,
+single steps,check,Detsky Sad - Walkie Talkie,v3-cut,cut,4.6,True,23.2,23.2,1,23.22,0.02,
+single steps,check,Detsky Sad - Walkie Talkie,v3-replaced,part_replaced,7.5,True,7.5,15.0,1,7.5,0.0,0.982
+several steps,check,Detsky Sad - Walkie Talkie,v1-v7,cut,2.3,True,16.5,16.5,1,16.63,0.13,
+several steps,check,Detsky Sad - Walkie Talkie,v1-v8,cut,2.3,True,16.5,16.5,1,16.72,0.22,
+several steps,check,Detsky Sad - Walkie Talkie,v2-v7,cut,2.3,True,16.5,16.5,1,16.63,0.13,
+several steps,check,Detsky Sad - Walkie Talkie,v2-v8,cut,2.3,True,16.5,16.5,1,16.72,0.22,
+several steps,check,Detsky Sad - Walkie Talkie,v3-v7,cut,2.3,True,16.5,16.5,1,16.53,0.03,
+several steps,check,Detsky Sad - Walkie Talkie,v3-v8,cut,2.3,True,16.5,16.5,1,16.63,0.13,
+several steps,check,Detsky Sad - Walkie Talkie,v4-v7,cut,2.3,True,16.5,16.5,1,16.53,0.03,
+several steps,check,Detsky Sad - Walkie Talkie,v4-v8,cut,2.3,True,16.5,16.5,1,16.63,0.13,
+several steps,check,Detsky Sad - Walkie Talkie,v5-v7,cut,2.3,False,16.5,16.5,1,16.53,0.03,
+several steps,check,Detsky Sad - Walkie Talkie,v5-v8,cut,2.3,False,16.5,16.5,1,16.63,0.13,
+several steps,check,Detsky Sad - Walkie Talkie,v6-v8,cut,2.3,True,16.5,16.5,1,16.63,0.13,
+mixtures,check,Detsky Sad - Walkie Talkie,mixed-1,cut,4.3,True,6.5,6.5,1,6.5,0.0,
+mixtures,check,Detsky Sad - Walkie Talkie,mixed-2,cut,3.2,True,28.2,28.2,1,28.24,0.04,
+mixtures,check,Detsky Sad - Walkie Talkie,mixed-3,part_replaced,3.8,False,9.5,13.3,1,9.5,0.0,0.982
+mixtures,check,Detsky Sad - Walkie Talkie,mixed-6,part_replaced,3.3,True,5.828,9.202,1,5.74,0.088,0.94
+mixtures,check,Detsky Sad - Walkie Talkie,mixed-7,cut,3.1,True,15.6,15.6,1,15.6,0.0,
+single steps,check,Enda Reilly - Cur An Long Ag Seol,v7,cut,4.2,True,10.7,10.7,1,10.87,0.17,
+single steps,check,Enda Reilly - Cur An Long Ag Seol,v3-cut,cut,2.8,True,23.7,23.7,1,23.68,0.02,
+single steps,check,Enda Reilly - Cur An Long Ag Seol,v3-replaced,part_replaced,6.2,True,6.4,12.6,1,6.43,0.03,0.994
+several steps,check,Enda Reilly - Cur An Long Ag Seol,v1-v7,cut,4.2,True,10.7,10.7,1,10.96,0.26,
+several steps,check,Enda Reilly - Cur An Long Ag Seol,v1-v8,cut,4.2,False,9.596,9.596,1,10.22,0.624,
+several steps,check,Enda Reilly - Cur An Long Ag Seol,v2-v7,cut,4.2,True,10.7,10.7,1,10.87,0.17,
+several steps,check,Enda Reilly - Cur An Long Ag Seol,v2-v8,cut,4.2,True,9.596,9.596,1,9.66,0.064,
+several steps,check,Enda Reilly - Cur An Long Ag Seol,v3-v7,cut,4.2,True,10.7,10.7,1,10.87,0.17,
+several steps,check,Enda Reilly - Cur An Long Ag Seol,v3-v8,cut,4.2,True,9.596,9.596,1,9.66,0.064,
+several steps,check,Enda Reilly - Cur An Long Ag Seol,v4-v7,cut,4.2,True,10.7,10.7,1,10.77,0.07,
+several steps,check,Enda Reilly - Cur An Long Ag Seol,v4-v8,cut,4.2,True,9.596,9.596,1,9.66,0.064,
+several steps,check,Enda Reilly - Cur An Long Ag Seol,v5-v7,cut,4.2,True,10.7,10.7,1,10.87,0.17,
+several steps,check,Enda Reilly - Cur An Long Ag Seol,v5-v8,cut,4.2,True,9.596,9.596,1,9.66,0.064,
+several steps,check,Enda Reilly - Cur An Long Ag Seol,v6-v8,cut,4.2,True,9.596,9.596,1,9.66,0.064,
+mixtures,check,Enda Reilly - Cur An Long Ag Seol,mixed-1,part_replaced,6.8,False,10.2,17.0,1,10.24,0.04,0.991
+mixtures,check,Enda Reilly - Cur An Long Ag Seol,mixed-6,part_replaced,6.4,True,7.0,13.4,1,7.01,0.01,0.985
+mixtures,check,Enda Reilly - Cur An Long Ag Seol,mixed-7,part_replaced,3.1,True,8.9,12.0,1,8.85,0.05,0.984
+single steps,check,Georgia Wonder - Siren,v7,part_replaced,4.4,True,8.3,12.7,1,8.34,0.04,0.98
+single steps,check,Georgia Wonder - Siren,v3-cut,cut,3.5,True,23.1,23.1,1,23.13,0.03,
+single steps,check,Georgia Wonder - Siren,v3-replaced,part_replaced,6.1,True,16.3,22.4,1,16.32,0.02,0.989
+several steps,check,Georgia Wonder - Siren,v1-v7,part_replaced,4.4,True,8.3,12.7,1,7.04,1.26,0.732
+several steps,check,Georgia Wonder - Siren,v1-v8,part_replaced,4.4,False,8.3,12.7,1,0.0,8.3,0.11
+several steps,check,Georgia Wonder - Siren,v2-v7,part_replaced,4.4,True,8.3,12.7,1,8.24,0.06,0.952
+several steps,check,Georgia Wonder - Siren,v2-v8,part_replaced,4.4,True,8.3,12.7,1,7.5,0.8,0.793
+several steps,check,Georgia Wonder - Siren,v3-v7,part_replaced,4.4,True,8.3,12.7,1,8.34,0.04,0.98
+several steps,check,Georgia Wonder - Siren,v3-v8,part_replaced,4.4,True,8.3,12.7,1,8.24,0.06,0.976
+several steps,check,Georgia Wonder - Siren,v4-v7,part_replaced,4.4,True,8.3,12.7,1,8.31,0.01,0.987
+several steps,check,Georgia Wonder - Siren,v4-v8,part_replaced,4.4,True,8.3,12.7,1,8.22,0.08,0.971
+several steps,check,Georgia Wonder - Siren,v5-v7,part_replaced,4.4,True,8.3,12.7,1,8.34,0.04,0.98
+several steps,check,Georgia Wonder - Siren,v5-v8,part_replaced,4.4,True,8.3,12.7,1,8.22,0.08,0.971
+several steps,check,Georgia Wonder - Siren,v6-v8,part_replaced,4.4,True,8.3,12.7,1,8.22,0.08,0.971
+mixtures,check,Georgia Wonder - Siren,mixed-0,part_replaced,5.3,True,29.1,34.4,1,29.09,0.01,0.996
+mixtures,check,Georgia Wonder - Siren,mixed-1,cut,5.1,True,16.48,16.48,1,16.44,0.04,
+mixtures,check,Georgia Wonder - Siren,mixed-4,part_replaced,7.6,True,4.1,11.7,1,4.04,0.06,0.986
+single steps,check,Girls Under Glass - We Feel Alright,v7,part_replaced,5.5,True,30.3,35.8,1,30.3,0.0,0.982
+single steps,check,Girls Under Glass - We Feel Alright,v3-cut,cut,2.4,True,7.2,7.2,1,7.24,0.04,
+single steps,check,Girls Under Glass - We Feel Alright,v3-replaced,part_replaced,3.4,True,25.1,28.5,1,25.1,0.0,0.983
+several steps,check,Girls Under Glass - We Feel Alright,v1-v7,part_replaced,5.5,True,30.3,35.8,1,28.65,1.65,0.707
+several steps,check,Girls Under Glass - We Feel Alright,v1-v8,part_replaced,5.5,False,37.269,44.034,1,0.0,37.269,0.138
+several steps,check,Girls Under Glass - We Feel Alright,v2-v7,part_replaced,5.5,True,30.3,35.8,1,30.12,0.18,0.923
+several steps,check,Girls Under Glass - We Feel Alright,v2-v8,part_replaced,5.5,True,37.269,44.034,2,28.65,8.619,0.202
+several steps,check,Girls Under Glass - We Feel Alright,v3-v7,part_replaced,5.5,True,30.3,35.8,1,30.28,0.02,0.975
+several steps,check,Girls Under Glass - We Feel Alright,v3-v8,part_replaced,5.5,True,37.269,44.034,1,37.06,0.209,0.953
+several steps,check,Girls Under Glass - We Feel Alright,v4-v7,part_replaced,5.5,True,30.3,35.8,1,30.28,0.02,0.979
+several steps,check,Girls Under Glass - We Feel Alright,v4-v8,part_replaced,5.5,True,37.269,44.034,1,37.06,0.209,0.956
+several steps,check,Girls Under Glass - We Feel Alright,v5-v7,part_replaced,5.5,True,30.3,35.8,1,30.3,0.0,0.982
+several steps,check,Girls Under Glass - We Feel Alright,v5-v8,part_replaced,5.5,True,37.269,44.034,1,37.18,0.089,0.975
+several steps,check,Girls Under Glass - We Feel Alright,v6-v8,part_replaced,5.5,True,37.269,44.034,1,37.2,0.069,0.975
+mixtures,check,Girls Under Glass - We Feel Alright,mixed-2,part_replaced,7.8,True,12.7,20.5,1,12.7,0.0,0.996
+mixtures,check,Girls Under Glass - We Feel Alright,mixed-3,cut,3.2,True,23.3,23.3,1,23.22,0.08,
+mixtures,check,Girls Under Glass - We Feel Alright,mixed-5,cut,6.2,True,12.4,12.4,1,12.45,0.05,
+mixtures,check,Girls Under Glass - We Feel Alright,mixed-7,part_replaced,3.3,False,25.9,29.2,1,25.91,0.01,0.973
+single steps,check,Louis Cressy Band - Good Time,v7,part_replaced,6.1,True,17.4,23.5,1,17.44,0.04,0.99
+single steps,check,Louis Cressy Band - Good Time,v3-cut,cut,4.4,True,22.1,22.1,1,22.11,0.01,
+single steps,check,Louis Cressy Band - Good Time,v3-replaced,part_replaced,6.1,True,5.0,11.1,1,5.02,0.02,0.982
+several steps,check,Louis Cressy Band - Good Time,v1-v7,part_replaced,6.1,False,17.4,23.5,1,16.88,0.52,0.264
+several steps,check,Louis Cressy Band - Good Time,v1-v8,part_replaced,6.1,False,19.573,26.434,6,18.92,0.653,0.165
+several steps,check,Louis Cressy Band - Good Time,v2-v7,part_replaced,6.1,True,17.4,23.5,1,16.86,0.54,0.904
+several steps,check,Louis Cressy Band - Good Time,v2-v8,part_replaced,6.1,True,19.573,26.434,6,13.31,6.263,0.269
+several steps,check,Louis Cressy Band - Good Time,v3-v7,part_replaced,6.1,True,17.4,23.5,1,17.44,0.04,0.985
+several steps,check,Louis Cressy Band - Good Time,v3-v8,part_replaced,6.1,True,19.573,26.434,1,19.53,0.043,0.979
+several steps,check,Louis Cressy Band - Good Time,v4-v7,part_replaced,6.1,True,17.4,23.5,1,17.44,0.04,0.985
+several steps,check,Louis Cressy Band - Good Time,v4-v8,part_replaced,6.1,True,19.573,26.434,1,19.53,0.043,0.982
+several steps,check,Louis Cressy Band - Good Time,v5-v7,part_replaced,6.1,True,17.4,23.5,1,17.44,0.04,0.985
+several steps,check,Louis Cressy Band - Good Time,v5-v8,part_replaced,6.1,True,19.573,26.434,1,19.53,0.043,0.982
+several steps,check,Louis Cressy Band - Good Time,v6-v8,part_replaced,6.1,True,19.573,26.434,1,19.53,0.043,0.982
+mixtures,check,Louis Cressy Band - Good Time,mixed-2,part_replaced,7.5,True,26.431,33.588,1,26.38,0.051,0.984
+mixtures,check,Louis Cressy Band - Good Time,mixed-4,part_replaced,5.5,True,31.876,37.74,1,31.79,0.086,0.979
+mixtures,check,Louis Cressy Band - Good Time,mixed-5,part_replaced,3.6,True,31.264,35.255,1,31.3,0.036,0.987
+mixtures,check,Louis Cressy Band - Good Time,mixed-6,part_replaced,3.2,True,21.0,24.2,1,20.78,0.22,0.936
+mixtures,check,Louis Cressy Band - Good Time,mixed-7,cut,2.0,True,16.6,16.6,1,16.44,0.16,
+single steps,check,Moosmusic - Big Dummy Shake,v7,cut,4.1,True,16.0,16.0,1,16.07,0.07,
+single steps,check,Moosmusic - Big Dummy Shake,v3-cut,cut,6.4,True,10.9,10.9,1,10.87,0.03,
+single steps,check,Moosmusic - Big Dummy Shake,v3-replaced,part_replaced,6.9,True,12.0,18.9,1,12.0,0.0,0.997
+several steps,check,Moosmusic - Big Dummy Shake,v1-v7,cut,4.1,True,16.0,16.0,1,15.98,0.02,
+several steps,check,Moosmusic - Big Dummy Shake,v1-v8,cut,4.1,False,16.0,16.0,1,15.98,0.02,
+several steps,check,Moosmusic - Big Dummy Shake,v2-v7,cut,4.1,True,16.0,16.0,1,16.07,0.07,
+several steps,check,Moosmusic - Big Dummy Shake,v2-v8,cut,4.1,True,16.0,16.0,1,16.07,0.07,
+several steps,check,Moosmusic - Big Dummy Shake,v3-v7,cut,4.1,True,16.0,16.0,1,16.07,0.07,
+several steps,check,Moosmusic - Big Dummy Shake,v3-v8,cut,4.1,True,16.0,16.0,1,16.07,0.07,
+several steps,check,Moosmusic - Big Dummy Shake,v4-v7,cut,4.1,True,16.0,16.0,1,16.07,0.07,
+several steps,check,Moosmusic - Big Dummy Shake,v4-v8,cut,4.1,True,16.0,16.0,1,15.98,0.02,
+several steps,check,Moosmusic - Big Dummy Shake,v5-v7,cut,4.1,True,16.0,16.0,1,16.07,0.07,
+several steps,check,Moosmusic - Big Dummy Shake,v5-v8,cut,4.1,True,16.0,16.0,1,15.98,0.02,
+several steps,check,Moosmusic - Big Dummy Shake,v6-v8,cut,4.1,True,16.0,16.0,1,15.98,0.02,
+mixtures,check,Moosmusic - Big Dummy Shake,mixed-0,part_replaced,3.1,False,24.6,27.7,1,24.57,0.03,0.984
+mixtures,check,Moosmusic - Big Dummy Shake,mixed-1,cut,6.4,True,15.4,15.4,1,15.51,0.11,
+mixtures,check,Moosmusic - Big Dummy Shake,mixed-4,part_replaced,4.3,True,5.4,9.7,1,5.48,0.08,0.979
+mixtures,check,Moosmusic - Big Dummy Shake,mixed-6,cut,2.2,True,11.6,11.6,1,11.61,0.01,
+mixtures,check,Moosmusic - Big Dummy Shake,mixed-7,part_replaced,3.5,True,20.742,24.563,1,20.69,0.052,0.975
+single steps,check,PR - Happy Daze,v7,cut,6.9,True,24.9,24.9,1,24.98,0.08,
+single steps,check,PR - Happy Daze,v3-cut,cut,6.0,True,21.2,21.2,1,21.27,0.07,
+single steps,check,PR - Happy Daze,v3-replaced,part_replaced,7.1,True,13.0,20.1,1,13.0,0.0,0.996
+several steps,check,PR - Happy Daze,v1-v7,cut,6.9,True,24.9,24.9,1,24.89,0.01,
+several steps,check,PR - Happy Daze,v1-v8,cut,6.9,False,23.535,23.535,1,23.59,0.055,
+several steps,check,PR - Happy Daze,v2-v7,cut,6.9,True,24.9,24.9,1,24.89,0.01,
+several steps,check,PR - Happy Daze,v2-v8,cut,6.9,True,23.535,23.535,1,23.41,0.125,
+several steps,check,PR - Happy Daze,v3-v7,cut,6.9,True,24.9,24.9,1,24.98,0.08,
+several steps,check,PR - Happy Daze,v3-v8,cut,6.9,True,23.535,23.535,1,23.41,0.125,
+several steps,check,PR - Happy Daze,v4-v7,cut,6.9,True,24.9,24.9,1,24.89,0.01,
+several steps,check,PR - Happy Daze,v4-v8,cut,6.9,True,23.535,23.535,1,23.41,0.125,
+several steps,check,PR - Happy Daze,v5-v7,cut,6.9,True,24.9,24.9,1,24.89,0.01,
+several steps,check,PR - Happy Daze,v5-v8,cut,6.9,True,23.535,23.535,1,23.41,0.125,
+several steps,check,PR - Happy Daze,v6-v8,cut,6.9,True,23.535,23.535,1,23.41,0.125,
+mixtures,check,PR - Happy Daze,mixed-3,cut,7.2,True,16.9,16.9,1,16.9,0.0,
+mixtures,check,PR - Happy Daze,mixed-7,cut,3.5,True,27.3,27.3,1,27.31,0.01,
+single steps,check,PR - Oh No,v7,part_replaced,6.0,True,4.9,10.9,1,4.88,0.02,0.99
+single steps,check,PR - Oh No,v3-cut,cut,5.1,True,6.4,6.4,1,6.5,0.1,
+single steps,check,PR - Oh No,v3-replaced,part_replaced,7.7,True,5.1,12.8,1,5.11,0.01,0.994
+several steps,check,PR - Oh No,v1-v7,part_replaced,6.0,True,4.9,10.9,1,4.81,0.09,0.943
+several steps,check,PR - Oh No,v1-v8,part_replaced,6.0,True,4.9,10.9,1,4.81,0.09,0.876
+several steps,check,PR - Oh No,v2-v7,part_replaced,6.0,True,4.9,10.9,1,4.88,0.02,0.979
+several steps,check,PR - Oh No,v2-v8,part_replaced,6.0,True,4.9,10.9,1,4.85,0.05,0.979
+several steps,check,PR - Oh No,v3-v7,part_replaced,6.0,True,4.9,10.9,1,4.88,0.02,0.987
+several steps,check,PR - Oh No,v3-v8,part_replaced,6.0,True,4.9,10.9,1,4.85,0.05,0.982
+several steps,check,PR - Oh No,v4-v7,part_replaced,6.0,True,4.9,10.9,1,4.88,0.02,0.987
+several steps,check,PR - Oh No,v4-v8,part_replaced,6.0,True,4.9,10.9,1,4.85,0.05,0.982
+several steps,check,PR - Oh No,v5-v7,part_replaced,6.0,True,4.9,10.9,1,4.88,0.02,0.99
+several steps,check,PR - Oh No,v5-v8,part_replaced,6.0,True,4.9,10.9,1,4.85,0.05,0.982
+several steps,check,PR - Oh No,v6-v8,part_replaced,6.0,True,4.9,10.9,1,4.85,0.05,0.985
+mixtures,check,PR - Oh No,mixed-0,part_replaced,4.7,False,28.6,33.3,1,28.63,0.03,0.975
+mixtures,check,PR - Oh No,mixed-4,cut,3.5,True,17.542,17.542,1,17.65,0.108,
+mixtures,check,PR - Oh No,mixed-5,part_replaced,7.0,True,23.8,30.8,1,23.66,0.14,0.936
+mixtures,check,PR - Oh No,mixed-6,part_replaced,7.2,True,11.1,18.3,1,10.98,0.12,0.978
+single steps,check,Secretariat - Over The Top,v7,part_replaced,5.6,True,15.3,20.9,1,15.33,0.03,0.988
+single steps,check,Secretariat - Over The Top,v3-cut,cut,7.7,True,18.0,18.0,1,18.02,0.02,
+single steps,check,Secretariat - Over The Top,v3-replaced,part_replaced,5.9,True,8.3,14.2,1,8.27,0.03,0.99
+several steps,check,Secretariat - Over The Top,v1-v7,part_replaced,5.6,True,15.3,20.9,2,13.17,2.13,0.29
+several steps,check,Secretariat - Over The Top,v1-v8,part_replaced,5.6,False,15.3,20.9,2,3.46,11.84,0.14
+several steps,check,Secretariat - Over The Top,v2-v7,part_replaced,5.6,True,15.3,20.9,2,14.3,1.0,0.618
+several steps,check,Secretariat - Over The Top,v2-v8,part_replaced,5.6,True,15.3,20.9,4,28.68,13.38,0.252
+several steps,check,Secretariat - Over The Top,v3-v7,part_replaced,5.6,True,15.3,20.9,1,15.33,0.03,0.979
+several steps,check,Secretariat - Over The Top,v3-v8,part_replaced,5.6,True,15.3,20.9,1,15.28,0.02,0.984
+several steps,check,Secretariat - Over The Top,v4-v7,part_replaced,5.6,True,15.3,20.9,1,15.3,0.0,0.984
+several steps,check,Secretariat - Over The Top,v4-v8,part_replaced,5.6,True,15.3,20.9,1,15.28,0.02,0.984
+several steps,check,Secretariat - Over The Top,v5-v7,part_replaced,5.6,True,15.3,20.9,1,15.33,0.03,0.979
+several steps,check,Secretariat - Over The Top,v5-v8,part_replaced,5.6,True,15.3,20.9,1,15.28,0.02,0.984
+several steps,check,Secretariat - Over The Top,v6-v8,part_replaced,5.6,True,15.3,20.9,1,15.3,0.0,0.988
+mixtures,check,Secretariat - Over The Top,mixed-1,cut,7.8,True,13.9,13.9,1,13.84,0.06,
+mixtures,check,Secretariat - Over The Top,mixed-4,part_replaced,4.0,False,23.5,27.5,1,23.5,0.0,0.997
+mixtures,check,Secretariat - Over The Top,mixed-6,part_replaced,6.6,True,26.0,32.6,1,25.98,0.02,0.989
+single steps,check,Side Effects Project - Sing With Me,v7,part_replaced,7.4,True,10.2,17.6,1,10.22,0.02,0.995
+single steps,check,Side Effects Project - Sing With Me,v3-cut,cut,6.6,True,11.4,11.4,1,11.42,0.02,
+single steps,check,Side Effects Project - Sing With Me,v3-replaced,part_replaced,4.9,True,10.0,14.9,1,10.03,0.03,0.97
+several steps,check,Side Effects Project - Sing With Me,v1-v7,part_replaced,7.4,True,10.2,17.6,2,9.89,0.31,0.606
+several steps,check,Side Effects Project - Sing With Me,v1-v8,part_replaced,7.4,False,10.2,17.6,5,8.8,1.4,0.21
+several steps,check,Side Effects Project - Sing With Me,v2-v7,part_replaced,7.4,True,10.2,17.6,1,10.17,0.03,0.954
+several steps,check,Side Effects Project - Sing With Me,v2-v8,part_replaced,7.4,True,10.2,17.6,4,8.85,1.35,0.471
+several steps,check,Side Effects Project - Sing With Me,v3-v7,part_replaced,7.4,True,10.2,17.6,1,10.22,0.02,0.995
+several steps,check,Side Effects Project - Sing With Me,v3-v8,part_replaced,7.4,True,10.2,17.6,1,10.15,0.05,0.969
+several steps,check,Side Effects Project - Sing With Me,v4-v7,part_replaced,7.4,True,10.2,17.6,1,10.22,0.02,0.991
+several steps,check,Side Effects Project - Sing With Me,v4-v8,part_replaced,7.4,True,10.2,17.6,1,10.15,0.05,0.975
+several steps,check,Side Effects Project - Sing With Me,v5-v7,part_replaced,7.4,True,10.2,17.6,1,10.22,0.02,0.988
+several steps,check,Side Effects Project - Sing With Me,v5-v8,part_replaced,7.4,True,10.2,17.6,1,10.15,0.05,0.975
+several steps,check,Side Effects Project - Sing With Me,v6-v8,part_replaced,7.4,True,10.2,17.6,1,10.15,0.05,0.969
+mixtures,check,Side Effects Project - Sing With Me,mixed-2,part_replaced,4.9,True,27.7,32.6,1,27.63,0.07,0.986
+mixtures,check,Side Effects Project - Sing With Me,mixed-4,cut,3.5,True,17.686,17.686,1,17.55,0.136,
+mixtures,check,Side Effects Project - Sing With Me,mixed-6,part_replaced,7.8,True,15.0,22.8,1,14.23,0.77,0.879
+single steps,check,Skelpolu - Resurrection,v7,part_replaced,7.0,True,14.1,21.1,1,14.12,0.02,0.996
+single steps,check,Skelpolu - Resurrection,v3-cut,cut,5.2,True,25.1,25.1,1,25.08,0.02,
+single steps,check,Skelpolu - Resurrection,v3-replaced,part_replaced,7.5,True,20.5,28.0,1,20.53,0.03,0.996
+several steps,check,Skelpolu - Resurrection,v1-v7,part_replaced,7.0,True,14.1,21.1,1,13.77,0.33,0.927
+several steps,check,Skelpolu - Resurrection,v1-v8,part_replaced,7.0,True,16.023,23.977,2,15.63,0.393,0.649
+several steps,check,Skelpolu - Resurrection,v2-v7,part_replaced,7.0,True,14.1,21.1,1,14.07,0.03,0.966
+several steps,check,Skelpolu - Resurrection,v2-v8,part_replaced,7.0,True,16.023,23.977,2,15.93,0.093,0.662
+several steps,check,Skelpolu - Resurrection,v3-v7,part_replaced,7.0,True,14.1,21.1,1,14.09,0.01,0.997
+several steps,check,Skelpolu - Resurrection,v3-v8,part_replaced,7.0,True,16.023,23.977,1,15.95,0.073,0.981
+several steps,check,Skelpolu - Resurrection,v4-v7,part_replaced,7.0,True,14.1,21.1,1,14.09,0.01,0.997
+several steps,check,Skelpolu - Resurrection,v4-v8,part_replaced,7.0,True,16.023,23.977,1,15.98,0.043,0.984
+several steps,check,Skelpolu - Resurrection,v5-v7,part_replaced,7.0,True,14.1,21.1,1,14.12,0.02,0.996
+several steps,check,Skelpolu - Resurrection,v5-v8,part_replaced,7.0,True,16.023,23.977,1,15.98,0.043,0.984
+several steps,check,Skelpolu - Resurrection,v6-v8,part_replaced,7.0,True,16.023,23.977,1,15.98,0.043,0.984
+mixtures,check,Skelpolu - Resurrection,mixed-5,cut,4.2,True,8.2,8.2,1,8.27,0.07,
+mixtures,check,Skelpolu - Resurrection,mixed-6,cut,5.6,True,8.646,8.646,1,8.82,0.174,
+single steps,check,Speak Softly - Like Horses,v7,part_replaced,3.1,True,28.9,32.0,1,28.93,0.03,0.978
+single steps,check,Speak Softly - Like Horses,v3-cut,cut,5.5,True,26.5,26.5,1,26.47,0.03,
+single steps,check,Speak Softly - Like Horses,v3-replaced,part_replaced,3.8,True,5.9,9.7,1,5.94,0.04,0.952
+several steps,check,Speak Softly - Like Horses,v1-v7,part_replaced,3.1,True,28.9,32.0,1,28.07,0.83,0.733
+several steps,check,Speak Softly - Like Horses,v1-v8,part_replaced,3.1,True,33.762,37.383,1,9.71,24.052,0.098
+several steps,check,Speak Softly - Like Horses,v2-v7,part_replaced,3.1,True,28.9,32.0,1,28.91,0.01,0.975
+several steps,check,Speak Softly - Like Horses,v2-v8,part_replaced,3.1,True,33.762,37.383,1,33.67,0.092,0.968
+several steps,check,Speak Softly - Like Horses,v3-v7,part_replaced,3.1,True,28.9,32.0,1,28.93,0.03,0.978
+several steps,check,Speak Softly - Like Horses,v3-v8,part_replaced,3.1,True,33.762,37.383,1,33.69,0.072,0.98
+several steps,check,Speak Softly - Like Horses,v4-v7,part_replaced,3.1,True,28.9,32.0,1,28.93,0.03,0.978
+several steps,check,Speak Softly - Like Horses,v4-v8,part_replaced,3.1,True,33.762,37.383,1,33.69,0.072,0.98
+several steps,check,Speak Softly - Like Horses,v5-v7,part_replaced,3.1,True,28.9,32.0,1,28.93,0.03,0.978
+several steps,check,Speak Softly - Like Horses,v5-v8,part_replaced,3.1,True,33.762,37.383,1,33.69,0.072,0.98
+several steps,check,Speak Softly - Like Horses,v6-v8,part_replaced,3.1,True,33.762,37.383,1,33.69,0.072,0.98
+mixtures,check,Speak Softly - Like Horses,mixed-1,part_replaced,4.3,False,8.6,12.9,1,8.61,0.01,0.979
+mixtures,check,Speak Softly - Like Horses,mixed-3,part_replaced,4.9,True,13.191,17.362,1,13.14,0.051,0.961
+mixtures,check,Speak Softly - Like Horses,mixed-4,cut,4.6,True,11.0,11.0,1,10.96,0.04,
+single steps,check,The Easton Ellises (Baumi) - SDRNR,v7,part_replaced,4.2,True,29.8,34.0,1,29.84,0.04,0.977
+single steps,check,The Easton Ellises (Baumi) - SDRNR,v3-cut,cut,4.4,True,8.6,8.6,1,8.64,0.04,
+single steps,check,The Easton Ellises (Baumi) - SDRNR,v3-replaced,part_replaced,4.7,True,22.2,26.9,1,22.2,0.0,0.998
+several steps,check,The Easton Ellises (Baumi) - SDRNR,v1-v7,part_replaced,4.2,False,29.8,34.0,3,0.0,29.8,0.299
+several steps,check,The Easton Ellises (Baumi) - SDRNR,v1-v8,part_replaced,4.2,False,29.8,34.0,2,0.0,29.8,0.114
+several steps,check,The Easton Ellises (Baumi) - SDRNR,v2-v7,part_replaced,4.2,True,29.8,34.0,1,29.81,0.01,0.984
+several steps,check,The Easton Ellises (Baumi) - SDRNR,v2-v8,part_replaced,4.2,True,29.8,34.0,2,8.03,21.77,0.451
+several steps,check,The Easton Ellises (Baumi) - SDRNR,v3-v7,part_replaced,4.2,True,29.8,34.0,1,29.81,0.01,0.984
+several steps,check,The Easton Ellises (Baumi) - SDRNR,v3-v8,part_replaced,4.2,True,29.8,34.0,1,29.79,0.01,0.972
+several steps,check,The Easton Ellises (Baumi) - SDRNR,v4-v7,part_replaced,4.2,True,29.8,34.0,1,29.81,0.01,0.984
+several steps,check,The Easton Ellises (Baumi) - SDRNR,v4-v8,part_replaced,4.2,True,29.8,34.0,1,29.79,0.01,0.972
+several steps,check,The Easton Ellises (Baumi) - SDRNR,v5-v7,part_replaced,4.2,True,29.8,34.0,1,29.84,0.04,0.977
+several steps,check,The Easton Ellises (Baumi) - SDRNR,v5-v8,part_replaced,4.2,True,29.8,34.0,1,29.79,0.01,0.972
+several steps,check,The Easton Ellises (Baumi) - SDRNR,v6-v8,part_replaced,4.2,True,29.8,34.0,1,29.79,0.01,0.972
+mixtures,check,The Easton Ellises (Baumi) - SDRNR,mixed-1,cut,5.0,True,17.1,17.1,1,17.09,0.01,
+mixtures,check,The Easton Ellises (Baumi) - SDRNR,mixed-4,cut,4.8,True,21.21,21.21,1,21.27,0.06,
+mixtures,check,The Easton Ellises (Baumi) - SDRNR,mixed-5,cut,2.9,True,23.0,23.0,1,22.94,0.06,
+mixtures,check,The Easton Ellises (Baumi) - SDRNR,mixed-6,cut,3.8,True,28.4,28.4,1,28.42,0.02,
+mixtures,check,The Easton Ellises (Baumi) - SDRNR,mixed-7,cut,2.6,True,15.0,15.0,1,15.23,0.23,
+single steps,check,The Mountaineering Club - Mallory,v7,cut,2.6,True,20.2,20.2,1,20.15,0.05,
+single steps,check,The Mountaineering Club - Mallory,v3-cut,cut,7.1,True,26.5,26.5,1,26.56,0.06,
+single steps,check,The Mountaineering Club - Mallory,v3-replaced,part_replaced,7.3,True,14.2,21.5,1,14.23,0.03,0.993
+several steps,check,The Mountaineering Club - Mallory,v1-v7,cut,2.6,True,20.2,20.2,1,20.34,0.14,
+several steps,check,The Mountaineering Club - Mallory,v1-v8,cut,2.6,True,20.2,20.2,1,20.34,0.14,
+several steps,check,The Mountaineering Club - Mallory,v2-v7,cut,2.6,True,20.2,20.2,1,20.15,0.05,
+several steps,check,The Mountaineering Club - Mallory,v2-v8,cut,2.6,True,20.2,20.2,1,20.15,0.05,
+several steps,check,The Mountaineering Club - Mallory,v3-v7,cut,2.6,True,20.2,20.2,1,20.15,0.05,
+several steps,check,The Mountaineering Club - Mallory,v3-v8,cut,2.6,True,20.2,20.2,1,20.15,0.05,
+several steps,check,The Mountaineering Club - Mallory,v4-v7,cut,2.6,True,20.2,20.2,1,20.15,0.05,
+several steps,check,The Mountaineering Club - Mallory,v4-v8,cut,2.6,True,20.2,20.2,1,20.15,0.05,
+several steps,check,The Mountaineering Club - Mallory,v5-v7,cut,2.6,True,20.2,20.2,1,20.15,0.05,
+several steps,check,The Mountaineering Club - Mallory,v5-v8,cut,2.6,True,20.2,20.2,1,20.15,0.05,
+several steps,check,The Mountaineering Club - Mallory,v6-v8,cut,2.6,True,20.2,20.2,1,20.15,0.05,
+mixtures,check,The Mountaineering Club - Mallory,mixed-5,cut,5.8,True,17.0,17.0,1,17.09,0.09,
+mixtures,check,The Mountaineering Club - Mallory,mixed-6,part_replaced,6.9,True,10.9,17.8,1,10.94,0.04,0.983
+single steps,check,Triviul feat. The Fiend - Widow,v7,part_replaced,6.1,True,17.2,23.3,1,17.23,0.03,0.993
+single steps,check,Triviul feat. The Fiend - Widow,v3-cut,cut,4.4,True,19.5,19.5,1,19.5,0.0,
+single steps,check,Triviul feat. The Fiend - Widow,v3-replaced,part_replaced,7.6,True,10.7,18.3,1,10.75,0.05,0.993
+several steps,check,Triviul feat. The Fiend - Widow,v1-v7,part_replaced,6.1,True,17.2,23.3,2,16.95,0.25,0.714
+several steps,check,Triviul feat. The Fiend - Widow,v1-v8,part_replaced,6.1,False,21.027,28.484,1,0.0,21.027,0.153
+several steps,check,Triviul feat. The Fiend - Widow,v2-v7,part_replaced,6.1,True,17.2,23.3,1,17.18,0.02,0.973
+several steps,check,Triviul feat. The Fiend - Widow,v2-v8,part_replaced,6.1,True,21.027,28.484,3,20.83,0.197,0.46
+several steps,check,Triviul feat. The Fiend - Widow,v3-v7,part_replaced,6.1,True,17.2,23.3,1,17.21,0.01,0.997
+several steps,check,Triviul feat. The Fiend - Widow,v3-v8,part_replaced,6.1,True,21.027,28.484,1,20.92,0.107,0.983
+several steps,check,Triviul feat. The Fiend - Widow,v4-v7,part_replaced,6.1,True,17.2,23.3,1,17.23,0.03,0.993
+several steps,check,Triviul feat. The Fiend - Widow,v4-v8,part_replaced,6.1,True,21.027,28.484,1,20.94,0.087,0.985
+several steps,check,Triviul feat. The Fiend - Widow,v5-v7,part_replaced,6.1,True,17.2,23.3,1,17.23,0.03,0.993
+several steps,check,Triviul feat. The Fiend - Widow,v5-v8,part_replaced,6.1,True,21.027,28.484,1,20.97,0.057,0.989
+several steps,check,Triviul feat. The Fiend - Widow,v6-v8,part_replaced,6.1,True,21.027,28.484,1,20.97,0.057,0.989
+mixtures,check,Triviul feat. The Fiend - Widow,mixed-0,part_replaced,7.4,True,24.2,31.6,1,24.22,0.02,0.991
+mixtures,check,Triviul feat. The Fiend - Widow,mixed-1,part_replaced,4.0,True,6.996,11.821,1,6.92,0.076,0.975
+mixtures,check,Triviul feat. The Fiend - Widow,mixed-2,part_replaced,6.4,True,13.996,20.174,1,13.91,0.086,0.979
+mixtures,check,Triviul feat. The Fiend - Widow,mixed-5,cut,6.5,True,23.044,23.044,1,23.13,0.086,
+mixtures,check,Triviul feat. The Fiend - Widow,mixed-7,part_replaced,3.0,True,7.885,10.668,1,7.87,0.015,0.966
+single steps,check,Zeno - Signs,v7,part_replaced,3.2,True,24.7,27.9,1,24.71,0.01,0.994
+single steps,check,Zeno - Signs,v3-cut,cut,5.2,True,11.3,11.3,1,11.33,0.03,
+single steps,check,Zeno - Signs,v3-replaced,part_replaced,7.1,True,4.0,11.1,1,4.02,0.02,0.981
+several steps,check,Zeno - Signs,v1-v7,part_replaced,3.2,True,24.7,27.9,1,22.43,2.27,0.345
+several steps,check,Zeno - Signs,v1-v8,part_replaced,3.2,False,29.795,33.655,1,0.09,29.705,0.08
+several steps,check,Zeno - Signs,v2-v7,part_replaced,3.2,True,24.7,27.9,1,24.64,0.06,0.952
+several steps,check,Zeno - Signs,v2-v8,part_replaced,3.2,True,29.795,33.655,1,29.26,0.535,0.739
+several steps,check,Zeno - Signs,v3-v7,part_replaced,3.2,True,24.7,27.9,1,24.71,0.01,0.994
+several steps,check,Zeno - Signs,v3-v8,part_replaced,3.2,True,29.795,33.655,1,29.74,0.055,0.977
+several steps,check,Zeno - Signs,v4-v7,part_replaced,3.2,True,24.7,27.9,1,24.71,0.01,0.994
+several steps,check,Zeno - Signs,v4-v8,part_replaced,3.2,True,29.795,33.655,1,29.74,0.055,0.977
+several steps,check,Zeno - Signs,v5-v7,part_replaced,3.2,True,24.7,27.9,1,24.71,0.01,0.988
+several steps,check,Zeno - Signs,v5-v8,part_replaced,3.2,True,29.795,33.655,1,29.77,0.025,0.985
+several steps,check,Zeno - Signs,v6-v8,part_replaced,3.2,True,29.795,33.655,1,29.77,0.025,0.985
+mixtures,check,Zeno - Signs,mixed-1,part_replaced,7.4,True,19.9,27.3,1,19.95,0.05,0.989
+mixtures,check,Zeno - Signs,mixed-3,cut,4.7,True,25.4,25.4,1,25.45,0.05,
+mixtures,check,Zeno - Signs,mixed-4,cut,6.7,True,24.8,24.8,1,24.89,0.09,
+mixtures,check,Zeno - Signs,mixed-6,part_replaced,4.0,True,13.951,18.889,1,13.79,0.161,0.893
+mixtures,check,Zeno - Signs,mixed-7,part_replaced,7.0,True,11.5,18.5,2,10.43,1.07,0.435
+single steps,final,Angels In Amplifiers - I'm Alright,v7,part_replaced,5.5,True,30.2,35.7,1,30.21,0.01,0.968
+single steps,final,Angels In Amplifiers - I'm Alright,v3-cut,cut,7.1,True,16.1,16.1,1,16.07,0.03,
+single steps,final,Angels In Amplifiers - I'm Alright,v3-replaced,part_replaced,7.4,True,15.4,22.8,1,15.42,0.02,0.991
+several steps,final,Angels In Amplifiers - I'm Alright,v1-v7,part_replaced,5.5,True,30.2,35.7,2,25.54,4.66,0.427
+several steps,final,Angels In Amplifiers - I'm Alright,v1-v8,part_replaced,5.5,False,25.442,30.076,1,0.74,24.702,0.141
+several steps,final,Angels In Amplifiers - I'm Alright,v2-v7,part_replaced,5.5,True,30.2,35.7,1,30.21,0.01,0.968
+several steps,final,Angels In Amplifiers - I'm Alright,v2-v8,part_replaced,5.5,True,25.442,30.076,1,25.38,0.062,0.871
+several steps,final,Angels In Amplifiers - I'm Alright,v3-v7,part_replaced,5.5,True,30.2,35.7,1,30.21,0.01,0.972
+several steps,final,Angels In Amplifiers - I'm Alright,v3-v8,part_replaced,5.5,True,25.442,30.076,1,25.38,0.062,0.929
+several steps,final,Angels In Amplifiers - I'm Alright,v4-v7,part_replaced,5.5,True,30.2,35.7,1,30.21,0.01,0.972
+several steps,final,Angels In Amplifiers - I'm Alright,v4-v8,part_replaced,5.5,True,25.442,30.076,1,25.4,0.042,0.936
+several steps,final,Angels In Amplifiers - I'm Alright,v5-v7,part_replaced,5.5,True,30.2,35.7,1,30.21,0.01,0.972
+several steps,final,Angels In Amplifiers - I'm Alright,v5-v8,part_replaced,5.5,True,25.442,30.076,1,25.4,0.042,0.936
+several steps,final,Angels In Amplifiers - I'm Alright,v6-v8,part_replaced,5.5,True,25.442,30.076,1,25.4,0.042,0.936
+mixtures,final,Angels In Amplifiers - I'm Alright,mixed-0,cut,4.6,True,25.8,25.8,1,25.82,0.02,
+mixtures,final,Angels In Amplifiers - I'm Alright,mixed-3,cut,4.0,True,18.3,18.3,1,18.3,0.0,
+mixtures,final,Angels In Amplifiers - I'm Alright,mixed-4,part_replaced,4.2,True,22.7,26.9,1,22.62,0.08,0.963
+mixtures,final,Angels In Amplifiers - I'm Alright,mixed-5,part_replaced,6.6,True,7.64,14.023,1,7.62,0.02,0.982
+mixtures,final,Angels In Amplifiers - I'm Alright,mixed-7,cut,7.4,True,20.2,20.2,1,20.25,0.05,
+single steps,final,Ben Carrigan - We'll Talk About It All Tonight,v7,part_replaced,3.8,True,13.4,17.2,1,13.44,0.04,0.977
+single steps,final,Ben Carrigan - We'll Talk About It All Tonight,v3-cut,cut,7.2,True,9.8,9.8,1,9.85,0.05,
+single steps,final,Ben Carrigan - We'll Talk About It All Tonight,v3-replaced,part_replaced,5.7,True,19.0,24.7,1,19.04,0.04,0.988
+several steps,final,Ben Carrigan - We'll Talk About It All Tonight,v1-v7,part_replaced,3.8,True,13.4,17.2,1,0.0,13.4,0.175
+several steps,final,Ben Carrigan - We'll Talk About It All Tonight,v1-v8,part_replaced,3.8,False,11.693,15.009,1,0.0,11.693,0.095
+several steps,final,Ben Carrigan - We'll Talk About It All Tonight,v2-v7,part_replaced,3.8,True,13.4,17.2,1,13.42,0.02,0.974
+several steps,final,Ben Carrigan - We'll Talk About It All Tonight,v2-v8,part_replaced,3.8,True,11.693,15.009,1,11.68,0.013,0.899
+several steps,final,Ben Carrigan - We'll Talk About It All Tonight,v3-v7,part_replaced,3.8,True,13.4,17.2,1,13.42,0.02,0.974
+several steps,final,Ben Carrigan - We'll Talk About It All Tonight,v3-v8,part_replaced,3.8,True,11.693,15.009,1,11.68,0.013,0.972
+several steps,final,Ben Carrigan - We'll Talk About It All Tonight,v4-v7,part_replaced,3.8,True,13.4,17.2,1,13.42,0.02,0.982
+several steps,final,Ben Carrigan - We'll Talk About It All Tonight,v4-v8,part_replaced,3.8,True,11.693,15.009,1,11.68,0.013,0.978
+several steps,final,Ben Carrigan - We'll Talk About It All Tonight,v5-v7,part_replaced,3.8,True,13.4,17.2,1,13.44,0.04,0.977
+several steps,final,Ben Carrigan - We'll Talk About It All Tonight,v5-v8,part_replaced,3.8,True,11.693,15.009,1,11.7,0.007,0.98
+several steps,final,Ben Carrigan - We'll Talk About It All Tonight,v6-v8,part_replaced,3.8,False,11.693,15.009,1,11.7,0.007,0.98
+mixtures,final,Ben Carrigan - We'll Talk About It All Tonight,mixed-2,cut,7.5,True,19.4,19.4,1,19.5,0.1,
+mixtures,final,Ben Carrigan - We'll Talk About It All Tonight,mixed-4,part_replaced,7.3,True,15.302,22.417,1,15.19,0.112,0.971
+mixtures,final,Ben Carrigan - We'll Talk About It All Tonight,mixed-6,part_replaced,4.0,True,14.0,18.0,1,14.02,0.02,0.985
+mixtures,final,Ben Carrigan - We'll Talk About It All Tonight,mixed-7,part_replaced,3.1,False,30.8,33.9,1,30.79,0.01,0.99
+single steps,final,BKS - Too Much,v7,part_replaced,7.5,True,20.3,27.8,1,20.29,0.01,0.993
+single steps,final,BKS - Too Much,v3-cut,cut,2.6,True,20.9,20.9,1,20.99,0.09,
+single steps,final,BKS - Too Much,v3-replaced,part_replaced,6.8,True,12.5,19.3,1,12.49,0.01,0.996
+several steps,final,BKS - Too Much,v1-v7,part_replaced,7.5,True,20.3,27.8,1,20.04,0.26,0.931
+several steps,final,BKS - Too Much,v1-v8,part_replaced,7.5,False,17.53,24.007,2,10.29,7.24,0.193
+several steps,final,BKS - Too Much,v2-v7,part_replaced,7.5,True,20.3,27.8,1,20.04,0.26,0.931
+several steps,final,BKS - Too Much,v2-v8,part_replaced,7.5,True,17.53,24.007,1,11.35,6.18,0.279
+several steps,final,BKS - Too Much,v3-v7,part_replaced,7.5,True,20.3,27.8,1,20.25,0.05,0.986
+several steps,final,BKS - Too Much,v3-v8,part_replaced,7.5,True,17.53,24.007,1,17.51,0.02,0.983
+several steps,final,BKS - Too Much,v4-v7,part_replaced,7.5,True,20.3,27.8,1,20.29,0.01,0.993
+several steps,final,BKS - Too Much,v4-v8,part_replaced,7.5,True,17.53,24.007,1,17.51,0.02,0.986
+several steps,final,BKS - Too Much,v5-v7,part_replaced,7.5,True,20.3,27.8,1,20.29,0.01,0.993
+several steps,final,BKS - Too Much,v5-v8,part_replaced,7.5,True,17.53,24.007,1,17.51,0.02,0.983
+several steps,final,BKS - Too Much,v6-v8,part_replaced,7.5,True,17.53,24.007,1,17.51,0.02,0.983
+mixtures,final,BKS - Too Much,mixed-4,part_replaced,7.6,True,8.675,15.765,1,8.52,0.155,0.969
+mixtures,final,BKS - Too Much,mixed-6,part_replaced,6.1,True,8.639,13.962,1,8.59,0.049,0.98
+mixtures,final,BKS - Too Much,mixed-7,cut,4.2,True,29.4,29.4,1,29.35,0.05,
+single steps,final,Buitraker - Revo X,v7,cut,6.5,True,25.7,25.7,1,25.63,0.07,
+single steps,final,Buitraker - Revo X,v3-cut,cut,6.8,True,7.6,7.6,1,7.62,0.02,
+single steps,final,Buitraker - Revo X,v3-replaced,part_replaced,3.6,True,27.7,31.3,1,27.65,0.05,0.968
+several steps,final,Buitraker - Revo X,v1-v7,cut,6.5,True,25.7,25.7,1,26.56,0.86,
+several steps,final,Buitraker - Revo X,v1-v8,cut,6.5,False,25.7,25.7,1,27.12,1.42,
+several steps,final,Buitraker - Revo X,v2-v7,cut,6.5,True,25.7,25.7,1,26.1,0.4,
+several steps,final,Buitraker - Revo X,v2-v8,cut,6.5,True,25.7,25.7,1,26.19,0.49,
+several steps,final,Buitraker - Revo X,v3-v7,cut,6.5,True,25.7,25.7,1,25.63,0.07,
+several steps,final,Buitraker - Revo X,v3-v8,cut,6.5,True,25.7,25.7,1,25.63,0.07,
+several steps,final,Buitraker - Revo X,v4-v7,cut,6.5,True,25.7,25.7,1,25.63,0.07,
+several steps,final,Buitraker - Revo X,v4-v8,cut,6.5,True,25.7,25.7,1,25.63,0.07,
+several steps,final,Buitraker - Revo X,v5-v7,cut,6.5,True,25.7,25.7,1,25.63,0.07,
+several steps,final,Buitraker - Revo X,v5-v8,cut,6.5,True,25.7,25.7,1,25.63,0.07,
+several steps,final,Buitraker - Revo X,v6-v8,cut,6.5,True,25.7,25.7,1,25.63,0.07,
+mixtures,final,Buitraker - Revo X,mixed-3,part_replaced,4.7,True,13.9,18.6,1,13.86,0.04,0.981
+mixtures,final,Buitraker - Revo X,mixed-4,part_replaced,7.2,True,19.9,27.1,2,19.83,0.07,0.786
+mixtures,final,Buitraker - Revo X,mixed-6,part_replaced,7.8,True,27.1,34.9,1,26.87,0.23,0.889
+single steps,final,Forkupines - Semantics,v7,part_replaced,7.7,True,7.2,14.9,1,7.22,0.02,0.994
+single steps,final,Forkupines - Semantics,v3-cut,cut,3.7,True,28.0,28.0,1,27.96,0.04,
+single steps,final,Forkupines - Semantics,v3-replaced,part_replaced,7.8,True,18.8,26.6,1,18.83,0.03,0.992
+several steps,final,Forkupines - Semantics,v1-v7,part_replaced,7.7,True,7.2,14.9,1,1.51,5.69,0.515
+several steps,final,Forkupines - Semantics,v1-v8,part_replaced,7.7,False,7.2,14.9,2,17.67,10.47,0.198
+several steps,final,Forkupines - Semantics,v2-v7,part_replaced,7.7,True,7.2,14.9,1,7.17,0.03,0.992
+several steps,final,Forkupines - Semantics,v2-v8,part_replaced,7.7,True,7.2,14.9,1,5.39,1.81,0.803
+several steps,final,Forkupines - Semantics,v3-v7,part_replaced,7.7,True,7.2,14.9,1,7.17,0.03,0.992
+several steps,final,Forkupines - Semantics,v3-v8,part_replaced,7.7,True,7.2,14.9,1,5.41,1.79,0.805
+several steps,final,Forkupines - Semantics,v4-v7,part_replaced,7.7,True,7.2,14.9,1,7.2,0.0,0.996
+several steps,final,Forkupines - Semantics,v4-v8,part_replaced,7.7,True,7.2,14.9,1,5.43,1.77,0.806
+several steps,final,Forkupines - Semantics,v5-v7,part_replaced,7.7,True,7.2,14.9,1,7.22,0.02,0.994
+several steps,final,Forkupines - Semantics,v5-v8,part_replaced,7.7,True,7.2,14.9,1,6.92,0.28,0.955
+several steps,final,Forkupines - Semantics,v6-v8,part_replaced,7.7,True,7.2,14.9,1,6.94,0.26,0.958
+mixtures,final,Forkupines - Semantics,mixed-1,part_replaced,5.2,False,14.2,19.4,1,14.19,0.01,0.99
+mixtures,final,Forkupines - Semantics,mixed-3,cut,4.3,True,22.8,22.8,1,22.76,0.04,
+mixtures,final,Forkupines - Semantics,mixed-4,cut,6.0,True,14.0,14.0,1,14.02,0.02,
+mixtures,final,Forkupines - Semantics,mixed-7,part_replaced,5.1,True,21.7,26.8,4,1.37,20.33,0.176
+single steps,final,Hollow Ground - Ill Fate,v7,part_replaced,4.5,True,5.5,10.0,1,5.5,0.0,0.993
+single steps,final,Hollow Ground - Ill Fate,v3-cut,cut,5.4,True,20.9,20.9,1,20.9,0.0,
+single steps,final,Hollow Ground - Ill Fate,v3-replaced,part_replaced,6.9,True,9.4,16.3,1,9.4,0.0,0.993
+several steps,final,Hollow Ground - Ill Fate,v1-v7,part_replaced,4.5,True,5.5,10.0,1,0.42,5.08,0.457
+several steps,final,Hollow Ground - Ill Fate,v1-v8,part_replaced,4.5,False,4.733,8.606,1,0.0,4.733,0.113
+several steps,final,Hollow Ground - Ill Fate,v2-v7,part_replaced,4.5,True,5.5,10.0,1,5.5,0.0,0.953
+several steps,final,Hollow Ground - Ill Fate,v2-v8,part_replaced,4.5,True,4.733,8.606,1,4.62,0.113,0.43
+several steps,final,Hollow Ground - Ill Fate,v3-v7,part_replaced,4.5,True,5.5,10.0,1,5.5,0.0,0.993
+several steps,final,Hollow Ground - Ill Fate,v3-v8,part_replaced,4.5,True,4.733,8.606,1,4.6,0.133,0.903
+several steps,final,Hollow Ground - Ill Fate,v4-v7,part_replaced,4.5,True,5.5,10.0,1,5.5,0.0,0.989
+several steps,final,Hollow Ground - Ill Fate,v4-v8,part_replaced,4.5,True,4.733,8.606,1,4.62,0.113,0.794
+several steps,final,Hollow Ground - Ill Fate,v5-v7,part_replaced,4.5,True,5.5,10.0,1,5.53,0.03,0.987
+several steps,final,Hollow Ground - Ill Fate,v5-v8,part_replaced,4.5,True,4.733,8.606,1,4.62,0.113,0.907
+several steps,final,Hollow Ground - Ill Fate,v6-v8,part_replaced,4.5,True,4.733,8.606,1,4.62,0.113,0.911
+mixtures,final,Hollow Ground - Ill Fate,mixed-3,cut,4.2,True,14.9,14.9,1,14.86,0.04,
+mixtures,final,Hollow Ground - Ill Fate,mixed-4,cut,6.2,True,20.8,20.8,1,20.81,0.01,
+single steps,final,James Elder & Mark M Thompson - The English Actor,v7,cut,2.3,True,10.3,10.3,1,10.4,0.1,
+single steps,final,James Elder & Mark M Thompson - The English Actor,v3-cut,cut,5.3,True,19.6,19.6,1,19.5,0.1,
+single steps,final,James Elder & Mark M Thompson - The English Actor,v3-replaced,part_replaced,3.2,True,29.1,32.3,1,29.14,0.04,0.988
+several steps,final,James Elder & Mark M Thompson - The English Actor,v1-v7,cut,2.3,True,10.3,10.3,1,10.12,0.18,
+several steps,final,James Elder & Mark M Thompson - The English Actor,v1-v8,cut,2.3,False,11.432,11.432,1,11.15,0.282,
+several steps,final,James Elder & Mark M Thompson - The English Actor,v2-v7,cut,2.3,True,10.3,10.3,1,10.31,0.01,
+several steps,final,James Elder & Mark M Thompson - The English Actor,v2-v8,cut,2.3,True,11.432,11.432,1,11.42,0.012,
+several steps,final,James Elder & Mark M Thompson - The English Actor,v3-v7,cut,2.3,True,10.3,10.3,1,10.4,0.1,
+several steps,final,James Elder & Mark M Thompson - The English Actor,v3-v8,cut,2.3,True,11.432,11.432,1,11.52,0.088,
+several steps,final,James Elder & Mark M Thompson - The English Actor,v4-v7,cut,2.3,True,10.3,10.3,1,10.31,0.01,
+several steps,final,James Elder & Mark M Thompson - The English Actor,v4-v8,cut,2.3,True,11.432,11.432,1,11.42,0.012,
+several steps,final,James Elder & Mark M Thompson - The English Actor,v5-v7,cut,2.3,True,10.3,10.3,1,10.4,0.1,
+several steps,final,James Elder & Mark M Thompson - The English Actor,v5-v8,cut,2.3,True,11.432,11.432,1,11.42,0.012,
+several steps,final,James Elder & Mark M Thompson - The English Actor,v6-v8,cut,2.3,True,11.432,11.432,1,11.52,0.088,
+mixtures,final,James Elder & Mark M Thompson - The English Actor,mixed-6,cut,3.7,True,17.7,17.7,1,17.55,0.15,
+mixtures,final,James Elder & Mark M Thompson - The English Actor,mixed-7,part_replaced,5.7,True,27.136,32.488,1,27.05,0.086,0.973
+single steps,final,Juliet's Rescue - Heartbeats,v7,part_replaced,4.5,True,9.9,14.4,1,9.89,0.01,0.993
+single steps,final,Juliet's Rescue - Heartbeats,v3-cut,cut,7.2,True,22.3,22.3,1,22.38,0.08,
+single steps,final,Juliet's Rescue - Heartbeats,v3-replaced,part_replaced,3.4,True,16.5,19.9,1,16.51,0.01,0.963
+several steps,final,Juliet's Rescue - Heartbeats,v1-v7,part_replaced,4.5,True,9.9,14.4,1,5.27,4.63,0.477
+several steps,final,Juliet's Rescue - Heartbeats,v1-v8,part_replaced,4.5,True,9.235,13.433,3,0.0,9.235,0.135
+several steps,final,Juliet's Rescue - Heartbeats,v2-v7,part_replaced,4.5,True,9.9,14.4,1,9.87,0.03,0.959
+several steps,final,Juliet's Rescue - Heartbeats,v2-v8,part_replaced,4.5,True,9.235,13.433,1,9.17,0.065,0.931
+several steps,final,Juliet's Rescue - Heartbeats,v3-v7,part_replaced,4.5,True,9.9,14.4,1,9.87,0.03,0.985
+several steps,final,Juliet's Rescue - Heartbeats,v3-v8,part_replaced,4.5,True,9.235,13.433,1,9.17,0.065,0.967
+several steps,final,Juliet's Rescue - Heartbeats,v4-v7,part_replaced,4.5,True,9.9,14.4,1,9.87,0.03,0.989
+several steps,final,Juliet's Rescue - Heartbeats,v4-v8,part_replaced,4.5,True,9.235,13.433,1,9.17,0.065,0.972
+several steps,final,Juliet's Rescue - Heartbeats,v5-v7,part_replaced,4.5,True,9.9,14.4,1,9.89,0.01,0.983
+several steps,final,Juliet's Rescue - Heartbeats,v5-v8,part_replaced,4.5,True,9.235,13.433,1,9.2,0.035,0.978
+several steps,final,Juliet's Rescue - Heartbeats,v6-v8,part_replaced,4.5,True,9.235,13.433,1,9.2,0.035,0.978
+mixtures,final,Juliet's Rescue - Heartbeats,mixed-4,cut,6.9,True,15.5,15.5,1,15.6,0.1,
+mixtures,final,Juliet's Rescue - Heartbeats,mixed-5,cut,3.4,True,17.3,17.3,1,17.37,0.07,
+mixtures,final,Juliet's Rescue - Heartbeats,mixed-6,cut,4.0,True,24.4,24.4,1,24.43,0.03,
+mixtures,final,Juliet's Rescue - Heartbeats,mixed-7,part_replaced,3.5,True,21.718,25.097,1,21.71,0.008,0.982
+single steps,final,Little Chicago's Finest - My Own,v7,part_replaced,6.5,True,28.7,35.2,1,28.7,0.0,0.997
+single steps,final,Little Chicago's Finest - My Own,v3-cut,cut,5.9,True,19.8,19.8,1,19.69,0.11,
+single steps,final,Little Chicago's Finest - My Own,v3-replaced,part_replaced,4.3,True,6.5,10.8,1,6.5,0.0,0.991
+several steps,final,Little Chicago's Finest - My Own,v1-v7,part_replaced,6.5,False,28.7,35.2,1,28.0,0.7,0.572
+several steps,final,Little Chicago's Finest - My Own,v1-v8,part_replaced,6.5,False,28.7,35.2,1,0.0,28.7,0.163
+several steps,final,Little Chicago's Finest - My Own,v2-v7,part_replaced,6.5,True,28.7,35.2,1,28.58,0.12,0.606
+several steps,final,Little Chicago's Finest - My Own,v2-v8,part_replaced,6.5,True,28.7,35.2,1,26.68,2.02,0.489
+several steps,final,Little Chicago's Finest - My Own,v3-v7,part_replaced,6.5,True,28.7,35.2,1,28.68,0.02,0.986
+several steps,final,Little Chicago's Finest - My Own,v3-v8,part_replaced,6.5,True,28.7,35.2,1,28.65,0.05,0.982
+several steps,final,Little Chicago's Finest - My Own,v4-v7,part_replaced,6.5,True,28.7,35.2,1,28.7,0.0,0.992
+several steps,final,Little Chicago's Finest - My Own,v4-v8,part_replaced,6.5,True,28.7,35.2,1,28.65,0.05,0.985
+several steps,final,Little Chicago's Finest - My Own,v5-v7,part_replaced,6.5,True,28.7,35.2,1,28.7,0.0,0.992
+several steps,final,Little Chicago's Finest - My Own,v5-v8,part_replaced,6.5,True,28.7,35.2,1,28.65,0.05,0.985
+several steps,final,Little Chicago's Finest - My Own,v6-v8,part_replaced,6.5,True,28.7,35.2,1,28.68,0.02,0.989
+mixtures,final,Little Chicago's Finest - My Own,mixed-1,part_replaced,5.0,True,4.3,9.3,1,4.32,0.02,0.994
+mixtures,final,Little Chicago's Finest - My Own,mixed-2,part_replaced,5.8,True,15.4,21.2,1,15.37,0.03,0.986
+mixtures,final,Little Chicago's Finest - My Own,mixed-3,cut,6.4,True,18.3,18.3,1,18.39,0.09,
+mixtures,final,Little Chicago's Finest - My Own,mixed-6,part_replaced,7.3,True,5.0,11.759,1,5.02,0.02,0.991
+single steps,final,M.E.R.C. Music - Knockout,v7,cut,7.4,True,15.1,15.1,1,15.14,0.04,
+single steps,final,M.E.R.C. Music - Knockout,v3-cut,cut,7.2,True,11.0,11.0,1,11.05,0.05,
+single steps,final,M.E.R.C. Music - Knockout,v3-replaced,part_replaced,5.9,True,9.7,15.6,1,9.75,0.05,0.975
+several steps,final,M.E.R.C. Music - Knockout,v1-v7,cut,7.4,True,15.1,15.1,1,15.42,0.32,
+several steps,final,M.E.R.C. Music - Knockout,v1-v8,cut,7.4,False,15.1,15.1,1,15.05,0.05,
+several steps,final,M.E.R.C. Music - Knockout,v2-v7,cut,7.4,True,15.1,15.1,1,15.23,0.13,
+several steps,final,M.E.R.C. Music - Knockout,v2-v8,cut,7.4,True,15.1,15.1,1,15.05,0.05,
+several steps,final,M.E.R.C. Music - Knockout,v3-v7,cut,7.4,True,15.1,15.1,1,15.14,0.04,
+several steps,final,M.E.R.C. Music - Knockout,v3-v8,cut,7.4,True,15.1,15.1,1,15.05,0.05,
+several steps,final,M.E.R.C. Music - Knockout,v4-v7,cut,7.4,True,15.1,15.1,1,15.14,0.04,
+several steps,final,M.E.R.C. Music - Knockout,v4-v8,cut,7.4,True,15.1,15.1,1,15.05,0.05,
+several steps,final,M.E.R.C. Music - Knockout,v5-v7,cut,7.4,True,15.1,15.1,1,15.14,0.04,
+several steps,final,M.E.R.C. Music - Knockout,v5-v8,cut,7.4,True,15.1,15.1,1,15.05,0.05,
+several steps,final,M.E.R.C. Music - Knockout,v6-v8,cut,7.4,True,15.1,15.1,1,15.05,0.05,
+single steps,final,Motor Tapes - Shore,v7,part_replaced,6.3,True,17.3,23.6,1,17.35,0.05,0.99
+single steps,final,Motor Tapes - Shore,v3-cut,cut,7.9,True,15.5,15.5,1,15.6,0.1,
+single steps,final,Motor Tapes - Shore,v3-replaced,part_replaced,3.0,True,13.7,16.7,1,13.75,0.05,0.964
+several steps,final,Motor Tapes - Shore,v1-v7,part_replaced,6.3,False,17.3,23.6,2,16.53,0.77,0.445
+several steps,final,Motor Tapes - Shore,v1-v8,part_replaced,6.3,False,17.3,23.6,2,0.0,17.3,0.163
+several steps,final,Motor Tapes - Shore,v2-v7,part_replaced,6.3,True,17.3,23.6,1,16.63,0.67,0.686
+several steps,final,Motor Tapes - Shore,v2-v8,part_replaced,6.3,True,17.3,23.6,1,0.0,17.3,0.203
+several steps,final,Motor Tapes - Shore,v3-v7,part_replaced,6.3,True,17.3,23.6,1,17.35,0.05,0.983
+several steps,final,Motor Tapes - Shore,v3-v8,part_replaced,6.3,True,17.3,23.6,1,17.25,0.05,0.98
+several steps,final,Motor Tapes - Shore,v4-v7,part_replaced,6.3,True,17.3,23.6,1,17.35,0.05,0.99
+several steps,final,Motor Tapes - Shore,v4-v8,part_replaced,6.3,True,17.3,23.6,1,17.25,0.05,0.98
+several steps,final,Motor Tapes - Shore,v5-v7,part_replaced,6.3,True,17.3,23.6,1,17.35,0.05,0.99
+several steps,final,Motor Tapes - Shore,v5-v8,part_replaced,6.3,True,17.3,23.6,1,17.25,0.05,0.98
+several steps,final,Motor Tapes - Shore,v6-v8,part_replaced,6.3,True,17.3,23.6,1,17.25,0.05,0.98
+mixtures,final,Motor Tapes - Shore,mixed-0,part_replaced,4.8,True,18.731,23.644,1,18.72,0.011,0.991
+mixtures,final,Motor Tapes - Shore,mixed-1,cut,3.8,True,10.8,10.8,1,10.77,0.03,
+mixtures,final,Motor Tapes - Shore,mixed-2,part_replaced,5.0,True,9.4,14.4,1,9.4,0.0,0.996
+mixtures,final,Motor Tapes - Shore,mixed-4,part_replaced,7.9,True,23.9,31.8,1,23.89,0.01,0.991
+mixtures,final,Motor Tapes - Shore,mixed-5,part_replaced,4.6,True,24.7,29.3,2,24.68,0.02,0.679
+mixtures,final,Motor Tapes - Shore,mixed-6,cut,4.1,True,10.41,10.41,1,10.4,0.01,
+mixtures,final,Motor Tapes - Shore,mixed-7,part_replaced,7.5,False,11.927,18.807,1,11.89,0.037,0.989
+single steps,final,Mu - Too Bright,v7,part_replaced,4.6,True,17.8,22.4,1,17.81,0.01,0.996
+single steps,final,Mu - Too Bright,v3-cut,cut,3.2,True,16.2,16.2,1,16.25,0.05,
+single steps,final,Mu - Too Bright,v3-replaced,part_replaced,3.7,True,24.0,27.7,1,24.06,0.06,0.971
+several steps,final,Mu - Too Bright,v1-v7,part_replaced,4.6,False,17.8,22.4,4,30.37,12.57,0.233
+several steps,final,Mu - Too Bright,v1-v8,part_replaced,4.6,False,17.8,22.4,1,0.0,17.8,0.115
+several steps,final,Mu - Too Bright,v2-v7,part_replaced,4.6,False,17.8,22.4,2,17.79,0.01,0.531
+several steps,final,Mu - Too Bright,v2-v8,part_replaced,4.6,True,17.8,22.4,4,17.79,0.01,0.226
+several steps,final,Mu - Too Bright,v3-v7,part_replaced,4.6,True,17.8,22.4,1,17.81,0.01,0.981
+several steps,final,Mu - Too Bright,v3-v8,part_replaced,4.6,True,17.8,22.4,1,17.79,0.01,0.966
+several steps,final,Mu - Too Bright,v4-v7,part_replaced,4.6,True,17.8,22.4,1,17.81,0.01,0.981
+several steps,final,Mu - Too Bright,v4-v8,part_replaced,4.6,True,17.8,22.4,1,17.81,0.01,0.966
+several steps,final,Mu - Too Bright,v5-v7,part_replaced,4.6,True,17.8,22.4,1,17.81,0.01,0.996
+several steps,final,Mu - Too Bright,v5-v8,part_replaced,4.6,True,17.8,22.4,1,17.81,0.01,0.962
+several steps,final,Mu - Too Bright,v6-v8,part_replaced,4.6,False,17.8,22.4,1,17.81,0.01,0.962
+mixtures,final,Mu - Too Bright,mixed-0,part_replaced,5.0,True,14.0,19.0,1,13.98,0.02,0.988
+mixtures,final,Mu - Too Bright,mixed-3,cut,5.1,True,28.16,28.16,1,27.96,0.2,
+mixtures,final,Mu - Too Bright,mixed-4,cut,4.0,True,19.0,19.0,1,19.04,0.04,
+mixtures,final,Mu - Too Bright,mixed-5,part_replaced,7.7,True,7.035,13.484,1,7.04,0.005,0.988
+single steps,final,Nerve 9 - Pray For The Rain,v7,cut,6.5,True,12.2,12.2,1,12.17,0.03,
+single steps,final,Nerve 9 - Pray For The Rain,v3-cut,cut,7.8,True,13.5,13.5,1,13.56,0.06,
+single steps,final,Nerve 9 - Pray For The Rain,v3-replaced,part_replaced,5.1,True,17.8,22.9,1,17.86,0.06,0.986
+several steps,final,Nerve 9 - Pray For The Rain,v1-v7,cut,6.5,True,12.2,12.2,1,11.98,0.22,
+several steps,final,Nerve 9 - Pray For The Rain,v1-v8,cut,6.5,False,10.883,10.883,1,10.68,0.203,
+several steps,final,Nerve 9 - Pray For The Rain,v2-v7,cut,6.5,True,12.2,12.2,1,12.17,0.03,
+several steps,final,Nerve 9 - Pray For The Rain,v2-v8,cut,6.5,True,10.883,10.883,1,10.87,0.013,
+several steps,final,Nerve 9 - Pray For The Rain,v3-v7,cut,6.5,True,12.2,12.2,1,12.17,0.03,
+several steps,final,Nerve 9 - Pray For The Rain,v3-v8,cut,6.5,True,10.883,10.883,1,10.87,0.013,
+several steps,final,Nerve 9 - Pray For The Rain,v4-v7,cut,6.5,True,12.2,12.2,1,12.17,0.03,
+several steps,final,Nerve 9 - Pray For The Rain,v4-v8,cut,6.5,True,10.883,10.883,1,10.87,0.013,
+several steps,final,Nerve 9 - Pray For The Rain,v5-v7,cut,6.5,True,12.2,12.2,1,12.17,0.03,
+several steps,final,Nerve 9 - Pray For The Rain,v5-v8,cut,6.5,True,10.883,10.883,1,10.87,0.013,
+several steps,final,Nerve 9 - Pray For The Rain,v6-v8,cut,6.5,True,10.883,10.883,1,10.87,0.013,
+mixtures,final,Nerve 9 - Pray For The Rain,mixed-0,part_replaced,7.6,True,23.881,33.333,1,23.8,0.081,0.988
+mixtures,final,Nerve 9 - Pray For The Rain,mixed-3,cut,4.5,True,7.9,7.9,1,7.8,0.1,
+mixtures,final,Nerve 9 - Pray For The Rain,mixed-4,part_replaced,7.7,True,17.6,25.3,1,17.65,0.05,0.977
+mixtures,final,Nerve 9 - Pray For The Rain,mixed-6,cut,5.6,True,7.603,7.603,1,7.52,0.083,
+single steps,final,Punkdisco - Oral Hygiene,v7,cut,3.2,True,8.2,8.2,1,8.17,0.03,
+single steps,final,Punkdisco - Oral Hygiene,v3-cut,cut,2.4,True,21.6,21.6,1,21.64,0.04,
+single steps,final,Punkdisco - Oral Hygiene,v3-replaced,part_replaced,4.5,True,25.8,30.3,1,25.82,0.02,0.989
+several steps,final,Punkdisco - Oral Hygiene,v1-v7,cut,3.2,True,8.2,8.2,1,8.17,0.03,
+several steps,final,Punkdisco - Oral Hygiene,v1-v8,cut,3.2,True,7.579,7.579,1,7.8,0.221,
+several steps,final,Punkdisco - Oral Hygiene,v2-v7,cut,3.2,True,8.2,8.2,1,8.17,0.03,
+several steps,final,Punkdisco - Oral Hygiene,v2-v8,cut,3.2,True,7.579,7.579,1,7.43,0.149,
+several steps,final,Punkdisco - Oral Hygiene,v3-v7,cut,3.2,True,8.2,8.2,1,8.17,0.03,
+several steps,final,Punkdisco - Oral Hygiene,v3-v8,cut,3.2,True,7.579,7.579,1,7.52,0.059,
+several steps,final,Punkdisco - Oral Hygiene,v4-v7,cut,3.2,True,8.2,8.2,1,8.17,0.03,
+several steps,final,Punkdisco - Oral Hygiene,v4-v8,cut,3.2,True,7.579,7.579,1,7.52,0.059,
+several steps,final,Punkdisco - Oral Hygiene,v5-v7,cut,3.2,True,8.2,8.2,1,8.17,0.03,
+several steps,final,Punkdisco - Oral Hygiene,v5-v8,cut,3.2,True,7.579,7.579,1,7.52,0.059,
+several steps,final,Punkdisco - Oral Hygiene,v6-v8,cut,3.2,True,7.579,7.579,1,7.52,0.059,
+mixtures,final,Punkdisco - Oral Hygiene,mixed-2,cut,4.9,True,22.6,22.6,1,22.66,0.06,
+mixtures,final,Punkdisco - Oral Hygiene,mixed-3,cut,6.7,True,8.99,8.99,1,9.1,0.11,
+mixtures,final,Punkdisco - Oral Hygiene,mixed-5,part_replaced,3.8,True,14.455,17.909,1,14.47,0.015,0.978
+single steps,final,Raft Monk - Tiring,v7,cut,5.2,True,11.8,11.8,1,11.7,0.1,
+single steps,final,Raft Monk - Tiring,v3-cut,cut,5.3,True,19.5,19.5,1,19.41,0.09,
+single steps,final,Raft Monk - Tiring,v3-replaced,part_replaced,5.8,True,9.0,14.8,1,8.99,0.01,0.991
+several steps,final,Raft Monk - Tiring,v1-v7,cut,5.2,True,11.8,11.8,2,0.0,11.8,
+several steps,final,Raft Monk - Tiring,v1-v8,cut,5.2,False,12.634,12.634,2,0.0,12.634,
+several steps,final,Raft Monk - Tiring,v2-v7,cut,5.2,True,11.8,11.8,1,11.8,0.0,
+several steps,final,Raft Monk - Tiring,v2-v8,cut,5.2,True,12.634,12.634,1,12.63,0.004,
+several steps,final,Raft Monk - Tiring,v3-v7,cut,5.2,True,11.8,11.8,1,11.7,0.1,
+several steps,final,Raft Monk - Tiring,v3-v8,cut,5.2,True,12.634,12.634,1,12.54,0.094,
+several steps,final,Raft Monk - Tiring,v4-v7,cut,5.2,True,11.8,11.8,1,11.7,0.1,
+several steps,final,Raft Monk - Tiring,v4-v8,cut,5.2,True,12.634,12.634,1,12.54,0.094,
+several steps,final,Raft Monk - Tiring,v5-v7,cut,5.2,True,11.8,11.8,1,11.7,0.1,
+several steps,final,Raft Monk - Tiring,v5-v8,cut,5.2,True,12.634,12.634,1,12.54,0.094,
+several steps,final,Raft Monk - Tiring,v6-v8,cut,5.2,True,12.634,12.634,1,12.54,0.094,
+mixtures,final,Raft Monk - Tiring,mixed-2,part_replaced,8.0,True,8.7,16.7,1,8.71,0.01,0.999
+mixtures,final,Raft Monk - Tiring,mixed-6,cut,5.7,True,7.0,7.0,1,6.97,0.03,
+single steps,final,Sambasevam Shanmugam - Kaathaadi,v7,part_replaced,6.5,True,11.6,18.1,1,11.61,0.01,0.994
+single steps,final,Sambasevam Shanmugam - Kaathaadi,v3-cut,cut,4.6,True,9.8,9.8,1,9.85,0.05,
+single steps,final,Sambasevam Shanmugam - Kaathaadi,v3-replaced,part_replaced,6.3,True,27.8,34.1,1,27.77,0.03,0.994
+several steps,final,Sambasevam Shanmugam - Kaathaadi,v1-v7,part_replaced,6.5,False,11.6,18.1,1,0.0,11.6,0.253
+several steps,final,Sambasevam Shanmugam - Kaathaadi,v1-v8,part_replaced,6.5,False,14.146,22.073,3,0.0,14.146,0.164
+several steps,final,Sambasevam Shanmugam - Kaathaadi,v2-v7,part_replaced,6.5,True,11.6,18.1,2,3.53,8.07,0.386
+several steps,final,Sambasevam Shanmugam - Kaathaadi,v2-v8,part_replaced,6.5,True,14.146,22.073,4,0.39,13.756,0.299
+several steps,final,Sambasevam Shanmugam - Kaathaadi,v3-v7,part_replaced,6.5,True,11.6,18.1,1,11.59,0.01,0.983
+several steps,final,Sambasevam Shanmugam - Kaathaadi,v3-v8,part_replaced,6.5,True,14.146,22.073,1,14.05,0.096,0.979
+several steps,final,Sambasevam Shanmugam - Kaathaadi,v4-v7,part_replaced,6.5,True,11.6,18.1,1,11.61,0.01,0.986
+several steps,final,Sambasevam Shanmugam - Kaathaadi,v4-v8,part_replaced,6.5,True,14.146,22.073,1,14.05,0.096,0.981
+several steps,final,Sambasevam Shanmugam - Kaathaadi,v5-v7,part_replaced,6.5,True,11.6,18.1,1,11.61,0.01,0.986
+several steps,final,Sambasevam Shanmugam - Kaathaadi,v5-v8,part_replaced,6.5,True,14.146,22.073,1,14.05,0.096,0.981
+several steps,final,Sambasevam Shanmugam - Kaathaadi,v6-v8,part_replaced,6.5,True,14.146,22.073,1,14.07,0.076,0.983
+mixtures,final,Sambasevam Shanmugam - Kaathaadi,mixed-2,cut,6.7,True,17.4,17.4,1,17.46,0.06,
+mixtures,final,Sambasevam Shanmugam - Kaathaadi,mixed-6,cut,4.7,True,10.918,10.918,1,10.96,0.042,
+single steps,final,Secretariat - Borderline,v7,cut,6.4,True,22.9,22.9,1,23.13,0.23,
+single steps,final,Secretariat - Borderline,v3-cut,cut,4.7,True,18.1,18.1,1,18.2,0.1,
+single steps,final,Secretariat - Borderline,v3-replaced,part_replaced,5.3,True,29.1,34.4,1,29.0,0.1,0.955
+several steps,final,Secretariat - Borderline,v1-v7,cut,6.4,True,22.9,22.9,1,27.31,4.41,
+several steps,final,Secretariat - Borderline,v1-v8,cut,6.4,False,20.952,20.952,1,24.98,4.028,
+several steps,final,Secretariat - Borderline,v2-v7,cut,6.4,True,22.9,22.9,1,27.31,4.41,
+several steps,final,Secretariat - Borderline,v2-v8,cut,6.4,True,20.952,20.952,1,24.98,4.028,
+several steps,final,Secretariat - Borderline,v3-v7,cut,6.4,True,22.9,22.9,1,23.22,0.32,
+several steps,final,Secretariat - Borderline,v3-v8,cut,6.4,True,20.952,20.952,1,21.27,0.318,
+several steps,final,Secretariat - Borderline,v4-v7,cut,6.4,True,22.9,22.9,1,23.13,0.23,
+several steps,final,Secretariat - Borderline,v4-v8,cut,6.4,True,20.952,20.952,1,21.27,0.318,
+several steps,final,Secretariat - Borderline,v5-v7,cut,6.4,True,22.9,22.9,1,23.13,0.23,
+several steps,final,Secretariat - Borderline,v5-v8,cut,6.4,True,20.952,20.952,1,21.27,0.318,
+several steps,final,Secretariat - Borderline,v6-v8,cut,6.4,True,20.952,20.952,1,21.18,0.228,
+mixtures,final,Secretariat - Borderline,mixed-4,cut,6.2,True,29.91,29.91,1,31.11,1.2,
+mixtures,final,Secretariat - Borderline,mixed-5,part_replaced,3.9,True,20.6,24.5,1,20.62,0.02,0.99
+mixtures,final,Secretariat - Borderline,mixed-7,part_replaced,4.5,True,10.5,15.0,1,10.45,0.05,0.985
+single steps,final,Signe Jakobsen - What Have You Done To Me,v7,part_replaced,6.4,True,7.1,13.5,1,7.13,0.03,0.989
+single steps,final,Signe Jakobsen - What Have You Done To Me,v3-cut,cut,7.9,True,14.9,14.9,1,14.77,0.13,
+single steps,final,Signe Jakobsen - What Have You Done To Me,v3-replaced,part_replaced,3.1,True,13.2,16.3,1,13.21,0.01,0.981
+several steps,final,Signe Jakobsen - What Have You Done To Me,v1-v7,part_replaced,6.4,True,7.1,13.5,2,6.64,0.46,0.517
+several steps,final,Signe Jakobsen - What Have You Done To Me,v1-v8,part_replaced,6.4,False,8.05,15.306,3,0.0,8.05,0.161
+several steps,final,Signe Jakobsen - What Have You Done To Me,v2-v7,part_replaced,6.4,False,7.1,13.5,1,6.69,0.41,0.916
+several steps,final,Signe Jakobsen - What Have You Done To Me,v2-v8,part_replaced,6.4,True,8.05,15.306,5,7.41,0.64,0.514
+several steps,final,Signe Jakobsen - What Have You Done To Me,v3-v7,part_replaced,6.4,True,7.1,13.5,1,7.11,0.01,0.989
+several steps,final,Signe Jakobsen - What Have You Done To Me,v3-v8,part_replaced,6.4,True,8.05,15.306,1,8.03,0.02,0.979
+several steps,final,Signe Jakobsen - What Have You Done To Me,v4-v7,part_replaced,6.4,True,7.1,13.5,1,7.11,0.01,0.989
+several steps,final,Signe Jakobsen - What Have You Done To Me,v4-v8,part_replaced,6.4,True,8.05,15.306,1,8.01,0.04,0.979
+several steps,final,Signe Jakobsen - What Have You Done To Me,v5-v7,part_replaced,6.4,True,7.1,13.5,1,7.13,0.03,0.986
+several steps,final,Signe Jakobsen - What Have You Done To Me,v5-v8,part_replaced,6.4,True,8.05,15.306,1,8.03,0.02,0.986
+several steps,final,Signe Jakobsen - What Have You Done To Me,v6-v8,part_replaced,6.4,True,8.05,15.306,1,8.03,0.02,0.982
+mixtures,final,Signe Jakobsen - What Have You Done To Me,mixed-3,cut,5.0,True,24.0,24.0,1,24.06,0.06,
+mixtures,final,Signe Jakobsen - What Have You Done To Me,mixed-6,part_replaced,7.4,True,10.9,18.3,1,10.91,0.01,0.987
+mixtures,final,Signe Jakobsen - What Have You Done To Me,mixed-7,cut,8.0,True,16.022,16.022,1,15.98,0.042,
+single steps,final,Speak Softly - Broken Man,v7,part_replaced,4.2,True,17.5,21.7,1,17.51,0.01,0.979
+single steps,final,Speak Softly - Broken Man,v3-cut,cut,6.4,True,25.0,25.0,1,24.98,0.02,
+single steps,final,Speak Softly - Broken Man,v3-replaced,part_replaced,6.3,True,14.9,21.2,1,14.93,0.03,0.987
+several steps,final,Speak Softly - Broken Man,v1-v7,part_replaced,4.2,False,17.5,21.7,1,17.21,0.29,0.812
+several steps,final,Speak Softly - Broken Man,v1-v8,part_replaced,4.2,False,17.5,21.7,4,7.5,10.0,0.111
+several steps,final,Speak Softly - Broken Man,v2-v7,part_replaced,4.2,True,17.5,21.7,1,17.48,0.02,0.886
+several steps,final,Speak Softly - Broken Man,v2-v8,part_replaced,4.2,True,17.5,21.7,2,17.44,0.06,0.632
+several steps,final,Speak Softly - Broken Man,v3-v7,part_replaced,4.2,True,17.5,21.7,1,17.51,0.01,0.974
+several steps,final,Speak Softly - Broken Man,v3-v8,part_replaced,4.2,True,17.5,21.7,1,17.46,0.04,0.972
+several steps,final,Speak Softly - Broken Man,v4-v7,part_replaced,4.2,True,17.5,21.7,1,17.51,0.01,0.974
+several steps,final,Speak Softly - Broken Man,v4-v8,part_replaced,4.2,True,17.5,21.7,1,17.46,0.04,0.961
+several steps,final,Speak Softly - Broken Man,v5-v7,part_replaced,4.2,True,17.5,21.7,1,17.51,0.01,0.974
+several steps,final,Speak Softly - Broken Man,v5-v8,part_replaced,4.2,True,17.5,21.7,1,17.46,0.04,0.961
+several steps,final,Speak Softly - Broken Man,v6-v8,part_replaced,4.2,True,17.5,21.7,1,17.46,0.04,0.977
+mixtures,final,Speak Softly - Broken Man,mixed-0,cut,3.5,True,16.4,16.4,1,16.44,0.04,
+mixtures,final,Speak Softly - Broken Man,mixed-1,part_replaced,7.5,True,14.1,21.6,1,14.12,0.02,0.986
+mixtures,final,Speak Softly - Broken Man,mixed-2,cut,6.9,True,15.9,15.9,1,15.98,0.08,
+mixtures,final,Speak Softly - Broken Man,mixed-3,part_replaced,7.0,True,4.2,11.2,1,4.18,0.02,0.982
+mixtures,final,Speak Softly - Broken Man,mixed-5,cut,7.0,True,19.9,19.9,1,19.88,0.02,
+mixtures,final,Speak Softly - Broken Man,mixed-6,cut,6.5,True,15.523,15.523,1,15.51,0.013,
+single steps,final,The Doppler Shift - Atrophy,v7,cut,3.5,True,16.6,16.6,1,16.53,0.07,
+single steps,final,The Doppler Shift - Atrophy,v3-cut,cut,4.8,True,8.7,8.7,1,8.73,0.03,
+single steps,final,The Doppler Shift - Atrophy,v3-replaced,part_replaced,5.2,True,19.0,24.2,1,19.04,0.04,0.989
+several steps,final,The Doppler Shift - Atrophy,v1-v7,cut,3.5,True,16.6,16.6,1,4.46,12.14,
+several steps,final,The Doppler Shift - Atrophy,v1-v8,cut,3.5,False,18.547,18.547,1,0.0,18.547,
+several steps,final,The Doppler Shift - Atrophy,v2-v7,cut,3.5,True,16.6,16.6,2,3.72,12.88,
+several steps,final,The Doppler Shift - Atrophy,v2-v8,cut,3.5,False,18.547,18.547,3,0.0,18.547,
+several steps,final,The Doppler Shift - Atrophy,v3-v7,cut,3.5,True,16.6,16.6,1,16.53,0.07,
+several steps,final,The Doppler Shift - Atrophy,v3-v8,cut,3.5,True,18.547,18.547,1,18.48,0.067,
+several steps,final,The Doppler Shift - Atrophy,v4-v7,cut,3.5,True,16.6,16.6,1,16.53,0.07,
+several steps,final,The Doppler Shift - Atrophy,v4-v8,cut,3.5,True,18.547,18.547,1,18.48,0.067,
+several steps,final,The Doppler Shift - Atrophy,v5-v7,cut,3.5,True,16.6,16.6,1,16.53,0.07,
+several steps,final,The Doppler Shift - Atrophy,v5-v8,cut,3.5,True,18.547,18.547,1,18.48,0.067,
+several steps,final,The Doppler Shift - Atrophy,v6-v8,cut,3.5,True,18.547,18.547,1,18.48,0.067,
+mixtures,final,The Doppler Shift - Atrophy,mixed-1,part_replaced,4.1,True,30.6,34.7,1,30.63,0.03,0.983
+mixtures,final,The Doppler Shift - Atrophy,mixed-2,part_replaced,7.6,True,4.518,11.121,1,4.5,0.018,0.987
+mixtures,final,The Doppler Shift - Atrophy,mixed-4,part_replaced,7.6,True,4.352,11.702,1,4.37,0.018,0.991
+mixtures,final,The Doppler Shift - Atrophy,mixed-5,part_replaced,5.0,True,26.8,31.8,1,26.75,0.05,0.978
+mixtures,final,The Doppler Shift - Atrophy,mixed-7,cut,4.2,True,9.8,9.8,1,9.66,0.14,
+single steps,final,The Easton Ellises - Falcon 69,v7,part_replaced,7.7,True,12.9,20.6,1,12.91,0.01,0.996
+single steps,final,The Easton Ellises - Falcon 69,v3-cut,cut,5.1,True,12.5,12.5,1,12.45,0.05,
+single steps,final,The Easton Ellises - Falcon 69,v3-replaced,part_replaced,3.7,True,26.0,29.7,1,26.01,0.01,0.992
+several steps,final,The Easton Ellises - Falcon 69,v1-v7,part_replaced,7.7,True,12.9,20.6,1,10.08,2.82,0.64
+several steps,final,The Easton Ellises - Falcon 69,v1-v8,part_replaced,7.7,False,12.9,20.6,1,0.0,12.9,0.193
+several steps,final,The Easton Ellises - Falcon 69,v2-v7,part_replaced,7.7,True,12.9,20.6,1,12.84,0.06,0.981
+several steps,final,The Easton Ellises - Falcon 69,v2-v8,part_replaced,7.7,True,12.9,20.6,1,12.84,0.06,0.981
+several steps,final,The Easton Ellises - Falcon 69,v3-v7,part_replaced,7.7,True,12.9,20.6,1,12.89,0.01,0.996
+several steps,final,The Easton Ellises - Falcon 69,v3-v8,part_replaced,7.7,True,12.9,20.6,1,12.86,0.04,0.992
+several steps,final,The Easton Ellises - Falcon 69,v4-v7,part_replaced,7.7,True,12.9,20.6,1,12.91,0.01,0.996
+several steps,final,The Easton Ellises - Falcon 69,v4-v8,part_replaced,7.7,True,12.9,20.6,1,12.89,0.01,0.999
+several steps,final,The Easton Ellises - Falcon 69,v5-v7,part_replaced,7.7,True,12.9,20.6,1,12.91,0.01,0.996
+several steps,final,The Easton Ellises - Falcon 69,v5-v8,part_replaced,7.7,True,12.9,20.6,1,12.89,0.01,0.999
+several steps,final,The Easton Ellises - Falcon 69,v6-v8,part_replaced,7.7,True,12.9,20.6,1,12.89,0.01,0.999
+mixtures,final,The Easton Ellises - Falcon 69,mixed-1,cut,4.1,True,14.8,14.8,1,14.77,0.03,
+mixtures,final,The Easton Ellises - Falcon 69,mixed-2,part_replaced,5.3,True,29.6,34.9,1,29.54,0.06,0.964
+mixtures,final,The Easton Ellises - Falcon 69,mixed-3,part_replaced,7.9,True,5.3,13.2,1,5.29,0.01,0.991
+mixtures,final,The Easton Ellises - Falcon 69,mixed-4,part_replaced,7.7,True,9.772,17.078,1,9.73,0.042,0.983
+mixtures,final,The Easton Ellises - Falcon 69,mixed-6,cut,5.6,True,24.025,24.025,1,24.06,0.035,
+single steps,final,The Long Wait - Dark Horses,v7,part_replaced,4.8,True,7.0,11.8,1,7.01,0.01,0.994
+single steps,final,The Long Wait - Dark Horses,v3-cut,cut,2.5,True,10.9,10.9,1,10.96,0.06,
+single steps,final,The Long Wait - Dark Horses,v3-replaced,part_replaced,4.0,True,31.4,35.4,1,31.44,0.04,0.971
+several steps,final,The Long Wait - Dark Horses,v1-v7,part_replaced,4.8,True,7.0,11.8,1,6.71,0.29,0.914
+several steps,final,The Long Wait - Dark Horses,v1-v8,part_replaced,4.8,False,7.0,11.8,2,5.2,1.8,0.121
+several steps,final,The Long Wait - Dark Horses,v2-v7,part_replaced,4.8,True,7.0,11.8,1,6.9,0.1,0.972
+several steps,final,The Long Wait - Dark Horses,v2-v8,part_replaced,4.8,True,7.0,11.8,1,5.25,1.75,0.723
+several steps,final,The Long Wait - Dark Horses,v3-v7,part_replaced,4.8,True,7.0,11.8,1,6.99,0.01,0.99
+several steps,final,The Long Wait - Dark Horses,v3-v8,part_replaced,4.8,True,7.0,11.8,1,6.97,0.03,0.976
+several steps,final,The Long Wait - Dark Horses,v4-v7,part_replaced,4.8,True,7.0,11.8,1,7.01,0.01,0.99
+several steps,final,The Long Wait - Dark Horses,v4-v8,part_replaced,4.8,True,7.0,11.8,1,6.99,0.01,0.98
+several steps,final,The Long Wait - Dark Horses,v5-v7,part_replaced,4.8,True,7.0,11.8,1,7.01,0.01,0.99
+several steps,final,The Long Wait - Dark Horses,v5-v8,part_replaced,4.8,True,7.0,11.8,1,6.99,0.01,0.98
+several steps,final,The Long Wait - Dark Horses,v6-v8,part_replaced,4.8,True,7.0,11.8,1,6.99,0.01,0.98
+mixtures,final,The Long Wait - Dark Horses,mixed-1,cut,6.9,True,20.286,20.286,1,20.15,0.136,
+mixtures,final,The Long Wait - Dark Horses,mixed-3,part_replaced,7.7,True,14.6,22.3,1,14.37,0.23,0.97
+mixtures,final,The Long Wait - Dark Horses,mixed-4,part_replaced,4.2,True,24.1,28.3,1,23.99,0.11,0.875
+mixtures,final,The Long Wait - Dark Horses,mixed-7,cut,3.3,True,11.925,11.925,1,11.98,0.055,
+single steps,final,The Sunshine Garcia Band - For I Am The Moon,v7,cut,5.3,True,26.9,26.9,1,26.94,0.04,
+single steps,final,The Sunshine Garcia Band - For I Am The Moon,v3-cut,cut,6.6,True,18.6,18.6,1,18.58,0.02,
+single steps,final,The Sunshine Garcia Band - For I Am The Moon,v3-replaced,part_replaced,3.4,True,18.9,22.3,1,18.92,0.02,0.977
+several steps,final,The Sunshine Garcia Band - For I Am The Moon,v1-v7,cut,5.3,True,26.9,26.9,1,26.66,0.24,
+several steps,final,The Sunshine Garcia Band - For I Am The Moon,v1-v8,cut,5.3,True,26.9,26.9,1,26.56,0.34,
+several steps,final,The Sunshine Garcia Band - For I Am The Moon,v2-v7,cut,5.3,True,26.9,26.9,1,26.75,0.15,
+several steps,final,The Sunshine Garcia Band - For I Am The Moon,v2-v8,cut,5.3,True,26.9,26.9,1,26.66,0.24,
+several steps,final,The Sunshine Garcia Band - For I Am The Moon,v3-v7,cut,5.3,True,26.9,26.9,1,26.94,0.04,
+several steps,final,The Sunshine Garcia Band - For I Am The Moon,v3-v8,cut,5.3,True,26.9,26.9,1,26.94,0.04,
+several steps,final,The Sunshine Garcia Band - For I Am The Moon,v4-v7,cut,5.3,True,26.9,26.9,1,26.94,0.04,
+several steps,final,The Sunshine Garcia Band - For I Am The Moon,v4-v8,cut,5.3,True,26.9,26.9,1,26.94,0.04,
+several steps,final,The Sunshine Garcia Band - For I Am The Moon,v5-v7,cut,5.3,True,26.9,26.9,1,26.94,0.04,
+several steps,final,The Sunshine Garcia Band - For I Am The Moon,v5-v8,cut,5.3,True,26.9,26.9,1,26.94,0.04,
+several steps,final,The Sunshine Garcia Band - For I Am The Moon,v6-v8,cut,5.3,True,26.9,26.9,1,26.94,0.04,
+mixtures,final,The Sunshine Garcia Band - For I Am The Moon,mixed-6,part_replaced,6.5,True,8.0,14.5,1,7.89,0.11,0.977
+mixtures,final,The Sunshine Garcia Band - For I Am The Moon,mixed-7,cut,5.4,True,6.2,6.2,1,6.22,0.02,
+single steps,final,Timboz - Pony,v7,part_replaced,7.7,True,4.8,12.5,1,4.81,0.01,0.997
+single steps,final,Timboz - Pony,v3-cut,cut,3.6,True,9.1,9.1,1,9.2,0.1,
+single steps,final,Timboz - Pony,v3-replaced,part_replaced,4.0,True,8.6,12.6,1,8.59,0.01,0.978
+several steps,final,Timboz - Pony,v1-v7,part_replaced,7.7,False,4.8,12.5,3,0.0,4.8,0.212
+several steps,final,Timboz - Pony,v1-v8,part_replaced,7.7,False,4.12,10.73,1,0.0,4.12,0.206
+several steps,final,Timboz - Pony,v2-v7,part_replaced,7.7,False,4.8,12.5,2,0.0,4.8,0.212
+several steps,final,Timboz - Pony,v2-v8,part_replaced,7.7,False,4.12,10.73,1,0.0,4.12,0.206
+several steps,final,Timboz - Pony,v3-v7,part_replaced,7.7,True,4.8,12.5,1,4.81,0.01,0.987
+several steps,final,Timboz - Pony,v3-v8,part_replaced,7.7,True,4.12,10.73,1,3.95,0.17,0.936
+several steps,final,Timboz - Pony,v4-v7,part_replaced,7.7,True,4.8,12.5,1,4.81,0.01,0.991
+several steps,final,Timboz - Pony,v4-v8,part_replaced,7.7,True,4.12,10.73,1,3.95,0.17,0.936
+several steps,final,Timboz - Pony,v5-v7,part_replaced,7.7,True,4.8,12.5,1,4.81,0.01,0.997
+several steps,final,Timboz - Pony,v5-v8,part_replaced,7.7,True,4.12,10.73,1,3.95,0.17,0.94
+several steps,final,Timboz - Pony,v6-v8,part_replaced,7.7,True,4.12,10.73,1,3.97,0.15,0.943
+mixtures,final,Timboz - Pony,mixed-1,cut,4.1,True,29.5,29.5,1,29.54,0.04,
+mixtures,final,Timboz - Pony,mixed-3,part_replaced,7.2,True,22.0,29.2,1,22.04,0.04,0.974
+mixtures,final,Timboz - Pony,mixed-4,part_replaced,3.8,True,17.003,20.333,1,16.93,0.073,0.943
+single steps,final,We Fell From The Sky - Not You,v7,cut,3.6,True,12.5,12.5,1,12.54,0.04,
+single steps,final,We Fell From The Sky - Not You,v3-cut,cut,5.8,True,24.0,24.0,1,24.06,0.06,
+single steps,final,We Fell From The Sky - Not You,v3-replaced,part_replaced,3.8,True,16.6,20.4,1,16.63,0.03,0.967
+several steps,final,We Fell From The Sky - Not You,v1-v7,cut,3.6,False,12.5,12.5,1,12.26,0.24,
+several steps,final,We Fell From The Sky - Not You,v1-v8,cut,3.6,False,13.214,13.214,1,13.0,0.214,
+several steps,final,We Fell From The Sky - Not You,v2-v7,cut,3.6,True,12.5,12.5,1,12.26,0.24,
+several steps,final,We Fell From The Sky - Not You,v2-v8,cut,3.6,False,13.214,13.214,1,13.0,0.214,
+several steps,final,We Fell From The Sky - Not You,v3-v7,cut,3.6,True,12.5,12.5,1,12.54,0.04,
+several steps,final,We Fell From The Sky - Not You,v3-v8,cut,3.6,True,13.214,13.214,1,13.1,0.114,
+several steps,final,We Fell From The Sky - Not You,v4-v7,cut,3.6,True,12.5,12.5,1,12.54,0.04,
+several steps,final,We Fell From The Sky - Not You,v4-v8,cut,3.6,True,13.214,13.214,1,13.1,0.114,
+several steps,final,We Fell From The Sky - Not You,v5-v7,cut,3.6,True,12.5,12.5,1,12.54,0.04,
+several steps,final,We Fell From The Sky - Not You,v5-v8,cut,3.6,True,13.214,13.214,1,13.1,0.114,
+several steps,final,We Fell From The Sky - Not You,v6-v8,cut,3.6,True,13.214,13.214,1,13.1,0.114,
+mixtures,final,We Fell From The Sky - Not You,mixed-1,part_replaced,7.8,False,9.4,17.2,1,9.22,0.18,0.691
+mixtures,final,We Fell From The Sky - Not You,mixed-5,part_replaced,4.0,True,20.914,24.429,1,20.87,0.044,0.906
+mixtures,final,We Fell From The Sky - Not You,mixed-6,cut,7.6,True,9.3,9.3,1,9.29,0.01,
+mixtures,final,We Fell From The Sky - Not You,mixed-7,part_replaced,7.5,True,16.307,22.778,1,16.18,0.127,0.95

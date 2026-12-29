@@ -1,0 +1,6 @@
+pair,songs,pairs,median_difference_db,difference_db_low95,difference_db_high95,loudest_difference_db,median_difference_below_10_khz_db,difference_below_10_khz_db_low95,difference_below_10_khz_db_high95,loudest_difference_below_10_khz_db
+speed: SoX and Audacity (both held out),20,20,-59.9,-62.35,-56.0,-49.8,-82.0,-86.35,-76.55,-70.3
+speed: SoX and librosa (in training),20,20,-104.65,-108.45,-98.95,-90.7,-129.05,-131.45,-127.35,-118.3
+speed: SoX and soxr_mq (in training),20,20,-71.55,-75.2,-66.05,-58.1,-91.75,-95.85,-90.35,-78.1
+tempo: SoX and Audacity (both held out),20,20,-0.1,-0.1,0.0,-0.0,-0.1,-0.1,0.0,-0.0
+no edit: the song and its Audacity export,20,20,-61.55,-65.75,-56.0,-49.8,-82.05,-86.35,-76.5,-70.3
