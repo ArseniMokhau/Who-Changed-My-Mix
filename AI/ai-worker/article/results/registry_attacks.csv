@@ -1,0 +1,301 @@
+attack,try,version,expected,answer,found
+author changed in the database,1,v1.wav of history 1,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+author changed in the database,2,v2.wav of history 1,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+author changed in the database,3,v3.wav of history 1,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+author changed in the database,4,v4.wav of history 1,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+author changed in the database,5,v1.wav of history 2,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+author changed in the database,6,v2.wav of history 2,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+author changed in the database,7,v3.wav of history 2,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+author changed in the database,8,v4.wav of history 2,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+author changed in the database,9,v1.wav of history 3,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+author changed in the database,10,v2.wav of history 3,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+author changed in the database,11,v3.wav of history 3,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+author changed in the database,12,v4.wav of history 3,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+author changed in the database,13,v1.wav of history 4,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+author changed in the database,14,v2.wav of history 4,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+author changed in the database,15,v3.wav of history 4,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+author changed in the database,16,v4.wav of history 4,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+author changed in the database,17,v1.wav of history 5,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+author changed in the database,18,v2.wav of history 5,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+author changed in the database,19,v3.wav of history 5,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+author changed in the database,20,v4.wav of history 5,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+parents changed in the database,1,v1.wav of history 1,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+parents changed in the database,2,v2.wav of history 1,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+parents changed in the database,3,v3.wav of history 1,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+parents changed in the database,4,v4.wav of history 1,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+parents changed in the database,5,v1.wav of history 2,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+parents changed in the database,6,v2.wav of history 2,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+parents changed in the database,7,v3.wav of history 2,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+parents changed in the database,8,v4.wav of history 2,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+parents changed in the database,9,v1.wav of history 3,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+parents changed in the database,10,v2.wav of history 3,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+parents changed in the database,11,v3.wav of history 3,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+parents changed in the database,12,v4.wav of history 3,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+parents changed in the database,13,v1.wav of history 4,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+parents changed in the database,14,v2.wav of history 4,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+parents changed in the database,15,v3.wav of history 4,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+parents changed in the database,16,v4.wav of history 4,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+parents changed in the database,17,v1.wav of history 5,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+parents changed in the database,18,v2.wav of history 5,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+parents changed in the database,19,v3.wav of history 5,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+parents changed in the database,20,v4.wav of history 5,chain CHAIN_MISMATCH,"match EXACT_FILE, chain CHAIN_MISMATCH, original VALID, standard VALID, metadata VALID",true
+description changed in the database,1,v1.wav of history 1,a warning,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata VALID",false
+description changed in the database,2,v2.wav of history 1,a warning,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata VALID",false
+description changed in the database,3,v3.wav of history 1,a warning,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata VALID",false
+description changed in the database,4,v4.wav of history 1,a warning,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata VALID",false
+description changed in the database,5,v1.wav of history 2,a warning,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata VALID",false
+description changed in the database,6,v2.wav of history 2,a warning,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata VALID",false
+description changed in the database,7,v3.wav of history 2,a warning,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata VALID",false
+description changed in the database,8,v4.wav of history 2,a warning,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata VALID",false
+description changed in the database,9,v1.wav of history 3,a warning,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata VALID",false
+description changed in the database,10,v2.wav of history 3,a warning,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata VALID",false
+description changed in the database,11,v3.wav of history 3,a warning,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata VALID",false
+description changed in the database,12,v4.wav of history 3,a warning,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata VALID",false
+description changed in the database,13,v1.wav of history 4,a warning,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata VALID",false
+description changed in the database,14,v2.wav of history 4,a warning,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata VALID",false
+description changed in the database,15,v3.wav of history 4,a warning,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata VALID",false
+description changed in the database,16,v4.wav of history 4,a warning,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata VALID",false
+description changed in the database,17,v1.wav of history 5,a warning,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata VALID",false
+description changed in the database,18,v2.wav of history 5,a warning,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata VALID",false
+description changed in the database,19,v3.wav of history 5,a warning,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata VALID",false
+description changed in the database,20,v4.wav of history 5,a warning,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata VALID",false
+description changed in the stored metadata,1,v1.wav of history 1,metadata CHANGED,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata CHANGED",true
+description changed in the stored metadata,2,v2.wav of history 1,metadata CHANGED,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata CHANGED",true
+description changed in the stored metadata,3,v3.wav of history 1,metadata CHANGED,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata CHANGED",true
+description changed in the stored metadata,4,v4.wav of history 1,metadata CHANGED,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata CHANGED",true
+description changed in the stored metadata,5,v1.wav of history 2,metadata CHANGED,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata CHANGED",true
+description changed in the stored metadata,6,v2.wav of history 2,metadata CHANGED,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata CHANGED",true
+description changed in the stored metadata,7,v3.wav of history 2,metadata CHANGED,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata CHANGED",true
+description changed in the stored metadata,8,v4.wav of history 2,metadata CHANGED,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata CHANGED",true
+description changed in the stored metadata,9,v1.wav of history 3,metadata CHANGED,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata CHANGED",true
+description changed in the stored metadata,10,v2.wav of history 3,metadata CHANGED,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata CHANGED",true
+description changed in the stored metadata,11,v3.wav of history 3,metadata CHANGED,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata CHANGED",true
+description changed in the stored metadata,12,v4.wav of history 3,metadata CHANGED,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata CHANGED",true
+description changed in the stored metadata,13,v1.wav of history 4,metadata CHANGED,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata CHANGED",true
+description changed in the stored metadata,14,v2.wav of history 4,metadata CHANGED,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata CHANGED",true
+description changed in the stored metadata,15,v3.wav of history 4,metadata CHANGED,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata CHANGED",true
+description changed in the stored metadata,16,v4.wav of history 4,metadata CHANGED,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata CHANGED",true
+description changed in the stored metadata,17,v1.wav of history 5,metadata CHANGED,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata CHANGED",true
+description changed in the stored metadata,18,v2.wav of history 5,metadata CHANGED,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata CHANGED",true
+description changed in the stored metadata,19,v3.wav of history 5,metadata CHANGED,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata CHANGED",true
+description changed in the stored metadata,20,v4.wav of history 5,metadata CHANGED,"match EXACT_FILE, chain REGISTERED, original VALID, standard VALID, metadata CHANGED",true
+file replaced in the storage,1,v1.wav of history 1,original CHANGED,"match EXACT_FILE, chain REGISTERED, original CHANGED, standard VALID, metadata VALID",true
+file replaced in the storage,2,v2.wav of history 1,original CHANGED,"match EXACT_FILE, chain REGISTERED, original CHANGED, standard VALID, metadata VALID",true
+file replaced in the storage,3,v3.wav of history 1,original CHANGED,"match EXACT_FILE, chain REGISTERED, original CHANGED, standard VALID, metadata VALID",true
+file replaced in the storage,4,v4.wav of history 1,original CHANGED,"match EXACT_FILE, chain REGISTERED, original CHANGED, standard VALID, metadata VALID",true
+file replaced in the storage,5,v1.wav of history 2,original CHANGED,"match EXACT_FILE, chain REGISTERED, original CHANGED, standard VALID, metadata VALID",true
+file replaced in the storage,6,v2.wav of history 2,original CHANGED,"match EXACT_FILE, chain REGISTERED, original CHANGED, standard VALID, metadata VALID",true
+file replaced in the storage,7,v3.wav of history 2,original CHANGED,"match EXACT_FILE, chain REGISTERED, original CHANGED, standard VALID, metadata VALID",true
+file replaced in the storage,8,v4.wav of history 2,original CHANGED,"match EXACT_FILE, chain REGISTERED, original CHANGED, standard VALID, metadata VALID",true
+file replaced in the storage,9,v1.wav of history 3,original CHANGED,"match EXACT_FILE, chain REGISTERED, original CHANGED, standard VALID, metadata VALID",true
+file replaced in the storage,10,v2.wav of history 3,original CHANGED,"match EXACT_FILE, chain REGISTERED, original CHANGED, standard VALID, metadata VALID",true
+file replaced in the storage,11,v3.wav of history 3,original CHANGED,"match EXACT_FILE, chain REGISTERED, original CHANGED, standard VALID, metadata VALID",true
+file replaced in the storage,12,v4.wav of history 3,original CHANGED,"match EXACT_FILE, chain REGISTERED, original CHANGED, standard VALID, metadata VALID",true
+file replaced in the storage,13,v1.wav of history 4,original CHANGED,"match EXACT_FILE, chain REGISTERED, original CHANGED, standard VALID, metadata VALID",true
+file replaced in the storage,14,v2.wav of history 4,original CHANGED,"match EXACT_FILE, chain REGISTERED, original CHANGED, standard VALID, metadata VALID",true
+file replaced in the storage,15,v3.wav of history 4,original CHANGED,"match EXACT_FILE, chain REGISTERED, original CHANGED, standard VALID, metadata VALID",true
+file replaced in the storage,16,v4.wav of history 4,original CHANGED,"match EXACT_FILE, chain REGISTERED, original CHANGED, standard VALID, metadata VALID",true
+file replaced in the storage,17,v1.wav of history 5,original CHANGED,"match EXACT_FILE, chain REGISTERED, original CHANGED, standard VALID, metadata VALID",true
+file replaced in the storage,18,v2.wav of history 5,original CHANGED,"match EXACT_FILE, chain REGISTERED, original CHANGED, standard VALID, metadata VALID",true
+file replaced in the storage,19,v3.wav of history 5,original CHANGED,"match EXACT_FILE, chain REGISTERED, original CHANGED, standard VALID, metadata VALID",true
+file replaced in the storage,20,v4.wav of history 5,original CHANGED,"match EXACT_FILE, chain REGISTERED, original CHANGED, standard VALID, metadata VALID",true
+file deleted from the storage,1,v1.wav of history 1,original MISSING,"match EXACT_FILE, chain REGISTERED, original MISSING, standard VALID, metadata VALID",true
+file deleted from the storage,2,v2.wav of history 1,original MISSING,"match EXACT_FILE, chain REGISTERED, original MISSING, standard VALID, metadata VALID",true
+file deleted from the storage,3,v3.wav of history 1,original MISSING,"match EXACT_FILE, chain REGISTERED, original MISSING, standard VALID, metadata VALID",true
+file deleted from the storage,4,v4.wav of history 1,original MISSING,"match EXACT_FILE, chain REGISTERED, original MISSING, standard VALID, metadata VALID",true
+file deleted from the storage,5,v1.wav of history 2,original MISSING,"match EXACT_FILE, chain REGISTERED, original MISSING, standard VALID, metadata VALID",true
+file deleted from the storage,6,v2.wav of history 2,original MISSING,"match EXACT_FILE, chain REGISTERED, original MISSING, standard VALID, metadata VALID",true
+file deleted from the storage,7,v3.wav of history 2,original MISSING,"match EXACT_FILE, chain REGISTERED, original MISSING, standard VALID, metadata VALID",true
+file deleted from the storage,8,v4.wav of history 2,original MISSING,"match EXACT_FILE, chain REGISTERED, original MISSING, standard VALID, metadata VALID",true
+file deleted from the storage,9,v1.wav of history 3,original MISSING,"match EXACT_FILE, chain REGISTERED, original MISSING, standard VALID, metadata VALID",true
+file deleted from the storage,10,v2.wav of history 3,original MISSING,"match EXACT_FILE, chain REGISTERED, original MISSING, standard VALID, metadata VALID",true
+file deleted from the storage,11,v3.wav of history 3,original MISSING,"match EXACT_FILE, chain REGISTERED, original MISSING, standard VALID, metadata VALID",true
+file deleted from the storage,12,v4.wav of history 3,original MISSING,"match EXACT_FILE, chain REGISTERED, original MISSING, standard VALID, metadata VALID",true
+file deleted from the storage,13,v1.wav of history 4,original MISSING,"match EXACT_FILE, chain REGISTERED, original MISSING, standard VALID, metadata VALID",true
+file deleted from the storage,14,v2.wav of history 4,original MISSING,"match EXACT_FILE, chain REGISTERED, original MISSING, standard VALID, metadata VALID",true
+file deleted from the storage,15,v3.wav of history 4,original MISSING,"match EXACT_FILE, chain REGISTERED, original MISSING, standard VALID, metadata VALID",true
+file deleted from the storage,16,v4.wav of history 4,original MISSING,"match EXACT_FILE, chain REGISTERED, original MISSING, standard VALID, metadata VALID",true
+file deleted from the storage,17,v1.wav of history 5,original MISSING,"match EXACT_FILE, chain REGISTERED, original MISSING, standard VALID, metadata VALID",true
+file deleted from the storage,18,v2.wav of history 5,original MISSING,"match EXACT_FILE, chain REGISTERED, original MISSING, standard VALID, metadata VALID",true
+file deleted from the storage,19,v3.wav of history 5,original MISSING,"match EXACT_FILE, chain REGISTERED, original MISSING, standard VALID, metadata VALID",true
+file deleted from the storage,20,v4.wav of history 5,original MISSING,"match EXACT_FILE, chain REGISTERED, original MISSING, standard VALID, metadata VALID",true
+signature of another key,1,v1.wav of history 1,400,400 This is not a signature of this version by 0x1a07952fcBE78E518F969a2160e147222daB35ab.,true
+old signature for other parents,1,v1.wav of history 1,400,400 This is not a signature of this version by 0x1a07952fcBE78E518F969a2160e147222daB35ab.,true
+unknown parent,1,v1.wav of history 1,400,400 Parent 9541b4b5-2eb1-40e0-8730-2e827f37773b not found.,true
+same file by a second author,1,v1.wav of history 1,400,400 This exact file is already registered as version da8aa026-e60d-4dd5-8f84-c6ef6e469629 by Test author.,true
+only the tags changed,1,v1.wav of history 1,SAME_AUDIO,SAME_AUDIO,true
+saved again as MP3,1,v1.wav of history 1,NONE (known limit),NONE,false
+signature of another key,2,v2.wav of history 1,400,400 This is not a signature of this version by 0x1a07952fcBE78E518F969a2160e147222daB35ab.,true
+old signature for other parents,2,v2.wav of history 1,400,400 This is not a signature of this version by 0x1a07952fcBE78E518F969a2160e147222daB35ab.,true
+unknown parent,2,v2.wav of history 1,400,400 Parent 741fcef2-0895-447f-8c36-6dfd6ec9d947 not found.,true
+same file by a second author,2,v2.wav of history 1,400,400 This exact file is already registered as version 4114c641-fcb3-4b00-ae6d-8e6247e284ec by Test author.,true
+only the tags changed,2,v2.wav of history 1,SAME_AUDIO,SAME_AUDIO,true
+saved again as MP3,2,v2.wav of history 1,NONE (known limit),NONE,false
+signature of another key,3,v3.wav of history 1,400,400 This is not a signature of this version by 0x1a07952fcBE78E518F969a2160e147222daB35ab.,true
+old signature for other parents,3,v3.wav of history 1,400,400 This is not a signature of this version by 0x1a07952fcBE78E518F969a2160e147222daB35ab.,true
+unknown parent,3,v3.wav of history 1,400,400 Parent 258669e9-80d3-4aad-be5d-395bc9fc04a4 not found.,true
+same file by a second author,3,v3.wav of history 1,400,400 This exact file is already registered as version ed7800a3-f85e-4860-8157-912a58e2e60b by Test author.,true
+only the tags changed,3,v3.wav of history 1,SAME_AUDIO,SAME_AUDIO,true
+saved again as MP3,3,v3.wav of history 1,NONE (known limit),NONE,false
+signature of another key,4,v4.wav of history 1,400,400 This is not a signature of this version by 0x1a07952fcBE78E518F969a2160e147222daB35ab.,true
+old signature for other parents,4,v4.wav of history 1,400,400 This is not a signature of this version by 0x1a07952fcBE78E518F969a2160e147222daB35ab.,true
+unknown parent,4,v4.wav of history 1,400,400 Parent 86ff9dd7-338a-4c9d-b995-02d2bbe80b34 not found.,true
+same file by a second author,4,v4.wav of history 1,400,400 This exact file is already registered as version e5585160-9b56-4a7a-95a4-e0071d66eb68 by Test author.,true
+only the tags changed,4,v4.wav of history 1,SAME_AUDIO,SAME_AUDIO,true
+saved again as MP3,4,v4.wav of history 1,NONE (known limit),NONE,false
+signature of another key,5,v1.wav of history 2,400,400 This is not a signature of this version by 0xF2968953Fcc9c61172ab40132E459325F01C8e78.,true
+old signature for other parents,5,v1.wav of history 2,400,400 This is not a signature of this version by 0xF2968953Fcc9c61172ab40132E459325F01C8e78.,true
+unknown parent,5,v1.wav of history 2,400,400 Parent f3bef947-018a-4223-8116-f34042b06172 not found.,true
+same file by a second author,5,v1.wav of history 2,400,400 This exact file is already registered as version ae13d8a2-e68e-480c-8f68-510bb53a03a1 by Test author.,true
+only the tags changed,5,v1.wav of history 2,SAME_AUDIO,SAME_AUDIO,true
+saved again as MP3,5,v1.wav of history 2,NONE (known limit),NONE,false
+signature of another key,6,v2.wav of history 2,400,400 This is not a signature of this version by 0xF2968953Fcc9c61172ab40132E459325F01C8e78.,true
+old signature for other parents,6,v2.wav of history 2,400,400 This is not a signature of this version by 0xF2968953Fcc9c61172ab40132E459325F01C8e78.,true
+unknown parent,6,v2.wav of history 2,400,400 Parent 3dbcba85-947e-4f60-93ca-51323fc04728 not found.,true
+same file by a second author,6,v2.wav of history 2,400,400 This exact file is already registered as version 6c0cb07d-269d-4931-8b13-6df50c4c499d by Test author.,true
+only the tags changed,6,v2.wav of history 2,SAME_AUDIO,SAME_AUDIO,true
+saved again as MP3,6,v2.wav of history 2,NONE (known limit),NONE,false
+signature of another key,7,v3.wav of history 2,400,400 This is not a signature of this version by 0xF2968953Fcc9c61172ab40132E459325F01C8e78.,true
+old signature for other parents,7,v3.wav of history 2,400,400 This is not a signature of this version by 0xF2968953Fcc9c61172ab40132E459325F01C8e78.,true
+unknown parent,7,v3.wav of history 2,400,400 Parent 1f149a96-2f7b-4029-9961-3b6fbe1531ca not found.,true
+same file by a second author,7,v3.wav of history 2,400,400 This exact file is already registered as version 3b6e44a1-a2a3-48e2-9521-1120088fd742 by Test author.,true
+only the tags changed,7,v3.wav of history 2,SAME_AUDIO,SAME_AUDIO,true
+saved again as MP3,7,v3.wav of history 2,NONE (known limit),NONE,false
+signature of another key,8,v4.wav of history 2,400,400 This is not a signature of this version by 0xF2968953Fcc9c61172ab40132E459325F01C8e78.,true
+old signature for other parents,8,v4.wav of history 2,400,400 This is not a signature of this version by 0xF2968953Fcc9c61172ab40132E459325F01C8e78.,true
+unknown parent,8,v4.wav of history 2,400,400 Parent 02b6312f-3d0f-4603-8142-c6369d1e7f98 not found.,true
+same file by a second author,8,v4.wav of history 2,400,400 This exact file is already registered as version 80ae5499-ebdc-49b3-ab28-070a90ff91bd by Test author.,true
+only the tags changed,8,v4.wav of history 2,SAME_AUDIO,SAME_AUDIO,true
+saved again as MP3,8,v4.wav of history 2,NONE (known limit),NONE,false
+signature of another key,9,v1.wav of history 3,400,400 This is not a signature of this version by 0x15293Bcc18755a8FCb601a21edd980906B750897.,true
+old signature for other parents,9,v1.wav of history 3,400,400 This is not a signature of this version by 0x15293Bcc18755a8FCb601a21edd980906B750897.,true
+unknown parent,9,v1.wav of history 3,400,400 Parent 98078e02-62c6-49a5-a2c8-da2d7773bc8f not found.,true
+same file by a second author,9,v1.wav of history 3,400,400 This exact file is already registered as version 8ce6bc5d-acc2-4603-a357-58e1d45b79d2 by Test author.,true
+only the tags changed,9,v1.wav of history 3,SAME_AUDIO,SAME_AUDIO,true
+saved again as MP3,9,v1.wav of history 3,NONE (known limit),NONE,false
+signature of another key,10,v2.wav of history 3,400,400 This is not a signature of this version by 0x15293Bcc18755a8FCb601a21edd980906B750897.,true
+old signature for other parents,10,v2.wav of history 3,400,400 This is not a signature of this version by 0x15293Bcc18755a8FCb601a21edd980906B750897.,true
+unknown parent,10,v2.wav of history 3,400,400 Parent 25f6ae90-37fd-412f-a67f-896c191a0cf7 not found.,true
+same file by a second author,10,v2.wav of history 3,400,400 This exact file is already registered as version e36256da-08ad-4d18-b42e-3173116b598e by Test author.,true
+only the tags changed,10,v2.wav of history 3,SAME_AUDIO,SAME_AUDIO,true
+saved again as MP3,10,v2.wav of history 3,NONE (known limit),NONE,false
+signature of another key,11,v3.wav of history 3,400,400 This is not a signature of this version by 0x15293Bcc18755a8FCb601a21edd980906B750897.,true
+old signature for other parents,11,v3.wav of history 3,400,400 This is not a signature of this version by 0x15293Bcc18755a8FCb601a21edd980906B750897.,true
+unknown parent,11,v3.wav of history 3,400,400 Parent 32011313-164f-4a2d-8de8-bb3cb35703b9 not found.,true
+same file by a second author,11,v3.wav of history 3,400,400 This exact file is already registered as version 3b8f4189-b1a2-4245-9dcd-7e364f89d8ed by Test author.,true
+only the tags changed,11,v3.wav of history 3,SAME_AUDIO,SAME_AUDIO,true
+saved again as MP3,11,v3.wav of history 3,NONE (known limit),NONE,false
+signature of another key,12,v4.wav of history 3,400,400 This is not a signature of this version by 0x15293Bcc18755a8FCb601a21edd980906B750897.,true
+old signature for other parents,12,v4.wav of history 3,400,400 This is not a signature of this version by 0x15293Bcc18755a8FCb601a21edd980906B750897.,true
+unknown parent,12,v4.wav of history 3,400,400 Parent bdde0886-89e7-45fd-97ed-a5925d8bee12 not found.,true
+same file by a second author,12,v4.wav of history 3,400,400 This exact file is already registered as version d9da2bc8-1ac4-496b-b10f-02a423756a05 by Test author.,true
+only the tags changed,12,v4.wav of history 3,SAME_AUDIO,SAME_AUDIO,true
+saved again as MP3,12,v4.wav of history 3,NONE (known limit),NONE,false
+signature of another key,13,v1.wav of history 4,400,400 This is not a signature of this version by 0x9307431FF4FEBE6B0cfa06c4700c0142f1cddcA9.,true
+old signature for other parents,13,v1.wav of history 4,400,400 This is not a signature of this version by 0x9307431FF4FEBE6B0cfa06c4700c0142f1cddcA9.,true
+unknown parent,13,v1.wav of history 4,400,400 Parent b4b7cdac-97ee-411b-b332-e58083287507 not found.,true
+same file by a second author,13,v1.wav of history 4,400,400 This exact file is already registered as version d2dd7463-a324-443a-98ec-29e20b7196c9 by Test author.,true
+only the tags changed,13,v1.wav of history 4,SAME_AUDIO,SAME_AUDIO,true
+saved again as MP3,13,v1.wav of history 4,NONE (known limit),NONE,false
+signature of another key,14,v2.wav of history 4,400,400 This is not a signature of this version by 0x9307431FF4FEBE6B0cfa06c4700c0142f1cddcA9.,true
+old signature for other parents,14,v2.wav of history 4,400,400 This is not a signature of this version by 0x9307431FF4FEBE6B0cfa06c4700c0142f1cddcA9.,true
+unknown parent,14,v2.wav of history 4,400,400 Parent 8312d764-d9a4-4690-9035-1c8420e11af7 not found.,true
+same file by a second author,14,v2.wav of history 4,400,400 This exact file is already registered as version f9d4b6de-c7a0-49e5-82d0-d2da7b4f331f by Test author.,true
+only the tags changed,14,v2.wav of history 4,SAME_AUDIO,SAME_AUDIO,true
+saved again as MP3,14,v2.wav of history 4,NONE (known limit),NONE,false
+signature of another key,15,v3.wav of history 4,400,400 This is not a signature of this version by 0x9307431FF4FEBE6B0cfa06c4700c0142f1cddcA9.,true
+old signature for other parents,15,v3.wav of history 4,400,400 This is not a signature of this version by 0x9307431FF4FEBE6B0cfa06c4700c0142f1cddcA9.,true
+unknown parent,15,v3.wav of history 4,400,400 Parent f74ff4d8-40f3-44b7-b05a-da07f465eed3 not found.,true
+same file by a second author,15,v3.wav of history 4,400,400 This exact file is already registered as version 95c806cb-bcff-495e-8056-9b9467b57bcf by Test author.,true
+only the tags changed,15,v3.wav of history 4,SAME_AUDIO,SAME_AUDIO,true
+saved again as MP3,15,v3.wav of history 4,NONE (known limit),NONE,false
+signature of another key,16,v4.wav of history 4,400,400 This is not a signature of this version by 0x9307431FF4FEBE6B0cfa06c4700c0142f1cddcA9.,true
+old signature for other parents,16,v4.wav of history 4,400,400 This is not a signature of this version by 0x9307431FF4FEBE6B0cfa06c4700c0142f1cddcA9.,true
+unknown parent,16,v4.wav of history 4,400,400 Parent 1af4fcd0-1fa8-40c7-92b5-dcd39261dfce not found.,true
+same file by a second author,16,v4.wav of history 4,400,400 This exact file is already registered as version b798778f-1632-41dd-b2a7-6e5918e20850 by Test author.,true
+only the tags changed,16,v4.wav of history 4,SAME_AUDIO,SAME_AUDIO,true
+saved again as MP3,16,v4.wav of history 4,NONE (known limit),NONE,false
+signature of another key,17,v1.wav of history 5,400,400 This is not a signature of this version by 0xBC13901080Fb1ff7Ed811046C74F9870A4378Fc2.,true
+old signature for other parents,17,v1.wav of history 5,400,400 This is not a signature of this version by 0xBC13901080Fb1ff7Ed811046C74F9870A4378Fc2.,true
+unknown parent,17,v1.wav of history 5,400,400 Parent ad6a6219-93de-4445-a591-31370403b609 not found.,true
+same file by a second author,17,v1.wav of history 5,400,400 This exact file is already registered as version 6712d98d-2f28-4fef-a172-227c3eb435fc by Test author.,true
+only the tags changed,17,v1.wav of history 5,SAME_AUDIO,SAME_AUDIO,true
+saved again as MP3,17,v1.wav of history 5,NONE (known limit),NONE,false
+signature of another key,18,v2.wav of history 5,400,400 This is not a signature of this version by 0xBC13901080Fb1ff7Ed811046C74F9870A4378Fc2.,true
+old signature for other parents,18,v2.wav of history 5,400,400 This is not a signature of this version by 0xBC13901080Fb1ff7Ed811046C74F9870A4378Fc2.,true
+unknown parent,18,v2.wav of history 5,400,400 Parent bce527cc-425c-458e-b1d2-51d767998fd1 not found.,true
+same file by a second author,18,v2.wav of history 5,400,400 This exact file is already registered as version d2129225-629e-41b6-ba57-afa891a4d21e by Test author.,true
+only the tags changed,18,v2.wav of history 5,SAME_AUDIO,SAME_AUDIO,true
+saved again as MP3,18,v2.wav of history 5,NONE (known limit),NONE,false
+signature of another key,19,v3.wav of history 5,400,400 This is not a signature of this version by 0xBC13901080Fb1ff7Ed811046C74F9870A4378Fc2.,true
+old signature for other parents,19,v3.wav of history 5,400,400 This is not a signature of this version by 0xBC13901080Fb1ff7Ed811046C74F9870A4378Fc2.,true
+unknown parent,19,v3.wav of history 5,400,400 Parent c503144c-1733-4340-8279-87e4cca16906 not found.,true
+same file by a second author,19,v3.wav of history 5,400,400 This exact file is already registered as version 241eba80-5d36-4a1d-959b-915efbddb825 by Test author.,true
+only the tags changed,19,v3.wav of history 5,SAME_AUDIO,SAME_AUDIO,true
+saved again as MP3,19,v3.wav of history 5,NONE (known limit),NONE,false
+signature of another key,20,v4.wav of history 5,400,400 This is not a signature of this version by 0xBC13901080Fb1ff7Ed811046C74F9870A4378Fc2.,true
+old signature for other parents,20,v4.wav of history 5,400,400 This is not a signature of this version by 0xBC13901080Fb1ff7Ed811046C74F9870A4378Fc2.,true
+unknown parent,20,v4.wav of history 5,400,400 Parent 8debba11-1b61-4bae-9e0e-ad724ff383e1 not found.,true
+same file by a second author,20,v4.wav of history 5,400,400 This exact file is already registered as version a64224ae-7d7e-4aff-be30-13a870b22e50 by Test author.,true
+only the tags changed,20,v4.wav of history 5,SAME_AUDIO,SAME_AUDIO,true
+saved again as MP3,20,v4.wav of history 5,NONE (known limit),NONE,false
+"old signature for other parents, by a dishonest registrar",1,v1.wav of history 1,WrongSignature,WrongSignature,true
+"old signature for other parents, by a dishonest registrar",2,v2.wav of history 1,WrongSignature,WrongSignature,true
+"old signature for other parents, by a dishonest registrar",3,v3.wav of history 1,WrongSignature,WrongSignature,true
+"old signature for other parents, by a dishonest registrar",4,v4.wav of history 1,WrongSignature,WrongSignature,true
+"old signature for other parents, by a dishonest registrar",5,v1.wav of history 2,WrongSignature,WrongSignature,true
+"old signature for other parents, by a dishonest registrar",6,v2.wav of history 2,WrongSignature,WrongSignature,true
+"old signature for other parents, by a dishonest registrar",7,v3.wav of history 2,WrongSignature,WrongSignature,true
+"old signature for other parents, by a dishonest registrar",8,v4.wav of history 2,WrongSignature,WrongSignature,true
+"old signature for other parents, by a dishonest registrar",9,v1.wav of history 3,WrongSignature,WrongSignature,true
+"old signature for other parents, by a dishonest registrar",10,v2.wav of history 3,WrongSignature,WrongSignature,true
+"old signature for other parents, by a dishonest registrar",11,v3.wav of history 3,WrongSignature,WrongSignature,true
+"old signature for other parents, by a dishonest registrar",12,v4.wav of history 3,WrongSignature,WrongSignature,true
+"old signature for other parents, by a dishonest registrar",13,v1.wav of history 4,WrongSignature,WrongSignature,true
+"old signature for other parents, by a dishonest registrar",14,v2.wav of history 4,WrongSignature,WrongSignature,true
+"old signature for other parents, by a dishonest registrar",15,v3.wav of history 4,WrongSignature,WrongSignature,true
+"old signature for other parents, by a dishonest registrar",16,v4.wav of history 4,WrongSignature,WrongSignature,true
+"old signature for other parents, by a dishonest registrar",17,v1.wav of history 5,WrongSignature,WrongSignature,true
+"old signature for other parents, by a dishonest registrar",18,v2.wav of history 5,WrongSignature,WrongSignature,true
+"old signature for other parents, by a dishonest registrar",19,v3.wav of history 5,WrongSignature,WrongSignature,true
+"old signature for other parents, by a dishonest registrar",20,v4.wav of history 5,WrongSignature,WrongSignature,true
+"unknown parent, by a dishonest registrar",1,v1.wav of history 1,UnknownParent,UnknownParent,true
+"unknown parent, by a dishonest registrar",2,v2.wav of history 1,UnknownParent,UnknownParent,true
+"unknown parent, by a dishonest registrar",3,v3.wav of history 1,UnknownParent,UnknownParent,true
+"unknown parent, by a dishonest registrar",4,v4.wav of history 1,UnknownParent,UnknownParent,true
+"unknown parent, by a dishonest registrar",5,v1.wav of history 2,UnknownParent,UnknownParent,true
+"unknown parent, by a dishonest registrar",6,v2.wav of history 2,UnknownParent,UnknownParent,true
+"unknown parent, by a dishonest registrar",7,v3.wav of history 2,UnknownParent,UnknownParent,true
+"unknown parent, by a dishonest registrar",8,v4.wav of history 2,UnknownParent,UnknownParent,true
+"unknown parent, by a dishonest registrar",9,v1.wav of history 3,UnknownParent,UnknownParent,true
+"unknown parent, by a dishonest registrar",10,v2.wav of history 3,UnknownParent,UnknownParent,true
+"unknown parent, by a dishonest registrar",11,v3.wav of history 3,UnknownParent,UnknownParent,true
+"unknown parent, by a dishonest registrar",12,v4.wav of history 3,UnknownParent,UnknownParent,true
+"unknown parent, by a dishonest registrar",13,v1.wav of history 4,UnknownParent,UnknownParent,true
+"unknown parent, by a dishonest registrar",14,v2.wav of history 4,UnknownParent,UnknownParent,true
+"unknown parent, by a dishonest registrar",15,v3.wav of history 4,UnknownParent,UnknownParent,true
+"unknown parent, by a dishonest registrar",16,v4.wav of history 4,UnknownParent,UnknownParent,true
+"unknown parent, by a dishonest registrar",17,v1.wav of history 5,UnknownParent,UnknownParent,true
+"unknown parent, by a dishonest registrar",18,v2.wav of history 5,UnknownParent,UnknownParent,true
+"unknown parent, by a dishonest registrar",19,v3.wav of history 5,UnknownParent,UnknownParent,true
+"unknown parent, by a dishonest registrar",20,v4.wav of history 5,UnknownParent,UnknownParent,true
+caller is not the registrar,1,v1.wav of history 1,NotRegistrar,"NotRegistrar, transaction failed",true
+caller is not the registrar,2,v2.wav of history 1,NotRegistrar,"NotRegistrar, transaction failed",true
+caller is not the registrar,3,v3.wav of history 1,NotRegistrar,"NotRegistrar, transaction failed",true
+caller is not the registrar,4,v4.wav of history 1,NotRegistrar,"NotRegistrar, transaction failed",true
+caller is not the registrar,5,v1.wav of history 2,NotRegistrar,"NotRegistrar, transaction failed",true
+caller is not the registrar,6,v2.wav of history 2,NotRegistrar,"NotRegistrar, transaction failed",true
+caller is not the registrar,7,v3.wav of history 2,NotRegistrar,"NotRegistrar, transaction failed",true
+caller is not the registrar,8,v4.wav of history 2,NotRegistrar,"NotRegistrar, transaction failed",true
+caller is not the registrar,9,v1.wav of history 3,NotRegistrar,"NotRegistrar, transaction failed",true
+caller is not the registrar,10,v2.wav of history 3,NotRegistrar,"NotRegistrar, transaction failed",true
+caller is not the registrar,11,v3.wav of history 3,NotRegistrar,"NotRegistrar, transaction failed",true
+caller is not the registrar,12,v4.wav of history 3,NotRegistrar,"NotRegistrar, transaction failed",true
+caller is not the registrar,13,v1.wav of history 4,NotRegistrar,"NotRegistrar, transaction failed",true
+caller is not the registrar,14,v2.wav of history 4,NotRegistrar,"NotRegistrar, transaction failed",true
+caller is not the registrar,15,v3.wav of history 4,NotRegistrar,"NotRegistrar, transaction failed",true
+caller is not the registrar,16,v4.wav of history 4,NotRegistrar,"NotRegistrar, transaction failed",true
+caller is not the registrar,17,v1.wav of history 5,NotRegistrar,"NotRegistrar, transaction failed",true
+caller is not the registrar,18,v2.wav of history 5,NotRegistrar,"NotRegistrar, transaction failed",true
+caller is not the registrar,19,v3.wav of history 5,NotRegistrar,"NotRegistrar, transaction failed",true
+caller is not the registrar,20,v4.wav of history 5,NotRegistrar,"NotRegistrar, transaction failed",true
