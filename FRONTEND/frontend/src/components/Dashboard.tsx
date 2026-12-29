@@ -17,7 +17,7 @@ function focusResult() {
 export function Dashboard() {
   const [mode, setMode] = useState<Mode>('verify');
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [latestRegistrationId, setLatestRegistrationId] = useStoredValue('audio-vips:latest-registration');
+  const [latestRegistrationId, setLatestRegistrationId] = useStoredValue('wcmm:latest-registration');
 
   function showResult(id: string) {
     setSelectedId(id);

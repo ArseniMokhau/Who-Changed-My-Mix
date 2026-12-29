@@ -1,4 +1,4 @@
-# 🎵 Audio-VIPS: Who changed my mix?
+# 🎵 WCMM: Who changed my mix?
 
 **Blockchain + AI do audytu wersji utworów** · Polski | [English](README.en.md)
 

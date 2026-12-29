@@ -49,7 +49,7 @@ export function Header() {
       <div className="mx-auto flex max-w-[1080px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3">
         <Link href="/#top" className="flex min-h-11 items-center gap-2.5 rounded-md font-semibold">
           <Logo />
-          <span className="text-lg">Audio-VIPS</span>
+          <span className="text-lg">WCMM</span>
         </Link>
         <nav aria-label="Sections" className="flex flex-wrap items-center gap-x-1 gap-y-2">
           <Link href="/#recent-checks" className={linkClass}>
