@@ -6,11 +6,14 @@ import numpy as np
 import pytest
 
 from article.common import drawn_again
+from article.engines import share_found
 from article.places import moved, overlap
 from article.readers import kappa, spread
+from article.second_tool import CURVE_HZ, curve_of_sox
 from article.speed_files import level_of_difference
 from article.strength import pair_row, reached, turns, versions, with_reverb
-from experiments.histories import STEMS, level_db
+from edits import HELD_OUT_TOOL, SOURCE_SR
+from experiments.histories import STEMS, equalise, level_db
 
 
 def change(kind: str, amount: float, start: float | None = None) -> dict:
@@ -111,3 +114,22 @@ def test_a_pair_is_right_only_with_the_right_stem() -> None:
     assert (row["right"], row["exactly_right"], row["noticed"], row["amount_error"]) == (True, False, True, 0.5)
     nothing = pair_row(true, {"changes": [], "changed": 0.2, "comparable": True})
     assert (nothing["right"], nothing["noticed"], nothing["said_amount"]) == (False, False, "")
+
+
+def test_the_curve_for_audacity_is_that_of_sox() -> None:
+    click = np.zeros(2**17, dtype=np.float32)
+    click[1000] = 0.4
+    hz, before = np.fft.rfftfreq(len(click), 1 / SOURCE_SR), np.abs(np.fft.rfft(click))
+
+    for kind, db in (("bass", 6.0), ("mid", -4.0), ("treble", -5.0)):
+        after = np.abs(np.fft.rfft(equalise(click, HELD_OUT_TOOL, kind, db)))
+        assert np.interp(CURVE_HZ, hz, 20 * np.log10(after / before)) == pytest.approx(curve_of_sox(kind, db), abs=0.01)
+
+
+def test_the_share_found_keeps_to_the_allowed_false_alarms() -> None:
+    unedited, edited = np.arange(100) / 100, np.array([0.5, 0.94, 0.96, 0.985, 1.0])
+    ones = np.ones(100)
+
+    assert share_found(edited, unedited, 0.05, np.ones(5), ones) == pytest.approx(3 / 5)  # the limit is 0.94
+    assert share_found(edited, unedited, 0.01, np.ones(5), ones) == pytest.approx(2 / 5)  # 0.98
+    assert share_found(np.full(5, 0.99), np.full(100, 0.99), 0.05, np.ones(5), ones) == 0.0
