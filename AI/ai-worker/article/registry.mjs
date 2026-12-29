@@ -5,7 +5,8 @@
 //   node article/registry.mjs speed
 //
 // prepare  registers 20 versions in five histories and remembers them in the system's temporary folder
-// attacks  tries every attack 20 times and writes results/registry_attacks.csv
+// attacks  tries every attack 20 times and writes results/registry_attacks_after_fix.csv. The answers from before the
+//          database was compared with the signed metadata are in results/registry_attacks.csv.
 // speed    writes results/registry_speed.csv and results/registry_checks.csv
 //
 // The database and the storage are changed directly, as somebody with access to the server could do it.
@@ -35,6 +36,7 @@ const GROUPS = [1, 10, 50, 100];
 const REPEATS = 5;
 const POLL_MS = 500;
 const GIVE_UP_MS = 10 * 60 * 1000;
+const AUTHOR_NAME = 'Test author';
 const REASONS = ['ZeroFileHash', 'UnknownParent', 'WrongSignature'];
 
 const sha256 = (data) => '0x' + createHash('sha256').update(data).digest('hex');
@@ -66,7 +68,7 @@ function upload(name, data, fields = {}) {
 
 const propose = (trackId, name, data, wallet, fields = {}) =>
   call('POST', `/api/tracks/${trackId}/versions`, upload(name, data, {
-    artifactType: 'mix', changeType: fields.parentIds ? 'other' : 'initial', authorName: 'Test author',
+    artifactType: 'mix', changeType: fields.parentIds ? 'other' : 'initial', authorName: AUTHOR_NAME,
     authorAddress: wallet.address, description: 'as registered', ...fields }));
 
 const signed = ({ signatureRequest: r }, wallet) => wallet.signTypedData(r.domain, r.types, r.message);
@@ -154,10 +156,11 @@ async function attacks() {
   const examine = async (v) => {
     const { match, matches } = await check(v.fileName, v.data);
     const m = matches.find(({ version }) => version.id === v.id);
-    return m ? { match, chain: m.chain, ...m.storage } : { match };
+    return m ? { match, chain: m.chain, ...m.storage, record: m.record, fields: m.changedFields.join(' ') || 'none' } : { match };
   };
   const short = (a) => Object.entries(a).map(([k, value]) => `${k} ${value}`).join(', ');
-  const untouched = { match: 'EXACT_FILE', chain: 'REGISTERED', original: 'VALID', standard: 'VALID', metadata: 'VALID' };
+  const untouched = { match: 'EXACT_FILE', chain: 'REGISTERED', original: 'VALID', standard: 'VALID', metadata: 'VALID',
+    record: 'VALID', fields: 'none' };
   const intact = async (v) => {
     if (short(await examine(v)) !== short(untouched)) throw new Error(`${v.fileName} is not as registered.`);
   };
@@ -173,18 +176,16 @@ async function attacks() {
     console.log(attack);
   }
   const set = (column, value, v) => db.query(`UPDATE versions SET "${column}" = $1 WHERE id = $2`, [value, v.id]);
-  const inDb = (attack, expected, column, value) =>
-    tamper(attack, expected, 'chain', (v, n) => set(column, value(v, n), v), (v) =>
-      set(column, column === 'authorAddress' ? v.author_address : v[column], v));
-  for (const v of versions) {
-    v.author_address = author(v.author).address;
-    await intact(v);
-  }
+  const registeredValue = (v, column) =>
+    ({ authorAddress: author(v.author).address, authorName: AUTHOR_NAME, originalFileName: v.fileName })[column] ?? v[column];
+  const inDb = (attack, expected, field, column, value) =>
+    tamper(attack, expected, field, (v, n) => set(column, value(v, n), v), (v) => set(column, registeredValue(v, column), v));
+  for (const v of versions) await intact(v);
 
-  await inDb('author changed in the database', 'chain CHAIN_MISMATCH', 'authorAddress', (v, n) => author(`stranger ${n}`).address);
-  await inDb('parents changed in the database', 'chain CHAIN_MISMATCH', 'parentHashes',
+  await inDb('author changed in the database', 'chain CHAIN_MISMATCH', 'chain', 'authorAddress', (v, n) => author(`stranger ${n}`).address);
+  await inDb('parents changed in the database', 'chain CHAIN_MISMATCH', 'chain', 'parentHashes',
     (v, n) => (v.parentHashes.length === 0 ? [sha256(`invented ${n}`)] : []));
-  await inDb('description changed in the database', 'a warning', 'description', () => 'something else');
+  await inDb('description changed in the database', 'record CHANGED', 'record', 'description', () => 'something else');
 
   const metadataKey = (v) => `metadata/${v.metadataHash.slice(2)}.json`;
   const originalKey = (v) => `originals/${v.fileHash.slice(2)}`;
@@ -254,6 +255,14 @@ async function attacks() {
   await dishonest('old signature for other parents, by a dishonest registrar', 'WrongSignature', forged);
   await dishonest('unknown parent, by a dishonest registrar', 'UnknownParent', orphans);
 
+  // the other texts of the database, added when the description turned out not to be compared
+  for (const [name, column, value] of [
+    ['author name', 'authorName', 'Somebody else'], ['file name', 'originalFileName', 'other.wav'],
+    ['source', 'source', 'another program'], ['kind', 'artifactType', 'stem'], ['type of change', 'changeType', 'metadata'],
+  ]) {
+    await inDb(`${name} changed in the database`, 'record CHANGED', 'record', column, () => value);
+  }
+
   const sent = [];
   for (const [n, v] of versions.entries()) {
     const caller = contract(1 + (n % 19));
@@ -269,7 +278,7 @@ async function attacks() {
   for (const v of versions) await intact(v);
   await db.end();
   provider.destroy();
-  writeCsv('registry_attacks.csv', rows);
+  writeCsv('registry_attacks_after_fix.csv', rows);
   for (const attack of new Set(rows.map((r) => r.attack))) {
     const here = rows.filter((r) => r.attack === attack);
     console.log(`${attack}: ${here.filter((r) => r.found).length} of ${here.length} found; ${[...new Set(here.map((r) => r.answer.slice(0, 90)))].slice(0, 2).join(' | ')}`);
