@@ -293,7 +293,7 @@ npm run gas</code></pre>
 <tr><th style="width:36%">Decision</th><th>Why</th></tr>
 <tr><td>Its own answer: "Not as signed: description"</td><td>The chain is fine in this case. <code>CHAIN_MISMATCH</code> would send people to the wrong place.</td></tr>
 <tr><td>Three states: <code>VALID</code>, <code>CHANGED</code>, <code>UNAVAILABLE</code></td><td>If the storage is off, nothing can be compared. That is not the same as "all good" and not the same as "somebody changed it".</td></tr>
-<tr><td>One function builds the description, and the check uses the same one</td><td>If somebody adds a field later, the check includes it by itself. It cannot be forgotten.</td></tr>
+<tr><td>Writing and checking the description are in the same file, <code>version-metadata.ts</code></td><td>The fields are listed by hand in both places. Whoever adds a field sees the other list right below, and every listed field has its own test.</td></tr>
 </table>
 <p>Then we attacked the registry again, with the old attacks and five new ones, 20 times each. An edited description is now found 20 of 20 times, before it was 0 of 20. A changed author name, file name, source, kind of version or type of change: 20 of 20 each. The copy saved again as MP3 is still not recognised. That is no fault but the way a hash works.</p>
 
