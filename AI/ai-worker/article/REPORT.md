@@ -4,7 +4,24 @@ Written on 29 December 2026. The protocol of every part was committed before its
 
 **The program was not changed for this.** These songs have been used before, so these are additional tests of a fixed program, not a new untouched test set. All ranges are 95 % ranges from drawing whole songs again 2,000 times.
 
-<!-- SUMMARY -->
+## Summary
+
+| Part | Question | Answer | Songs, pairs or files |
+|---|---|---|---|
+| A1 | Smallest change named in 90 % of the pairs | Volume 1 dB, equaliser 3 dB, cut and replaced part 2 s, tempo 2 %, pitch 50 cents, compression 4:1 from 18 dB below the peak. Reverb and changes to one stem: never | 45 songs, 4,365 pairs |
+| A1 | Smallest change noticed in 90 % | Volume 1 dB, equaliser 2–3 dB, volume of a stem 2 dB, pitch 25 cents, reverb 12 dB below the dry sound | the same |
+| A1 | Why are smaller ones not named? | The rules, not the measuring: a cut of 0.5 s is measured to 0.01 s in the middle, but named in 0 of 45 songs | 45 songs, 990 pairs |
+| A2 | Error of the start, single steps | Cut 0.05 s (0.04–0.06), replaced part 0.02 s (0.01–0.03), none missed | 45 songs, 135 pairs |
+| A2 | Placed within 0.5 s with several steps in between | Cut 86.1 % (80.8–90.9), replaced part 75.3 % (71.4–79.6) | 17 and 28 songs, 187 and 308 pairs |
+| A3 | Right name with SoX, FFmpeg, Audacity | 78.0 % (74.6–81.5), 69.9 % (66.9–72.6), 78.3 % (74.6–82.0) | 45 songs, 405 pairs each |
+| A3 | Echo of a real church on the mix | Noticed in 45 of 45, called reverb in 13.3 % (4.4–22.2) | 45 songs, 45 pairs |
+| A4 | v3 on Audacity with SBSMS | Rank score 0.921 (0.890–0.948), flagged 28.7 % (23.6–34.0) | 100 songs, 800 files |
+| A4 | v3 on Signalsmith Stretch | Rank score 0.784 (0.752–0.817), flagged 14.1 % (10.7–18.0) | 100 songs, 800 files |
+| A4 | v3 against v2 on these two | Rank score not clearly different, v2 flags 5.0 and 9.9 points more | the same |
+| A5 | SoX and Audacity as held-out tools for speed changes | No: the files are the same up to the noise of the export (−59.9 dB) | 20 songs, 20 pairs |
+| B4 | Attacks found | 13 of 15 kinds in all 20 tries. Missed: description edited in the database, file saved again as MP3 | 20 versions, 300 tries |
+| B4 | Time until a version is confirmed | 21 to 28 s in the middle, for 1 to 100 versions at once | 5 tries each |
+| B5 | Are the sentences right? | Not known yet: two people have to read the sheets | 150 sentences |
 
 ## A1. How small may a change be and still be named?
 
@@ -72,7 +89,39 @@ Files: `strength_changes_limits.csv`, `strength_changes_summary.csv` (every stre
 
 Files: `place_pairs.csv`, `place_summary.csv`. Command: `python -m article.places`.
 
-<!-- A3 -->
+## A3. Does the naming also work with another effect program?
+
+**Yes for volume, equaliser and compression on the mix, tempo and pitch. Reverb depends on the kind of reverb: a real echo is noticed, but rarely called reverb.** The same nine changes of 45 songs, made again with the same amounts in FFmpeg 8.1.1 and Audacity 3.7.9. 405 pairs per program.
+
+Right name, 45 pairs each. In brackets: the difference to SoX with its range, in points. Bold: the range does not contain 0.
+
+| Change | SoX | FFmpeg | Audacity | How independent of SoX |
+|---|---|---|---|---|
+| Volume | 100 % | 100 % (0) | 95.6 % (−4.4; −11.1 to 0) | not: a multiplication everywhere |
+| Volume of a stem | 73.3 % | 73.3 % (0) | 71.1 % (−2.2; −6.7 to 0) | not |
+| Equaliser | 97.8 % | 100 % (+2.2; 0 to 6.7) | 100 % (+2.2; 0 to 6.7) | FFmpeg: the same filter; Audacity: own filter, same curve |
+| Equaliser on a stem | 48.9 % | 37.8 % (**−11.1**; −22.2 to −2.2) | 40.0 % (−8.9; −20.1 to 2.2) | as above |
+| Compression | 75.6 % | 88.9 % (**+13.3**; 4.4 to 24.4) | 68.9 % (−6.7; −17.8 to 2.2) | yes, both |
+| Reverb | 66.7 % | 13.3 % (**−53.3**; −68.9 to −39.9) | 82.2 % (**+15.6**; 6.7 to 26.7) | FFmpeg: yes, echo of a real church; Audacity: made from SoX's |
+| Reverb on a stem | 40.0 % | 15.6 % (**−24.4**; −40.0 to −8.9) | 46.7 % (+6.7; −6.7 to 20.0) | as above |
+| Tempo | 100 % | 100 % (0) | 100 % (0) | yes, both |
+| Pitch | 100 % | 100 % (0) | 100 % (0) | yes, both |
+| **All nine** | **78.0 %** (74.6–81.5) | **69.9 %** (66.9–72.6; **−8.2**, −11.4 to −4.9) | **78.3 %** (74.6–82.0; +0.2, −2.5 to 3.0) | |
+
+| All nine types | SoX | FFmpeg | Audacity |
+|---|---|---|---|
+| Exactly the right list | 74.1 % (70.4–78.0) | 65.2 % (62.0–68.2) | 75.1 % (71.1–78.8) |
+| Noticed at all | 97.0 % (95.6–98.5) | 96.5 % (95.1–98.0) | 97.5 % (96.0–99.0) |
+
+- **"Something was changed" works with all three programs.** All 45 songs with a church echo on the mix are noticed.
+- **The rules know the reverb of effect programs, not a real room.** All reverbs they learned from are computed ones. The church echo has the same loudness for every pair, but in 33 of 45 songs the program gives no name, and in 6 only a wrong one. This is the weakest point found here.
+- **Clearly lower than SoX** (the main question) are only FFmpeg's two reverbs and its equaliser on a stem. With 18 comparisons one can also be a coincidence, so the small one (equaliser on a stem) should not be taken too seriously.
+- **How different the files are,** as a check of the last column: the level of the difference between the two files of a pair, in the middle. FFmpeg volume −115 dB, so the same file. Audacity volume −54 dB: only the noise of its 16-bit export. Compression −22 dB (FFmpeg) and −35 dB (Audacity). Tempo and pitch about 0 dB: completely different files.
+- **Not independent although it looks so:** Audacity's reverb was made from that of SoX. It is no second opinion about reverb.
+
+**A fault in the first run.** The first files with FFmpeg reverb had no reverb at all: `dry=0` in its filter `afir` turns the input off, not the dry sound. All 90 pairs were unedited copies, and the program said so: 0 of 90 named, 0 of 90 noticed. The result looked wrong, the files were checked, and only these 90 were made again. The other 1,125 rows are the same as before. The first answers are kept in `second_tool_pairs_first_run.csv`, and a test now covers the filter. All other files of A1 and A3 were checked: none is an unedited copy.
+
+Files: `second_tool_summary.csv`, `second_tool_pairs.csv`, `second_tool_pairs_first_run.csv`. Commands: `python -m article.second_tool make`, then `separate`, `measure`, `score`.
 
 ## A4. Does the detector find edits by other kinds of engines?
 
@@ -189,4 +238,38 @@ docker compose -p wcmm-article down -v
 - Afterwards `python -m article.readers score` writes `results/readers_summary.csv`.
 - **No person has read them yet, so there is no result.**
 
-<!-- END -->
+## What was not done
+
+| Part | Reason |
+|---|---|
+| B1 published method, B2 second data set, B3 real versions | left out, decided on 28 December 2026 |
+| élastique in A4 | REAPER is not installed |
+| Results of B5 | two people have to fill in the sheets |
+| Repair of the gap found in B4 | the program had to stay the same |
+| New rules for small changes (A1) | the same, and the test songs are used up for that |
+
+## What differs from earlier sections
+
+The older texts were written before these tests. This is what has to be said differently in the article:
+
+1. **Speed changes are not a held-out test** (A5). The rows "Audacity, speed change" and "SoX, speed change" in section 14 of [EXPERIMENTS.md](../EXPERIMENTS.md) show new songs only.
+2. **"v3 generalises better than v2"** (section 14) holds for tools that overlap short pieces of sound. With two engines of other kinds it does not (A4).
+3. **"Every cut, replaced part, tempo and pitch change is found"** (sections 15 and 18) holds for clear changes: cuts from 2 s, replaced parts from 3 s, whole semitones. Below that see A1.
+4. **Reverb is named in about two of three pairs** (A3, with SoX), but this holds for computed reverbs like those in training. With a recorded echo it is about one in eight.
+5. **The integrity check does not cover the texts in the database** (B4). An older sentence in the system guide said it did. It is corrected.
+
+## Tools
+
+| Tool | Version | Licence | Used for |
+|---|---|---|---|
+| Audacity | 3.7.9, portable | GPL 3 | A3, A4, controlled through its script pipe |
+| FFmpeg | 8.1.1, full build of gyan.dev | GPL 3 | A3, tags and MP3 in B4 |
+| SoX | 14.4.2 | GPL 2 or later | A1, A3, A5 |
+| Signalsmith Stretch, `python-stretch` | 0.3.1 | MIT | A4 |
+| Echo of York Minster, `S2`, `R05` ([Zenodo 4040994](https://zenodo.org/records/4040994)) | | CC BY-NC-SA 4.0 | A3 |
+| MUSDB18 | compressed version | educational use only | A1, A2, A3, B4 |
+| RWC Popular Music ([Zenodo 18656623](https://zenodo.org/records/18656623)) | | CC BY-NC 4.0 | A4, A5 |
+
+Audacity is the only new program. It lies in a folder of its own and is not needed to run the project. No package was added. Everything ran on one laptop: Intel Core i5-13500H, 32 GB, NVIDIA RTX 4060 Laptop, Windows 11, Python 3.14.6, torch 2.12.0.
+
+No audio is in this folder or in Git.

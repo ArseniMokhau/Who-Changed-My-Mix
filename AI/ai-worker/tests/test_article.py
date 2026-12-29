@@ -1,18 +1,20 @@
 """The calculations of the additional measurements for the article."""
 
 import random
+from pathlib import Path
 
 import numpy as np
 import pytest
+import soundfile as sf
 
 from article.common import drawn_again
 from article.engines import differences, share_found
 from article.places import moved, overlap
 from article.readers import kappa, spread
-from article.second_tool import CURVE_HZ, curve_of_sox
+from article.second_tool import CURVE_HZ, curve_of_sox, recorded_reverb
 from article.speed_files import level_of_difference
 from article.strength import pair_row, reached, turns, versions, with_reverb
-from edits import HELD_OUT_TOOL, SOURCE_SR
+from edits import HELD_OUT_TOOL, SOURCE_SR, sox
 from experiments.histories import STEMS, equalise, level_db
 
 
@@ -139,3 +141,13 @@ def test_a_difference_keeps_its_group_and_its_range() -> None:
     draws = np.linspace(-1, 3, 101).reshape(-1, 1, 1)
     assert differences([{"engine": "sox"}], ("rank",), np.array([[1.0]]), draws) == [
         {"engine": "sox", "rank": 1.0, "rank_low95": -0.9, "rank_high95": 2.9}]
+
+
+def test_the_recorded_echo_is_heard_as_loud_as_the_reverb_of_sox(tmp_path: Path) -> None:
+    dry = np.random.default_rng(0).normal(0, 0.05, SOURCE_SR).astype(np.float32)
+    echo = np.zeros(SOURCE_SR // 2, np.float32)
+    echo[[2000, 9000]] = 0.5, 0.2
+    sf.write(tmp_path / "echo.wav", echo, SOURCE_SR, subtype="FLOAT")
+    wet = recorded_reverb(dry, 0.5, tmp_path / "echo.wav") - dry
+    of_sox = sox(dry, SOURCE_SR, "reverb", "-w", "50", "50", "50")[:len(dry)]
+    assert level_db(wet) == pytest.approx(level_db(of_sox), abs=0.1)

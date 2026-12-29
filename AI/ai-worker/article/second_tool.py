@@ -91,7 +91,7 @@ def recorded_reverb(y: np.ndarray, room: float, echo_file: Path) -> np.ndarray:
     """The dry sound plus the echo of a real church, as loud as the reverb SoX makes for this pair."""
     raw = ["-f", "f32le", "-ac", "1", "-ar", str(SOURCE_SR)]
     wet = _pipe(["ffmpeg", "-loglevel", "error", *raw, "-i", "-", "-i", str(echo_file), "-filter_complex",
-                 "[0:a][1:a]afir=dry=0:wet=1", *raw, "-"], y)[:len(y)]
+                 "[0:a][1:a]afir", *raw, "-"], y)[:len(y)]
     wanted = level_db(sox(y, SOURCE_SR, "reverb", "-w", "50", "50", str(round(100 * room)))[:len(y)])
     return y + np.pad(wet, (0, len(y) - len(wet))) * 10 ** ((wanted - level_db(wet)) / 20)
 
