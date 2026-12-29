@@ -5,7 +5,10 @@ regression). The weights are fitted on version histories with known changes by e
 and stored in change_rules.json, where they can be read. When several things were changed at once, the clues look
 different, so there is a second set, learned from such pairs too. It is in several_rules.json, fitted by
 experiments/choose_rules.py, with one more yes/no rule that picks the set. A change to all stems alike is mastering, a change to
-one stem is mixing, and cuts, replaced parts, tempo and pitch are edits."""
+one stem is mixing, and cuts, replaced parts, tempo and pitch are edits.
+
+The rules learned from clear changes and stay silent about small ones. Tempo, pitch and cuts are measured so exactly
+that a value above a fixed limit is reported too, marked as measured."""
 
 import json
 from dataclasses import dataclass
@@ -28,6 +31,8 @@ PRESENT_DB = -25.0  # a stem this far below the mix counts as silent; separation
 SURE = 0.5
 LARGEST = ("gain", "own_tone", "eq", "fill", "unexplained")  # clues whose largest value over the stems counts
 OPPOSITE = {"stem_added": "stem_removed", "stem_removed": "stem_added"}
+# %, semitones and seconds. A copy without the change measured less in every pair of the tuning songs; see EXPERIMENTS.md
+MEASURED_LIMITS = {"tempo": 0.3, "pitch": 0.15, "cut": 0.3}
 Clues = dict[str, float]
 
 
@@ -46,10 +51,11 @@ class StemChange:
 class Found:
     type: str
     scope: str
-    confidence: float
+    confidence: float  # of the learned rule, so it is low when `measured` is true
     stem: str | None = None
     amount: float | None = None  # tempo ratio, semitones, dB, or seconds for cuts and replaced parts
     detail: str | None = None
+    measured: bool = False  # no rule named it, but its value lies above the limit
 
 
 def share_db(part: float, whole: float) -> float:
@@ -184,6 +190,12 @@ def named_changes(song: Clues, stems: dict[str, Clues], rules: dict[str, dict] |
     return kept
 
 
+def measured_changes(song: Clues, named: list[tuple[str, str | None, float]]) -> list[str]:
+    """Types that no rule named although their value is too large for an unchanged copy."""
+    known = {kind for kind, _, _ in named}
+    return [kind for kind, limit in MEASURED_LIMITS.items() if kind not in known and song[kind] >= limit]
+
+
 def _tone_detail(change: Change) -> tuple[float, str]:
     """The strongest point of the tone curve among the pitches that carry sound."""
     heard = np.where(change.weight > np.percentile(change.weight, 20), change.tone_db, 0)
@@ -201,8 +213,9 @@ def _stem_amount(kind: str, name: str, mix: Change, stems: dict[str, StemChange]
 
 def classify(comparison: Comparison, mix: Change, stems: dict[str, StemChange],
              rules: dict[str, dict] | None = None) -> list[Found]:
-    """All changes with a confidence above one half, the surest first. Without stems, a change to one of them is
-    only reported as a change to some stem. `rules` has one rule per type and is only given in experiments and tests."""
+    """All changes with a confidence above one half, the surest first, and then those that were only measured.
+    Without stems, a change to one of them is only reported as a change to some stem. `rules` has one rule per type
+    and is only given in experiments and tests, which want to know what these rules find alone."""
     each = {name: stem_clues(name, comparison, mix, stems) for name in stems}
     usual_gain = _middle([s.change for s in stems.values() if s.present] or [mix], "gain_db")
     amounts: dict[str, tuple[float | None, str | None]] = {
@@ -211,8 +224,14 @@ def classify(comparison: Comparison, mix: Change, stems: dict[str, StemChange],
         "part_replaced": (round(sum(b - a for a, b in comparison.different), 2), None),
         "gain": (round(usual_gain, 1), None), "eq": _tone_detail(mix),
     }
+    song = song_clues(comparison, mix, stems)
+    named = named_changes(song, each, rules)
     found = []
-    for kind, stem, p in named_changes(song_clues(comparison, mix, stems), each, rules):
+    for kind, stem, p in named:
         amount, detail = _stem_amount(kind, stem, mix, stems) if stem else amounts.get(kind, (None, None))
         found.append(Found(kind, SCOPES[kind], round(p, 3), stem=stem, amount=amount, detail=detail))
+    if rules is None:
+        used = rules_for(song, each)
+        found += [Found(kind, SCOPES[kind], round(probability(used[kind], song), 3), amount=amounts[kind][0], measured=True)
+                  for kind in measured_changes(song, named)]
     return found

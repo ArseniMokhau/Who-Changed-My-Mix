@@ -1433,3 +1433,27 @@ Run on 29 December 2026 with the finished program, which was not changed for the
 | Are the sentences of the language model right for human readers? | Open: the sheets are ready, two people have to read them |
 
 ![Share of the pairs that are noticed and named, for every strength](article/results/strength_changes.png)
+
+## 20. Small changes: measured, but not named
+
+Section 19 showed that the program measures small changes better than it names them: a cut of 0.5 s is measured to 0.01 s, but the text says "No changes were found". The learned rules saw clear changes only. They stay as they are. New is a direct rule for **tempo, pitch and cuts**: when no learned rule names the type and its measured value reaches a fixed limit, it is reported with its amount and marked as measured. Volume gets no such rule, because an unchanged song saved as MP3 already measures about −0.5 dB.
+
+### Limits, chosen on the 20 tuning songs only
+
+Largest value in pairs where nothing of this type was changed (`python -m experiments.small_changes tuning`). Pairs with a speed change are left out, because it moves both tempo and pitch.
+
+| | Harmless copies (160 pairs) | Pairs with other changes | Limit |
+|---|---|---|---|
+| Tempo | 0.01 % | 0.27 % (447 pairs) | **0.3 %** |
+| Pitch | 0 semitones | 0.10 semitones (464 pairs) | **0.15 semitones** |
+| Cut | none found | none found (474 pairs) | **0.3 s**, the shortest one that `compare.py` looks for |
+
+The harmless copies alone would allow lower limits. The other changes set them, so that a removed stem or a pitch shift is not also called a change of tempo.
+
+### Protocol, written before the test
+
+- **Songs:** 40 s of each of the 100 songs of RWC that were used for the final test of the detector. The naming, the yes or no model and the limits have never seen them. The stems are not needed, because these changes concern the whole mix.
+- **Versions per song:** cuts of 0.1, 0.25, 0.5, 1, 2 and 4 s, tempo ±0.1, 0.25, 0.5, 1 and 2 %, pitch ±5, 10, 25, 50 and 100 cents, all with SoX. Seven harmless copies: MP3 at 112 and 224 kbit/s, AAC 160, Vorbis 160, Opus 96, 48 kHz and back, 16 bit. Together 3,300 pairs.
+- **One answer per pair.** The old program is the same answer without the direct rule, because this rule only adds names.
+- **Reported:** the share with the right name and the share of harmless copies that get a name or are flagged (a name, "changed" above one half, or not comparable), old and new, with 95 % ranges from drawing whole songs again.
+- **Decision:** the direct rule goes into the program only if it flags at most 1 % of the harmless copies on top of the old program. The limits are not changed after the test.
