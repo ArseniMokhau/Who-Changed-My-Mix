@@ -72,7 +72,9 @@ def make_song(song: str) -> None:
     rng = random.Random(f"{SEED}:small:{song}")
     y = sf.read(SONGS / f"{song}.wav", dtype="float32")[0]
     size = EXCERPT_SEC * SOURCE_SR
-    start = rng.randrange(size // 4, len(y) - size - size // 4)  # not the silence at the start or the end
+    spare = len(y) - size
+    margin = min(size // 4, spare // 4)  # not the silence at the start or the end; less in short songs
+    start = rng.randrange(margin, spare - margin)
     full = y[start:start + size]
     full = full * PEAK / np.abs(full).max()
     sf.write(out / f"{FULL_MIX}.flac", full, SOURCE_SR, subtype="PCM_24")

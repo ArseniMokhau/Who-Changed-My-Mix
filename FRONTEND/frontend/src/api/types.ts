@@ -165,6 +165,8 @@ export interface FoundChange {
   stem: string | null;
   amount: number | null;
   detail: string | null;
+  /** No rule named it, but its value was measured. Missing in reports made before December 29, 2026. */
+  measured?: boolean;
 }
 
 export interface Loudness {
