@@ -46,9 +46,14 @@ def _sign(value: float) -> int:
     return (value > 0) - (value < 0)
 
 
+def _confidence(change: dict) -> float:
+    """A measured change has no "probably": the confidence is that of the rule that did not name it."""
+    return 1.0 if change.get("measured") else change["confidence"]
+
+
 def _region_facts(change: dict, i: int, report: dict) -> list[Fact]:
     """Cuts and replaced parts: one fact for each place."""
-    common = {"type": change["type"], "confidence": change["confidence"]}
+    common = {"type": change["type"], "confidence": _confidence(change)}
     out = []
     if change["type"] == "cut":
         for n, cut in enumerate(report["regions"]["cuts"]):
@@ -92,7 +97,7 @@ def _change_fact(change: dict, i: int) -> Fact:
                 "cut": "cut", "part_replaced": "partly replaced"}.get(kind)
         sentence = f"{who} {were} {verb}." if verb else f"Reverb was added to {who[0].lower()}{who[1:]}."
         direction = {"stem_reverb": 1, "reverb": 1, "compression": -1}.get(kind, 0)
-    return Fact(f"C{i + 1}", f"changes[{i}]", kind, sentence, change["confidence"], stem, numbers, direction)
+    return Fact(f"C{i + 1}", f"changes[{i}]", kind, sentence, _confidence(change), stem, numbers, direction)
 
 
 def facts_of(report: dict) -> list[Fact]:
