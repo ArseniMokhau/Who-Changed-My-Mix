@@ -70,7 +70,7 @@ this.lastSent = sent;</code></pre>
 <h2>Change 5: The integrity check</h2>
 <p><b>The problem.</b> Registering is useless if nobody can ask later.</p>
 <p><b>What we did.</b> One address, <code>POST /api/integrity-checks</code>, answers "which version is this?" and checks chain and storage again each time.</p>
-<p><b>Why it does not trust our own database.</b> The database is the easiest thing to change quietly. The check compares author, parents and the fingerprint of the description with the chain. Any difference gives <code>CHAIN_MISMATCH</code>. (Change 16 shows what this leaves open.)</p>
+<p><b>Why it does not trust our own database.</b> The database is the easiest thing to change quietly. The check compares author, parents and the fingerprint of the description with the chain. Any difference gives <code>CHAIN_MISMATCH</code>. (Change 16 shows what this leaves open, and change 17 closes it.)</p>
 <p><b>Why it says "unavailable" and not "missing".</b> A storage that is switched off has not lost your file. Mixing the two up would raise a false alarm.</p>
 
 <h2>Change 6: Comparing two versions</h2>
@@ -250,7 +250,7 @@ npm run gas</code></pre>
 <tr><td>Checks of single sentences</td><td class="n">20,418</td><td class="n">0</td></tr>
 </table>
 <p>Time and memory stayed the same too: 3.2 seconds for a comparison of 40-second clips, 2.2 GB of memory and 1.2 GB on the graphics card. Then we made a fresh copy, started it with one command and went through the whole demo: register three versions, look at the history, compare, check a file, listen to a file. It worked with the language model and without it.</p>
-<div class="warn"><b>Found on the way, in both versions.</b> If you run <code>docker compose up</code> or <code>docker compose start</code> again while the project is running, Docker also repeats the step that puts the contract on the chain. The new contract is empty, so versions registered before show "Chain mismatch". For a presentation: start once, then register, and do not start parts again.</div>
+<div class="warn"><b>Found on the way, in both versions, and repaired in change 17.</b> If you run <code>docker compose up</code> or <code>docker compose start</code> again while the project is running, Docker also repeats the step that puts the contract on the chain. The new contract is empty, so versions registered before show "Chain mismatch". For a presentation: start once, then register, and do not start parts again.</div>
 
 <h2>Change 16: We attack our own registry</h2>
 <p><b>The problem.</b> We say that nobody can change a version without being noticed. Until now we had broken a few things by hand. For the article we need numbers: which attacks are found, how often, and how long does registering take?</p>
@@ -269,7 +269,7 @@ npm run gas</code></pre>
 <h3>The hole we found</h3>
 <p>The description exists twice: as a signed file in the storage, and as a copy in the database, because the pages can read that faster. The check looks at the signed file. It does not look at the copy. Think of a signed contract in a safe and a note on the door that says what is in it: we check the contract, but nobody compares the note.</p>
 <p>So somebody who can write to the database can show a wrong description, and the check still says that everything is valid. The true text is not lost: <code>GET /api/versions/:id/metadata</code> gives the signed one.</p>
-<div class="warn"><b>Not repaired yet.</b> The program had to stay the same during the tests. The repair would be small: read the signed description and compare each field with the database.</div>
+<div class="warn"><b>Not repaired here.</b> The program had to stay the same during the tests. Change 17 has the repair.</div>
 <h3>How long does registering take?</h3>
 <p>From the signature to the word "confirmed", five tries each. The test chain makes a block every 12 seconds, like the real Ethereum, and we wait for two.</p>
 <table>
@@ -282,3 +282,38 @@ npm run gas</code></pre>
 <p>A hundred versions take as long as one, because they travel in one group, like people in one bus. The time is waiting for the bus: it depends on when in the 12 seconds you arrive. That is also why 10 were slower than 100 here. It is chance, not a rule.</p>
 <p>One integrity check takes 0.2 seconds for a clip of 40 seconds.</p>
 <div class="warn"><b>What no test can show.</b> The chain proves <i>when</i> a key signed a file. It does not prove that this person made the music, or that a signed description is true. All of this was measured on one laptop, not on a public chain.</div>
+
+<h2>Change 17: Small repairs</h2>
+<p><b>The problem.</b> The tests for the article and the first look at the page showed some small faults. None of them needs a new model.</p>
+
+<h3>1. The note on the door is compared with the contract</h3>
+<p>Change 16 found that nobody compares the texts in the database with the signed description. Now the check does. It reads the signed description from the storage, first makes sure that this one is real, and then goes through the fields one by one:</p>
+<pre><code>changedFields(signed, version, track)   // for example ["description", "authorName"]</code></pre>
+<table>
+<tr><th style="width:36%">Decision</th><th>Why</th></tr>
+<tr><td>Its own answer: "Not as signed: description"</td><td>The chain is fine in this case. <code>CHAIN_MISMATCH</code> would send people to the wrong place.</td></tr>
+<tr><td>Three states: <code>VALID</code>, <code>CHANGED</code>, <code>UNAVAILABLE</code></td><td>If the storage is off, nothing can be compared. That is not the same as "all good" and not the same as "somebody changed it".</td></tr>
+<tr><td>One function builds the description, and the check uses the same one</td><td>If somebody adds a field later, the check includes it by itself. It cannot be forgotten.</td></tr>
+</table>
+<p>Then we attacked the registry again, with the old attacks and five new ones, 20 times each. An edited description is now found 20 of 20 times, before it was 0 of 20. A changed author name, file name, source, kind of version or type of change: 20 of 20 each. The copy saved again as MP3 is still not recognised. That is no fault but the way a hash works.</p>
+
+<h3>2. Starting again no longer empties the registry</h3>
+<p>Each <code>docker compose up</code> also ran the step that puts the contract on the chain, and every time it put a new, empty one there. Now the step first asks the chain: is our contract still at the address we remember, with the same code and the same registrar? If yes, it does nothing.</p>
+<div class="warn"><b>What stays.</b> The test chain lives in memory. If the chain itself is restarted, for example with the computer, everything is gone. The option <code>--build</code> does the same: Docker then replaces the container of the chain, even if nothing changed. So use <code>docker compose up -d --build</code> the first time and after a change to the code, and <code>docker compose up -d</code> every other time.</div>
+
+<h3>3. The worker says that it is alive</h3>
+<p>If the worker is off, an upload just waits. Nobody could see why. Now the worker leaves a note in Redis every 5 seconds: the time, and which model it uses. <code>GET /api/worker</code> reads the note, and the header shows a badge next to the one of the chain.</p>
+<table>
+<tr><th style="width:36%">Decision</th><th>Why</th></tr>
+<tr><td>A note in Redis, not a new address of the worker</td><td>Both sides already use Redis. The worker still opens no door of its own.</td></tr>
+<tr><td>The note is written by its own thread</td><td>A comparison can take a minute. The worker is busy then, not dead, and must go on giving signs.</td></tr>
+<tr><td>The note is old after a few missed signs, not after one</td><td>One late sign should not make the badge jump.</td></tr>
+<tr><td>The API answers within 2 seconds, also without Redis</td><td>A status page that hangs is worse than none.</td></tr>
+</table>
+
+<h3>4. Three things on the page</h3>
+<ul>
+<li>The header said "Audio-VIPS", an old working title. It says "WCMM" now.</li>
+<li>In the chart of the segments, a part without signs had the letter "O" for "original". The model cannot know that. The part now has a dash, and the legend and the text for screen readers say "No signs found".</li>
+<li>The row with the main numbers stands above the result. The field for the upload is still on the first screen.</li>
+</ul>

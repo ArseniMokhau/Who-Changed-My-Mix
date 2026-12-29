@@ -453,3 +453,16 @@ Branch `feat/article-data`, not merged, not pushed. **The program was not change
 - **Left out:** a published method, a second data set, real versions, and the engine élastique.
 - **Tests:** 17 new ones, 214 in the worker.
 - **No new package.** Audacity 3.7.9 (portable, GPL 3) is needed only to repeat A3 and A4, because it is the second effect program.
+
+---
+
+## Milestone 19: small fixes (29 December 2026)
+
+Branch `fix/small-fixes`, made from `feat/article-data`. No model was trained again, and no stored rule, weight or threshold changed. The same fixes are in the short version.
+
+- **Texts edited in the database are noticed.** The integrity check compares every field with the signed description. New in the answer: `record` (`VALID`, `CHANGED`, `UNAVAILABLE`) and `changedFields`. The dashboard and `wcmm.mjs` show both. The attacks of milestone 18 and five new ones were run again: an edited description is found 20 of 20 times, before 0 of 20 (`article/results/registry_attacks_after_fix.csv`).
+- **`docker compose up` again keeps the contract.** `scripts/deploy.ts` first asks the chain whether the contract is still there, with the same code and registrar. A restart of the chain still empties it. So does `--build`: Docker builds an image with a new number each time and replaces the container, even without a change. The READMEs say when to use it.
+- **State of the worker.** It writes a sign of life to Redis every 5 seconds. `GET /api/worker` returns `alive`, the last sign, the model version and the number of waiting jobs, and answers within about 2 seconds without Redis too. The header of the dashboard shows it.
+- **Dashboard:** the header says WCMM, a segment without signs has a dash and "No signs found" instead of "O" for original, and the row of main numbers stands above the result.
+- **Tests:** 21 contract, 138 API, 122 dashboard and 217 worker tests.
+- **No new package.**

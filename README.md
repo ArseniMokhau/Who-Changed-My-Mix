@@ -44,7 +44,7 @@ Każdy przesłany plik przechodzi jednocześnie dwie ścieżki.
 1. API zapisuje plik i jego standardową kopię (WAV, 44,1 kHz, 24 bity) w magazynie poza łańcuchem, razem z plikiem JSON opisującym wersję: typ, autor, czas, co się zmieniło, źródło i wersje nadrzędne.
 2. Portfel autora w przeglądarce podpisuje skrót pliku, skróty wersji nadrzędnych i skrót opisu. Przeglądarka najpierw sama liczy skróty, więc nikt nie podpisze przez pomyłkę czegoś innego. Podpis jest bezpłatny.
 3. Backend wysyła podpisane wersje do kontraktu i płaci za transakcję. Kontrakt sprawdza podpis, więc backend nie może wymyślić autora.
-4. Kontrola integralności mówi, którą zarejestrowaną wersją jest plik, kto i kiedy ją podpisał, jakie ma miejsce w historii i czy zapisane pliki są nienaruszone. Jeśli w pliku zmieniły się tylko tagi, zgłasza ten sam dźwięk w innym pliku.
+4. Kontrola integralności mówi, którą zarejestrowaną wersją jest plik, kto i kiedy ją podpisał, jakie ma miejsce w historii czy zapisane pliki są nienaruszone i czy teksty w bazie danych są nadal takie, jakie podpisano. Jeśli w pliku zmieniły się tylko tagi, zgłasza ten sam dźwięk w innym pliku.
 **Porównania** mówią, co się zmieniło między dwiema wersjami albo między wersją a plikiem, który nie jest zarejestrowany.
 
 1. API przekazuje oba nagrania workerowi AI. Worker dopasowuje je w czasie, rozdziela instrumenty, mierzy każdą grupę i nazywa zmiany. Raport jest wtedy gotowy, razem z tekstem ze stałych zdań.
@@ -133,6 +133,8 @@ docker compose up -d --build
 
 Uruchom je w katalogu głównym repozytorium. Buduje i uruchamia PostgreSQL, Redis, magazyn plików, lokalny łańcuch (i wdraża kontrakt), API, workera AI i panel. Pierwsze budowanie trwa kilka minut, głównie przez PyTorch i model, który rozdziela instrumenty.
 
+`--build` jest potrzebne przy pierwszym uruchomieniu i po zmianie kodu. W innych przypadkach wystarczy `docker compose up -d`. Z `--build` Docker podmienia kontener łańcucha nawet wtedy, gdy nic się nie zmieniło, i łańcuch zaczyna od zera.
+
 Model językowy nie jest częścią tego zestawu. Zainstaluj na komputerze [Ollamę](https://ollama.com), wykonaj raz `ollama pull qwen3.5:4b` (3,3 GB) i zostaw Ollamę włączoną. Bez niej wszystko działa, ale porównania zachowują stałe zdania.
 
 - Panel: http://localhost:3001
@@ -203,7 +205,7 @@ npm run node                # terminal 1: łańcuch pod http://127.0.0.1:8545 (c
 npm run deploy:localhost    # terminal 2: zapisuje deployments/localhost.json
 ```
 
-Krok wdrożenia zapisuje `BLOCKCHAIN/deployments/localhost.json` (adres, chain id, ABI); API czyta ten plik i zauważa nowe wdrożenie bez restartu. Łańcuch istnieje tylko w pamięci: restart usuwa wszystkie bloki, a `docker compose up -d` ponownie uruchamia zadanie wdrażające. Więcej w [BLOCKCHAIN/README.md](BLOCKCHAIN/README.md) i [docs/blockchain.pdf](docs/blockchain.pdf).
+Krok wdrożenia zapisuje `BLOCKCHAIN/deployments/localhost.json` (adres, chain id, ABI); API czyta ten plik i zauważa nowe wdrożenie bez restartu. Łańcuch istnieje tylko w pamięci: restart usuwa wszystkie bloki, a `docker compose up -d` ponownie uruchamia zadanie wdrażające. Zadanie zostawia kontrakt, jeśli nadal jest w łańcuchu, więc zarejestrowane wcześniej utwory i wersje pozostają ważne. Więcej w [BLOCKCHAIN/README.md](BLOCKCHAIN/README.md) i [docs/blockchain.pdf](docs/blockchain.pdf).
 
 ### API
 
@@ -301,11 +303,12 @@ Kolor nigdy nie występuje sam: każdy stan ma też ikonę i tekst. Niebieski oz
 | `POST /api/tracks/:id/versions` (multipart: `file`, `artifactType`, `changeType`, `authorName`, `authorAddress`, opcjonalnie `source`, `description`, powtarzane `parentIds`) | Przesyła wersję. 201 z `Location`, stan `AWAITING_SIGNATURE` i `signatureRequest` dla portfela (EIP-712). |
 | `PUT /api/versions/:id/signature` (JSON: `signature`) | Przyjmuje tylko podpis autora. Potem wersja przechodzi `PENDING` → `SUBMITTED` → `CONFIRMED`, jak utwór. Ponowne wysłanie dla wersji `FAILED` zaczyna od nowa. |
 | `GET /api/versions/:id`, `GET /api/versions/:id/metadata` | Jedna wersja oraz jej opis bajt po bajcie: jego SHA-256 to `metadataHash`. |
-| `POST /api/integrity-checks` (multipart: `file`) | Którą zarejestrowaną wersją jest ten plik? `match` to `EXACT_FILE`, `SAME_AUDIO` albo `NONE`; każde dopasowanie ma wersję, utwór, miejsce w historii, `chain` (wartości poniżej) i stan zapisanych plików. Nic nie jest zapisywane, więc odpowiedź to 200. |
+| `POST /api/integrity-checks` (multipart: `file`) | Którą zarejestrowaną wersją jest ten plik? `match` to `EXACT_FILE`, `SAME_AUDIO` albo `NONE`; każde dopasowanie ma wersję, utwór, miejsce w historii, `chain` (wartości poniżej), stan zapisanych plików oraz `record`: `VALID`, `CHANGED`, gdy baza danych nie zawiera już tego, co podpisano (`changedFields` wymienia pola), albo `UNAVAILABLE`. Nic nie jest zapisywane, więc odpowiedź to 200. |
 | `POST /api/comparisons` (multipart albo JSON: `originalId` oraz `suspectId` lub `file`) | Porównuje wersję z inną wersją tego samego utworu albo z plikiem. 201 z `Location` albo 200, gdy takie porównanie już istnieje. |
 | `GET /api/comparisons`, `GET /api/comparisons/:id` | Najnowsze porównania (`?limit`, domyślnie 20, maks. 100) albo jedno: `status` (`PENDING`, `COMPLETED`, `FAILED`), `report`, `text` i `textStatus`: `WRITING`, gdy trwa pytanie do modelu językowego, `CHECKED`, gdy jego zdania przeszły kontrolę, w innym razie `FIXED`. |
 | `PUT /api/comparisons/:id/result`, `PUT /api/comparisons/:id/text` | Używane przez workera AI. |
 | `GET /api/blockchain` | Czy łańcuch odpowiada, bieżący blok i czy kontrakt jest wdrożony. Zawsze 200. |
+| `GET /api/worker` | Czy worker AI działa (`alive`), jego ostatni znak życia, wersja modelu i liczba czekających zadań. Zawsze 200. |
 | `POST /audio/verify`, `GET /audio/status/:id` | Starsze ścieżki weryfikacji, działają tak samo jak `/api/verifications`. |
 | `POST /audio/webhook/ai-result` | Używany przez workera AI: `completed` z `score`, `isManipulated`, `label`, `segments` (maks. 20) i `modelVersion` albo `failed` z `error`. Treść jest sprawdzana; odpowiedź 400 wymienia każdy problem. |
 
@@ -367,10 +370,10 @@ Przy pracy lokalnej wszystkie ustawienia są opcjonalne.
 
 | Część | Polecenia | Co jest uruchamiane |
 |---|---|---|
-| Blockchain | `cd BLOCKCHAIN` · `npm test` · `npm run typecheck` | 17 testów kontraktu |
-| API | `cd API/main-api` · `npx jest` · `npm run build` | 111 testów jednostkowych. Testy standardowej kopii wymagają FFmpeg. |
-| Worker AI | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `pip install -r requirements-train.txt` · `python -m pytest` · `python -m ruff check --line-length 125 analysis_result.py settings.py webhook.py detector.py edits.py dataset.py make_pool.py compare.py alignment.py loudness.py measures.py stems.py classify.py report.py find_stem.py changed.py comparison_job.py facts.py describe.py check_text.py language_model.py experiments article tests` | 214 testów (payload webhooka, podsumowanie fragmentów, ustawienia, detektor, generator edycji, zbiory testowe, progi, porównywanie, głośność, nazywanie zmian, sprawdzane teksty, historie wersji, wiele zmian naraz, porównanie podejść, ocena badania z ludźmi, ranking eksperymentów, dodatkowe pomiary do artykułu). Testy zmian wymagają FFmpeg i SoX. |
-| Frontend | `cd FRONTEND/frontend` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build` | 117 testów (nagłówek wyniku, porównanie, kontrola pliku, historia, wykres fragmentów, kroki wyniku, lista kroków rejestracji, formatowanie, portfel, kontrola przed podpisem) |
+| Blockchain | `cd BLOCKCHAIN` · `npm test` · `npm run typecheck` | 21 testów kontraktu |
+| API | `cd API/main-api` · `npx jest` · `npm run build` | 138 testów jednostkowych. Testy standardowej kopii wymagają FFmpeg. |
+| Worker AI | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `pip install -r requirements-train.txt` · `python -m pytest` · `python -m ruff check --line-length 125 analysis_result.py settings.py webhook.py heartbeat.py detector.py edits.py dataset.py make_pool.py compare.py alignment.py loudness.py measures.py stems.py classify.py report.py find_stem.py changed.py comparison_job.py facts.py describe.py check_text.py language_model.py experiments article tests` | 217 testów (payload webhooka, znak życia, podsumowanie fragmentów, ustawienia, detektor, generator edycji, zbiory testowe, progi, porównywanie, głośność, nazywanie zmian, sprawdzane teksty, historie wersji, wiele zmian naraz, porównanie podejść, ocena badania z ludźmi, ranking eksperymentów, dodatkowe pomiary do artykułu). Testy zmian wymagają FFmpeg i SoX. |
+| Frontend | `cd FRONTEND/frontend` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build` | 122 testy (nagłówek wyniku, porównanie, kontrola pliku, stan workera, historia, wykres fragmentów, kroki wyniku, lista kroków rejestracji, formatowanie, portfel, kontrola przed podpisem) |
 
 Testy frontendu uruchamiaj z PowerShella lub cmd. W Git Bash mała litera dysku w ścieżce sprawia, że Vitest wczytuje się dwa razy i testy się nie uruchamiają.
 
@@ -387,7 +390,6 @@ Testy frontendu uruchamiaj z PowerShella lub cmd. W Git Bash mała litera dysku 
 - **Tekst jest tylko tak dobry jak raport.** `describe.py` porównuje zdania z raportem, a nie z dźwiękiem. Sam model językowy poprawnie opisał 96% faktów. Tekst jest po angielsku.
 - **Fałszywe alarmy są rzadkie, ale się zdarzają.** W końcowym teście błędnie oznaczony został około 1% niezmienionych plików, prawie zawsze te same jeden lub dwa utwory, a w silnym echu dwóch kościołów 0–2%. We wcześniejszym teście na dworcu było to 5%. Prawdziwych nagrań koncertowych nie testowaliśmy.
 - **Podpis dowodzi konta, a nie osoby.** Podpisać może każdy, kto ma klucz portfela. Nazwa autora to tylko tekst. Portfele, które same są kontraktami, nie są obsługiwane.
-- **Zmiana tekstu w bazie danych nie zostanie zauważona.** Kontrola integralności porównuje z łańcuchem autora, wersje nadrzędne i skrót opisu, a podpisany opis w magazynie z tym skrótem. Nie porównuje tekstów w bazie z podpisanym opisem. Podpisany opis zwraca `GET /api/versions/:id/metadata`.
 - **Kto pierwszy, ten lepszy.** Plik można zarejestrować raz, w jednym utworze; robi to osoba, która podpisze go pierwsza.
 - **Ten sam dźwięk jest rozpoznawany tylko bit po bicie.** Dekodowanie MP3 i zmiana częstotliwości próbkowania mogą się różnić między wersjami FFmpeg; opis podaje użytą wersję. Inny FFmpeg może nie rozpoznać tego samego dźwięku, ale nie wymyśli zgodności.
 - **Brak kont użytkowników.** Każdy, kto ma dostęp do API, może dodawać utwory i niepodpisane wersje, a te nie są usuwane.

@@ -197,7 +197,18 @@ Files: `speed_files_pairs.csv`, `speed_files_summary.csv`, `speed_files_verdicts
 | Saved again as MP3 | `NONE`, known limit | `NONE` | 0 of 20 |
 | Caller is not the registrar | `NotRegistrar` | `NotRegistrar` | 20 of 20 |
 
-**The gap.** The integrity check compares the author, the parents and the hash of the metadata with the chain, and the stored metadata with that hash. It does not compare the texts in the database (description, names, source, type of change) with the stored metadata. Only the description was tried. The true text is still there: `GET /api/versions/:id/metadata` gives the signed one. The program was not changed for these tests, so the gap is still open.
+**The gap.** The integrity check compares the author, the parents and the hash of the metadata with the chain, and the stored metadata with that hash. It does not compare the texts in the database (description, names, source, type of change) with the stored metadata. Only the description was tried. The true text is still there: `GET /api/versions/:id/metadata` gives the signed one. The program was not changed for these tests.
+
+**Repaired afterwards.** All numbers above are from `v1.0-submission`. The check now also compares every text in the database with the signed metadata and names the fields that differ. The same 15 attacks and five new ones were run again on 29 December 2026, 20 tries each:
+
+| Attack, after the repair | Found |
+|---|---|
+| Description changed in the database | 20 of 20 |
+| New: author's name, file name, source, artifact type, type of change changed in the database | 20 of 20 each |
+| Saved again as MP3 | 0 of 20, known limit |
+| All 13 others | 20 of 20 each |
+
+File: `registry_attacks_after_fix.csv`. The article has to say which version of the program its numbers belong to.
 
 **What the system cannot notice** (follows from how it is built, not from a test):
 
@@ -245,8 +256,8 @@ docker compose -p wcmm-article down -v
 | B1 published method, B2 second data set, B3 real versions | left out, decided on 28 December 2026 |
 | élastique in A4 | REAPER is not installed |
 | Results of B5 | two people have to fill in the sheets |
-| Repair of the gap found in B4 | the program had to stay the same |
-| New rules for small changes (A1) | the same, and the test songs are used up for that |
+| Repair of the gap found in B4 | the program had to stay the same. Done afterwards, see B4 |
+| New rules for small changes (A1) | the same, and the test songs are used up for that. Tried afterwards on other songs, see section 20 of [EXPERIMENTS.md](../EXPERIMENTS.md) |
 
 ## What differs from earlier sections
 
@@ -256,7 +267,7 @@ The older texts were written before these tests. This is what has to be said dif
 2. **"v3 generalises better than v2"** (section 14) holds for tools that overlap short pieces of sound. With two engines of other kinds it does not (A4).
 3. **"Every cut, replaced part, tempo and pitch change is found"** (sections 15 and 18) holds for clear changes: cuts from 2 s, replaced parts from 3 s, whole semitones. Below that see A1.
 4. **Reverb is named in about two of three pairs** (A3, with SoX), but this holds for computed reverbs like those in training. With a recorded echo it is about one in eight.
-5. **The integrity check does not cover the texts in the database** (B4). An older sentence in the system guide said it did. It is corrected.
+5. **The integrity check does not cover the texts in the database** (B4). An older sentence in the system guide said it did. It is corrected. The version after `v1.0-submission` covers them.
 
 ## Tools
 
