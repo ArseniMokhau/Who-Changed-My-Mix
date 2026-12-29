@@ -149,6 +149,6 @@ def test_a_small_volume_change_is_not_named_directly() -> None:
 
 
 def test_given_rules_are_tested_alone() -> None:
-    never = dict.fromkeys(SCOPES, {"start": -9.0, "weights": {}})
+    never = {key: {"start": -9.0, "weights": {}} for key in SCOPES}
 
     assert classify(replace(STILL, tempo_ratio=1.01), NOTHING, stems(), never) == []
