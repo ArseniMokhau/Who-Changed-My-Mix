@@ -62,6 +62,9 @@ docker compose up -d blockchain blockchain-deploy
 `blockchain-deploy` waits until the node is healthy, deploys, writes
 `BLOCKCHAIN/deployments/localhost.json` on the host and exits.
 
+It can run again at any time, as every `docker compose up` does. When the contract in the file is still on
+the chain, with the same code and registrar, it is kept, because a new contract would be empty.
+
 ## The deployment file
 
 `deployments/localhost.json` holds `address`, `chainId`, `registrar`, `deployBlock` and the
