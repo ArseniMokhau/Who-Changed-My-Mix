@@ -235,6 +235,10 @@ export interface IntegrityMatch {
   history: HistoryPosition & { versionsInTrack: number };
   chain: BlockchainMatch;
   storage: { original: StoredState; standard: StoredState; metadata: StoredState };
+  /** Does the database still say what the author signed? UNAVAILABLE: the signed metadata cannot be used. */
+  record: 'VALID' | 'CHANGED' | 'UNAVAILABLE';
+  /** The fields of the database that differ from the signed metadata. */
+  changedFields: string[];
 }
 
 export interface IntegrityCheck {

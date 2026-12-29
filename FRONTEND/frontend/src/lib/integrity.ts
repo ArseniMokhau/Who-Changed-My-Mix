@@ -24,17 +24,37 @@ const STORED: Record<StoredState, Omit<Note, 'text'> & { label: string }> = {
   UNAVAILABLE: { label: 'Could not be checked', tone: 'neutral', icon: 'info' },
 };
 
-/** What was checked about the registered version: the chain and the three stored copies. */
-export function integrityChecks({ chain, storage }: IntegrityMatch): (Note & { name: string })[] {
+/** The fields of API/main-api/src/versions/version-metadata.ts. */
+const FIELD_NAME: Record<string, string> = {
+  artifactType: 'kind',
+  changeType: 'type of change',
+  authorName: 'author',
+  authorAddress: 'wallet address',
+  createdAt: 'date',
+  fileName: 'file name',
+  fileHash: 'file hash',
+  audioHash: 'sound hash',
+  durationSec: 'length',
+  parentHashes: 'earlier versions',
+};
+
+function databaseNote(changedFields: string[]): string {
+  return `Not as signed: ${changedFields.map((field) => FIELD_NAME[field] ?? field).join(', ')}`;
+}
+
+/** What was checked about the registered version: the chain, the three stored copies and the database. */
+export function integrityChecks({ chain, storage, record, changedFields }: IntegrityMatch): (Note & { name: string })[] {
   const view = matchView(chain);
   const stored = (name: string, state: StoredState) => {
     const { label, ...look } = STORED[state];
     return { name, text: label, ...look };
   };
+  const database = stored('Database entry', record);
   return [
     { name: 'Blockchain record', text: view.label, tone: view.tone, icon: view.icon },
     stored('Stored file', storage.original),
     stored('Stored sound', storage.standard),
     stored('Stored description', storage.metadata),
+    record === 'CHANGED' ? { ...database, text: databaseNote(changedFields) } : database,
   ];
 }

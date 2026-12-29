@@ -113,6 +113,8 @@ async function check(file) {
     history: place,
     chain,
     storage,
+    record,
+    changedFields,
   } of answer.matches) {
     console.log(
       `  ${track.title}, "${version.fileName}" by ${version.author.name} ${version.author.address}`,
@@ -125,6 +127,9 @@ async function check(file) {
     );
     console.log(
       `  stored file ${storage.original}, sound ${storage.standard}, metadata ${storage.metadata}`,
+    );
+    console.log(
+      `  database ${record}${changedFields.length > 0 ? `: ${changedFields.join(', ')} not as signed` : ''}`,
     );
   }
 }

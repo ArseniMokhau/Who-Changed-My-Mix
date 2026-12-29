@@ -13,14 +13,22 @@ import { describeHistory } from './history';
 import type { HistoryPosition } from './history';
 import { StandardCopyService } from './standard-copy.service';
 import { TracksService } from './tracks.service';
+import type { Track } from './track.entity';
 import { toTrackResponse } from './version.dto';
 import type { TrackResponse, VersionResponse } from './version.dto';
 import { Version } from './version.entity';
+import { changedFields } from './version-metadata';
 import { matchesChain } from './version-rules';
 import { VersionsService } from './versions.service';
 
 /** VALID: the stored object still has the hash in its name. */
 export type StoredState = 'VALID' | 'CHANGED' | 'MISSING' | 'UNAVAILABLE';
+
+/**
+ * CHANGED: the database no longer says what the author signed.
+ * UNAVAILABLE: the signed metadata is missing, changed or out of reach, so nothing can be compared.
+ */
+export type RecordState = 'VALID' | 'CHANGED' | 'UNAVAILABLE';
 
 export interface IntegrityMatch {
   version: VersionResponse;
@@ -29,6 +37,9 @@ export interface IntegrityMatch {
   /** CHAIN_MISMATCH also when author, metadata or parents differ from the chain. */
   chain: BlockchainMatch;
   storage: Record<StoredKind, StoredState>;
+  record: RecordState;
+  /** Which fields of the database differ from the signed metadata. */
+  changedFields: string[];
 }
 
 export interface IntegrityResponse {
@@ -75,15 +86,15 @@ export class IntegrityService {
   }
 
   private async examine(version: Version): Promise<IntegrityMatch> {
-    const [track, family, [response], chain, original, standard, metadata] =
+    const track = await this.tracks.get(version.trackId);
+    const [family, [response], chain, original, standard, signed] =
       await Promise.all([
-        this.tracks.get(version.trackId),
         this.versions.ofTrack(version.trackId),
         this.versions.describe([version]),
         this.checkChain(version),
         this.checkStored('original', version.fileHash),
         this.checkStored('standard', version.audioHash),
-        this.checkStored('metadata', version.metadataHash),
+        this.checkMetadata(version, track),
       ]);
     return {
       version: response,
@@ -93,7 +104,9 @@ export class IntegrityService {
         versionsInTrack: family.filter((v) => v.signature !== null).length,
       },
       chain,
-      storage: { original, standard, metadata },
+      storage: { original, standard, metadata: signed.metadata },
+      record: signed.record,
+      changedFields: signed.changedFields,
     };
   }
 
@@ -113,6 +126,33 @@ export class IntegrityService {
       chain = 'unavailable';
     }
     return resolveBlockchainMatch(version.status, chain);
+  }
+
+  /** The signed metadata itself, and whether the database still says the same. */
+  private async checkMetadata(
+    version: Version,
+    track: Track,
+  ): Promise<
+    { metadata: StoredState } & Pick<IntegrityMatch, 'record' | 'changedFields'>
+  > {
+    const unknown = { record: 'UNAVAILABLE' as const, changedFields: [] };
+    let signed: Buffer | null;
+    try {
+      signed = await this.storage.read('metadata', version.metadataHash);
+    } catch (error) {
+      this.logger.warn(`Storage check failed: ${(error as Error).message}`);
+      return { metadata: 'UNAVAILABLE', ...unknown };
+    }
+    if (signed === null) return { metadata: 'MISSING', ...unknown };
+    if (sha256Hex(signed) !== version.metadataHash) {
+      return { metadata: 'CHANGED', ...unknown };
+    }
+    const changed = changedFields(signed, version, track);
+    return {
+      metadata: 'VALID',
+      record: changed.length > 0 ? 'CHANGED' : 'VALID',
+      changedFields: changed,
+    };
   }
 
   private async checkStored(
