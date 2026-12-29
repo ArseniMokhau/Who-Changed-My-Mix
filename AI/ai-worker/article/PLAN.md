@@ -12,8 +12,8 @@ These songs have been used before. The tests below are additional tests of a fix
 |---|---|---|
 | A1 | What is the smallest change that is still named? | planned below |
 | A2 | Is the place of a cut or replaced part right? | planned below |
-| A3 | Does the naming also work with another effect program? | details follow before the test |
-| A4 | Does the detector find edits by other kinds of engines? | details follow before the test |
+| A3 | Does the naming also work with another effect program? | planned below |
+| A4 | Does the detector find edits by other kinds of engines? | planned below |
 | A5 | Are the plain speed changes a held-out test? | planned below |
 | B4 | Which attacks on the registry are found, and how fast is it? | details follow before the test |
 | B5 | Are the sentences of the language model correct? | sheets only; two people have to read them |
@@ -73,6 +73,52 @@ These songs have been used before. The tests below are additional tests of a fix
 - **Missed:** the program does not name the change. Named without any place is counted separately.
 - **Measures:** median and 90 % error of the start; share within 0.1, 0.5 and 1 s, both of the changes with a place and of all changes; for replaced parts the overlap of the true part with all reported parts (intersection divided by union).
 - The same start error is computed for the cuts and replaced parts of A1.
+
+## A3. A second effect program for the comparison
+
+Added on 29 December 2026, before this test. The rules were fitted on effects by pedalboard and tested on SoX only.
+
+**Pairs:** the nine branches of the 45 songs with one change to the full mix: gain, EQ, compression, reverb, the same four for one stem without compression, tempo and pitch (`v3-gain`, `v3-eq`, `v3-compression`, `v3-reverb`, `v3-stem-gain`, `v3-stem-eq`, `v3-stem-reverb`, `v3-tempo`, `v3-pitch`). Amount, stem and band are those of `history.json`, so every pair has a partner made with SoX. 405 pairs per program.
+
+| Change | FFmpeg 8.1.1 | Audacity 3.7.9 |
+|---|---|---|
+| gain, stem gain | `volume` | Amplify |
+| EQ, stem EQ | `bass`, `treble`, `equalizer` with the settings of SoX | Filter Curve EQ with the curve of the SoX filter as points |
+| compression | `acompressor`, same threshold and ratio, 5 and 100 ms | Compressor, same threshold and ratio, 5 and 100 ms |
+| reverb, stem reverb | `afir` with a recorded echo of York Minster (`S2`, `R05`), never used before | Reverb with the settings of SoX |
+| tempo | `atempo` | Change Tempo without SBSMS |
+| pitch | played faster or slower, then `atempo` | Change Pitch without SBSMS |
+
+- **Same loudness after compression,** as in `histories.py`.
+- **Level of the FFmpeg reverb:** the echo without its first 5 ms gives the reverb alone. It gets the RMS level of the reverb that SoX makes for the same pair, and is added to the dry sound.
+- **Audacity** writes 16-bit files with its default dither.
+- **Not independent of SoX:** a volume change is a multiplication in every program. The three EQ filters of FFmpeg and the Reverb of Audacity were taken over from SoX. So that this is not only a claim, the level of the difference to the SoX file is saved for every pair. Independent are the Audacity EQ, both compressors, the recorded echo, and both tempo and pitch methods.
+- **SoX is asked again** with the same script, on the files that exist.
+
+**Measures:** right type and stem, exactly right, noticed, per program and type. Difference to SoX pair by pair, with a range from drawing whole songs.
+
+**Main question:** for which types is the share of right names clearly lower than with SoX (the range of the difference does not contain 0)?
+
+## A4. The detector on other kinds of engines
+
+Added on 29 December 2026, before this test. SoX and Audacity without SBSMS overlap short pieces of sound in time, as `audiotsm` in the training does.
+
+**Songs:** the 100 RWC songs of the final test with the same 30 s excerpts. **Edits:** tempo ×0.8, 0.9, 1.1, 1.25 and pitch −4, −2, +2, +4 semitones. 800 files per engine.
+
+| Engine | How it works | Who trained on it |
+|---|---|---|
+| Audacity 3.7.9 with `SBSMS=1` | takes the sound apart into sine waves that change over time | none of the six methods |
+| Signalsmith Stretch (`python-stretch` 0.3.1) | spectrum, keeps the phases of strong peaks together | none of the six methods. Only the experiments v5 and v6, which are not in the program, did |
+| élastique (REAPER) | | left out: REAPER is not installed |
+
+The lists of training clips of v3 name librosa, pedalboard, FFmpeg and two settings of `audiotsm`. The SVM and the forest used the same clips, v2 librosa and pedalboard, v1 librosa.
+
+- **Methods:** the six of the final test with their saved weights and thresholds. v2 and v3 with three seeds, as a mean.
+- **Compared with:** the 1,100 unedited files of the final test that were not played in a room, and their saved answers.
+- **Check of the script:** before the test, files of the old final test are made again for two songs, and every method must give the saved scores.
+- **Measures:** rank score, share flagged, exactly right edits. Also the share found when the limit of the score is set so that 1 % or 5 % of the unedited files are flagged, for both new engines and for the two old held-out tools. That limit is taken from the test files themselves, so this only compares the methods. It does not say what a user would get.
+
+**Main question:** the rank score and the share flagged of v3 per engine, next to those of SoX and Audacity in the final test. The pitch steps differ there (±1 and ±3), so the tempo edits, which have the same ratios, are also given on their own.
 
 ## A5. Are the plain speed changes a held-out test?
 
