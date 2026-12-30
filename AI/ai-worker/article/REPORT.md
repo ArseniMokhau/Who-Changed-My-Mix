@@ -21,7 +21,7 @@ Written on 29 December 2026. The protocol of every part was committed before its
 | A5 | SoX and Audacity as held-out tools for speed changes | No: the files are the same up to the noise of the export (−59.9 dB) | 20 songs, 20 pairs |
 | B4 | Attacks found | 13 of 15 kinds in all 20 tries. Missed: description edited in the database, file saved again as MP3 | 20 versions, 300 tries |
 | B4 | Time until a version is confirmed | 21 to 28 s in the middle, for 1 to 100 versions at once | 5 tries each |
-| B5 | Are the sentences right? | Not known yet: two people have to read the sheets | 150 sentences |
+| B5 | Are the sentences right? | Yes, 147 of 150 for both readers: 98.0 % (94.3–99.3). The three others do not say clearly how long a cut is | 150 sentences, 2 readers |
 
 ## A1. How small may a change be and still be named?
 
@@ -241,13 +241,24 @@ node AI/ai-worker/article/registry.mjs speed
 docker compose -p wcmm-article down -v
 ```
 
-## B5. Sheets for human readers: prepared, not filled in
+## B5. Do human readers find the sentences right?
+
+**Yes, 98 % of them.** Two people, who stay unnamed, read one sheet each on their own.
 
 - 150 sentences of `qwen3.5:4b` about changes, each from another report of the 25 final songs, 11 or 12 for each of the 13 types.
 - [readers/sheet_1.csv](readers/sheet_1.csv) and [readers/sheet_2.csv](readers/sheet_2.csv) have the same sentences in different order. The instructions are in [readers/README.md](readers/README.md). `readers/key.csv` is not for the readers.
-- **All 150 sentences had passed our own check**, as all sentences about these reports did. So the readers test whether the check lets wrong sentences through. If nearly every answer is "yes", Cohen's kappa is low or undefined although the readers agree. Then the plain percentage says more.
-- Afterwards `python -m article.readers score` writes `results/readers_summary.csv`.
-- **No person has read them yet, so there is no result.**
+- **All 150 sentences had passed our own check**, as all sentences about these reports did. So the readers test whether the check lets wrong sentences through.
+
+| | Reader 1 | Reader 2 | Both |
+|---|---|---|---|
+| Correct | 147 of 150 | 147 of 150 | the same 147 |
+| Share, 95 % range | 98.0 % (94.3–99.3) | 98.0 % (94.3–99.3) | 98.0 % (94.3–99.3) |
+
+- **The readers agree on every sentence**, kappa 1.00. This rests on only three "no", so the plain percentage says more.
+- **The three wrong sentences are of one kind:** "A part was cut out at 22.7 s by 4.9 s." It is not clear whether 4.9 s is the length of the cut. That is 3 of the 12 sentences about cuts, and our check had let them through. Afterwards the check was changed so that it rejects them, see section 16 of [EXPERIMENTS.md](../EXPERIMENTS.md).
+- **Comments:** 36 sentences have one in both sheets, mostly the same remark on clumsy English, such as "tone on" instead of "tone of".
+- **Ranges:** Wilson, over sentences. `python -m article.readers score` draws whole songs again instead and gives 95.6–100 (`results/readers_summary.csv`). With so few errors, the wider Wilson range is the safer one.
+- **What it does not show:** whether the facts are true for the song, and whether people prefer these sentences to fixed ones.
 
 ## What was not done
 
@@ -255,7 +266,6 @@ docker compose -p wcmm-article down -v
 |---|---|
 | B1 published method, B2 second data set, B3 real versions | left out, decided on 28 December 2026 |
 | élastique in A4 | REAPER is not installed |
-| Results of B5 | two people have to fill in the sheets |
 | Repair of the gap found in B4 | the program had to stay the same. Done afterwards, see B4 |
 | New rules for small changes (A1) | the same, and the test songs are used up for that. Done afterwards for tempo, pitch and cuts, and tested on 100 other songs, see section 20 of [EXPERIMENTS.md](../EXPERIMENTS.md) |
 

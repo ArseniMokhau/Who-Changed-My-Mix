@@ -1,0 +1,6 @@
+what,sentences,value,low95,high95
+correct for reader 1,150,0.98,0.9557,1.0
+correct for reader 2,150,0.98,0.9557,1.0
+correct for both,150,0.98,0.9557,1.0
+the readers agree,150,1.0,1.0,1.0
+Cohen's kappa,150,1.0,,

@@ -1033,7 +1033,7 @@ It words facts it is given, and `qwen3.5:4b` does this well. It does not find an
 ### Limits
 
 - English only, both text and check.
-- The check knows a list of words. A wrong claim in words that are not on the list gets through.
+- The check knows a list of words. A wrong claim in words that are not on the list gets through. Two people found three unclear sentences of one kind among 150 that had passed ([section 19](#19-additional-measurements-for-the-article)).
 - One sentence per fact reads like a list. This is the price for being able to check every sentence.
 - Synthetic histories, as in section 15.
 
@@ -1433,7 +1433,7 @@ Run on 29 December 2026 with the finished program, which was not changed for the
 | Detector on engines of another kind (800 files each) | v3 flags 28.7 % (Audacity with SBSMS) and 14.1 % (Signalsmith Stretch), v2 33.7 and 24.0 %. Rank scores 0.921 and 0.784 against 0.897 and 0.762, not clearly different |
 | Are SoX and Audacity held-out tools for speed changes? | No, the files are the same up to the noise of the export |
 | Attacks on the registry (300 tries) | 13 of 15 kinds always found. Missed: a description edited in the database, and a file saved again as MP3 |
-| Are the sentences of the language model right for human readers? | Open: the sheets are ready, two people have to read them |
+| Are the sentences of the language model right for human readers? | Yes: two people, one sheet each, 147 of 150 correct in both sheets (98.0 %, 95 % range 94.3–99.3), the same verdict for every sentence, kappa 1.00. The three others say that a part was cut out "by 4.9 s" |
 
 ![Share of the pairs that are noticed and named, for every strength](article/results/strength_changes.png)
 

@@ -449,7 +449,7 @@ Branch `feat/article-data`, not merged, not pushed. **The program was not change
 - **Attacks on the registry (B4):** 13 of 15 kinds are always found.
 - **Found, not fixed:** the integrity check does not notice a description that was edited in the database. The system guide said that it does; the text is corrected, and the READMEs list the gap.
 - **Fault in our own script, fixed:** the first FFmpeg reverb files had no reverb. The 90 pairs were made again, the first answers are kept.
-- **Readers (B5):** two sheets with 150 sentences are ready. Nobody has filled them in.
+- **Readers (B5):** two sheets with 150 sentences are ready. The result came later, see milestone 20.
 - **Left out:** a published method, a second data set, real versions, and the engine élastique.
 - **Tests:** 17 new ones, 214 in the worker.
 - **No new package.** Audacity 3.7.9 (portable, GPL 3) is needed only to repeat A3 and A4, because it is the second effect program.

@@ -1,151 +1,151 @@
 ﻿id;data;sentence;correct (yes/no);comment
-S100;"type: gain; change: +4.8 dB; sure: 100 %";The volume of the whole mix was increased by 4.8 dB.;;
-S009;"type: gain; change: +3.9 dB; sure: 99 %";The volume of the whole mix was increased by 3.9 dB.;;
-S060;"type: compression; sure: 58 %";The whole mix was compressed.;;
-S022;"type: gain; change: +3.1 dB; sure: 97 %";The volume of the whole mix was increased by 3.1 dB.;;
-S048;"type: gain; change: +5.6 dB; sure: 99 %";The volume of the whole mix was increased by 5.6 dB.;;
-S094;"type: stem_gain; stem: drums; change: +4.1 dB; sure: 56 %";The volume on the drums was increased by 4.1 dB.;;
-S015;"type: stem_eq; stem: vocals; change: -1.9 dB; strongest around: 220 Hz; sure: 57 %";The tone on the vocals was reduced by 1.9 dB around 220 Hz with an equaliser.;;
-S045;"type: cut; left out: 6.5 s; at: 12.2 s; sure: 100 %";A part lasting 6.5 s was cut out at 12.2 s.;;
-S148;"type: reverb; sure: 69 %";Reverb was added to the whole mix.;;
-S077;"type: pitch; change: -2.0 semitones; sure: 100 %";The pitch of the whole mix was lowered by 2.0 semitones.;;
-S023;"type: part_replaced; from: 7.1 s; to: 13.5 s; sure: 98 %";The section from 7.1 s to 13.5 s was replaced.;;
-S132;"type: stem_eq; stem: other; change: -3.1 dB; strongest around: 1480 Hz; sure: 59 %";The tone on the other instruments around 1480 Hz had 3.1 dB reduced with an equaliser.;;
-S073;"type: compression; sure: 51 %";The whole mix was compressed.;;
-S091;"type: tempo; change: +8.7 %; sure: 99 %";The tempo on the whole mix was increased by 8.7 %.;;
-S106;"type: stem_eq; stem: drums; change: +6.8 dB; strongest around: 60 Hz; sure: 53 %";The tone of the drums was boosted by 6.8 dB around 60 Hz with an equaliser.;;
-S118;"type: stem_reverb; stem: drums; sure: 52 %";Reverb was added to the drums.;;
-S014;"type: stem_reverb; stem: vocals; sure: 52 %";Reverb was added to the vocals.;;
-S133;"type: stem_gain; stem: drums; change: -6.6 dB; sure: 78 %";The volume of the drums was reduced by 6.6 dB.;;
-S111;"type: stem_removed; stem: bass; sure: 100 %";The bass left the song.;;
-S117;"type: tempo; change: +5.5 %; sure: 93 %";The tempo of the whole mix was increased by 5.5 %.;;
-S126;"type: gain; change: +3.0 dB; sure: 81 %";The volume on the whole mix was increased by 3.0 dB.;;
-S066;"type: stem_reverb; stem: other; sure: 55 %";Reverb was added to the other instruments.;;
-S122;"type: reverb; sure: 93 %";Reverb was added to the whole mix.;;
-S028;"type: stem_eq; stem: other; change: +36.6 dB; strongest around: 1660 Hz; sure: 79 %";An equaliser boosted the tone on the other instruments by 36.6 dB around 1660 Hz.;;
-S044;"type: reverb; sure: 93 %";Reverb was added to the whole mix.;;
-S035;"type: gain; change: +5.3 dB; sure: 100 %";The volume of the whole mix was increased by 5.3 dB.;;
-S006;"type: cut; left out: 5.2 s; at: 11.7 s; sure: 100 %";A part lasting 5.2 s was cut out at 11.7 s.;;
-S124;"type: stem_removed; stem: other; sure: 100 %";The other instruments were removed from the song.;;
-S007;"type: stem_removed; stem: bass; sure: 100 %";The bass was removed from the song.;;
-S021;"type: compression; sure: 77 %";The whole mix was compressed.;;
-S143;"type: tempo; change: +9.0 %; sure: 99 %";The tempo on the whole mix was increased by 9.0 %.;;
-S001;"type: stem_reverb; stem: drums; sure: 100 %";Reverb was added to the drums.;;
-S038;"type: pitch; change: -1.0 semitones; sure: 89 %";The pitch of the whole mix was lowered by 1.0 semitones.;;
-S084;"type: cut; left out: 7.4 s; at: 20.2 s; sure: 100 %";A part lasting 7.4 s was cut out at 20.2 s.;;
-S119;"type: stem_eq; stem: bass; change: +4.5 dB; strongest around: 4700 Hz; sure: 97 %";The bass tone was equalised with a 4.5 dB boost at 4700 Hz.;;
-S018;"type: reverb; sure: 82 %";Reverb was added to the whole mix.;;
-S149;"type: cut; left out: 8.0 s; at: 16.0 s; sure: 100 %";An 8.0 s part was cut out at 16.0 s.;;
-S101;"type: part_replaced; from: 23.8 s; to: 33.4 s; sure: 99 %";A section of the song from 23.8 s to 33.4 s was replaced.;;
-S055;"type: stem_gain; stem: other; change: +3.7 dB; sure: 55 %";The volume of the other instruments was increased by 3.7 dB.;;
-S088;"type: part_replaced; from: 14.9 s; to: 21.2 s; sure: 98 %";The section from 14.9 s to 21.2 s was replaced.;;
-S029;"type: stem_gain; stem: bass; change: +5.2 dB; sure: 96 %";The volume of the bass was increased by 5.2 dB.;;
-S078;"type: tempo; change: +12.8 %; sure: 100 %";The tempo on the whole mix became 12.8 % faster.;;
-S051;"type: pitch; change: +3.0 semitones; sure: 100 %";The pitch of the whole mix was raised by 3.0 semitones.;;
-S072;"type: stem_removed; stem: other; sure: 99 %";The other instruments were removed from the song.;;
-S110;"type: cut; left out: 4.9 s; at: 22.7 s; sure: 100 %";A part was cut out at 22.7 s by 4.9 s.;;
-S059;"type: stem_removed; stem: bass; sure: 100 %";The bass was removed from the song.;;
-S025;"type: pitch; change: +4.0 semitones; sure: 100 %";The pitch of the whole mix was raised by 4.0 semitones.;;
-S130;"type: tempo; change: -6.0 %; sure: 99 %";The tempo of the whole mix was reduced by 6.0 %.;;
-S109;"type: reverb; sure: 91 %";Reverb was added to the whole mix.;;
-S134;"type: stem_added; stem: vocals; sure: 100 %";The vocals were added to the song.;;
-S102;"type: eq; change: +2.0 dB; strongest around: 1570 Hz; sure: 78 %";Tone on the whole mix was boosted by 2.0 dB around 1570 Hz with an equaliser.;;
-S011;"type: eq; change: +4.8 dB; strongest around: 10550 Hz; sure: 92 %";The tone of the whole mix around 10550 Hz was boosted by 4.8 dB with an equaliser.;;
-S041;"type: stem_eq; stem: drums; change: -4.3 dB; strongest around: 60 Hz; sure: 92 %";The tone on the drums was equalised with a reduction of 4.3 dB around 60 Hz.;;
-S042;"type: stem_gain; stem: vocals; change: +2.4 dB; sure: 67 %";The volume of the vocals was increased by 2.4 dB.;;
-S069;"type: stem_added; stem: vocals; sure: 100 %";The vocals were added to the song.;;
-S105;"type: stem_reverb; stem: drums; sure: 72 %";Reverb was added to the drums.;;
-S097;"type: cut; left out: 6.9 s; at: 16.0 s; sure: 100 %";A part lasting 6.9 s was cut out at 16.0 s.;;
-S033;"type: stem_removed; stem: vocals; sure: 100 %";The vocals were removed from the song.;;
-S004;"type: stem_added; stem: vocals; sure: 100 %";The vocals were added to the song.;;
-S067;"type: stem_eq; stem: vocals; change: +6.4 dB; strongest around: 1480 Hz; sure: 94 %";The tone on the vocals was boosted by 6.4 dB around 1480 Hz with an equaliser.;;
-S123;"type: cut; left out: 5.4 s; at: 20.9 s; sure: 100 %";A part lasting 5.4 s was cut out at 20.9 s.;;
-S104;"type: tempo; change: +15.8 %; sure: 100 %";The tempo on the whole mix was increased by 15.8 percent.;;
-S146;"type: stem_gain; stem: bass; change: +6.0 dB; sure: 73 %";The volume of the bass was increased by 6.0 dB.;;
-S099;"type: compression; sure: 79 %";The whole mix was compressed.;;
-S027;"type: stem_reverb; stem: vocals; sure: 81 %";Reverb was added to the vocals.;;
-S068;"type: stem_gain; stem: drums; change: -3.5 dB; sure: 87 %";The volume of the drums was reduced by 3.5 dB.;;
-S120;"type: stem_gain; stem: drums; change: +5.4 dB; sure: 52 %";The volume of the drums was increased by 5.4 dB.;;
-S089;"type: eq; change: -4.1 dB; strongest around: 60 Hz; sure: 70 %";Tone on the whole mix around 60 Hz was reduced by 4.1 dB with an equaliser.;;
-S026;"type: tempo; change: +5.2 %; sure: 97 %";The tempo on the whole mix was increased by 5.2 percent.;;
-S093;"type: stem_eq; stem: vocals; change: -6.1 dB; strongest around: 10550 Hz; sure: 90 %";The tone on the vocals was reduced by 6.1 dB around 10550 Hz with an equaliser.;;
-S039;"type: tempo; change: -2.9 %; sure: 92 %";The tempo on the whole mix was slowed by 2.9 %.;;
-S040;"type: stem_reverb; stem: bass; sure: 92 %";Reverb was added to the bass.;;
-S137;"type: stem_removed; stem: other; sure: 97 %";The other instruments were removed from the song.;;
-S050;"type: eq; change: +5.0 dB; strongest around: 60 Hz; sure: 62 %";The tone of the whole mix was boosted by 5.0 dB around 60 Hz with an equaliser.;;
-S081;"type: stem_gain; stem: drums; change: -3.5 dB; sure: 76 %";The volume of the drums was reduced by 3.5 dB.;;
-S062;"type: part_replaced; from: 12.5 s; to: 19.3 s; sure: 99 %";The section from 12.5 s to 19.3 s was replaced.;;
-S131;"type: stem_reverb; stem: vocals; sure: 86 %";Reverb was added to the vocals.;;
-S031;"type: reverb; sure: 88 %";Reverb was added to the whole mix.;;
-S090;"type: pitch; change: -4.1 semitones; sure: 100 %";The pitch on the whole mix was lowered by 4.1 semitones.;;
-S079;"type: stem_reverb; stem: vocals; sure: 78 %";Reverb was added to the vocals.;;
-S010;"type: part_replaced; from: 17.5 s; to: 21.8 s; sure: 95 %";The section from 17.5 s to 21.8 s was replaced.;;
-S002;"type: stem_eq; stem: vocals; change: -7.7 dB; strongest around: 1570 Hz; sure: 87 %";The tone on the vocals was reduced by 7.7 dB around 1570 Hz with an equaliser.;;
-S095;"type: stem_added; stem: vocals; sure: 100 %";The vocals were added to the song.;;
-S064;"type: pitch; change: -4.0 semitones; sure: 100 %";The pitch of the whole mix was lowered by 4.0 semitones.;;
-S057;"type: reverb; sure: 84 %";Reverb was added to the whole mix.;;
-S128;"type: eq; change: -5.5 dB; strongest around: 1480 Hz; sure: 69 %";The tone of the whole mix around 1480 Hz was reduced by 5.5 dB with an equaliser.;;
-S053;"type: stem_reverb; stem: drums; sure: 55 %";Reverb was added to the drums.;;
-S063;"type: eq; change: +3.5 dB; strongest around: 1480 Hz; sure: 96 %";The tone on the whole mix was boosted by 3.5 dB around 1480 Hz with an equaliser.;;
-S032;"type: cut; left out: 6.6 s; at: 18.6 s; sure: 100 %";A part lasting 6.6 s was cut out at 18.6 s.;;
-S030;"type: stem_added; stem: vocals; sure: 100 %";The vocals were added to the song.;;
-S136;"type: cut; left out: 6.4 s; at: 25.0 s; sure: 100 %";A part at 25.0 s was cut out by 6.4 s.;;
-S008;"type: compression; sure: 98 %";The whole mix was compressed.;;
-S107;"type: stem_gain; stem: vocals; change: -4.5 dB; sure: 95 %";The volume on the vocals was reduced by 4.5 dB.;;
-S058;"type: cut; left out: 4.0 s; at: 18.3 s; sure: 92 %";A part was cut out at 18.3 s by 4.0 s.;;
-S016;"type: stem_gain; stem: vocals; change: -61.2 dB; sure: 98 %";The volume of the vocals was reduced by 61.2 dB.;;
-S065;"type: tempo; change: +14.7 %; sure: 100 %";The tempo of the whole mix increased by 14.7 %.;;
-S150;"type: stem_removed; stem: vocals; sure: 100 %";The vocals were removed from the song.;;
-S049;"type: part_replaced; from: 27.1 s; to: 32.5 s; sure: 97 %";A part of the song between 27.1 s and 32.5 s was replaced with something else.;;
-S070;"type: reverb; sure: 99 %";Reverb was added to the whole mix.;;
-S086;"type: compression; sure: 100 %";The whole mix was compressed.;;
-S113;"type: gain; change: +2.2 dB; sure: 60 %";The volume on the whole mix was increased by 2.2 dB.;;
-S142;"type: pitch; change: -3.0 semitones; sure: 100 %";The pitch of the whole mix was lowered by 3.0 semitones.;;
-S071;"type: cut; left out: 3.2 s; at: 8.2 s; sure: 98 %";A part lasting 3.2 s was cut out at 8.2 s.;;
-S005;"type: reverb; sure: 79 %";Reverb was added to the whole mix.;;
-S127;"type: part_replaced; from: 28.6 s; to: 32.6 s; sure: 98 %";A part of the song from 28.6 s to 32.6 s was replaced with something else.;;
-S036;"type: part_replaced; from: 31.4 s; to: 35.5 s; sure: 97 %";The section from 31.4 s to 35.5 s was replaced.;;
-S082;"type: stem_added; stem: vocals; sure: 67 %";The vocals were added to the song.;;
-S003;"type: stem_gain; stem: other; change: +2.9 dB; sure: 87 %";The volume of the other instruments was increased by 2.9 dB.;;
-S012;"type: pitch; change: -3.0 semitones; sure: 100 %";The pitch of the whole mix was lowered by 3.0 semitones.;;
-S056;"type: stem_added; stem: vocals; sure: 100 %";The vocals were added to the song.;;
-S075;"type: part_replaced; from: 30.2 s; to: 35.9 s; sure: 99 %";The section from 30.2 s to 35.9 s was replaced.;;
-S144;"type: stem_eq; stem: vocals; change: +5.0 dB; strongest around: 1570 Hz; sure: 97 %";The tone on the vocals was equalised with a boost of 5.0 dB around 1570 Hz.;;
-S114;"type: part_replaced; from: 7.2 s; to: 14.9 s; sure: 99 %";The section from 7.2 s to 14.9 s was replaced.;;
-S115;"type: eq; change: +1.0 dB; strongest around: 60 Hz; sure: 86 %";Tone on the whole mix around 60 Hz was boosted by 1.0 dB with an equaliser.;;
-S140;"type: part_replaced; from: 9.9 s; to: 14.4 s; sure: 97 %";The section from 9.9 s to 14.4 s was replaced with a different part.;;
-S121;"type: stem_added; stem: other; sure: 100 %";The other instruments joined the song.;;
-S046;"type: stem_removed; stem: vocals; sure: 100 %";The vocals were removed from the song.;;
-S112;"type: compression; sure: 95 %";The whole mix was compressed.;;
-S019;"type: cut; left out: 3.2 s; at: 16.2 s; sure: 98 %";A part lasting 3.2 seconds was cut out at the 16.2-second mark.;;
-S020;"type: stem_removed; stem: vocals; sure: 100 %";The vocals were removed from the song.;;
-S037;"type: eq; change: -3.5 dB; strongest around: 60 Hz; sure: 100 %";The tone on the whole mix around 60 Hz was reduced by 3.5 dB with an equaliser.;;
-S103;"type: pitch; change: -3.0 semitones; sure: 100 %";The pitch of the whole mix was lowered by 3.0 semitones.;;
-S076;"type: eq; change: -2.7 dB; strongest around: 8370 Hz; sure: 85 %";The tone on the whole mix was reduced by 2.7 dB around 8370 Hz.;;
-S074;"type: gain; change: -5.1 dB; sure: 99 %";The volume of the whole mix was reduced by 5.1 dB.;;
-S052;"type: tempo; change: +5.8 %; sure: 96 %";The tempo of the whole mix was increased by 5.8 %.;;
-S083;"type: reverb; sure: 90 %";Reverb was added to the whole mix.;;
-S080;"type: stem_eq; stem: vocals; change: -4.0 dB; strongest around: 1480 Hz; sure: 94 %";The tone on the vocals was reduced by 4.0 dB around 1480 Hz with an equaliser.;;
-S017;"type: stem_added; stem: other; sure: 100 %";The other instruments joined the song.;;
-S138;"type: compression; sure: 81 %";The whole mix was compressed.;;
-S024;"type: eq; change: +2.1 dB; strongest around: 6270 Hz; sure: 89 %";The tone of the whole mix was boosted by 2.1 dB around 6270 Hz using an equaliser.;;
-S061;"type: gain; change: +3.0 dB; sure: 94 %";The volume of the whole mix became 3.0 dB louder.;;
-S135;"type: reverb; sure: 69 %";Reverb was added to the whole mix.;;
-S139;"type: gain; change: +4.4 dB; sure: 100 %";The volume of the whole mix was increased by 4.4 dB.;;
-S085;"type: stem_removed; stem: other; sure: 89 %";The other instruments were removed from the song.;;
-S116;"type: pitch; change: +1.7 semitones; sure: 100 %";The pitch of the whole mix was raised by 1.7 semitones.;;
-S096;"type: reverb; sure: 82 %";Reverb was added to the whole mix.;;
-S054;"type: stem_eq; stem: vocals; change: -9.7 dB; strongest around: 140 Hz; sure: 55 %";The tone on the vocals was reduced by 9.7 dB around 140 Hz with an equaliser.;;
-S013;"type: tempo; change: +14.2 %; sure: 100 %";The tempo of the whole mix increased by 14.2 %.;;
-S145;"type: stem_reverb; stem: other; sure: 53 %";Reverb was added to the other instruments.;;
-S125;"type: compression; sure: 99 %";The whole mix was compressed.;;
-S043;"type: stem_added; stem: vocals; sure: 100 %";The vocals were added to the song.;;
-S034;"type: compression; sure: 99 %";The whole mix was compressed.;;
-S092;"type: stem_reverb; stem: other; sure: 95 %";Reverb was added to the other instruments.;;
-S087;"type: gain; change: +6.0 dB; sure: 100 %";The volume of the whole mix was increased by 6.0 dB.;;
-S141;"type: eq; change: -4.9 dB; strongest around: 1480 Hz; sure: 78 %";The tone on the whole mix around 1480 Hz was reduced by 4.9 dB with an equaliser.;;
-S098;"type: stem_removed; stem: bass; sure: 100 %";The bass was removed from the song.;;
-S108;"type: stem_added; stem: other; sure: 89 %";The other instruments were added to the song.;;
-S047;"type: compression; sure: 87 %";The whole mix was compressed.;;
-S129;"type: pitch; change: -2.0 semitones; sure: 100 %";The pitch of the whole mix was lowered by 2.0 semitones.;;
-S147;"type: stem_added; stem: vocals; sure: 95 %";The vocals were added to the song.;;
+S100;"type: gain; change: +4.8 dB; sure: 100 %";The volume of the whole mix was increased by 4.8 dB.;yes;
+S009;"type: gain; change: +3.9 dB; sure: 99 %";The volume of the whole mix was increased by 3.9 dB.;yes;
+S060;"type: compression; sure: 58 %";The whole mix was compressed.;yes;
+S022;"type: gain; change: +3.1 dB; sure: 97 %";The volume of the whole mix was increased by 3.1 dB.;yes;
+S048;"type: gain; change: +5.6 dB; sure: 99 %";The volume of the whole mix was increased by 5.6 dB.;yes;
+S094;"type: stem_gain; stem: drums; change: +4.1 dB; sure: 56 %";The volume on the drums was increased by 4.1 dB.;yes;clumsy: 'volume on' instead of 'volume of'
+S015;"type: stem_eq; stem: vocals; change: -1.9 dB; strongest around: 220 Hz; sure: 57 %";The tone on the vocals was reduced by 1.9 dB around 220 Hz with an equaliser.;yes;clumsy: 'tone on' instead of 'tone of'
+S045;"type: cut; left out: 6.5 s; at: 12.2 s; sure: 100 %";A part lasting 6.5 s was cut out at 12.2 s.;yes;
+S148;"type: reverb; sure: 69 %";Reverb was added to the whole mix.;yes;
+S077;"type: pitch; change: -2.0 semitones; sure: 100 %";The pitch of the whole mix was lowered by 2.0 semitones.;yes;
+S023;"type: part_replaced; from: 7.1 s; to: 13.5 s; sure: 98 %";The section from 7.1 s to 13.5 s was replaced.;yes;
+S132;"type: stem_eq; stem: other; change: -3.1 dB; strongest around: 1480 Hz; sure: 59 %";The tone on the other instruments around 1480 Hz had 3.1 dB reduced with an equaliser.;yes;clumsy: 'had 3.1 dB reduced', and 'tone on' instead of 'tone of'
+S073;"type: compression; sure: 51 %";The whole mix was compressed.;yes;
+S091;"type: tempo; change: +8.7 %; sure: 99 %";The tempo on the whole mix was increased by 8.7 %.;yes;clumsy: 'tempo on' instead of 'tempo of'
+S106;"type: stem_eq; stem: drums; change: +6.8 dB; strongest around: 60 Hz; sure: 53 %";The tone of the drums was boosted by 6.8 dB around 60 Hz with an equaliser.;yes;
+S118;"type: stem_reverb; stem: drums; sure: 52 %";Reverb was added to the drums.;yes;
+S014;"type: stem_reverb; stem: vocals; sure: 52 %";Reverb was added to the vocals.;yes;
+S133;"type: stem_gain; stem: drums; change: -6.6 dB; sure: 78 %";The volume of the drums was reduced by 6.6 dB.;yes;
+S111;"type: stem_removed; stem: bass; sure: 100 %";The bass left the song.;yes;not sure: 'left the song' probably means removed, but could also mean the bass stops playing at some point
+S117;"type: tempo; change: +5.5 %; sure: 93 %";The tempo of the whole mix was increased by 5.5 %.;yes;
+S126;"type: gain; change: +3.0 dB; sure: 81 %";The volume on the whole mix was increased by 3.0 dB.;yes;clumsy: 'volume on' instead of 'volume of'
+S066;"type: stem_reverb; stem: other; sure: 55 %";Reverb was added to the other instruments.;yes;
+S122;"type: reverb; sure: 93 %";Reverb was added to the whole mix.;yes;
+S028;"type: stem_eq; stem: other; change: +36.6 dB; strongest around: 1660 Hz; sure: 79 %";An equaliser boosted the tone on the other instruments by 36.6 dB around 1660 Hz.;yes;clumsy: 'tone on' instead of 'tone of'
+S044;"type: reverb; sure: 93 %";Reverb was added to the whole mix.;yes;
+S035;"type: gain; change: +5.3 dB; sure: 100 %";The volume of the whole mix was increased by 5.3 dB.;yes;
+S006;"type: cut; left out: 5.2 s; at: 11.7 s; sure: 100 %";A part lasting 5.2 s was cut out at 11.7 s.;yes;
+S124;"type: stem_removed; stem: other; sure: 100 %";The other instruments were removed from the song.;yes;
+S007;"type: stem_removed; stem: bass; sure: 100 %";The bass was removed from the song.;yes;
+S021;"type: compression; sure: 77 %";The whole mix was compressed.;yes;
+S143;"type: tempo; change: +9.0 %; sure: 99 %";The tempo on the whole mix was increased by 9.0 %.;yes;clumsy: 'tempo on' instead of 'tempo of'
+S001;"type: stem_reverb; stem: drums; sure: 100 %";Reverb was added to the drums.;yes;
+S038;"type: pitch; change: -1.0 semitones; sure: 89 %";The pitch of the whole mix was lowered by 1.0 semitones.;yes;
+S084;"type: cut; left out: 7.4 s; at: 20.2 s; sure: 100 %";A part lasting 7.4 s was cut out at 20.2 s.;yes;
+S119;"type: stem_eq; stem: bass; change: +4.5 dB; strongest around: 4700 Hz; sure: 97 %";The bass tone was equalised with a 4.5 dB boost at 4700 Hz.;yes;not sure: 'the bass tone' could also mean the low frequencies, but 4700 Hz points to the bass stem. Says 'at' instead of 'around'
+S018;"type: reverb; sure: 82 %";Reverb was added to the whole mix.;yes;
+S149;"type: cut; left out: 8.0 s; at: 16.0 s; sure: 100 %";An 8.0 s part was cut out at 16.0 s.;yes;
+S101;"type: part_replaced; from: 23.8 s; to: 33.4 s; sure: 99 %";A section of the song from 23.8 s to 33.4 s was replaced.;yes;
+S055;"type: stem_gain; stem: other; change: +3.7 dB; sure: 55 %";The volume of the other instruments was increased by 3.7 dB.;yes;
+S088;"type: part_replaced; from: 14.9 s; to: 21.2 s; sure: 98 %";The section from 14.9 s to 21.2 s was replaced.;yes;
+S029;"type: stem_gain; stem: bass; change: +5.2 dB; sure: 96 %";The volume of the bass was increased by 5.2 dB.;yes;
+S078;"type: tempo; change: +12.8 %; sure: 100 %";The tempo on the whole mix became 12.8 % faster.;yes;clumsy: 'the tempo on the mix became faster'
+S051;"type: pitch; change: +3.0 semitones; sure: 100 %";The pitch of the whole mix was raised by 3.0 semitones.;yes;
+S072;"type: stem_removed; stem: other; sure: 99 %";The other instruments were removed from the song.;yes;
+S110;"type: cut; left out: 4.9 s; at: 22.7 s; sure: 100 %";A part was cut out at 22.7 s by 4.9 s.;no;length is unclear: 'by X s' can mean that the removed part lasted X s or that a part was made X s shorter
+S059;"type: stem_removed; stem: bass; sure: 100 %";The bass was removed from the song.;yes;
+S025;"type: pitch; change: +4.0 semitones; sure: 100 %";The pitch of the whole mix was raised by 4.0 semitones.;yes;
+S130;"type: tempo; change: -6.0 %; sure: 99 %";The tempo of the whole mix was reduced by 6.0 %.;yes;
+S109;"type: reverb; sure: 91 %";Reverb was added to the whole mix.;yes;
+S134;"type: stem_added; stem: vocals; sure: 100 %";The vocals were added to the song.;yes;
+S102;"type: eq; change: +2.0 dB; strongest around: 1570 Hz; sure: 78 %";Tone on the whole mix was boosted by 2.0 dB around 1570 Hz with an equaliser.;yes;clumsy: 'tone on' instead of 'tone of', missing 'the'
+S011;"type: eq; change: +4.8 dB; strongest around: 10550 Hz; sure: 92 %";The tone of the whole mix around 10550 Hz was boosted by 4.8 dB with an equaliser.;yes;
+S041;"type: stem_eq; stem: drums; change: -4.3 dB; strongest around: 60 Hz; sure: 92 %";The tone on the drums was equalised with a reduction of 4.3 dB around 60 Hz.;yes;clumsy: 'tone on' instead of 'tone of'
+S042;"type: stem_gain; stem: vocals; change: +2.4 dB; sure: 67 %";The volume of the vocals was increased by 2.4 dB.;yes;
+S069;"type: stem_added; stem: vocals; sure: 100 %";The vocals were added to the song.;yes;
+S105;"type: stem_reverb; stem: drums; sure: 72 %";Reverb was added to the drums.;yes;
+S097;"type: cut; left out: 6.9 s; at: 16.0 s; sure: 100 %";A part lasting 6.9 s was cut out at 16.0 s.;yes;
+S033;"type: stem_removed; stem: vocals; sure: 100 %";The vocals were removed from the song.;yes;
+S004;"type: stem_added; stem: vocals; sure: 100 %";The vocals were added to the song.;yes;
+S067;"type: stem_eq; stem: vocals; change: +6.4 dB; strongest around: 1480 Hz; sure: 94 %";The tone on the vocals was boosted by 6.4 dB around 1480 Hz with an equaliser.;yes;clumsy: 'tone on' instead of 'tone of'
+S123;"type: cut; left out: 5.4 s; at: 20.9 s; sure: 100 %";A part lasting 5.4 s was cut out at 20.9 s.;yes;
+S104;"type: tempo; change: +15.8 %; sure: 100 %";The tempo on the whole mix was increased by 15.8 percent.;yes;clumsy: 'tempo on' instead of 'tempo of'
+S146;"type: stem_gain; stem: bass; change: +6.0 dB; sure: 73 %";The volume of the bass was increased by 6.0 dB.;yes;
+S099;"type: compression; sure: 79 %";The whole mix was compressed.;yes;
+S027;"type: stem_reverb; stem: vocals; sure: 81 %";Reverb was added to the vocals.;yes;
+S068;"type: stem_gain; stem: drums; change: -3.5 dB; sure: 87 %";The volume of the drums was reduced by 3.5 dB.;yes;
+S120;"type: stem_gain; stem: drums; change: +5.4 dB; sure: 52 %";The volume of the drums was increased by 5.4 dB.;yes;
+S089;"type: eq; change: -4.1 dB; strongest around: 60 Hz; sure: 70 %";Tone on the whole mix around 60 Hz was reduced by 4.1 dB with an equaliser.;yes;clumsy: 'tone on' instead of 'tone of', missing 'the'
+S026;"type: tempo; change: +5.2 %; sure: 97 %";The tempo on the whole mix was increased by 5.2 percent.;yes;clumsy: 'tempo on' instead of 'tempo of'
+S093;"type: stem_eq; stem: vocals; change: -6.1 dB; strongest around: 10550 Hz; sure: 90 %";The tone on the vocals was reduced by 6.1 dB around 10550 Hz with an equaliser.;yes;clumsy: 'tone on' instead of 'tone of'
+S039;"type: tempo; change: -2.9 %; sure: 92 %";The tempo on the whole mix was slowed by 2.9 %.;yes;clumsy: 'tempo on' instead of 'tempo of'
+S040;"type: stem_reverb; stem: bass; sure: 92 %";Reverb was added to the bass.;yes;
+S137;"type: stem_removed; stem: other; sure: 97 %";The other instruments were removed from the song.;yes;
+S050;"type: eq; change: +5.0 dB; strongest around: 60 Hz; sure: 62 %";The tone of the whole mix was boosted by 5.0 dB around 60 Hz with an equaliser.;yes;
+S081;"type: stem_gain; stem: drums; change: -3.5 dB; sure: 76 %";The volume of the drums was reduced by 3.5 dB.;yes;
+S062;"type: part_replaced; from: 12.5 s; to: 19.3 s; sure: 99 %";The section from 12.5 s to 19.3 s was replaced.;yes;
+S131;"type: stem_reverb; stem: vocals; sure: 86 %";Reverb was added to the vocals.;yes;
+S031;"type: reverb; sure: 88 %";Reverb was added to the whole mix.;yes;
+S090;"type: pitch; change: -4.1 semitones; sure: 100 %";The pitch on the whole mix was lowered by 4.1 semitones.;yes;clumsy: 'pitch on' instead of 'pitch of'
+S079;"type: stem_reverb; stem: vocals; sure: 78 %";Reverb was added to the vocals.;yes;
+S010;"type: part_replaced; from: 17.5 s; to: 21.8 s; sure: 95 %";The section from 17.5 s to 21.8 s was replaced.;yes;
+S002;"type: stem_eq; stem: vocals; change: -7.7 dB; strongest around: 1570 Hz; sure: 87 %";The tone on the vocals was reduced by 7.7 dB around 1570 Hz with an equaliser.;yes;clumsy: 'tone on' instead of 'tone of'
+S095;"type: stem_added; stem: vocals; sure: 100 %";The vocals were added to the song.;yes;
+S064;"type: pitch; change: -4.0 semitones; sure: 100 %";The pitch of the whole mix was lowered by 4.0 semitones.;yes;
+S057;"type: reverb; sure: 84 %";Reverb was added to the whole mix.;yes;
+S128;"type: eq; change: -5.5 dB; strongest around: 1480 Hz; sure: 69 %";The tone of the whole mix around 1480 Hz was reduced by 5.5 dB with an equaliser.;yes;
+S053;"type: stem_reverb; stem: drums; sure: 55 %";Reverb was added to the drums.;yes;
+S063;"type: eq; change: +3.5 dB; strongest around: 1480 Hz; sure: 96 %";The tone on the whole mix was boosted by 3.5 dB around 1480 Hz with an equaliser.;yes;clumsy: 'tone on' instead of 'tone of'
+S032;"type: cut; left out: 6.6 s; at: 18.6 s; sure: 100 %";A part lasting 6.6 s was cut out at 18.6 s.;yes;
+S030;"type: stem_added; stem: vocals; sure: 100 %";The vocals were added to the song.;yes;
+S136;"type: cut; left out: 6.4 s; at: 25.0 s; sure: 100 %";A part at 25.0 s was cut out by 6.4 s.;no;length is unclear: 'by X s' can mean that the removed part lasted X s or that a part was made X s shorter
+S008;"type: compression; sure: 98 %";The whole mix was compressed.;yes;
+S107;"type: stem_gain; stem: vocals; change: -4.5 dB; sure: 95 %";The volume on the vocals was reduced by 4.5 dB.;yes;clumsy: 'volume on' instead of 'volume of'
+S058;"type: cut; left out: 4.0 s; at: 18.3 s; sure: 92 %";A part was cut out at 18.3 s by 4.0 s.;no;length is unclear: 'by X s' can mean that the removed part lasted X s or that a part was made X s shorter
+S016;"type: stem_gain; stem: vocals; change: -61.2 dB; sure: 98 %";The volume of the vocals was reduced by 61.2 dB.;yes;
+S065;"type: tempo; change: +14.7 %; sure: 100 %";The tempo of the whole mix increased by 14.7 %.;yes;
+S150;"type: stem_removed; stem: vocals; sure: 100 %";The vocals were removed from the song.;yes;
+S049;"type: part_replaced; from: 27.1 s; to: 32.5 s; sure: 97 %";A part of the song between 27.1 s and 32.5 s was replaced with something else.;yes;not sure: 'a part between' could mean only some of this range. 'with something else' is implied by replacing
+S070;"type: reverb; sure: 99 %";Reverb was added to the whole mix.;yes;
+S086;"type: compression; sure: 100 %";The whole mix was compressed.;yes;
+S113;"type: gain; change: +2.2 dB; sure: 60 %";The volume on the whole mix was increased by 2.2 dB.;yes;clumsy: 'volume on' instead of 'volume of'
+S142;"type: pitch; change: -3.0 semitones; sure: 100 %";The pitch of the whole mix was lowered by 3.0 semitones.;yes;
+S071;"type: cut; left out: 3.2 s; at: 8.2 s; sure: 98 %";A part lasting 3.2 s was cut out at 8.2 s.;yes;
+S005;"type: reverb; sure: 79 %";Reverb was added to the whole mix.;yes;
+S127;"type: part_replaced; from: 28.6 s; to: 32.6 s; sure: 98 %";A part of the song from 28.6 s to 32.6 s was replaced with something else.;yes;'with something else' is not in the data, but replacing implies it
+S036;"type: part_replaced; from: 31.4 s; to: 35.5 s; sure: 97 %";The section from 31.4 s to 35.5 s was replaced.;yes;
+S082;"type: stem_added; stem: vocals; sure: 67 %";The vocals were added to the song.;yes;
+S003;"type: stem_gain; stem: other; change: +2.9 dB; sure: 87 %";The volume of the other instruments was increased by 2.9 dB.;yes;
+S012;"type: pitch; change: -3.0 semitones; sure: 100 %";The pitch of the whole mix was lowered by 3.0 semitones.;yes;
+S056;"type: stem_added; stem: vocals; sure: 100 %";The vocals were added to the song.;yes;
+S075;"type: part_replaced; from: 30.2 s; to: 35.9 s; sure: 99 %";The section from 30.2 s to 35.9 s was replaced.;yes;
+S144;"type: stem_eq; stem: vocals; change: +5.0 dB; strongest around: 1570 Hz; sure: 97 %";The tone on the vocals was equalised with a boost of 5.0 dB around 1570 Hz.;yes;clumsy: 'tone on' instead of 'tone of'
+S114;"type: part_replaced; from: 7.2 s; to: 14.9 s; sure: 99 %";The section from 7.2 s to 14.9 s was replaced.;yes;
+S115;"type: eq; change: +1.0 dB; strongest around: 60 Hz; sure: 86 %";Tone on the whole mix around 60 Hz was boosted by 1.0 dB with an equaliser.;yes;clumsy: 'tone on' instead of 'tone of', missing 'the'
+S140;"type: part_replaced; from: 9.9 s; to: 14.4 s; sure: 97 %";The section from 9.9 s to 14.4 s was replaced with a different part.;yes;not sure: 'with a different part' is not in the data, but replacing implies it
+S121;"type: stem_added; stem: other; sure: 100 %";The other instruments joined the song.;yes;not sure: 'joined the song' probably means added, but could also mean they start playing at some point
+S046;"type: stem_removed; stem: vocals; sure: 100 %";The vocals were removed from the song.;yes;
+S112;"type: compression; sure: 95 %";The whole mix was compressed.;yes;
+S019;"type: cut; left out: 3.2 s; at: 16.2 s; sure: 98 %";A part lasting 3.2 seconds was cut out at the 16.2-second mark.;yes;
+S020;"type: stem_removed; stem: vocals; sure: 100 %";The vocals were removed from the song.;yes;
+S037;"type: eq; change: -3.5 dB; strongest around: 60 Hz; sure: 100 %";The tone on the whole mix around 60 Hz was reduced by 3.5 dB with an equaliser.;yes;clumsy: 'tone on' instead of 'tone of'
+S103;"type: pitch; change: -3.0 semitones; sure: 100 %";The pitch of the whole mix was lowered by 3.0 semitones.;yes;
+S076;"type: eq; change: -2.7 dB; strongest around: 8370 Hz; sure: 85 %";The tone on the whole mix was reduced by 2.7 dB around 8370 Hz.;yes;equaliser is not named, but tone and frequency make it clear. Clumsy: 'tone on' instead of 'tone of'
+S074;"type: gain; change: -5.1 dB; sure: 99 %";The volume of the whole mix was reduced by 5.1 dB.;yes;
+S052;"type: tempo; change: +5.8 %; sure: 96 %";The tempo of the whole mix was increased by 5.8 %.;yes;
+S083;"type: reverb; sure: 90 %";Reverb was added to the whole mix.;yes;
+S080;"type: stem_eq; stem: vocals; change: -4.0 dB; strongest around: 1480 Hz; sure: 94 %";The tone on the vocals was reduced by 4.0 dB around 1480 Hz with an equaliser.;yes;clumsy: 'tone on' instead of 'tone of'
+S017;"type: stem_added; stem: other; sure: 100 %";The other instruments joined the song.;yes;not sure: 'joined the song' probably means added, but could also mean they start playing at some point
+S138;"type: compression; sure: 81 %";The whole mix was compressed.;yes;
+S024;"type: eq; change: +2.1 dB; strongest around: 6270 Hz; sure: 89 %";The tone of the whole mix was boosted by 2.1 dB around 6270 Hz using an equaliser.;yes;
+S061;"type: gain; change: +3.0 dB; sure: 94 %";The volume of the whole mix became 3.0 dB louder.;yes;clumsy: 'the volume became louder'
+S135;"type: reverb; sure: 69 %";Reverb was added to the whole mix.;yes;
+S139;"type: gain; change: +4.4 dB; sure: 100 %";The volume of the whole mix was increased by 4.4 dB.;yes;
+S085;"type: stem_removed; stem: other; sure: 89 %";The other instruments were removed from the song.;yes;
+S116;"type: pitch; change: +1.7 semitones; sure: 100 %";The pitch of the whole mix was raised by 1.7 semitones.;yes;
+S096;"type: reverb; sure: 82 %";Reverb was added to the whole mix.;yes;
+S054;"type: stem_eq; stem: vocals; change: -9.7 dB; strongest around: 140 Hz; sure: 55 %";The tone on the vocals was reduced by 9.7 dB around 140 Hz with an equaliser.;yes;clumsy: 'tone on' instead of 'tone of'
+S013;"type: tempo; change: +14.2 %; sure: 100 %";The tempo of the whole mix increased by 14.2 %.;yes;
+S145;"type: stem_reverb; stem: other; sure: 53 %";Reverb was added to the other instruments.;yes;
+S125;"type: compression; sure: 99 %";The whole mix was compressed.;yes;
+S043;"type: stem_added; stem: vocals; sure: 100 %";The vocals were added to the song.;yes;
+S034;"type: compression; sure: 99 %";The whole mix was compressed.;yes;
+S092;"type: stem_reverb; stem: other; sure: 95 %";Reverb was added to the other instruments.;yes;
+S087;"type: gain; change: +6.0 dB; sure: 100 %";The volume of the whole mix was increased by 6.0 dB.;yes;
+S141;"type: eq; change: -4.9 dB; strongest around: 1480 Hz; sure: 78 %";The tone on the whole mix around 1480 Hz was reduced by 4.9 dB with an equaliser.;yes;clumsy: 'tone on' instead of 'tone of'
+S098;"type: stem_removed; stem: bass; sure: 100 %";The bass was removed from the song.;yes;
+S108;"type: stem_added; stem: other; sure: 89 %";The other instruments were added to the song.;yes;
+S047;"type: compression; sure: 87 %";The whole mix was compressed.;yes;
+S129;"type: pitch; change: -2.0 semitones; sure: 100 %";The pitch of the whole mix was lowered by 2.0 semitones.;yes;
+S147;"type: stem_added; stem: vocals; sure: 95 %";The vocals were added to the song.;yes;

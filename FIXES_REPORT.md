@@ -113,7 +113,7 @@ The short version was also started with Docker: register, start again, edit the 
 
 - The wrong name for very short cuts and the false alarms on other music were not fixed. The limits must not follow the test, and the learned rules were not to be changed.
 - Signing with the real MetaMask was not tested. The command line tool signed.
-- The sheets for the readers and the study with people are still open.
+- The study with people is still open.
 - The type check of the API tests in the short version shows two errors in `verification.dto.spec.ts` and `comparisons.service.spec.ts`. They are older than these fixes. The tests themselves pass, and the build is not affected.
 - The linter of the API in the full version shows 17 findings in `audio.controller.ts`, `audio.entity.ts`, `audio.service.ts` and `main.ts`, nearly all about line breaks. They are older than these fixes.
 - Nothing was pushed to GitHub.
