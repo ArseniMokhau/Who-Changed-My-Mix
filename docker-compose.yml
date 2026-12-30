@@ -1,6 +1,7 @@
 # The whole project in one command, from the repository root:
 #
-#   docker compose up -d --build
+#   docker compose up -d --build     the first time, and after a change to the code
+#   docker compose up -d             every other time: --build would replace the chain, which starts empty
 #
 # Dashboard http://localhost:3001 · API http://localhost:3000 · chain http://localhost:8545
 # PostgreSQL, Redis, the local chain and its deploy job come from API/docker-compose.yml,

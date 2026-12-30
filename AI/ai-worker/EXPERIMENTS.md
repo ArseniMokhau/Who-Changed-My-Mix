@@ -1,6 +1,6 @@
 # Experiments with the edit-detection model
 
-What was tested, how, and what came out, for the research article. Every number comes from a run on 22–24 December 2026 and can be found in `experiments/results/`. A gentler introduction is in [docs/model-guide.pdf](../../docs/model-guide.pdf).
+What was tested, how, and what came out, for the research article. Every number comes from a run on 22–29 December 2026 and can be found in `experiments/results/`, those of section 19 in `article/results/`. A gentler introduction is in [docs/model-guide.pdf](../../docs/model-guide.pdf).
 
 ## Summary
 
@@ -12,7 +12,8 @@ As of 24 December 2026. The worker uses **v3**. All methods have answered the un
 | How many edits by held-out tools does it flag? | 23.6 % (v2 3.1 %, v1 3.6 %). It still misses three of four |
 | Does it accuse unedited songs? | 0.7 % of the originals (v2 1.7 %, v1 4.0 %), 0 to 2 % in strong echo |
 | Where is it worse than v2? | librosa 75.7 % (v2 92.0 %), pedalboard 37.7 % (v2 54.0 %) |
-| Does it find plain speed changes? | Some: 22.8 % with SoX, 27.3 % with Audacity |
+| Does it find plain speed changes? | Some: 22.8 % with SoX, 27.3 % with Audacity. Here the two are no held-out tools ([section 19](#19-additional-measurements-for-the-article)) |
+| Is it also better than v2 on engines of another kind? | No: with Audacity's SBSMS and Signalsmith Stretch the rank scores are close, and v2 flags more ([section 19](#19-additional-measurements-for-the-article)) |
 | Does it name the edit correctly? | Rarely: 12.3 % of the edits by held-out tools |
 | Do methods without deep learning work? | Hardly: rank score 0.51 to 0.54 on held-out tools |
 | Is the gain only due to a similar training tool? | No, but partly: about three fifths of it remain without that tool ([section 13](#13-v3-and-the-versions-after-it)) |
@@ -24,6 +25,10 @@ As of 24 December 2026. The worker uses **v3**. All methods have answered the un
 | Does naming hold on 25 untouched songs? | Yes: 81.6 % exactly right (check songs 82.5 %) and 86 % of the changes named; 81.1 % with the rules of today ([section 18](#18-last-test-several-changes-new-songs-and-costs)) |
 | What if several things were changed at once? | Harder: 65 % of the changes several steps apart are named, and 91 % of the names are true. With one set of rules it was 44 and 96 % ([section 18](#18-last-test-several-changes-new-songs-and-costs)) |
 | Does "something was changed" work on untouched songs? | Mostly: 92 % of the unknown changes are noticed, with 2.5 % false alarms. Weak ones are often missed ([section 18](#18-last-test-several-changes-new-songs-and-costs)) |
+| How small may a change be and still be named? | Volume 1 dB, equaliser 3 dB, cuts 2 s, tempo 2 %, pitch half a semitone. Reverb and changes to one stem never reach 90 % ([section 19](#19-additional-measurements-for-the-article)) |
+| Can smaller ones be named without new false alarms? | Yes, for three types: cuts from 0.5 s, tempo from 0.5 % and pitch from 25 cents are named in every pair, with no extra alarm on 700 harmless copies. A cut of 0.1 s is often called a change of tempo ([section 20](#20-small-changes-measured-but-not-named)) |
+| Are harmless copies of other music left alone too? | Less often: on 100 RWC songs 19.7 % of the copies are flagged, against 2.5 % on MUSDB18 ([section 20](#20-small-changes-measured-but-not-named)) |
+| Is the place of a cut or replaced part right? | Yes, to 0.05 s in the middle for single steps ([section 19](#19-additional-measurements-for-the-article)) |
 
 Sections 2 to 4, 8 and 12 are about v1 and v2 on the 50 development songs.
 
@@ -47,6 +52,8 @@ Sections 2 to 4, 8 and 12 are about v1 and v2 on the 50 development songs.
 16. [A text from a language model, checked against the report](#16-a-text-from-a-language-model-checked-against-the-report)
 17. [Which approach is best?](#17-which-approach-is-best)
 18. [Last test: several changes, new songs and costs](#18-last-test-several-changes-new-songs-and-costs)
+19. [Additional measurements for the article](#19-additional-measurements-for-the-article)
+20. [Small changes: measured, but not named](#20-small-changes-measured-but-not-named)
 
 ## 1. Data and method
 
@@ -327,7 +334,7 @@ The detector takes about the same time for every song, because it never hears mo
 - Only 81 songs for training, all from one dataset, mostly Western pop and rock. The final set adds 100 songs from a Japanese research collection, but no commercial releases.
 - The MUSDB18 originals are already AAC-compressed, so "original" means "decoded once from AAC".
 - Files are mono, 30 s long, and edited as a whole. Stereo processing, edits of single stems and real edits found online were not tested.
-- Two held-out tools. SoX works by overlapping short pieces of sound, like ffmpeg's `atempo` and audiotsm, so it is new to the model as a program but not as a kind of algorithm. Section 13 measures how much that matters.
+- Two held-out tools in the final test, two more engines in section 19. SoX works by overlapping short pieces of sound, like ffmpeg's `atempo` and audiotsm, so it is new to the model as a program but not as a kind of algorithm. Section 13 measures how much that matters.
 - Results depend strongly on the song (section 7).
 - The `mixing` test uses pedalboard, which also made the random EQ, compression and reverb in training. It shows that v2 ignores such mixing, not that it ignores every plugin.
 - With 15 validation songs, the 1 % false alarm limit is only roughly known for new songs.
@@ -813,6 +820,8 @@ For edited files in a room the rank score compares with unedited files in the sa
 - **False alarms** come from one or two of the 100 songs per seed (v2: two or three). With 100 songs a rate below about 1 % cannot be measured well.
 - **Still weak:** three of four edits by held-out tools are missed. "No signs found" says little about a file.
 - The held-out tools were also used in the development files, so SoX and Audacity as programs were not new to the people making the choices. The songs and echoes were.
+
+**Added on 29 December 2026:** the speed changes by SoX and Audacity are the same files up to the noise of the export, and v3 trained on such files too. These two rows show new songs, not new tools. And with two engines of another kind v3 is not better than v2 ([section 19](#19-additional-measurements-for-the-article)).
 
 The final set is now used up. A later model needs a new one.
 
@@ -1410,3 +1419,83 @@ python -m experiments.costs analysis path/to/musdb18        # with CUDA_VISIBLE_
 python -m experiments.costs writer qwen3.5:4b http://127.0.0.1:11434
 python -m experiments.usefulness make                       # then collect the answers and run: score
 ```
+
+## 19. Additional measurements for the article
+
+Run on 29 December 2026 with the finished program, which was not changed for them. The songs were used before, so these are additional tests, not a new untouched test set. The protocol was committed before each test ([article/PLAN.md](article/PLAN.md)). All tables, ranges and limits are in **[article/REPORT.md](article/REPORT.md)**.
+
+| Question | Answer |
+|---|---|
+| Smallest change with the right name in 90 % of the pairs (45 songs, 4,365 pairs) | Volume 1 dB, equaliser 3 dB, cut and replaced part 2 s, tempo 2 %, pitch 50 cents, compression 4:1 from 18 dB below the peak. Reverb and changes to one stem: never |
+| Why not smaller? | The rules learned from clear changes only. The measuring is finer: a cut of 0.5 s is measured to 0.01 s in the middle, but named in 0 of 45 songs |
+| Is the place right? (795 pairs) | Single steps: start off by 0.05 s (cut) and 0.02 s (replaced part) in the middle, none missed. Several steps: 86.1 and 75.3 % within 0.5 s |
+| Another effect program (405 pairs each) | Right name with SoX 78.0 %, Audacity 78.3 %, FFmpeg 69.9 %. FFmpeg is lower because of its recorded church echo: noticed in 45 of 45 songs, called reverb in 6 |
+| Detector on engines of another kind (800 files each) | v3 flags 28.7 % (Audacity with SBSMS) and 14.1 % (Signalsmith Stretch), v2 33.7 and 24.0 %. Rank scores 0.921 and 0.784 against 0.897 and 0.762, not clearly different |
+| Are SoX and Audacity held-out tools for speed changes? | No, the files are the same up to the noise of the export |
+| Attacks on the registry (300 tries) | 13 of 15 kinds always found. Missed: a description edited in the database, and a file saved again as MP3 |
+| Are the sentences of the language model right for human readers? | Open: the sheets are ready, two people have to read them |
+
+![Share of the pairs that are noticed and named, for every strength](article/results/strength_changes.png)
+
+## 20. Small changes: measured, but not named
+
+Section 19 showed that the program measures small changes better than it names them: a cut of 0.5 s is measured to 0.01 s, but the text says "No changes were found". The learned rules saw clear changes only. They stay as they are. New is a direct rule for **tempo, pitch and cuts**: when no learned rule names the type and its measured value reaches a fixed limit, it is reported with its amount and marked as measured. Volume gets no such rule, because an unchanged song saved as MP3 already measures about −0.5 dB.
+
+### Limits, chosen on the 20 tuning songs only
+
+Largest value in pairs where nothing of this type was changed (`python -m experiments.small_changes tuning`). Pairs with a speed change are left out, because it moves both tempo and pitch.
+
+| | Harmless copies (160 pairs) | Pairs with other changes | Limit |
+|---|---|---|---|
+| Tempo | 0.01 % | 0.27 % (447 pairs) | **0.3 %** |
+| Pitch | 0 semitones | 0.10 semitones (464 pairs) | **0.15 semitones** |
+| Cut | none found | none found (474 pairs) | **0.3 s**, the shortest one that `compare.py` looks for |
+
+The harmless copies alone would allow lower limits. The other changes set them, so that a removed stem or a pitch shift is not also called a change of tempo.
+
+### Protocol, written before the test
+
+- **Songs:** 40 s of each of the 100 songs of RWC that were used for the final test of the detector. The naming, the yes or no model and the limits have never seen them. The stems are not needed, because these changes concern the whole mix.
+- **Versions per song:** cuts of 0.1, 0.25, 0.5, 1, 2 and 4 s, tempo ±0.1, 0.25, 0.5, 1 and 2 %, pitch ±5, 10, 25, 50 and 100 cents, all with SoX. Seven harmless copies: MP3 at 112 and 224 kbit/s, AAC 160, Vorbis 160, Opus 96, 48 kHz and back, 16 bit. Together 3,300 pairs.
+- **One answer per pair.** The old program is the same answer without the direct rule, because this rule only adds names.
+- **Reported:** the share with the right name and the share of harmless copies that get a name or are flagged (a name, "changed" above one half, or not comparable), old and new, with 95 % ranges from drawing whole songs again.
+- **Decision:** the direct rule goes into the program only if it flags at most 1 % of the harmless copies on top of the old program. The limits are not changed after the test.
+
+### Result
+
+All 3,300 pairs were answered once. Right name, in % of the pairs (cuts 100, tempo and pitch 200 pairs, up and down together):
+
+| Change | Old program | With the direct rule |
+|---|---|---|
+| cut 0.1 s | 0 | 0 |
+| cut 0.25 s | 0 | 25 (17–34) |
+| cut 0.5 s | 0 | **100** |
+| cut 1 s | 68 | **100** |
+| cut 2 s | 99 | 100 |
+| cut 4 s | 100 | 100 |
+| tempo 0.1 %, 0.25 % | 0 | 0 |
+| tempo 0.5 % | 0 | **100** |
+| tempo 1 % | 1.5 | **100** |
+| tempo 2 % | 85 | **100** |
+| pitch 5 cents | 0 | 0 |
+| pitch 10 cents | 0.5 | 0.5 |
+| pitch 25 cents | 5 | **100** |
+| pitch 50 cents | 91.5 | **100** |
+| pitch 100 cents | 100 | 100 |
+
+| 700 harmless copies | Old program | With the direct rule | Difference |
+|---|---|---|---|
+| get a name | 7.4 % (4.3–10.9) | 7.4 % | **0** |
+| are flagged | 19.7 % (15.0–24.6) | 19.7 % | **0** |
+
+No copy measured more than 0.01 % of tempo, any pitch or any cut. **So the direct rule goes into the program.**
+
+What the test also shows:
+
+- **Very short cuts get a wrong name.** A cut of 0.1 s is called a change of tempo in 77 of 100 pairs, one of 0.25 s in 19, in 11 of them together with the cut. The clip gets a little shorter, and lining it up as a whole gives about 0.4 % "faster". The old program said nothing here. The limits were not changed after the test. In a clip of 40 s, 0.1 s is 0.25 %; in a whole song it is much less, so this should be rarer there. That was not tested.
+- **The old program flags many harmless copies of this music.** 19.7 % here against 2.5 % on the 25 MUSDB18 songs of section 18. 53 of the 100 songs have at least one flagged copy. It depends on the format: MP3 at 112 kbit/s and Opus 39 %, MP3 at 224 kbit/s 32 %, AAC 14 %, Vorbis 8 %, 48 kHz and back 6 %, 16 bit none. 52 copies got a name, nearly always reverb on one stem (47). The new rule does not change this, but **the 2.5 % hold for MUSDB18 only**. A possible reason: the rules and the yes or no model learned from MUSDB18 in its compressed version, which has lost its highest tones already, so another compression changes little. RWC is not compressed. This was not tested.
+- **Outside the protocol:** in the 1,125 older pairs of section 18 the direct rule could give a wrong name in at most 6, none of them a harmless copy.
+
+100 % means that all pairs of 100 songs were right. Every version has one change, made with one program, in 40 s of mono sound.
+
+Files: `small_changes_named.csv`, `small_changes_false_alarms.csv` and `small_changes_pairs.csv` (every pair). Commands: `python -m experiments.small_changes` with `tuning`, `make`, `separate`, `measure`, `score`.

@@ -67,7 +67,7 @@ function Description({ comparison }: { comparison: Comparison }) {
   );
 }
 
-function Changes({ report }: { report: ComparisonReport }) {
+export function Changes({ report }: { report: ComparisonReport }) {
   if (report.changes.length === 0) return null;
   return (
     <Section title="Found changes">
@@ -83,12 +83,14 @@ function Changes({ report }: { report: ComparisonReport }) {
                   {amount && <span className="font-normal"> {amount}</span>}
                 </span>
                 <span className="text-muted">
-                  {SCOPE_NAME[change.scope]} · {percent}% sure
+                  {SCOPE_NAME[change.scope]} · {change.measured ? 'measured' : `${percent}% sure`}
                 </span>
               </div>
-              <div aria-hidden="true" className="h-1.5 rounded-full bg-surface-muted">
-                <div className="h-full rounded-full bg-bar-stretch" style={{ width: `${percent}%` }} />
-              </div>
+              {!change.measured && (
+                <div aria-hidden="true" className="h-1.5 rounded-full bg-surface-muted">
+                  <div className="h-full rounded-full bg-bar-stretch" style={{ width: `${percent}%` }} />
+                </div>
+              )}
             </li>
           );
         })}

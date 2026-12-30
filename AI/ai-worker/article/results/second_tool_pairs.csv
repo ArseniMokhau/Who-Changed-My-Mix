@@ -1,0 +1,1216 @@
+tool,split,song,version,type,stem,amount,names,confidence,right,exactly_right,has_name,yes_or_no,comparable,noticed,said_amount,amount_error,difference_to_sox_db
+sox,check,Al James - Schoolboy Facination,v3-stem-gain,stem_gain,drums,-5.6,,,False,False,False,1.0,True,True,,,
+ffmpeg,check,Al James - Schoolboy Facination,v3-stem-gain,stem_gain,drums,-5.6,,,False,False,False,1.0,True,True,,,-111.7
+audacity,check,Al James - Schoolboy Facination,v3-stem-gain,stem_gain,drums,-5.6,,,False,False,False,1.0,True,True,,,-53.7
+sox,check,Al James - Schoolboy Facination,v3-stem-reverb,stem_reverb,drums,0.5,,,False,False,False,0.853,True,True,,,
+ffmpeg,check,Al James - Schoolboy Facination,v3-stem-reverb,stem_reverb,drums,0.5,,,False,False,False,0.977,True,True,,,-12.6
+audacity,check,Al James - Schoolboy Facination,v3-stem-reverb,stem_reverb,drums,0.5,,,False,False,False,0.9,True,True,,,-18.9
+sox,check,Al James - Schoolboy Facination,v3-stem-eq,stem_eq,bass,bass +5.3,,,False,False,False,0.992,True,True,,,
+ffmpeg,check,Al James - Schoolboy Facination,v3-stem-eq,stem_eq,bass,bass +5.3,,,False,False,False,0.999,True,True,,,-24.6
+audacity,check,Al James - Schoolboy Facination,v3-stem-eq,stem_eq,bass,bass +5.3,,,False,False,False,0.992,True,True,,,-15.8
+sox,check,Al James - Schoolboy Facination,v3-gain,gain,,-1.1,gain,0.69,True,True,True,0.281,True,True,-1.1,0.0,
+ffmpeg,check,Al James - Schoolboy Facination,v3-gain,gain,,-1.1,gain,0.69,True,True,True,0.3,True,True,-1.1,0.0,-114.2
+audacity,check,Al James - Schoolboy Facination,v3-gain,gain,,-1.1,,,False,False,False,0.543,True,True,,,-53.3
+sox,check,Al James - Schoolboy Facination,v3-eq,eq,,mid -2.4,eq,0.88,True,True,True,0.788,True,True,-2.2,0.2,
+ffmpeg,check,Al James - Schoolboy Facination,v3-eq,eq,,mid -2.4,eq,0.88,True,True,True,0.789,True,True,-2.2,0.2,-113.9
+audacity,check,Al James - Schoolboy Facination,v3-eq,eq,,mid -2.4,eq,0.84,True,True,True,0.704,True,True,-2.2,0.2,-23.2
+sox,check,Al James - Schoolboy Facination,v3-compression,compression,,14.9 dB 4.5:1,compression,0.76,True,True,True,0.899,True,True,,,
+ffmpeg,check,Al James - Schoolboy Facination,v3-compression,compression,,14.9 dB 4.5:1,compression,0.98,True,True,True,0.996,True,True,,,-22.3
+audacity,check,Al James - Schoolboy Facination,v3-compression,compression,,14.9 dB 4.5:1,compression,0.81,True,True,True,0.97,True,True,,,-38.5
+sox,check,Al James - Schoolboy Facination,v3-reverb,reverb,,0.61,reverb,0.60,True,True,True,0.998,True,True,,,
+ffmpeg,check,Al James - Schoolboy Facination,v3-reverb,reverb,,0.61,,,False,False,False,1.0,True,True,,,-6.6
+audacity,check,Al James - Schoolboy Facination,v3-reverb,reverb,,0.61,reverb,0.77,True,True,True,0.998,True,True,,,-12.4
+sox,check,Al James - Schoolboy Facination,v3-tempo,tempo,,1.124,tempo,0.99,True,True,True,0.998,True,True,1.1242,0.018,
+ffmpeg,check,Al James - Schoolboy Facination,v3-tempo,tempo,,1.124,tempo,1.00,True,True,True,0.981,True,True,1.124,0.0,-0.0
+audacity,check,Al James - Schoolboy Facination,v3-tempo,tempo,,1.124,tempo,1.00,True,True,True,0.99,True,True,1.1241,0.009,-0.0
+sox,check,Al James - Schoolboy Facination,v3-pitch,pitch,,1,pitch,0.94,True,True,True,0.989,True,True,1.0,0.0,
+ffmpeg,check,Al James - Schoolboy Facination,v3-pitch,pitch,,1,pitch,0.95,True,True,True,0.995,True,True,1.0,0.0,0.0
+audacity,check,Al James - Schoolboy Facination,v3-pitch,pitch,,1,pitch,0.94,True,True,True,0.996,True,True,1.0,0.0,-0.0
+sox,check,AM Contra - Heart Peripheral,v3-stem-gain,stem_gain,drums,2.0,,,False,False,False,0.935,True,True,,,
+ffmpeg,check,AM Contra - Heart Peripheral,v3-stem-gain,stem_gain,drums,2.0,,,False,False,False,0.935,True,True,,,-115.4
+audacity,check,AM Contra - Heart Peripheral,v3-stem-gain,stem_gain,drums,2.0,,,False,False,False,0.938,True,True,,,-58.4
+sox,check,AM Contra - Heart Peripheral,v3-stem-reverb,stem_reverb,vocals,0.86,stem_reverb:other,0.51,False,False,True,0.769,True,True,,,
+ffmpeg,check,AM Contra - Heart Peripheral,v3-stem-reverb,stem_reverb,vocals,0.86,stem_reverb:other,0.66,False,False,True,0.987,True,True,,,-13.4
+audacity,check,AM Contra - Heart Peripheral,v3-stem-reverb,stem_reverb,vocals,0.86,,,False,False,False,0.839,True,True,,,-17.2
+sox,check,AM Contra - Heart Peripheral,v3-stem-eq,stem_eq,vocals,bass -4.5,,,False,False,False,0.089,True,False,,,
+ffmpeg,check,AM Contra - Heart Peripheral,v3-stem-eq,stem_eq,vocals,bass -4.5,,,False,False,False,0.035,True,False,,,-34.2
+audacity,check,AM Contra - Heart Peripheral,v3-stem-eq,stem_eq,vocals,bass -4.5,,,False,False,False,0.079,True,False,,,-24.6
+sox,check,AM Contra - Heart Peripheral,v3-gain,gain,,-2.9,gain,1.00,True,True,True,0.926,True,True,-2.9,0.0,
+ffmpeg,check,AM Contra - Heart Peripheral,v3-gain,gain,,-2.9,gain,1.00,True,True,True,0.922,True,True,-2.9,0.0,-116.3
+audacity,check,AM Contra - Heart Peripheral,v3-gain,gain,,-2.9,gain,0.99,True,True,True,0.937,True,True,-2.9,0.0,-54.5
+sox,check,AM Contra - Heart Peripheral,v3-eq,eq,,bass +5.0,eq,0.98,True,True,True,0.998,True,True,2.9,2.1,
+ffmpeg,check,AM Contra - Heart Peripheral,v3-eq,eq,,bass +5.0,eq,0.98,True,True,True,1.0,True,True,4.1,0.9,-24.5
+audacity,check,AM Contra - Heart Peripheral,v3-eq,eq,,bass +5.0,eq,0.99,True,True,True,0.999,True,True,2.9,2.1,-13.5
+sox,check,AM Contra - Heart Peripheral,v3-compression,compression,,14.5 dB 4.4:1,compression,0.94,True,True,True,0.993,True,True,,,
+ffmpeg,check,AM Contra - Heart Peripheral,v3-compression,compression,,14.5 dB 4.4:1,compression,1.00,True,True,True,1.0,True,True,,,-22.0
+audacity,check,AM Contra - Heart Peripheral,v3-compression,compression,,14.5 dB 4.4:1,compression,0.97,True,True,True,0.999,True,True,,,-38.0
+sox,check,AM Contra - Heart Peripheral,v3-reverb,reverb,,0.67,reverb,0.82,True,True,True,0.993,True,True,,,
+ffmpeg,check,AM Contra - Heart Peripheral,v3-reverb,reverb,,0.67,,,False,False,False,1.0,True,True,,,-5.3
+audacity,check,AM Contra - Heart Peripheral,v3-reverb,reverb,,0.67,reverb,0.94,True,True,True,1.0,True,True,,,-12.1
+sox,check,AM Contra - Heart Peripheral,v3-tempo,tempo,,1.03,tempo,0.75,True,True,True,0.294,True,True,1.0301,0.01,
+ffmpeg,check,AM Contra - Heart Peripheral,v3-tempo,tempo,,1.03,tempo,0.79,True,True,True,0.256,True,True,1.0301,0.01,-0.1
+audacity,check,AM Contra - Heart Peripheral,v3-tempo,tempo,,1.03,tempo,0.81,True,True,True,0.442,True,True,1.0302,0.019,-0.0
+sox,check,AM Contra - Heart Peripheral,v3-pitch,pitch,,-4,pitch,1.00,True,True,True,1.0,True,True,-4.0,0.0,
+ffmpeg,check,AM Contra - Heart Peripheral,v3-pitch,pitch,,-4,pitch,1.00,True,True,True,1.0,True,True,-4.0,0.0,0.0
+audacity,check,AM Contra - Heart Peripheral,v3-pitch,pitch,,-4,pitch,1.00,True,True,True,1.0,True,True,-4.0,0.0,-0.0
+sox,check,BKS - Bulldozer,v3-stem-gain,stem_gain,vocals,-5.0,stem_gain:vocals,0.78,True,True,True,0.8,True,True,-5.5,0.5,
+ffmpeg,check,BKS - Bulldozer,v3-stem-gain,stem_gain,vocals,-5.0,stem_gain:vocals,0.78,True,True,True,0.8,True,True,-5.5,0.5,-111.3
+audacity,check,BKS - Bulldozer,v3-stem-gain,stem_gain,vocals,-5.0,stem_gain:vocals,0.76,True,True,True,0.827,True,True,-5.5,0.5,-53.6
+sox,check,BKS - Bulldozer,v3-stem-reverb,stem_reverb,other,0.64,,,False,False,False,0.565,True,True,,,
+ffmpeg,check,BKS - Bulldozer,v3-stem-reverb,stem_reverb,other,0.64,,,False,False,False,0.88,True,True,,,-14.3
+audacity,check,BKS - Bulldozer,v3-stem-reverb,stem_reverb,other,0.64,stem_reverb:other,0.78,True,True,True,0.974,True,True,,,-17.5
+sox,check,BKS - Bulldozer,v3-stem-eq,stem_eq,other,treble -6.5,stem_eq:other,0.96,True,True,True,0.347,True,True,-3.1,3.4,
+ffmpeg,check,BKS - Bulldozer,v3-stem-eq,stem_eq,other,treble -6.5,stem_eq:other,0.91,True,True,True,0.127,True,True,-3.0,3.5,-34.7
+audacity,check,BKS - Bulldozer,v3-stem-eq,stem_eq,other,treble -6.5,stem_eq:other,0.92,True,True,True,0.254,True,True,-3.0,3.5,-26.5
+sox,check,BKS - Bulldozer,v3-gain,gain,,-5.4,gain,1.00,True,True,True,0.999,True,True,-5.4,0.0,
+ffmpeg,check,BKS - Bulldozer,v3-gain,gain,,-5.4,gain,1.00,True,True,True,0.999,True,True,-5.4,0.0,-111.4
+audacity,check,BKS - Bulldozer,v3-gain,gain,,-5.4,gain,1.00,True,True,True,1.0,True,True,-5.4,0.0,-48.3
+sox,check,BKS - Bulldozer,v3-eq,eq,,treble +2.3,eq,0.70,True,True,True,0.909,True,True,1.5,0.8,
+ffmpeg,check,BKS - Bulldozer,v3-eq,eq,,treble +2.3,eq,0.67,True,True,True,0.939,True,True,1.8,0.5,-39.1
+audacity,check,BKS - Bulldozer,v3-eq,eq,,treble +2.3,eq,0.70,True,True,True,0.921,True,True,1.5,0.8,-34.3
+sox,check,BKS - Bulldozer,v3-compression,compression,,13.2 dB 4.6:1,compression,0.61,True,True,True,0.997,True,True,,,
+ffmpeg,check,BKS - Bulldozer,v3-compression,compression,,13.2 dB 4.6:1,compression,0.95,True,True,True,1.0,True,True,,,-17.8
+audacity,check,BKS - Bulldozer,v3-compression,compression,,13.2 dB 4.6:1,compression,0.58,True,True,True,0.996,True,True,,,-32.7
+sox,check,BKS - Bulldozer,v3-reverb,reverb,,0.81,reverb,0.83,True,True,True,1.0,True,True,,,
+ffmpeg,check,BKS - Bulldozer,v3-reverb,reverb,,0.81,,,False,False,False,1.0,True,True,,,-6.4
+audacity,check,BKS - Bulldozer,v3-reverb,reverb,,0.81,reverb,0.86,True,True,True,1.0,True,True,,,-12.2
+sox,check,BKS - Bulldozer,v3-tempo,tempo,,0.866,tempo,1.00,True,True,True,1.0,True,True,0.8661,0.012,
+ffmpeg,check,BKS - Bulldozer,v3-tempo,tempo,,0.866,tempo,1.00,True,True,True,1.0,True,True,0.8659,0.012,-0.1
+audacity,check,BKS - Bulldozer,v3-tempo,tempo,,0.866,tempo,1.00,True,True,True,0.999,True,True,0.8661,0.012,-0.0
+sox,check,BKS - Bulldozer,v3-pitch,pitch,,2,pitch,1.00,True,True,True,1.0,True,True,2.0,0.0,
+ffmpeg,check,BKS - Bulldozer,v3-pitch,pitch,,2,pitch,1.00,True,True,True,1.0,True,True,2.0,0.0,-0.0
+audacity,check,BKS - Bulldozer,v3-pitch,pitch,,2,pitch,1.00,True,True,True,0.999,True,True,2.0,0.0,-0.0
+sox,check,Bobby Nobody - Stitch Up,v3-stem-gain,stem_gain,vocals,-3.6,stem_gain:vocals,0.97,True,True,True,0.929,True,True,-3.8,0.2,
+ffmpeg,check,Bobby Nobody - Stitch Up,v3-stem-gain,stem_gain,vocals,-3.6,stem_gain:vocals,0.97,True,True,True,0.929,True,True,-3.8,0.2,-112.7
+audacity,check,Bobby Nobody - Stitch Up,v3-stem-gain,stem_gain,vocals,-3.6,stem_gain:vocals,0.96,True,True,True,0.921,True,True,-3.8,0.2,-54.9
+sox,check,Bobby Nobody - Stitch Up,v3-stem-reverb,stem_reverb,vocals,0.85,stem_reverb:vocals,0.70,True,True,True,0.876,True,True,,,
+ffmpeg,check,Bobby Nobody - Stitch Up,v3-stem-reverb,stem_reverb,vocals,0.85,,,False,False,False,0.867,True,True,,,-15.0
+audacity,check,Bobby Nobody - Stitch Up,v3-stem-reverb,stem_reverb,vocals,0.85,stem_reverb:vocals,0.88,True,True,True,0.945,True,True,,,-17.7
+sox,check,Bobby Nobody - Stitch Up,v3-stem-eq,stem_eq,bass,bass -7.6,,,False,False,False,0.999,True,True,,,
+ffmpeg,check,Bobby Nobody - Stitch Up,v3-stem-eq,stem_eq,bass,bass -7.6,,,False,False,False,1.0,True,True,,,-28.5
+audacity,check,Bobby Nobody - Stitch Up,v3-stem-eq,stem_eq,bass,bass -7.6,,,False,False,False,0.999,True,True,,,-19.8
+sox,check,Bobby Nobody - Stitch Up,v3-gain,gain,,-1.2,gain,0.76,True,True,True,0.347,True,True,-1.2,0.0,
+ffmpeg,check,Bobby Nobody - Stitch Up,v3-gain,gain,,-1.2,gain,0.75,True,True,True,0.292,True,True,-1.2,0.0,-115.2
+audacity,check,Bobby Nobody - Stitch Up,v3-gain,gain,,-1.2,gain,0.65,True,True,True,0.363,True,True,-1.2,0.0,-54.3
+sox,check,Bobby Nobody - Stitch Up,v3-eq,eq,,mid +3.3,eq,0.88,True,True,True,0.959,True,True,3.0,0.3,
+ffmpeg,check,Bobby Nobody - Stitch Up,v3-eq,eq,,mid +3.3,eq,0.88,True,True,True,0.959,True,True,3.0,0.3,-114.7
+audacity,check,Bobby Nobody - Stitch Up,v3-eq,eq,,mid +3.3,eq,0.86,True,True,True,0.966,True,True,3.0,0.3,-21.2
+sox,check,Bobby Nobody - Stitch Up,v3-compression,compression,,15.4 dB 2.1:1,,,False,False,False,0.958,True,True,,,
+ffmpeg,check,Bobby Nobody - Stitch Up,v3-compression,compression,,15.4 dB 2.1:1,,,False,False,False,0.999,True,True,,,-24.3
+audacity,check,Bobby Nobody - Stitch Up,v3-compression,compression,,15.4 dB 2.1:1,,,False,False,False,0.984,True,True,,,-41.4
+sox,check,Bobby Nobody - Stitch Up,v3-reverb,reverb,,0.85,,,False,False,False,1.0,True,True,,,
+ffmpeg,check,Bobby Nobody - Stitch Up,v3-reverb,reverb,,0.85,,,False,False,False,1.0,True,True,,,-8.3
+audacity,check,Bobby Nobody - Stitch Up,v3-reverb,reverb,,0.85,,,False,False,False,1.0,True,True,,,-13.3
+sox,check,Bobby Nobody - Stitch Up,v3-tempo,tempo,,1.083,tempo,0.99,True,True,True,0.963,True,True,1.083,0.0,
+ffmpeg,check,Bobby Nobody - Stitch Up,v3-tempo,tempo,,1.083,tempo,0.99,True,True,True,0.85,True,True,1.083,0.0,-0.0
+audacity,check,Bobby Nobody - Stitch Up,v3-tempo,tempo,,1.083,tempo,0.99,True,True,True,0.977,True,True,1.083,0.0,-0.0
+sox,check,Bobby Nobody - Stitch Up,v3-pitch,pitch,,4,pitch,1.00,True,True,True,1.0,True,True,4.0,0.0,
+ffmpeg,check,Bobby Nobody - Stitch Up,v3-pitch,pitch,,4,pitch,1.00,True,True,True,1.0,True,True,4.0,0.0,-0.0
+audacity,check,Bobby Nobody - Stitch Up,v3-pitch,pitch,,4,pitch,1.00,True,True,True,1.0,True,True,4.0,0.0,-0.0
+sox,check,Detsky Sad - Walkie Talkie,v3-stem-gain,stem_gain,bass,-3.4,stem_reverb:bass; stem_gain:bass,0.96; 0.68,True,False,True,0.803,True,True,-7.7,4.3,
+ffmpeg,check,Detsky Sad - Walkie Talkie,v3-stem-gain,stem_gain,bass,-3.4,stem_reverb:bass; stem_gain:bass,0.96; 0.68,True,False,True,0.802,True,True,-7.7,4.3,-112.7
+audacity,check,Detsky Sad - Walkie Talkie,v3-stem-gain,stem_gain,bass,-3.4,stem_reverb:bass; stem_gain:bass,0.93; 0.57,True,False,True,0.976,True,True,-9.0,5.6,-53.8
+sox,check,Detsky Sad - Walkie Talkie,v3-stem-reverb,stem_reverb,other,0.76,,,False,False,False,0.642,True,True,,,
+ffmpeg,check,Detsky Sad - Walkie Talkie,v3-stem-reverb,stem_reverb,other,0.76,,,False,False,False,0.877,True,True,,,-12.5
+audacity,check,Detsky Sad - Walkie Talkie,v3-stem-reverb,stem_reverb,other,0.76,,,False,False,False,0.937,True,True,,,-15.6
+sox,check,Detsky Sad - Walkie Talkie,v3-stem-eq,stem_eq,vocals,treble +7.3,,,False,False,False,0.773,True,True,,,
+ffmpeg,check,Detsky Sad - Walkie Talkie,v3-stem-eq,stem_eq,vocals,treble +7.3,,,False,False,False,0.882,True,True,,,-42.4
+audacity,check,Detsky Sad - Walkie Talkie,v3-stem-eq,stem_eq,vocals,treble +7.3,,,False,False,False,0.852,True,True,,,-30.6
+sox,check,Detsky Sad - Walkie Talkie,v3-gain,gain,,3.4,gain,1.00,True,True,True,0.955,True,True,3.4,0.0,
+ffmpeg,check,Detsky Sad - Walkie Talkie,v3-gain,gain,,3.4,gain,1.00,True,True,True,0.961,True,True,3.4,0.0,-116.1
+audacity,check,Detsky Sad - Walkie Talkie,v3-gain,gain,,3.4,gain,1.00,True,True,True,0.969,True,True,3.4,0.0,-57.4
+sox,check,Detsky Sad - Walkie Talkie,v3-eq,eq,,bass +3.7,eq,0.89,True,True,True,0.962,True,True,2.9,0.8,
+ffmpeg,check,Detsky Sad - Walkie Talkie,v3-eq,eq,,bass +3.7,eq,0.92,True,True,True,0.99,True,True,3.6,0.1,-24.7
+audacity,check,Detsky Sad - Walkie Talkie,v3-eq,eq,,bass +3.7,eq,0.93,True,True,True,0.946,True,True,2.8,0.9,-16.4
+sox,check,Detsky Sad - Walkie Talkie,v3-compression,compression,,19.2 dB 4.0:1,compression,0.90,True,True,True,0.999,True,True,,,
+ffmpeg,check,Detsky Sad - Walkie Talkie,v3-compression,compression,,19.2 dB 4.0:1,compression,0.99,True,True,True,1.0,True,True,,,-17.4
+audacity,check,Detsky Sad - Walkie Talkie,v3-compression,compression,,19.2 dB 4.0:1,compression,0.89,True,True,True,0.999,True,True,,,-29.3
+sox,check,Detsky Sad - Walkie Talkie,v3-reverb,reverb,,0.66,reverb,0.98,True,True,True,1.0,True,True,,,
+ffmpeg,check,Detsky Sad - Walkie Talkie,v3-reverb,reverb,,0.66,reverb,0.99,True,True,True,1.0,True,True,,,-7.2
+audacity,check,Detsky Sad - Walkie Talkie,v3-reverb,reverb,,0.66,reverb,1.00,True,True,True,1.0,True,True,,,-11.7
+sox,check,Detsky Sad - Walkie Talkie,v3-tempo,tempo,,0.843,tempo,1.00,True,True,True,1.0,True,True,0.843,0.0,
+ffmpeg,check,Detsky Sad - Walkie Talkie,v3-tempo,tempo,,0.843,tempo,1.00,True,True,True,1.0,True,True,0.8431,0.012,-0.0
+audacity,check,Detsky Sad - Walkie Talkie,v3-tempo,tempo,,0.843,tempo,1.00,True,True,True,1.0,True,True,0.8431,0.012,-0.0
+sox,check,Detsky Sad - Walkie Talkie,v3-pitch,pitch,,-1,pitch,0.91,True,True,True,0.958,True,True,-1.01,0.01,
+ffmpeg,check,Detsky Sad - Walkie Talkie,v3-pitch,pitch,,-1,pitch,0.91,True,True,True,0.937,True,True,-1.01,0.01,-0.1
+audacity,check,Detsky Sad - Walkie Talkie,v3-pitch,pitch,,-1,pitch,0.94,True,True,True,0.994,True,True,-1.02,0.02,-0.1
+sox,check,Enda Reilly - Cur An Long Ag Seol,v3-stem-gain,stem_gain,other,-3.8,stem_gain:other,0.94,True,True,True,0.864,True,True,-4.0,0.2,
+ffmpeg,check,Enda Reilly - Cur An Long Ag Seol,v3-stem-gain,stem_gain,other,-3.8,stem_gain:other,0.94,True,True,True,0.864,True,True,-4.0,0.2,-111.9
+audacity,check,Enda Reilly - Cur An Long Ag Seol,v3-stem-gain,stem_gain,other,-3.8,stem_gain:other,0.95,True,True,True,0.843,True,True,-4.0,0.2,-54.2
+sox,check,Enda Reilly - Cur An Long Ag Seol,v3-stem-reverb,stem_reverb,drums,0.89,stem_reverb:bass,0.91,False,False,True,0.978,True,True,,,
+ffmpeg,check,Enda Reilly - Cur An Long Ag Seol,v3-stem-reverb,stem_reverb,drums,0.89,,,False,False,False,0.992,True,True,,,-13.0
+audacity,check,Enda Reilly - Cur An Long Ag Seol,v3-stem-reverb,stem_reverb,drums,0.89,stem_reverb:bass,0.83,False,False,True,0.978,True,True,,,-20.3
+sox,check,Enda Reilly - Cur An Long Ag Seol,v3-stem-eq,stem_eq,other,bass +5.3,stem_eq:other,0.55,True,True,True,0.914,True,True,1.3,4.0,
+ffmpeg,check,Enda Reilly - Cur An Long Ag Seol,v3-stem-eq,stem_eq,other,bass +5.3,,,False,False,False,0.85,True,True,,,-26.1
+audacity,check,Enda Reilly - Cur An Long Ag Seol,v3-stem-eq,stem_eq,other,bass +5.3,stem_eq:other,0.60,True,True,True,0.905,True,True,1.3,4.0,-17.4
+sox,check,Enda Reilly - Cur An Long Ag Seol,v3-gain,gain,,-2.4,gain,0.99,True,True,True,0.796,True,True,-2.4,0.0,
+ffmpeg,check,Enda Reilly - Cur An Long Ag Seol,v3-gain,gain,,-2.4,gain,0.99,True,True,True,0.785,True,True,-2.4,0.0,-114.0
+audacity,check,Enda Reilly - Cur An Long Ag Seol,v3-gain,gain,,-2.4,gain,0.99,True,True,True,0.884,True,True,-2.4,0.0,-52.4
+sox,check,Enda Reilly - Cur An Long Ag Seol,v3-eq,eq,,mid -4.2,eq,0.99,True,True,True,0.95,True,True,-4.0,0.2,
+ffmpeg,check,Enda Reilly - Cur An Long Ag Seol,v3-eq,eq,,mid -4.2,eq,0.99,True,True,True,0.95,True,True,-4.0,0.2,-114.6
+audacity,check,Enda Reilly - Cur An Long Ag Seol,v3-eq,eq,,mid -4.2,eq,0.99,True,True,True,0.936,True,True,-3.9,0.3,-21.3
+sox,check,Enda Reilly - Cur An Long Ag Seol,v3-compression,compression,,15.9 dB 2.9:1,compression,0.97,True,True,True,0.991,True,True,,,
+ffmpeg,check,Enda Reilly - Cur An Long Ag Seol,v3-compression,compression,,15.9 dB 2.9:1,compression,0.99,True,True,True,0.999,True,True,,,-21.9
+audacity,check,Enda Reilly - Cur An Long Ag Seol,v3-compression,compression,,15.9 dB 2.9:1,compression,0.98,True,True,True,0.995,True,True,,,-36.3
+sox,check,Enda Reilly - Cur An Long Ag Seol,v3-reverb,reverb,,0.46,reverb,0.52,True,True,True,0.995,True,True,,,
+ffmpeg,check,Enda Reilly - Cur An Long Ag Seol,v3-reverb,reverb,,0.46,reverb,0.93,True,True,True,1.0,True,True,,,-5.3
+audacity,check,Enda Reilly - Cur An Long Ag Seol,v3-reverb,reverb,,0.46,reverb,0.86,True,True,True,0.997,True,True,,,-12.2
+sox,check,Enda Reilly - Cur An Long Ag Seol,v3-tempo,tempo,,1.084,tempo,0.98,True,True,True,0.875,True,True,1.084,0.0,
+ffmpeg,check,Enda Reilly - Cur An Long Ag Seol,v3-tempo,tempo,,1.084,tempo,0.98,True,True,True,0.743,True,True,1.084,0.0,-0.1
+audacity,check,Enda Reilly - Cur An Long Ag Seol,v3-tempo,tempo,,1.084,tempo,0.98,True,True,True,0.671,True,True,1.084,0.0,-0.0
+sox,check,Enda Reilly - Cur An Long Ag Seol,v3-pitch,pitch,,4,pitch,1.00,True,True,True,1.0,True,True,4.0,0.0,
+ffmpeg,check,Enda Reilly - Cur An Long Ag Seol,v3-pitch,pitch,,4,pitch,1.00,True,True,True,1.0,True,True,4.0,0.0,-0.2
+audacity,check,Enda Reilly - Cur An Long Ag Seol,v3-pitch,pitch,,4,pitch,1.00,True,True,True,1.0,True,True,4.0,0.0,0.0
+sox,check,Georgia Wonder - Siren,v3-stem-gain,stem_gain,bass,2.1,stem_gain:bass,0.96,True,True,True,0.738,True,True,2.1,0.0,
+ffmpeg,check,Georgia Wonder - Siren,v3-stem-gain,stem_gain,bass,2.1,stem_gain:bass,0.96,True,True,True,0.739,True,True,2.1,0.0,-111.0
+audacity,check,Georgia Wonder - Siren,v3-stem-gain,stem_gain,bass,2.1,stem_gain:bass,0.95,True,True,True,0.625,True,True,2.1,0.0,-53.9
+sox,check,Georgia Wonder - Siren,v3-stem-reverb,stem_reverb,drums,0.67,stem_reverb:drums,0.56,True,True,True,0.981,True,True,,,
+ffmpeg,check,Georgia Wonder - Siren,v3-stem-reverb,stem_reverb,drums,0.67,,,False,False,False,0.998,True,True,,,-11.5
+audacity,check,Georgia Wonder - Siren,v3-stem-reverb,stem_reverb,drums,0.67,,,False,False,False,1.0,True,True,,,-17.8
+sox,check,Georgia Wonder - Siren,v3-stem-eq,stem_eq,vocals,bass -8.7,stem_eq:vocals,0.59,True,True,True,0.134,True,True,-1.5,7.2,
+ffmpeg,check,Georgia Wonder - Siren,v3-stem-eq,stem_eq,vocals,bass -8.7,,,False,False,False,0.059,True,False,,,-27.9
+audacity,check,Georgia Wonder - Siren,v3-stem-eq,stem_eq,vocals,bass -8.7,stem_eq:vocals,0.52,True,True,True,0.086,True,True,-1.5,7.2,-18.3
+sox,check,Georgia Wonder - Siren,v3-gain,gain,,-4.2,gain,1.00,True,True,True,0.993,True,True,-4.2,0.0,
+ffmpeg,check,Georgia Wonder - Siren,v3-gain,gain,,-4.2,gain,1.00,True,True,True,0.993,True,True,-4.2,0.0,-111.6
+audacity,check,Georgia Wonder - Siren,v3-gain,gain,,-4.2,gain,1.00,True,True,True,0.993,True,True,-4.2,0.0,-49.1
+sox,check,Georgia Wonder - Siren,v3-eq,eq,,bass -3.0,eq,0.77,True,True,True,0.999,True,True,-2.4,0.6,
+ffmpeg,check,Georgia Wonder - Siren,v3-eq,eq,,bass -3.0,eq,0.84,True,True,True,1.0,True,True,-2.9,0.1,-26.9
+audacity,check,Georgia Wonder - Siren,v3-eq,eq,,bass -3.0,eq,0.68,True,True,True,0.998,True,True,-2.3,0.7,-18.2
+sox,check,Georgia Wonder - Siren,v3-compression,compression,,18.0 dB 4.0:1,compression,0.88,True,True,True,0.989,True,True,,,
+ffmpeg,check,Georgia Wonder - Siren,v3-compression,compression,,18.0 dB 4.0:1,compression,0.99,True,True,True,1.0,True,True,,,-19.3
+audacity,check,Georgia Wonder - Siren,v3-compression,compression,,18.0 dB 4.0:1,compression,0.85,True,True,True,0.993,True,True,,,-34.1
+sox,check,Georgia Wonder - Siren,v3-reverb,reverb,,0.73,reverb,0.88,True,True,True,1.0,True,True,,,
+ffmpeg,check,Georgia Wonder - Siren,v3-reverb,reverb,,0.73,,,False,False,False,1.0,True,True,,,-6.1
+audacity,check,Georgia Wonder - Siren,v3-reverb,reverb,,0.73,reverb,0.92,True,True,True,1.0,True,True,,,-11.7
+sox,check,Georgia Wonder - Siren,v3-tempo,tempo,,1.123,tempo,0.99,True,True,True,0.99,True,True,1.1231,0.009,
+ffmpeg,check,Georgia Wonder - Siren,v3-tempo,tempo,,1.123,tempo,0.99,True,True,True,0.98,True,True,1.123,0.0,0.0
+audacity,check,Georgia Wonder - Siren,v3-tempo,tempo,,1.123,tempo,0.99,True,True,True,0.997,True,True,1.1228,0.018,-0.0
+sox,check,Georgia Wonder - Siren,v3-pitch,pitch,,-1,pitch,0.91,True,True,True,0.914,True,True,-1.0,0.0,
+ffmpeg,check,Georgia Wonder - Siren,v3-pitch,pitch,,-1,pitch,0.94,True,True,True,0.85,True,True,-1.0,0.0,-0.0
+audacity,check,Georgia Wonder - Siren,v3-pitch,pitch,,-1,pitch,0.96,True,True,True,0.974,True,True,-1.0,0.0,-0.2
+sox,check,Girls Under Glass - We Feel Alright,v3-stem-gain,stem_gain,vocals,2.5,stem_gain:vocals,0.90,True,True,True,0.534,True,True,2.6,0.1,
+ffmpeg,check,Girls Under Glass - We Feel Alright,v3-stem-gain,stem_gain,vocals,2.5,stem_gain:vocals,0.90,True,True,True,0.534,True,True,2.6,0.1,-113.1
+audacity,check,Girls Under Glass - We Feel Alright,v3-stem-gain,stem_gain,vocals,2.5,stem_gain:vocals,0.88,True,True,True,0.563,True,True,2.6,0.1,-55.6
+sox,check,Girls Under Glass - We Feel Alright,v3-stem-reverb,stem_reverb,drums,0.48,,,False,False,False,0.999,True,True,,,
+ffmpeg,check,Girls Under Glass - We Feel Alright,v3-stem-reverb,stem_reverb,drums,0.48,,,False,False,False,1.0,True,True,,,-5.0
+audacity,check,Girls Under Glass - We Feel Alright,v3-stem-reverb,stem_reverb,drums,0.48,,,False,False,False,0.971,True,True,,,-13.9
+sox,check,Girls Under Glass - We Feel Alright,v3-stem-eq,stem_eq,bass,bass -6.9,stem_gain:bass,0.56,False,False,True,0.999,True,True,,,
+ffmpeg,check,Girls Under Glass - We Feel Alright,v3-stem-eq,stem_eq,bass,bass -6.9,,,False,False,False,1.0,True,True,,,-29.1
+audacity,check,Girls Under Glass - We Feel Alright,v3-stem-eq,stem_eq,bass,bass -6.9,stem_gain:bass,0.62,False,False,True,0.999,True,True,,,-20.3
+sox,check,Girls Under Glass - We Feel Alright,v3-gain,gain,,2.4,gain,0.99,True,True,True,0.775,True,True,2.4,0.0,
+ffmpeg,check,Girls Under Glass - We Feel Alright,v3-gain,gain,,2.4,gain,0.99,True,True,True,0.791,True,True,2.4,0.0,-116.6
+audacity,check,Girls Under Glass - We Feel Alright,v3-gain,gain,,2.4,gain,0.98,True,True,True,0.847,True,True,2.4,0.0,-57.5
+sox,check,Girls Under Glass - We Feel Alright,v3-eq,eq,,mid +2.9,eq,0.84,True,True,True,0.966,True,True,2.6,0.3,
+ffmpeg,check,Girls Under Glass - We Feel Alright,v3-eq,eq,,mid +2.9,eq,0.84,True,True,True,0.966,True,True,2.6,0.3,-114.0
+audacity,check,Girls Under Glass - We Feel Alright,v3-eq,eq,,mid +2.9,eq,0.87,True,True,True,0.981,True,True,2.6,0.3,-22.6
+sox,check,Girls Under Glass - We Feel Alright,v3-compression,compression,,14.8 dB 2.0:1,,,False,False,False,0.623,True,True,,,
+ffmpeg,check,Girls Under Glass - We Feel Alright,v3-compression,compression,,14.8 dB 2.0:1,compression,0.76,True,True,True,0.961,True,True,,,-26.0
+audacity,check,Girls Under Glass - We Feel Alright,v3-compression,compression,,14.8 dB 2.0:1,,,False,False,False,0.915,True,True,,,-43.7
+sox,check,Girls Under Glass - We Feel Alright,v3-reverb,reverb,,0.46,reverb,0.80,True,True,True,0.999,True,True,,,
+ffmpeg,check,Girls Under Glass - We Feel Alright,v3-reverb,reverb,,0.46,,,False,False,False,1.0,True,True,,,-3.4
+audacity,check,Girls Under Glass - We Feel Alright,v3-reverb,reverb,,0.46,reverb,0.91,True,True,True,0.998,True,True,,,-10.9
+sox,check,Girls Under Glass - We Feel Alright,v3-tempo,tempo,,1.032,tempo,0.86,True,True,True,0.606,True,True,1.0321,0.01,
+ffmpeg,check,Girls Under Glass - We Feel Alright,v3-tempo,tempo,,1.032,tempo,0.79,True,True,True,0.177,True,True,1.0319,0.01,-0.0
+audacity,check,Girls Under Glass - We Feel Alright,v3-tempo,tempo,,1.032,tempo,0.84,True,True,True,0.83,True,True,1.0321,0.01,-0.3
+sox,check,Girls Under Glass - We Feel Alright,v3-pitch,pitch,,-1,pitch,0.85,True,True,True,0.935,True,True,-1.01,0.01,
+ffmpeg,check,Girls Under Glass - We Feel Alright,v3-pitch,pitch,,-1,pitch,0.91,True,True,True,0.718,True,True,-1.01,0.01,-0.0
+audacity,check,Girls Under Glass - We Feel Alright,v3-pitch,pitch,,-1,pitch,0.90,True,True,True,0.985,True,True,-1.01,0.01,0.0
+sox,check,Louis Cressy Band - Good Time,v3-stem-gain,stem_gain,drums,-2.6,stem_gain:drums,0.89,True,True,True,0.985,True,True,-2.7,0.1,
+ffmpeg,check,Louis Cressy Band - Good Time,v3-stem-gain,stem_gain,drums,-2.6,stem_gain:drums,0.89,True,True,True,0.985,True,True,-2.7,0.1,-110.5
+audacity,check,Louis Cressy Band - Good Time,v3-stem-gain,stem_gain,drums,-2.6,stem_gain:drums,0.91,True,True,True,0.979,True,True,-2.7,0.1,-52.3
+sox,check,Louis Cressy Band - Good Time,v3-stem-reverb,stem_reverb,drums,0.81,stem_reverb:drums,0.63,True,True,True,0.999,True,True,,,
+ffmpeg,check,Louis Cressy Band - Good Time,v3-stem-reverb,stem_reverb,drums,0.81,,,False,False,False,1.0,True,True,,,-9.7
+audacity,check,Louis Cressy Band - Good Time,v3-stem-reverb,stem_reverb,drums,0.81,,,False,False,False,1.0,True,True,,,-15.6
+sox,check,Louis Cressy Band - Good Time,v3-stem-eq,stem_eq,drums,bass -8.8,stem_eq:drums,0.85,True,True,True,1.0,True,True,-5.4,3.4,
+ffmpeg,check,Louis Cressy Band - Good Time,v3-stem-eq,stem_eq,drums,bass -8.8,stem_eq:drums,0.86,True,True,True,1.0,True,True,-7.3,1.5,-25.2
+audacity,check,Louis Cressy Band - Good Time,v3-stem-eq,stem_eq,drums,bass -8.8,stem_eq:drums,0.85,True,True,True,1.0,True,True,-5.6,3.2,-16.4
+sox,check,Louis Cressy Band - Good Time,v3-gain,gain,,3.4,gain,1.00,True,True,True,0.957,True,True,3.4,0.0,
+ffmpeg,check,Louis Cressy Band - Good Time,v3-gain,gain,,3.4,gain,1.00,True,True,True,0.967,True,True,3.4,0.0,-115.2
+audacity,check,Louis Cressy Band - Good Time,v3-gain,gain,,3.4,gain,1.00,True,True,True,0.97,True,True,3.4,0.0,-56.5
+sox,check,Louis Cressy Band - Good Time,v3-eq,eq,,treble +3.0,eq,0.81,True,True,True,0.944,True,True,2.1,0.9,
+ffmpeg,check,Louis Cressy Band - Good Time,v3-eq,eq,,treble +3.0,eq,0.80,True,True,True,0.967,True,True,2.6,0.4,-34.4
+audacity,check,Louis Cressy Band - Good Time,v3-eq,eq,,treble +3.0,eq,0.83,True,True,True,0.947,True,True,2.1,0.9,-29.9
+sox,check,Louis Cressy Band - Good Time,v3-compression,compression,,12.9 dB 2.9:1,,,False,False,False,0.975,True,True,,,
+ffmpeg,check,Louis Cressy Band - Good Time,v3-compression,compression,,12.9 dB 2.9:1,compression,0.84,True,True,True,0.999,True,True,,,-19.5
+audacity,check,Louis Cressy Band - Good Time,v3-compression,compression,,12.9 dB 2.9:1,,,False,False,False,0.975,True,True,,,-35.3
+sox,check,Louis Cressy Band - Good Time,v3-reverb,reverb,,0.61,reverb,0.74,True,True,True,1.0,True,True,,,
+ffmpeg,check,Louis Cressy Band - Good Time,v3-reverb,reverb,,0.61,,,False,False,False,1.0,True,True,,,-5.5
+audacity,check,Louis Cressy Band - Good Time,v3-reverb,reverb,,0.61,reverb,0.71,True,True,True,1.0,True,True,,,-12.3
+sox,check,Louis Cressy Band - Good Time,v3-tempo,tempo,,1.03,tempo,0.77,True,True,True,0.364,True,True,1.03,0.0,
+ffmpeg,check,Louis Cressy Band - Good Time,v3-tempo,tempo,,1.03,tempo,0.74,True,True,True,0.308,True,True,1.03,0.0,-0.1
+audacity,check,Louis Cressy Band - Good Time,v3-tempo,tempo,,1.03,tempo,0.79,True,True,True,0.489,True,True,1.03,0.0,-0.0
+sox,check,Louis Cressy Band - Good Time,v3-pitch,pitch,,2,pitch,1.00,True,True,True,0.999,True,True,2.0,0.0,
+ffmpeg,check,Louis Cressy Band - Good Time,v3-pitch,pitch,,2,pitch,1.00,True,True,True,1.0,True,True,2.0,0.0,-0.1
+audacity,check,Louis Cressy Band - Good Time,v3-pitch,pitch,,2,pitch,1.00,True,True,True,0.997,True,True,2.0,0.0,0.0
+sox,check,Moosmusic - Big Dummy Shake,v3-stem-gain,stem_gain,vocals,4.8,stem_gain:vocals,0.90,True,True,True,0.997,True,True,5.1,0.3,
+ffmpeg,check,Moosmusic - Big Dummy Shake,v3-stem-gain,stem_gain,vocals,4.8,stem_gain:vocals,0.90,True,True,True,0.997,True,True,5.1,0.3,-114.7
+audacity,check,Moosmusic - Big Dummy Shake,v3-stem-gain,stem_gain,vocals,4.8,stem_gain:vocals,0.90,True,True,True,0.997,True,True,5.1,0.3,-58.6
+sox,check,Moosmusic - Big Dummy Shake,v3-stem-reverb,stem_reverb,vocals,0.67,stem_reverb:vocals,0.95,True,True,True,0.793,True,True,,,
+ffmpeg,check,Moosmusic - Big Dummy Shake,v3-stem-reverb,stem_reverb,vocals,0.67,,,False,False,False,0.967,True,True,,,-13.8
+audacity,check,Moosmusic - Big Dummy Shake,v3-stem-reverb,stem_reverb,vocals,0.67,stem_reverb:vocals,0.99,True,True,True,0.948,True,True,,,-17.2
+sox,check,Moosmusic - Big Dummy Shake,v3-stem-eq,stem_eq,vocals,treble -8.8,,,False,False,False,0.527,True,True,,,
+ffmpeg,check,Moosmusic - Big Dummy Shake,v3-stem-eq,stem_eq,vocals,treble -8.8,,,False,False,False,0.359,True,False,,,-30.7
+audacity,check,Moosmusic - Big Dummy Shake,v3-stem-eq,stem_eq,vocals,treble -8.8,,,False,False,False,0.493,True,False,,,-22.0
+sox,check,Moosmusic - Big Dummy Shake,v3-gain,gain,,-2.4,gain,0.99,True,True,True,0.849,True,True,-2.4,0.0,
+ffmpeg,check,Moosmusic - Big Dummy Shake,v3-gain,gain,,-2.4,gain,0.99,True,True,True,0.836,True,True,-2.4,0.0,-116.3
+audacity,check,Moosmusic - Big Dummy Shake,v3-gain,gain,,-2.4,gain,0.98,True,True,True,0.911,True,True,-2.4,0.0,-54.7
+sox,check,Moosmusic - Big Dummy Shake,v3-eq,eq,,bass -4.2,eq,0.98,True,True,True,1.0,True,True,-3.3,0.9,
+ffmpeg,check,Moosmusic - Big Dummy Shake,v3-eq,eq,,bass -4.2,eq,0.99,True,True,True,1.0,True,True,-4.1,0.1,-25.3
+audacity,check,Moosmusic - Big Dummy Shake,v3-eq,eq,,bass -4.2,eq,0.99,True,True,True,1.0,True,True,-3.3,0.9,-16.6
+sox,check,Moosmusic - Big Dummy Shake,v3-compression,compression,,13.1 dB 5.0:1,compression,0.57,True,True,True,0.971,True,True,,,
+ffmpeg,check,Moosmusic - Big Dummy Shake,v3-compression,compression,,13.1 dB 5.0:1,compression,0.90,True,True,True,0.997,True,True,,,-21.3
+audacity,check,Moosmusic - Big Dummy Shake,v3-compression,compression,,13.1 dB 5.0:1,,,False,False,False,0.978,True,True,,,-37.6
+sox,check,Moosmusic - Big Dummy Shake,v3-reverb,reverb,,0.59,reverb,0.89,True,True,True,0.997,True,True,,,
+ffmpeg,check,Moosmusic - Big Dummy Shake,v3-reverb,reverb,,0.59,,,False,False,False,1.0,True,True,,,-5.3
+audacity,check,Moosmusic - Big Dummy Shake,v3-reverb,reverb,,0.59,reverb; stem_reverb:other,0.96; 0.52,True,False,True,1.0,True,True,,,-11.4
+sox,check,Moosmusic - Big Dummy Shake,v3-tempo,tempo,,1.165,tempo,1.00,True,True,True,0.988,True,True,1.1649,0.009,
+ffmpeg,check,Moosmusic - Big Dummy Shake,v3-tempo,tempo,,1.165,tempo,1.00,True,True,True,0.989,True,True,1.1651,0.009,-0.0
+audacity,check,Moosmusic - Big Dummy Shake,v3-tempo,tempo,,1.165,tempo,1.00,True,True,True,0.983,True,True,1.1649,0.009,0.0
+sox,check,Moosmusic - Big Dummy Shake,v3-pitch,pitch,,3,pitch,1.00,True,True,True,1.0,True,True,3.0,0.0,
+ffmpeg,check,Moosmusic - Big Dummy Shake,v3-pitch,pitch,,3,pitch,1.00,True,True,True,1.0,True,True,3.0,0.0,-0.0
+audacity,check,Moosmusic - Big Dummy Shake,v3-pitch,pitch,,3,pitch,1.00,True,True,True,1.0,True,True,3.0,0.0,-0.0
+sox,check,PR - Happy Daze,v3-stem-gain,stem_gain,other,-2.2,stem_gain:other,0.59,True,True,True,0.85,True,True,-2.2,0.0,
+ffmpeg,check,PR - Happy Daze,v3-stem-gain,stem_gain,other,-2.2,stem_gain:other,0.59,True,True,True,0.848,True,True,-2.2,0.0,-115.3
+audacity,check,PR - Happy Daze,v3-stem-gain,stem_gain,other,-2.2,stem_gain:other,0.55,True,True,True,0.864,True,True,-2.2,0.0,-57.8
+sox,check,PR - Happy Daze,v3-stem-reverb,stem_reverb,drums,0.42,reverb,0.88,False,False,True,1.0,True,True,,,
+ffmpeg,check,PR - Happy Daze,v3-stem-reverb,stem_reverb,drums,0.42,stem_removed:bass; stem_added:vocals; gain,1.00; 0.93; 0.74,False,False,True,1.0,True,True,,,-3.8
+audacity,check,PR - Happy Daze,v3-stem-reverb,stem_reverb,drums,0.42,reverb,0.99,False,False,True,1.0,True,True,,,-12.0
+sox,check,PR - Happy Daze,v3-stem-eq,stem_eq,vocals,bass +4.7,,,False,False,False,0.094,True,False,,,
+ffmpeg,check,PR - Happy Daze,v3-stem-eq,stem_eq,vocals,bass +4.7,,,False,False,False,0.04,True,False,,,-49.2
+audacity,check,PR - Happy Daze,v3-stem-eq,stem_eq,vocals,bass +4.7,,,False,False,False,0.098,True,False,,,-39.3
+sox,check,PR - Happy Daze,v3-gain,gain,,3.1,gain,1.00,True,True,True,0.939,True,True,3.1,0.0,
+ffmpeg,check,PR - Happy Daze,v3-gain,gain,,3.1,gain,1.00,True,True,True,0.94,True,True,3.1,0.0,-119.8
+audacity,check,PR - Happy Daze,v3-gain,gain,,3.1,gain,1.00,True,True,True,0.945,True,True,3.1,0.0,-61.0
+sox,check,PR - Happy Daze,v3-eq,eq,,treble -3.3,stem_reverb:other; eq,0.93; 0.85,True,False,True,0.483,True,True,-2.6,0.7,
+ffmpeg,check,PR - Happy Daze,v3-eq,eq,,treble -3.3,stem_reverb:other; eq,0.96; 0.93,True,False,True,0.688,True,True,-3.1,0.2,-37.8
+audacity,check,PR - Happy Daze,v3-eq,eq,,treble -3.3,stem_reverb:other; eq,0.97; 0.85,True,False,True,0.512,True,True,-2.6,0.7,-33.8
+sox,check,PR - Happy Daze,v3-compression,compression,,21.9 dB 3.5:1,,,False,False,False,1.0,True,True,,,
+ffmpeg,check,PR - Happy Daze,v3-compression,compression,,21.9 dB 3.5:1,stem_added:vocals,0.86,False,False,True,1.0,True,True,,,-16.8
+audacity,check,PR - Happy Daze,v3-compression,compression,,21.9 dB 3.5:1,,,False,False,False,1.0,True,True,,,-30.1
+sox,check,PR - Happy Daze,v3-reverb,reverb,,0.55,reverb,1.00,True,True,True,1.0,True,True,,,
+ffmpeg,check,PR - Happy Daze,v3-reverb,reverb,,0.55,stem_removed:bass; stem_added:vocals; gain,0.95; 0.89; 0.69,False,False,True,1.0,True,True,,,-4.4
+audacity,check,PR - Happy Daze,v3-reverb,reverb,,0.55,reverb,1.00,True,True,True,1.0,True,True,,,-12.3
+sox,check,PR - Happy Daze,v3-tempo,tempo,,1.193,tempo,1.00,True,True,True,0.999,True,True,1.1929,0.008,
+ffmpeg,check,PR - Happy Daze,v3-tempo,tempo,,1.193,tempo,1.00,True,True,True,1.0,True,True,1.1926,0.034,-0.0
+audacity,check,PR - Happy Daze,v3-tempo,tempo,,1.193,tempo,1.00,True,True,True,0.999,True,True,1.1931,0.008,-0.1
+sox,check,PR - Happy Daze,v3-pitch,pitch,,-2,pitch,1.00,True,True,True,1.0,True,True,-2.01,0.01,
+ffmpeg,check,PR - Happy Daze,v3-pitch,pitch,,-2,pitch,1.00,True,True,True,1.0,True,True,-1.99,0.01,-0.1
+audacity,check,PR - Happy Daze,v3-pitch,pitch,,-2,pitch,1.00,True,True,True,1.0,True,True,-2.0,0.0,-0.1
+sox,check,PR - Oh No,v3-stem-gain,stem_gain,bass,5.9,,,False,False,False,1.0,True,True,,,
+ffmpeg,check,PR - Oh No,v3-stem-gain,stem_gain,bass,5.9,,,False,False,False,1.0,True,True,,,-116.1
+audacity,check,PR - Oh No,v3-stem-gain,stem_gain,bass,5.9,,,False,False,False,1.0,True,True,,,-58.5
+sox,check,PR - Oh No,v3-stem-reverb,stem_reverb,drums,0.84,reverb,0.93,False,False,True,1.0,True,True,,,
+ffmpeg,check,PR - Oh No,v3-stem-reverb,stem_reverb,drums,0.84,reverb,1.00,False,False,True,1.0,True,True,,,-5.7
+audacity,check,PR - Oh No,v3-stem-reverb,stem_reverb,drums,0.84,reverb,1.00,False,False,True,1.0,True,True,,,-11.7
+sox,check,PR - Oh No,v3-stem-eq,stem_eq,drums,treble +7.6,eq; stem_eq:drums,0.90; 0.87,True,False,True,1.0,True,True,6.2,1.4,
+ffmpeg,check,PR - Oh No,v3-stem-eq,stem_eq,drums,treble +7.6,eq; stem_eq:drums,0.93; 0.91,True,False,True,1.0,True,True,7.1,0.5,-25.6
+audacity,check,PR - Oh No,v3-stem-eq,stem_eq,drums,treble +7.6,eq; stem_eq:drums,0.93; 0.86,True,False,True,1.0,True,True,6.2,1.4,-22.6
+sox,check,PR - Oh No,v3-gain,gain,,3.5,gain,1.00,True,True,True,0.973,True,True,3.5,0.0,
+ffmpeg,check,PR - Oh No,v3-gain,gain,,3.5,gain,1.00,True,True,True,0.966,True,True,3.5,0.0,-119.2
+audacity,check,PR - Oh No,v3-gain,gain,,3.5,gain,1.00,True,True,True,0.97,True,True,3.5,0.0,-60.6
+sox,check,PR - Oh No,v3-eq,eq,,treble -4.5,eq; stem_eq:drums,0.95; 0.60,True,False,True,0.784,True,True,-4.1,0.4,
+ffmpeg,check,PR - Oh No,v3-eq,eq,,treble -4.5,eq,0.98,True,True,True,0.967,True,True,-4.4,0.1,-35.0
+audacity,check,PR - Oh No,v3-eq,eq,,treble -4.5,eq; stem_eq:drums,0.95; 0.65,True,False,True,0.746,True,True,-4.0,0.5,-30.9
+sox,check,PR - Oh No,v3-compression,compression,,18.5 dB 4.8:1,compression,0.95,True,True,True,1.0,True,True,,,
+ffmpeg,check,PR - Oh No,v3-compression,compression,,18.5 dB 4.8:1,compression,0.93,True,True,True,1.0,True,True,,,-15.8
+audacity,check,PR - Oh No,v3-compression,compression,,18.5 dB 4.8:1,compression,0.93,True,True,True,1.0,True,True,,,-30.4
+sox,check,PR - Oh No,v3-reverb,reverb,,0.43,reverb,0.98,True,True,True,1.0,True,True,,,
+ffmpeg,check,PR - Oh No,v3-reverb,reverb,,0.43,reverb,0.99,True,True,True,1.0,True,True,,,-2.3
+audacity,check,PR - Oh No,v3-reverb,reverb,,0.43,reverb,1.00,True,True,True,1.0,True,True,,,-9.5
+sox,check,PR - Oh No,v3-tempo,tempo,,0.848,tempo,1.00,True,True,True,1.0,True,True,0.848,0.0,
+ffmpeg,check,PR - Oh No,v3-tempo,tempo,,0.848,tempo,1.00,True,True,True,1.0,True,True,0.8478,0.024,-0.1
+audacity,check,PR - Oh No,v3-tempo,tempo,,0.848,tempo,1.00,True,True,True,1.0,True,True,0.848,0.0,-0.1
+sox,check,PR - Oh No,v3-pitch,pitch,,4,pitch,1.00,True,True,True,1.0,True,True,4.01,0.01,
+ffmpeg,check,PR - Oh No,v3-pitch,pitch,,4,pitch; stem_removed:vocals; part_replaced,1.00; 0.63; 0.57,True,False,True,1.0,True,True,4.0,0.0,-0.0
+audacity,check,PR - Oh No,v3-pitch,pitch,,4,pitch,1.00,True,True,True,1.0,True,True,4.0,0.0,-0.0
+sox,check,Secretariat - Over The Top,v3-stem-gain,stem_gain,bass,3.8,stem_gain:bass,0.78,True,True,True,0.997,True,True,3.8,0.0,
+ffmpeg,check,Secretariat - Over The Top,v3-stem-gain,stem_gain,bass,3.8,stem_gain:bass,0.78,True,True,True,0.997,True,True,3.8,0.0,-115.1
+audacity,check,Secretariat - Over The Top,v3-stem-gain,stem_gain,bass,3.8,stem_gain:bass,0.72,True,True,True,0.997,True,True,3.8,0.0,-58.2
+sox,check,Secretariat - Over The Top,v3-stem-reverb,stem_reverb,other,0.81,,,False,False,False,0.62,True,True,,,
+ffmpeg,check,Secretariat - Over The Top,v3-stem-reverb,stem_reverb,other,0.81,,,False,False,False,0.732,True,True,,,-13.0
+audacity,check,Secretariat - Over The Top,v3-stem-reverb,stem_reverb,other,0.81,,,False,False,False,0.933,True,True,,,-17.5
+sox,check,Secretariat - Over The Top,v3-stem-eq,stem_eq,vocals,bass -5.4,stem_eq:vocals,0.52,True,True,True,0.24,True,True,-1.6,3.8,
+ffmpeg,check,Secretariat - Over The Top,v3-stem-eq,stem_eq,vocals,bass -5.4,,,False,False,False,0.101,True,False,,,-33.0
+audacity,check,Secretariat - Over The Top,v3-stem-eq,stem_eq,vocals,bass -5.4,,,False,False,False,0.345,True,False,,,-23.9
+sox,check,Secretariat - Over The Top,v3-gain,gain,,-3.0,gain,1.00,True,True,True,0.944,True,True,-3.0,0.0,
+ffmpeg,check,Secretariat - Over The Top,v3-gain,gain,,-3.0,gain,1.00,True,True,True,0.91,True,True,-3.0,0.0,-115.3
+audacity,check,Secretariat - Over The Top,v3-gain,gain,,-3.0,gain,0.99,True,True,True,0.973,True,True,-3.0,0.0,-53.4
+sox,check,Secretariat - Over The Top,v3-eq,eq,,mid +3.0,eq,0.87,True,True,True,0.982,True,True,2.7,0.3,
+ffmpeg,check,Secretariat - Over The Top,v3-eq,eq,,mid +3.0,eq,0.87,True,True,True,0.982,True,True,2.7,0.3,-116.0
+audacity,check,Secretariat - Over The Top,v3-eq,eq,,mid +3.0,eq,0.88,True,True,True,0.98,True,True,2.7,0.3,-22.6
+sox,check,Secretariat - Over The Top,v3-compression,compression,,21.9 dB 2.5:1,compression,0.77,True,True,True,1.0,True,True,,,
+ffmpeg,check,Secretariat - Over The Top,v3-compression,compression,,21.9 dB 2.5:1,compression,0.85,True,True,True,1.0,True,True,,,-23.1
+audacity,check,Secretariat - Over The Top,v3-compression,compression,,21.9 dB 2.5:1,compression,0.85,True,True,True,1.0,True,True,,,-34.1
+sox,check,Secretariat - Over The Top,v3-reverb,reverb,,0.45,,,False,False,False,0.998,True,True,,,
+ffmpeg,check,Secretariat - Over The Top,v3-reverb,reverb,,0.45,,,False,False,False,1.0,True,True,,,-6.7
+audacity,check,Secretariat - Over The Top,v3-reverb,reverb,,0.45,,,False,False,False,0.999,True,True,,,-13.5
+sox,check,Secretariat - Over The Top,v3-tempo,tempo,,0.896,tempo,1.00,True,True,True,0.998,True,True,0.896,0.0,
+ffmpeg,check,Secretariat - Over The Top,v3-tempo,tempo,,0.896,tempo,1.00,True,True,True,1.0,True,True,0.896,0.0,-0.1
+audacity,check,Secretariat - Over The Top,v3-tempo,tempo,,0.896,tempo,1.00,True,True,True,0.999,True,True,0.896,0.0,-0.0
+sox,check,Secretariat - Over The Top,v3-pitch,pitch,,-2,pitch,1.00,True,True,True,1.0,True,True,-2.0,0.0,
+ffmpeg,check,Secretariat - Over The Top,v3-pitch,pitch,,-2,pitch,0.99,True,True,True,1.0,True,True,-2.0,0.0,-0.1
+audacity,check,Secretariat - Over The Top,v3-pitch,pitch,,-2,pitch,0.99,True,True,True,1.0,True,True,-2.0,0.0,-0.0
+sox,check,Side Effects Project - Sing With Me,v3-stem-gain,stem_gain,drums,-4.1,stem_gain:drums,0.90,True,True,True,1.0,True,True,-4.4,0.3,
+ffmpeg,check,Side Effects Project - Sing With Me,v3-stem-gain,stem_gain,drums,-4.1,stem_gain:drums,0.91,True,True,True,1.0,True,True,-4.4,0.3,-110.6
+audacity,check,Side Effects Project - Sing With Me,v3-stem-gain,stem_gain,drums,-4.1,stem_gain:drums,0.92,True,True,True,1.0,True,True,-4.4,0.3,-52.4
+sox,check,Side Effects Project - Sing With Me,v3-stem-reverb,stem_reverb,drums,0.59,reverb,0.72,False,False,True,1.0,True,True,,,
+ffmpeg,check,Side Effects Project - Sing With Me,v3-stem-reverb,stem_reverb,drums,0.59,stem_added:other,0.98,False,False,True,1.0,True,True,,,-4.3
+audacity,check,Side Effects Project - Sing With Me,v3-stem-reverb,stem_reverb,drums,0.59,reverb,0.97,False,False,True,1.0,True,True,,,-10.7
+sox,check,Side Effects Project - Sing With Me,v3-stem-eq,stem_eq,vocals,mid -4.6,stem_eq:vocals,0.97,True,True,True,0.905,True,True,-4.0,0.6,
+ffmpeg,check,Side Effects Project - Sing With Me,v3-stem-eq,stem_eq,vocals,mid -4.6,stem_eq:vocals,0.97,True,True,True,0.905,True,True,-4.0,0.6,-111.1
+audacity,check,Side Effects Project - Sing With Me,v3-stem-eq,stem_eq,vocals,mid -4.6,stem_eq:vocals,0.92,True,True,True,0.92,True,True,-3.9,0.7,-20.7
+sox,check,Side Effects Project - Sing With Me,v3-gain,gain,,-2.8,gain,1.00,True,True,True,0.917,True,True,-2.8,0.0,
+ffmpeg,check,Side Effects Project - Sing With Me,v3-gain,gain,,-2.8,gain,1.00,True,True,True,0.893,True,True,-2.8,0.0,-113.2
+audacity,check,Side Effects Project - Sing With Me,v3-gain,gain,,-2.8,gain,0.99,True,True,True,0.955,True,True,-2.8,0.0,-51.4
+sox,check,Side Effects Project - Sing With Me,v3-eq,eq,,treble +2.0,,,False,False,False,0.769,True,True,,,
+ffmpeg,check,Side Effects Project - Sing With Me,v3-eq,eq,,treble +2.0,eq,0.54,True,True,True,0.794,True,True,1.8,0.2,-39.2
+audacity,check,Side Effects Project - Sing With Me,v3-eq,eq,,treble +2.0,eq,0.54,True,True,True,0.821,True,True,1.5,0.5,-34.1
+sox,check,Side Effects Project - Sing With Me,v3-compression,compression,,19.1 dB 2.4:1,compression,0.80,True,True,True,1.0,True,True,,,
+ffmpeg,check,Side Effects Project - Sing With Me,v3-compression,compression,,19.1 dB 2.4:1,compression; gain,0.96; 0.54,True,False,True,1.0,True,True,,,-18.4
+audacity,check,Side Effects Project - Sing With Me,v3-compression,compression,,19.1 dB 2.4:1,compression,0.82,True,True,True,1.0,True,True,,,-33.2
+sox,check,Side Effects Project - Sing With Me,v3-reverb,reverb,,0.55,reverb,1.00,True,True,True,1.0,True,True,,,
+ffmpeg,check,Side Effects Project - Sing With Me,v3-reverb,reverb,,0.55,stem_added:other,0.98,False,False,True,1.0,True,True,,,-3.1
+audacity,check,Side Effects Project - Sing With Me,v3-reverb,reverb,,0.55,reverb,0.99,True,True,True,1.0,True,True,,,-9.4
+sox,check,Side Effects Project - Sing With Me,v3-tempo,tempo,,0.914,tempo,0.99,True,True,True,0.977,True,True,0.914,0.0,
+ffmpeg,check,Side Effects Project - Sing With Me,v3-tempo,tempo,,0.914,tempo,1.00,True,True,True,0.992,True,True,0.914,0.0,-0.2
+audacity,check,Side Effects Project - Sing With Me,v3-tempo,tempo,,0.914,tempo,0.99,True,True,True,0.987,True,True,0.9141,0.011,-0.1
+sox,check,Side Effects Project - Sing With Me,v3-pitch,pitch,,4,pitch,1.00,True,True,True,1.0,True,True,4.0,0.0,
+ffmpeg,check,Side Effects Project - Sing With Me,v3-pitch,pitch,,4,pitch,1.00,True,True,True,1.0,True,True,4.01,0.01,-0.0
+audacity,check,Side Effects Project - Sing With Me,v3-pitch,pitch,,4,pitch,1.00,True,True,True,1.0,True,True,4.01,0.01,-0.0
+sox,check,Skelpolu - Resurrection,v3-stem-gain,stem_gain,bass,4.2,stem_gain:bass,0.77,True,True,True,1.0,True,True,4.2,0.0,
+ffmpeg,check,Skelpolu - Resurrection,v3-stem-gain,stem_gain,bass,4.2,stem_gain:bass,0.77,True,True,True,1.0,True,True,4.2,0.0,-117.4
+audacity,check,Skelpolu - Resurrection,v3-stem-gain,stem_gain,bass,4.2,stem_gain:bass,0.75,True,True,True,1.0,True,True,4.2,0.0,-61.0
+sox,check,Skelpolu - Resurrection,v3-stem-reverb,stem_reverb,drums,0.68,,,False,False,False,1.0,True,True,,,
+ffmpeg,check,Skelpolu - Resurrection,v3-stem-reverb,stem_reverb,drums,0.68,,,False,False,False,1.0,True,True,,,-11.3
+audacity,check,Skelpolu - Resurrection,v3-stem-reverb,stem_reverb,drums,0.68,,,False,False,False,1.0,True,True,,,-18.4
+sox,check,Skelpolu - Resurrection,v3-stem-eq,stem_eq,other,mid -7.5,eq,0.79,False,False,True,0.999,True,True,,,
+ffmpeg,check,Skelpolu - Resurrection,v3-stem-eq,stem_eq,other,mid -7.5,eq,0.79,False,False,True,0.999,True,True,,,-115.0
+audacity,check,Skelpolu - Resurrection,v3-stem-eq,stem_eq,other,mid -7.5,eq,0.72,False,False,True,0.998,True,True,,,-23.0
+sox,check,Skelpolu - Resurrection,v3-gain,gain,,1.4,gain,0.84,True,True,True,0.375,True,True,1.4,0.0,
+ffmpeg,check,Skelpolu - Resurrection,v3-gain,gain,,1.4,gain,0.84,True,True,True,0.404,True,True,1.4,0.0,-119.4
+audacity,check,Skelpolu - Resurrection,v3-gain,gain,,1.4,gain,0.76,True,True,True,0.564,True,True,1.4,0.0,-59.7
+sox,check,Skelpolu - Resurrection,v3-eq,eq,,bass -4.5,eq,0.94,True,True,True,1.0,True,True,-3.6,0.9,
+ffmpeg,check,Skelpolu - Resurrection,v3-eq,eq,,bass -4.5,eq; stem_gain:bass,0.95; 0.55,True,False,True,1.0,True,True,-4.4,0.1,-24.4
+audacity,check,Skelpolu - Resurrection,v3-eq,eq,,bass -4.5,eq,0.95,True,True,True,1.0,True,True,-3.6,0.9,-15.5
+sox,check,Skelpolu - Resurrection,v3-compression,compression,,17.3 dB 4.6:1,compression,0.94,True,True,True,0.976,True,True,,,
+ffmpeg,check,Skelpolu - Resurrection,v3-compression,compression,,17.3 dB 4.6:1,compression,0.97,True,True,True,0.996,True,True,,,-23.9
+audacity,check,Skelpolu - Resurrection,v3-compression,compression,,17.3 dB 4.6:1,compression,0.95,True,True,True,0.973,True,True,,,-37.0
+sox,check,Skelpolu - Resurrection,v3-reverb,reverb,,0.82,reverb,0.79,True,True,True,1.0,True,True,,,
+ffmpeg,check,Skelpolu - Resurrection,v3-reverb,reverb,,0.82,reverb; stem_reverb:vocals,0.98; 0.56,True,False,True,1.0,True,True,,,-5.7
+audacity,check,Skelpolu - Resurrection,v3-reverb,reverb,,0.82,reverb,0.97,True,True,True,1.0,True,True,,,-11.1
+sox,check,Skelpolu - Resurrection,v3-tempo,tempo,,0.966,tempo,0.90,True,True,True,0.994,True,True,0.966,0.0,
+ffmpeg,check,Skelpolu - Resurrection,v3-tempo,tempo,,0.966,tempo,0.88,True,True,True,0.694,True,True,0.966,0.0,-0.2
+audacity,check,Skelpolu - Resurrection,v3-tempo,tempo,,0.966,tempo,0.86,True,True,True,0.298,True,True,0.9659,0.01,-0.0
+sox,check,Skelpolu - Resurrection,v3-pitch,pitch,,3,pitch,1.00,True,True,True,1.0,True,True,3.0,0.0,
+ffmpeg,check,Skelpolu - Resurrection,v3-pitch,pitch,,3,pitch,1.00,True,True,True,1.0,True,True,3.01,0.01,0.0
+audacity,check,Skelpolu - Resurrection,v3-pitch,pitch,,3,pitch,1.00,True,True,True,1.0,True,True,3.0,0.0,-0.1
+sox,check,Speak Softly - Like Horses,v3-stem-gain,stem_gain,bass,5.9,stem_gain:bass; stem_eq:bass,0.97; 0.57,True,False,True,0.985,True,True,5.8,0.1,
+ffmpeg,check,Speak Softly - Like Horses,v3-stem-gain,stem_gain,bass,5.9,stem_gain:bass; stem_eq:bass,0.97; 0.57,True,False,True,0.985,True,True,5.8,0.1,-112.0
+audacity,check,Speak Softly - Like Horses,v3-stem-gain,stem_gain,bass,5.9,stem_gain:bass,0.97,True,True,True,0.988,True,True,5.8,0.1,-52.9
+sox,check,Speak Softly - Like Horses,v3-stem-reverb,stem_reverb,drums,0.61,,,False,False,False,0.993,True,True,,,
+ffmpeg,check,Speak Softly - Like Horses,v3-stem-reverb,stem_reverb,drums,0.61,,,False,False,False,0.997,True,True,,,-12.6
+audacity,check,Speak Softly - Like Horses,v3-stem-reverb,stem_reverb,drums,0.61,,,False,False,False,1.0,True,True,,,-18.7
+sox,check,Speak Softly - Like Horses,v3-stem-eq,stem_eq,vocals,mid -8.6,,,False,False,False,0.915,True,True,,,
+ffmpeg,check,Speak Softly - Like Horses,v3-stem-eq,stem_eq,vocals,mid -8.6,,,False,False,False,0.915,True,True,,,-109.9
+audacity,check,Speak Softly - Like Horses,v3-stem-eq,stem_eq,vocals,mid -8.6,stem_eq:vocals,0.51,True,True,True,0.937,True,True,-4.0,4.6,-16.4
+sox,check,Speak Softly - Like Horses,v3-gain,gain,,-1.2,gain,0.75,True,True,True,0.287,True,True,-1.2,0.0,
+ffmpeg,check,Speak Softly - Like Horses,v3-gain,gain,,-1.2,gain,0.75,True,True,True,0.289,True,True,-1.2,0.0,-112.3
+audacity,check,Speak Softly - Like Horses,v3-gain,gain,,-1.2,gain,0.71,True,True,True,0.447,True,True,-1.2,0.0,-51.4
+sox,check,Speak Softly - Like Horses,v3-eq,eq,,treble -5.8,eq,0.93,True,True,True,0.954,True,True,-4.0,1.8,
+ffmpeg,check,Speak Softly - Like Horses,v3-eq,eq,,treble -5.8,eq,0.93,True,True,True,0.98,True,True,-4.9,0.9,-33.7
+audacity,check,Speak Softly - Like Horses,v3-eq,eq,,treble -5.8,eq,0.95,True,True,True,0.981,True,True,-4.0,1.8,-27.8
+sox,check,Speak Softly - Like Horses,v3-compression,compression,,14.8 dB 2.9:1,compression,0.93,True,True,True,0.999,True,True,,,
+ffmpeg,check,Speak Softly - Like Horses,v3-compression,compression,,14.8 dB 2.9:1,compression; stem_gain:bass,0.97; 0.62,True,False,True,1.0,True,True,,,-25.3
+audacity,check,Speak Softly - Like Horses,v3-compression,compression,,14.8 dB 2.9:1,compression,0.91,True,True,True,1.0,True,True,,,-35.1
+sox,check,Speak Softly - Like Horses,v3-reverb,reverb,,0.82,reverb,0.66,True,True,True,1.0,True,True,,,
+ffmpeg,check,Speak Softly - Like Horses,v3-reverb,reverb,,0.82,stem_reverb:other,0.66,False,False,True,1.0,True,True,,,-5.7
+audacity,check,Speak Softly - Like Horses,v3-reverb,reverb,,0.82,reverb,0.97,True,True,True,1.0,True,True,,,-10.7
+sox,check,Speak Softly - Like Horses,v3-tempo,tempo,,0.934,tempo,0.98,True,True,True,0.653,True,True,0.9341,0.011,
+ffmpeg,check,Speak Softly - Like Horses,v3-tempo,tempo,,0.934,tempo,0.98,True,True,True,0.925,True,True,0.934,0.0,0.1
+audacity,check,Speak Softly - Like Horses,v3-tempo,tempo,,0.934,tempo,0.98,True,True,True,0.597,True,True,0.934,0.0,0.1
+sox,check,Speak Softly - Like Horses,v3-pitch,pitch,,1,pitch,0.96,True,True,True,1.0,True,True,1.0,0.0,
+ffmpeg,check,Speak Softly - Like Horses,v3-pitch,pitch,,1,pitch,0.97,True,True,True,1.0,True,True,1.0,0.0,-0.1
+audacity,check,Speak Softly - Like Horses,v3-pitch,pitch,,1,pitch,0.96,True,True,True,1.0,True,True,1.0,0.0,-0.1
+sox,check,The Easton Ellises (Baumi) - SDRNR,v3-stem-gain,stem_gain,drums,4.6,stem_gain:drums,0.93,True,True,True,0.999,True,True,4.7,0.1,
+ffmpeg,check,The Easton Ellises (Baumi) - SDRNR,v3-stem-gain,stem_gain,drums,4.6,stem_gain:drums,0.93,True,True,True,0.999,True,True,4.7,0.1,-116.5
+audacity,check,The Easton Ellises (Baumi) - SDRNR,v3-stem-gain,stem_gain,drums,4.6,stem_gain:drums,0.92,True,True,True,0.999,True,True,4.7,0.1,-58.4
+sox,check,The Easton Ellises (Baumi) - SDRNR,v3-stem-reverb,stem_reverb,drums,0.57,,,False,False,False,1.0,True,True,,,
+ffmpeg,check,The Easton Ellises (Baumi) - SDRNR,v3-stem-reverb,stem_reverb,drums,0.57,reverb,0.99,False,False,True,1.0,True,True,,,-2.8
+audacity,check,The Easton Ellises (Baumi) - SDRNR,v3-stem-reverb,stem_reverb,drums,0.57,,,False,False,False,0.999,True,True,,,-10.1
+sox,check,The Easton Ellises (Baumi) - SDRNR,v3-stem-eq,stem_eq,bass,bass -6.9,,,False,False,False,0.991,True,True,,,
+ffmpeg,check,The Easton Ellises (Baumi) - SDRNR,v3-stem-eq,stem_eq,bass,bass -6.9,,,False,False,False,0.997,True,True,,,-29.4
+audacity,check,The Easton Ellises (Baumi) - SDRNR,v3-stem-eq,stem_eq,bass,bass -6.9,,,False,False,False,0.989,True,True,,,-20.6
+sox,check,The Easton Ellises (Baumi) - SDRNR,v3-gain,gain,,1.4,gain,0.85,True,True,True,0.351,True,True,1.4,0.0,
+ffmpeg,check,The Easton Ellises (Baumi) - SDRNR,v3-gain,gain,,1.4,gain,0.85,True,True,True,0.374,True,True,1.4,0.0,-116.5
+audacity,check,The Easton Ellises (Baumi) - SDRNR,v3-gain,gain,,1.4,gain,0.72,True,True,True,0.46,True,True,1.4,0.0,-56.9
+sox,check,The Easton Ellises (Baumi) - SDRNR,v3-eq,eq,,bass +2.1,eq,0.69,True,True,True,0.693,True,True,1.7,0.4,
+ffmpeg,check,The Easton Ellises (Baumi) - SDRNR,v3-eq,eq,,bass +2.1,eq,0.82,True,True,True,0.905,True,True,2.0,0.1,-32.1
+audacity,check,The Easton Ellises (Baumi) - SDRNR,v3-eq,eq,,bass +2.1,eq,0.75,True,True,True,0.676,True,True,1.7,0.4,-22.0
+sox,check,The Easton Ellises (Baumi) - SDRNR,v3-compression,compression,,20.0 dB 3.7:1,compression,0.92,True,True,True,0.996,True,True,,,
+ffmpeg,check,The Easton Ellises (Baumi) - SDRNR,v3-compression,compression,,20.0 dB 3.7:1,compression,0.97,True,True,True,1.0,True,True,,,-20.1
+audacity,check,The Easton Ellises (Baumi) - SDRNR,v3-compression,compression,,20.0 dB 3.7:1,compression,0.88,True,True,True,0.997,True,True,,,-34.2
+sox,check,The Easton Ellises (Baumi) - SDRNR,v3-reverb,reverb,,0.52,reverb,0.80,True,True,True,0.999,True,True,,,
+ffmpeg,check,The Easton Ellises (Baumi) - SDRNR,v3-reverb,reverb,,0.52,stem_reverb:other,0.56,False,False,True,1.0,True,True,,,-2.7
+audacity,check,The Easton Ellises (Baumi) - SDRNR,v3-reverb,reverb,,0.52,reverb,0.96,True,True,True,1.0,True,True,,,-8.5
+sox,check,The Easton Ellises (Baumi) - SDRNR,v3-tempo,tempo,,0.939,tempo,0.98,True,True,True,0.963,True,True,0.9389,0.011,
+ffmpeg,check,The Easton Ellises (Baumi) - SDRNR,v3-tempo,tempo,,0.939,tempo,0.98,True,True,True,0.947,True,True,0.9391,0.011,-0.2
+audacity,check,The Easton Ellises (Baumi) - SDRNR,v3-tempo,tempo,,0.939,tempo,0.98,True,True,True,0.985,True,True,0.9391,0.011,0.0
+sox,check,The Easton Ellises (Baumi) - SDRNR,v3-pitch,pitch,,2,pitch,1.00,True,True,True,1.0,True,True,1.99,0.01,
+ffmpeg,check,The Easton Ellises (Baumi) - SDRNR,v3-pitch,pitch,,2,pitch,1.00,True,True,True,1.0,True,True,2.0,0.0,-0.0
+audacity,check,The Easton Ellises (Baumi) - SDRNR,v3-pitch,pitch,,2,pitch,1.00,True,True,True,1.0,True,True,1.99,0.01,-0.1
+sox,check,The Mountaineering Club - Mallory,v3-stem-gain,stem_gain,other,-5.6,stem_gain:other,0.90,True,True,True,1.0,True,True,-5.7,0.1,
+ffmpeg,check,The Mountaineering Club - Mallory,v3-stem-gain,stem_gain,other,-5.6,stem_gain:other,0.90,True,True,True,1.0,True,True,-5.7,0.1,-112.7
+audacity,check,The Mountaineering Club - Mallory,v3-stem-gain,stem_gain,other,-5.6,stem_gain:other,0.86,True,True,True,1.0,True,True,-5.7,0.1,-54.5
+sox,check,The Mountaineering Club - Mallory,v3-stem-reverb,stem_reverb,other,0.73,stem_reverb:other,0.60,True,True,True,0.279,True,True,,,
+ffmpeg,check,The Mountaineering Club - Mallory,v3-stem-reverb,stem_reverb,other,0.73,,,False,False,False,0.387,True,False,,,-14.4
+audacity,check,The Mountaineering Club - Mallory,v3-stem-reverb,stem_reverb,other,0.73,stem_reverb:other,0.85,True,True,True,0.739,True,True,,,-18.9
+sox,check,The Mountaineering Club - Mallory,v3-stem-eq,stem_eq,vocals,mid -8.0,stem_eq:vocals,0.76,True,True,True,0.999,True,True,-6.5,1.5,
+ffmpeg,check,The Mountaineering Club - Mallory,v3-stem-eq,stem_eq,vocals,mid -8.0,stem_eq:vocals,0.76,True,True,True,0.999,True,True,-6.5,1.5,-111.5
+audacity,check,The Mountaineering Club - Mallory,v3-stem-eq,stem_eq,vocals,mid -8.0,stem_eq:vocals,0.78,True,True,True,0.998,True,True,-6.3,1.7,-18.3
+sox,check,The Mountaineering Club - Mallory,v3-gain,gain,,-1.8,gain,0.95,True,True,True,0.561,True,True,-1.8,0.0,
+ffmpeg,check,The Mountaineering Club - Mallory,v3-gain,gain,,-1.8,gain,0.95,True,True,True,0.54,True,True,-1.8,0.0,-114.5
+audacity,check,The Mountaineering Club - Mallory,v3-gain,gain,,-1.8,gain,0.90,True,True,True,0.616,True,True,-1.8,0.0,-53.2
+sox,check,The Mountaineering Club - Mallory,v3-eq,eq,,bass -4.0,eq,0.96,True,True,True,1.0,True,True,-2.6,1.4,
+ffmpeg,check,The Mountaineering Club - Mallory,v3-eq,eq,,bass -4.0,eq,0.98,True,True,True,1.0,True,True,-3.6,0.4,-24.4
+audacity,check,The Mountaineering Club - Mallory,v3-eq,eq,,bass -4.0,eq,0.95,True,True,True,1.0,True,True,-2.6,1.4,-15.8
+sox,check,The Mountaineering Club - Mallory,v3-compression,compression,,14.4 dB 3.0:1,compression,0.98,True,True,True,0.999,True,True,,,
+ffmpeg,check,The Mountaineering Club - Mallory,v3-compression,compression,,14.4 dB 3.0:1,compression,0.99,True,True,True,1.0,True,True,,,-23.7
+audacity,check,The Mountaineering Club - Mallory,v3-compression,compression,,14.4 dB 3.0:1,compression,0.98,True,True,True,1.0,True,True,,,-36.1
+sox,check,The Mountaineering Club - Mallory,v3-reverb,reverb,,0.48,reverb; stem_reverb:drums,0.91; 0.59,True,False,True,1.0,True,True,,,
+ffmpeg,check,The Mountaineering Club - Mallory,v3-reverb,reverb,,0.48,,,False,False,False,1.0,True,True,,,-4.4
+audacity,check,The Mountaineering Club - Mallory,v3-reverb,reverb,,0.48,reverb,0.93,True,True,True,1.0,True,True,,,-11.3
+sox,check,The Mountaineering Club - Mallory,v3-tempo,tempo,,0.853,tempo,1.00,True,True,True,1.0,True,True,0.8531,0.012,
+ffmpeg,check,The Mountaineering Club - Mallory,v3-tempo,tempo,,0.853,tempo,1.00,True,True,True,1.0,True,True,0.8531,0.012,-0.0
+audacity,check,The Mountaineering Club - Mallory,v3-tempo,tempo,,0.853,tempo,1.00,True,True,True,0.999,True,True,0.8531,0.012,-0.1
+sox,check,The Mountaineering Club - Mallory,v3-pitch,pitch,,4,pitch,1.00,True,True,True,1.0,True,True,4.0,0.0,
+ffmpeg,check,The Mountaineering Club - Mallory,v3-pitch,pitch,,4,pitch,1.00,True,True,True,1.0,True,True,4.0,0.0,-0.0
+audacity,check,The Mountaineering Club - Mallory,v3-pitch,pitch,,4,pitch,1.00,True,True,True,1.0,True,True,4.0,0.0,-0.0
+sox,check,Triviul feat. The Fiend - Widow,v3-stem-gain,stem_gain,bass,2.4,stem_gain:bass,0.81,True,True,True,0.796,True,True,2.4,0.0,
+ffmpeg,check,Triviul feat. The Fiend - Widow,v3-stem-gain,stem_gain,bass,2.4,stem_gain:bass,0.81,True,True,True,0.796,True,True,2.4,0.0,-111.7
+audacity,check,Triviul feat. The Fiend - Widow,v3-stem-gain,stem_gain,bass,2.4,stem_gain:bass,0.86,True,True,True,0.85,True,True,2.4,0.0,-54.8
+sox,check,Triviul feat. The Fiend - Widow,v3-stem-reverb,stem_reverb,other,0.74,stem_reverb:other,0.65,True,True,True,0.426,True,True,,,
+ffmpeg,check,Triviul feat. The Fiend - Widow,v3-stem-reverb,stem_reverb,other,0.74,stem_reverb:other,0.89,True,True,True,0.931,True,True,,,-16.9
+audacity,check,Triviul feat. The Fiend - Widow,v3-stem-reverb,stem_reverb,other,0.74,stem_reverb:other,0.78,True,True,True,0.743,True,True,,,-18.1
+sox,check,Triviul feat. The Fiend - Widow,v3-stem-eq,stem_eq,other,mid -8.5,stem_eq:other,0.95,True,True,True,0.987,True,True,-4.7,3.8,
+ffmpeg,check,Triviul feat. The Fiend - Widow,v3-stem-eq,stem_eq,other,mid -8.5,stem_eq:other,0.95,True,True,True,0.987,True,True,-4.7,3.8,-110.2
+audacity,check,Triviul feat. The Fiend - Widow,v3-stem-eq,stem_eq,other,mid -8.5,stem_eq:other,0.96,True,True,True,0.985,True,True,-4.6,3.9,-21.3
+sox,check,Triviul feat. The Fiend - Widow,v3-gain,gain,,-3.0,gain,1.00,True,True,True,0.926,True,True,-3.0,0.0,
+ffmpeg,check,Triviul feat. The Fiend - Widow,v3-gain,gain,,-3.0,gain,1.00,True,True,True,0.921,True,True,-3.0,0.0,-112.7
+audacity,check,Triviul feat. The Fiend - Widow,v3-gain,gain,,-3.0,gain,0.99,True,True,True,0.953,True,True,-3.0,0.0,-50.8
+sox,check,Triviul feat. The Fiend - Widow,v3-eq,eq,,treble -5.0,eq,0.98,True,True,True,0.955,True,True,-2.7,2.3,
+ffmpeg,check,Triviul feat. The Fiend - Widow,v3-eq,eq,,treble -5.0,eq,0.97,True,True,True,0.982,True,True,-3.0,2.0,-29.5
+audacity,check,Triviul feat. The Fiend - Widow,v3-eq,eq,,treble -5.0,eq,0.98,True,True,True,0.955,True,True,-2.7,2.3,-28.3
+sox,check,Triviul feat. The Fiend - Widow,v3-compression,compression,,12.5 dB 4.4:1,,,False,False,False,0.463,True,False,,,
+ffmpeg,check,Triviul feat. The Fiend - Widow,v3-compression,compression,,12.5 dB 4.4:1,,,False,False,False,0.925,True,True,,,-26.7
+audacity,check,Triviul feat. The Fiend - Widow,v3-compression,compression,,12.5 dB 4.4:1,,,False,False,False,0.83,True,True,,,-37.8
+sox,check,Triviul feat. The Fiend - Widow,v3-reverb,reverb,,0.6,reverb,0.93,True,True,True,1.0,True,True,,,
+ffmpeg,check,Triviul feat. The Fiend - Widow,v3-reverb,reverb,,0.6,,,False,False,False,1.0,True,True,,,-4.7
+audacity,check,Triviul feat. The Fiend - Widow,v3-reverb,reverb,,0.6,reverb,0.98,True,True,True,1.0,True,True,,,-10.6
+sox,check,Triviul feat. The Fiend - Widow,v3-tempo,tempo,,1.031,tempo,0.80,True,True,True,0.435,True,True,1.0311,0.01,
+ffmpeg,check,Triviul feat. The Fiend - Widow,v3-tempo,tempo,,1.031,tempo,0.79,True,True,True,0.239,True,True,1.0309,0.01,-0.0
+audacity,check,Triviul feat. The Fiend - Widow,v3-tempo,tempo,,1.031,tempo,0.79,True,True,True,0.352,True,True,1.031,0.0,-0.0
+sox,check,Triviul feat. The Fiend - Widow,v3-pitch,pitch,,2,pitch,1.00,True,True,True,0.998,True,True,1.99,0.01,
+ffmpeg,check,Triviul feat. The Fiend - Widow,v3-pitch,pitch,,2,pitch,1.00,True,True,True,0.998,True,True,2.01,0.01,-0.0
+audacity,check,Triviul feat. The Fiend - Widow,v3-pitch,pitch,,2,pitch,1.00,True,True,True,0.998,True,True,2.0,0.0,-0.0
+sox,check,Zeno - Signs,v3-stem-gain,stem_gain,drums,2.1,stem_gain:drums,0.80,True,True,True,0.55,True,True,2.4,0.3,
+ffmpeg,check,Zeno - Signs,v3-stem-gain,stem_gain,drums,2.1,stem_gain:drums,0.80,True,True,True,0.55,True,True,2.4,0.3,-113.2
+audacity,check,Zeno - Signs,v3-stem-gain,stem_gain,drums,2.1,stem_gain:drums,0.79,True,True,True,0.599,True,True,2.4,0.3,-56.1
+sox,check,Zeno - Signs,v3-stem-reverb,stem_reverb,vocals,0.58,,,False,False,False,0.148,True,False,,,
+ffmpeg,check,Zeno - Signs,v3-stem-reverb,stem_reverb,vocals,0.58,,,False,False,False,0.29,True,False,,,-15.1
+audacity,check,Zeno - Signs,v3-stem-reverb,stem_reverb,vocals,0.58,stem_reverb:vocals,0.71,True,True,True,0.257,True,True,,,-18.6
+sox,check,Zeno - Signs,v3-stem-eq,stem_eq,drums,treble +6.5,stem_eq:drums; eq,0.70; 0.56,True,False,True,1.0,True,True,6.9,0.4,
+ffmpeg,check,Zeno - Signs,v3-stem-eq,stem_eq,drums,treble +6.5,eq; stem_eq:drums,0.75; 0.57,True,False,True,1.0,True,True,7.7,1.2,-33.6
+audacity,check,Zeno - Signs,v3-stem-eq,stem_eq,drums,treble +6.5,eq; stem_eq:drums,0.70; 0.58,True,False,True,1.0,True,True,6.5,0.0,-26.1
+sox,check,Zeno - Signs,v3-gain,gain,,-4.8,gain,1.00,True,True,True,0.998,True,True,-4.8,0.0,
+ffmpeg,check,Zeno - Signs,v3-gain,gain,,-4.8,gain,1.00,True,True,True,0.998,True,True,-4.8,0.0,-113.2
+audacity,check,Zeno - Signs,v3-gain,gain,,-4.8,gain,1.00,True,True,True,0.999,True,True,-4.8,0.0,-50.5
+sox,check,Zeno - Signs,v3-eq,eq,,mid +4.4,eq,0.96,True,True,True,0.998,True,True,4.0,0.4,
+ffmpeg,check,Zeno - Signs,v3-eq,eq,,mid +4.4,eq,0.96,True,True,True,0.998,True,True,4.0,0.4,-114.6
+audacity,check,Zeno - Signs,v3-eq,eq,,mid +4.4,eq,0.99,True,True,True,0.999,True,True,3.9,0.5,-17.4
+sox,check,Zeno - Signs,v3-compression,compression,,15.9 dB 2.0:1,compression,0.56,True,True,True,0.981,True,True,,,
+ffmpeg,check,Zeno - Signs,v3-compression,compression,,15.9 dB 2.0:1,compression,0.95,True,True,True,0.999,True,True,,,-23.0
+audacity,check,Zeno - Signs,v3-compression,compression,,15.9 dB 2.0:1,,,False,False,False,0.986,True,True,,,-40.1
+sox,check,Zeno - Signs,v3-reverb,reverb,,0.82,,,False,False,False,1.0,True,True,,,
+ffmpeg,check,Zeno - Signs,v3-reverb,reverb,,0.82,,,False,False,False,1.0,True,True,,,-7.2
+audacity,check,Zeno - Signs,v3-reverb,reverb,,0.82,reverb,0.73,True,True,True,1.0,True,True,,,-10.6
+sox,check,Zeno - Signs,v3-tempo,tempo,,1.03,tempo,0.85,True,True,True,0.917,True,True,1.03,0.0,
+ffmpeg,check,Zeno - Signs,v3-tempo,tempo,,1.03,tempo,0.76,True,True,True,0.918,True,True,1.0298,0.019,-0.1
+audacity,check,Zeno - Signs,v3-tempo,tempo,,1.03,tempo,0.79,True,True,True,0.924,True,True,1.03,0.0,-0.0
+sox,check,Zeno - Signs,v3-pitch,pitch,,4,pitch,1.00,True,True,True,1.0,True,True,4.0,0.0,
+ffmpeg,check,Zeno - Signs,v3-pitch,pitch,,4,pitch,1.00,True,True,True,1.0,True,True,4.0,0.0,-0.0
+audacity,check,Zeno - Signs,v3-pitch,pitch,,4,pitch,1.00,True,True,True,1.0,True,True,4.0,0.0,-0.0
+sox,final,Angels In Amplifiers - I'm Alright,v3-stem-gain,stem_gain,other,-5.0,,,False,False,False,1.0,True,True,,,
+ffmpeg,final,Angels In Amplifiers - I'm Alright,v3-stem-gain,stem_gain,other,-5.0,,,False,False,False,1.0,True,True,,,-111.7
+audacity,final,Angels In Amplifiers - I'm Alright,v3-stem-gain,stem_gain,other,-5.0,,,False,False,False,1.0,True,True,,,-53.7
+sox,final,Angels In Amplifiers - I'm Alright,v3-stem-reverb,stem_reverb,other,0.72,,,False,False,False,0.563,True,True,,,
+ffmpeg,final,Angels In Amplifiers - I'm Alright,v3-stem-reverb,stem_reverb,other,0.72,,,False,False,False,0.592,True,True,,,-13.0
+audacity,final,Angels In Amplifiers - I'm Alright,v3-stem-reverb,stem_reverb,other,0.72,,,False,False,False,0.884,True,True,,,-16.9
+sox,final,Angels In Amplifiers - I'm Alright,v3-stem-eq,stem_eq,drums,treble -5.1,,,False,False,False,0.991,True,True,,,
+ffmpeg,final,Angels In Amplifiers - I'm Alright,v3-stem-eq,stem_eq,drums,treble -5.1,,,False,False,False,0.997,True,True,,,-41.0
+audacity,final,Angels In Amplifiers - I'm Alright,v3-stem-eq,stem_eq,drums,treble -5.1,stem_eq:drums,0.73,True,True,True,0.99,True,True,-3.5,1.6,-33.0
+sox,final,Angels In Amplifiers - I'm Alright,v3-gain,gain,,-4.4,gain,1.00,True,True,True,0.993,True,True,-4.4,0.0,
+ffmpeg,final,Angels In Amplifiers - I'm Alright,v3-gain,gain,,-4.4,gain,1.00,True,True,True,0.994,True,True,-4.4,0.0,-112.7
+audacity,final,Angels In Amplifiers - I'm Alright,v3-gain,gain,,-4.4,gain,1.00,True,True,True,0.997,True,True,-4.4,0.0,-50.1
+sox,final,Angels In Amplifiers - I'm Alright,v3-eq,eq,,treble -2.5,eq,0.89,True,True,True,0.344,True,True,-2.3,0.2,
+ffmpeg,final,Angels In Amplifiers - I'm Alright,v3-eq,eq,,treble -2.5,eq,0.87,True,True,True,0.581,True,True,-2.5,0.0,-38.2
+audacity,final,Angels In Amplifiers - I'm Alright,v3-eq,eq,,treble -2.5,eq,0.88,True,True,True,0.424,True,True,-2.3,0.2,-32.4
+sox,final,Angels In Amplifiers - I'm Alright,v3-compression,compression,,21.5 dB 3.2:1,compression,0.98,True,True,True,1.0,True,True,,,
+ffmpeg,final,Angels In Amplifiers - I'm Alright,v3-compression,compression,,21.5 dB 3.2:1,compression,0.99,True,True,True,1.0,True,True,,,-20.9
+audacity,final,Angels In Amplifiers - I'm Alright,v3-compression,compression,,21.5 dB 3.2:1,compression,0.96,True,True,True,0.999,True,True,,,-30.9
+sox,final,Angels In Amplifiers - I'm Alright,v3-reverb,reverb,,0.4,,,False,False,False,0.965,True,True,,,
+ffmpeg,final,Angels In Amplifiers - I'm Alright,v3-reverb,reverb,,0.4,,,False,False,False,1.0,True,True,,,-5.7
+audacity,final,Angels In Amplifiers - I'm Alright,v3-reverb,reverb,,0.4,reverb,0.72,True,True,True,0.978,True,True,,,-12.4
+sox,final,Angels In Amplifiers - I'm Alright,v3-tempo,tempo,,1.198,tempo,1.00,True,True,True,1.0,True,True,1.198,0.0,
+ffmpeg,final,Angels In Amplifiers - I'm Alright,v3-tempo,tempo,,1.198,tempo,1.00,True,True,True,0.999,True,True,1.1981,0.008,-0.0
+audacity,final,Angels In Amplifiers - I'm Alright,v3-tempo,tempo,,1.198,tempo,1.00,True,True,True,1.0,True,True,1.1978,0.017,-0.0
+sox,final,Angels In Amplifiers - I'm Alright,v3-pitch,pitch,,-3,pitch,1.00,True,True,True,1.0,True,True,-3.0,0.0,
+ffmpeg,final,Angels In Amplifiers - I'm Alright,v3-pitch,pitch,,-3,pitch,1.00,True,True,True,1.0,True,True,-3.0,0.0,-0.0
+audacity,final,Angels In Amplifiers - I'm Alright,v3-pitch,pitch,,-3,pitch,1.00,True,True,True,1.0,True,True,-3.0,0.0,-0.0
+sox,final,Ben Carrigan - We'll Talk About It All Tonight,v3-stem-gain,stem_gain,vocals,-4.9,stem_eq:vocals; stem_gain:vocals,0.55; 0.52,True,False,True,1.0,True,True,-5.9,1.0,
+ffmpeg,final,Ben Carrigan - We'll Talk About It All Tonight,v3-stem-gain,stem_gain,vocals,-4.9,stem_eq:vocals; stem_gain:vocals,0.55; 0.52,True,False,True,1.0,True,True,-5.9,1.0,-110.6
+audacity,final,Ben Carrigan - We'll Talk About It All Tonight,v3-stem-gain,stem_gain,vocals,-4.9,stem_eq:vocals,0.55,False,False,True,1.0,True,True,,,-52.3
+sox,final,Ben Carrigan - We'll Talk About It All Tonight,v3-stem-reverb,stem_reverb,other,0.81,stem_reverb:other,0.53,True,True,True,0.51,True,True,,,
+ffmpeg,final,Ben Carrigan - We'll Talk About It All Tonight,v3-stem-reverb,stem_reverb,other,0.81,,,False,False,False,0.89,True,True,,,-13.1
+audacity,final,Ben Carrigan - We'll Talk About It All Tonight,v3-stem-reverb,stem_reverb,other,0.81,stem_reverb:other,0.72,True,True,True,0.85,True,True,,,-16.8
+sox,final,Ben Carrigan - We'll Talk About It All Tonight,v3-stem-eq,stem_eq,vocals,mid -7.9,stem_eq:vocals,0.87,True,True,True,1.0,True,True,-7.7,0.2,
+ffmpeg,final,Ben Carrigan - We'll Talk About It All Tonight,v3-stem-eq,stem_eq,vocals,mid -7.9,stem_eq:vocals,0.87,True,True,True,1.0,True,True,-7.7,0.2,-109.9
+audacity,final,Ben Carrigan - We'll Talk About It All Tonight,v3-stem-eq,stem_eq,vocals,mid -7.9,stem_eq:vocals,0.77,True,True,True,1.0,True,True,-7.1,0.8,-19.1
+sox,final,Ben Carrigan - We'll Talk About It All Tonight,v3-gain,gain,,-1.2,gain,0.75,True,True,True,0.288,True,True,-1.2,0.0,
+ffmpeg,final,Ben Carrigan - We'll Talk About It All Tonight,v3-gain,gain,,-1.2,gain,0.76,True,True,True,0.334,True,True,-1.2,0.0,-112.7
+audacity,final,Ben Carrigan - We'll Talk About It All Tonight,v3-gain,gain,,-1.2,,,False,False,False,0.483,True,False,,,-51.8
+sox,final,Ben Carrigan - We'll Talk About It All Tonight,v3-eq,eq,,treble +5.9,eq,0.99,True,True,True,1.0,True,True,4.7,1.2,
+ffmpeg,final,Ben Carrigan - We'll Talk About It All Tonight,v3-eq,eq,,treble +5.9,eq,0.99,True,True,True,1.0,True,True,5.6,0.3,-27.3
+audacity,final,Ben Carrigan - We'll Talk About It All Tonight,v3-eq,eq,,treble +5.9,eq,0.99,True,True,True,1.0,True,True,4.7,1.2,-22.6
+sox,final,Ben Carrigan - We'll Talk About It All Tonight,v3-compression,compression,,12.5 dB 3.8:1,,,False,False,False,0.961,True,True,,,
+ffmpeg,final,Ben Carrigan - We'll Talk About It All Tonight,v3-compression,compression,,12.5 dB 3.8:1,compression,0.60,True,True,True,0.992,True,True,,,-22.4
+audacity,final,Ben Carrigan - We'll Talk About It All Tonight,v3-compression,compression,,12.5 dB 3.8:1,,,False,False,False,0.951,True,True,,,-34.8
+sox,final,Ben Carrigan - We'll Talk About It All Tonight,v3-reverb,reverb,,0.79,,,False,False,False,0.999,True,True,,,
+ffmpeg,final,Ben Carrigan - We'll Talk About It All Tonight,v3-reverb,reverb,,0.79,,,False,False,False,1.0,True,True,,,-6.4
+audacity,final,Ben Carrigan - We'll Talk About It All Tonight,v3-reverb,reverb,,0.79,reverb,0.60,True,True,True,1.0,True,True,,,-11.9
+sox,final,Ben Carrigan - We'll Talk About It All Tonight,v3-tempo,tempo,,1.09,tempo,0.98,True,True,True,0.962,True,True,1.0899,0.009,
+ffmpeg,final,Ben Carrigan - We'll Talk About It All Tonight,v3-tempo,tempo,,1.09,tempo,0.99,True,True,True,0.859,True,True,1.09,0.0,-0.1
+audacity,final,Ben Carrigan - We'll Talk About It All Tonight,v3-tempo,tempo,,1.09,tempo,0.98,True,True,True,0.948,True,True,1.0901,0.009,-0.0
+sox,final,Ben Carrigan - We'll Talk About It All Tonight,v3-pitch,pitch,,-2,pitch,0.99,True,True,True,0.997,True,True,-2.0,0.0,
+ffmpeg,final,Ben Carrigan - We'll Talk About It All Tonight,v3-pitch,pitch,,-2,pitch,0.99,True,True,True,0.994,True,True,-2.0,0.0,-0.0
+audacity,final,Ben Carrigan - We'll Talk About It All Tonight,v3-pitch,pitch,,-2,pitch,0.99,True,True,True,0.999,True,True,-2.0,0.0,-0.0
+sox,final,BKS - Too Much,v3-stem-gain,stem_gain,drums,-3.8,stem_gain:drums,0.65,True,True,True,1.0,True,True,-4.4,0.6,
+ffmpeg,final,BKS - Too Much,v3-stem-gain,stem_gain,drums,-3.8,stem_gain:drums,0.65,True,True,True,1.0,True,True,-4.4,0.6,-110.5
+audacity,final,BKS - Too Much,v3-stem-gain,stem_gain,drums,-3.8,stem_gain:drums,0.71,True,True,True,1.0,True,True,-4.4,0.6,-52.0
+sox,final,BKS - Too Much,v3-stem-reverb,stem_reverb,drums,0.49,,,False,False,False,0.989,True,True,,,
+ffmpeg,final,BKS - Too Much,v3-stem-reverb,stem_reverb,drums,0.49,,,False,False,False,1.0,True,True,,,-9.8
+audacity,final,BKS - Too Much,v3-stem-reverb,stem_reverb,drums,0.49,,,False,False,False,0.991,True,True,,,-16.9
+sox,final,BKS - Too Much,v3-stem-eq,stem_eq,vocals,treble -5.4,stem_eq:vocals,0.90,True,True,True,0.234,True,True,-6.1,0.7,
+ffmpeg,final,BKS - Too Much,v3-stem-eq,stem_eq,vocals,treble -5.4,stem_eq:vocals,0.89,True,True,True,0.264,True,True,-7.3,1.9,-44.3
+audacity,final,BKS - Too Much,v3-stem-eq,stem_eq,vocals,treble -5.4,,,False,False,False,0.329,True,False,,,-33.9
+sox,final,BKS - Too Much,v3-gain,gain,,4.3,gain,1.00,True,True,True,0.993,True,True,4.3,0.0,
+ffmpeg,final,BKS - Too Much,v3-gain,gain,,4.3,gain,1.00,True,True,True,0.994,True,True,4.3,0.0,-115.6
+audacity,final,BKS - Too Much,v3-gain,gain,,4.3,gain,1.00,True,True,True,0.993,True,True,4.3,0.0,-57.4
+sox,final,BKS - Too Much,v3-eq,eq,,mid +3.9,eq,0.92,True,True,True,0.997,True,True,3.6,0.3,
+ffmpeg,final,BKS - Too Much,v3-eq,eq,,mid +3.9,eq,0.92,True,True,True,0.997,True,True,3.6,0.3,-112.8
+audacity,final,BKS - Too Much,v3-eq,eq,,mid +3.9,eq,0.93,True,True,True,0.997,True,True,3.5,0.4,-19.6
+sox,final,BKS - Too Much,v3-compression,compression,,22.3 dB 4.5:1,compression,0.97,True,True,True,0.999,True,True,,,
+ffmpeg,final,BKS - Too Much,v3-compression,compression,,22.3 dB 4.5:1,compression,0.99,True,True,True,1.0,True,True,,,-19.7
+audacity,final,BKS - Too Much,v3-compression,compression,,22.3 dB 4.5:1,compression,0.98,True,True,True,1.0,True,True,,,-29.6
+sox,final,BKS - Too Much,v3-reverb,reverb,,0.62,reverb,0.84,True,True,True,1.0,True,True,,,
+ffmpeg,final,BKS - Too Much,v3-reverb,reverb,,0.62,,,False,False,False,1.0,True,True,,,-6.2
+audacity,final,BKS - Too Much,v3-reverb,reverb,,0.62,reverb,0.96,True,True,True,1.0,True,True,,,-12.7
+sox,final,BKS - Too Much,v3-tempo,tempo,,0.925,tempo,0.99,True,True,True,0.954,True,True,0.925,0.0,
+ffmpeg,final,BKS - Too Much,v3-tempo,tempo,,0.925,tempo,0.99,True,True,True,0.989,True,True,0.925,0.0,-0.1
+audacity,final,BKS - Too Much,v3-tempo,tempo,,0.925,tempo,0.99,True,True,True,0.853,True,True,0.9249,0.011,-0.0
+sox,final,BKS - Too Much,v3-pitch,pitch,,-2,pitch,0.99,True,True,True,0.997,True,True,-2.0,0.0,
+ffmpeg,final,BKS - Too Much,v3-pitch,pitch,,-2,pitch,1.00,True,True,True,0.999,True,True,-2.0,0.0,0.1
+audacity,final,BKS - Too Much,v3-pitch,pitch,,-2,pitch,0.99,True,True,True,0.998,True,True,-2.0,0.0,-0.0
+sox,final,Buitraker - Revo X,v3-stem-gain,stem_gain,other,-4.7,,,False,False,False,0.999,True,True,,,
+ffmpeg,final,Buitraker - Revo X,v3-stem-gain,stem_gain,other,-4.7,,,False,False,False,0.999,True,True,,,-112.1
+audacity,final,Buitraker - Revo X,v3-stem-gain,stem_gain,other,-4.7,,,False,False,False,0.999,True,True,,,-54.1
+sox,final,Buitraker - Revo X,v3-stem-reverb,stem_reverb,drums,0.77,,,False,False,False,1.0,True,True,,,
+ffmpeg,final,Buitraker - Revo X,v3-stem-reverb,stem_reverb,drums,0.77,,,False,False,False,0.996,True,True,,,-10.4
+audacity,final,Buitraker - Revo X,v3-stem-reverb,stem_reverb,drums,0.77,,,False,False,False,1.0,True,True,,,-17.5
+sox,final,Buitraker - Revo X,v3-stem-eq,stem_eq,drums,treble -8.9,stem_eq:drums,0.76,True,True,True,0.999,True,True,-11.7,2.8,
+ffmpeg,final,Buitraker - Revo X,v3-stem-eq,stem_eq,drums,treble -8.9,stem_eq:drums,0.75,True,True,True,1.0,True,True,-14.6,5.7,-35.9
+audacity,final,Buitraker - Revo X,v3-stem-eq,stem_eq,drums,treble -8.9,stem_eq:drums,0.78,True,True,True,0.999,True,True,-10.9,2.0,-27.4
+sox,final,Buitraker - Revo X,v3-gain,gain,,-3.6,gain,1.00,True,True,True,0.979,True,True,-3.6,0.0,
+ffmpeg,final,Buitraker - Revo X,v3-gain,gain,,-3.6,gain,1.00,True,True,True,0.979,True,True,-3.6,0.0,-113.3
+audacity,final,Buitraker - Revo X,v3-gain,gain,,-3.6,gain,1.00,True,True,True,0.989,True,True,-3.6,0.0,-51.1
+sox,final,Buitraker - Revo X,v3-eq,eq,,mid -2.1,eq,0.83,True,True,True,0.59,True,True,-1.9,0.2,
+ffmpeg,final,Buitraker - Revo X,v3-eq,eq,,mid -2.1,eq,0.83,True,True,True,0.59,True,True,-1.9,0.2,-113.8
+audacity,final,Buitraker - Revo X,v3-eq,eq,,mid -2.1,eq,0.84,True,True,True,0.615,True,True,-1.9,0.2,-25.8
+sox,final,Buitraker - Revo X,v3-compression,compression,,15.0 dB 4.6:1,compression,0.94,True,True,True,0.999,True,True,,,
+ffmpeg,final,Buitraker - Revo X,v3-compression,compression,,15.0 dB 4.6:1,compression,0.98,True,True,True,1.0,True,True,,,-20.8
+audacity,final,Buitraker - Revo X,v3-compression,compression,,15.0 dB 4.6:1,compression,0.90,True,True,True,0.999,True,True,,,-36.3
+sox,final,Buitraker - Revo X,v3-reverb,reverb,,0.53,,,False,False,False,0.999,True,True,,,
+ffmpeg,final,Buitraker - Revo X,v3-reverb,reverb,,0.53,,,False,False,False,1.0,True,True,,,-5.6
+audacity,final,Buitraker - Revo X,v3-reverb,reverb,,0.53,,,False,False,False,1.0,True,True,,,-12.1
+sox,final,Buitraker - Revo X,v3-tempo,tempo,,1.077,tempo,0.97,True,True,True,0.779,True,True,1.0767,0.028,
+ffmpeg,final,Buitraker - Revo X,v3-tempo,tempo,,1.077,tempo,0.95,True,True,True,0.97,True,True,1.0768,0.019,-0.2
+audacity,final,Buitraker - Revo X,v3-tempo,tempo,,1.077,tempo,0.92,True,True,True,0.968,True,True,1.077,0.0,-0.0
+sox,final,Buitraker - Revo X,v3-pitch,pitch,,-2,pitch,1.00,True,True,True,0.997,True,True,-2.0,0.0,
+ffmpeg,final,Buitraker - Revo X,v3-pitch,pitch,,-2,pitch,1.00,True,True,True,0.999,True,True,-1.96,0.04,-0.0
+audacity,final,Buitraker - Revo X,v3-pitch,pitch,,-2,pitch,1.00,True,True,True,1.0,True,True,-2.0,0.0,-0.0
+sox,final,Forkupines - Semantics,v3-stem-gain,stem_gain,drums,2.5,,,False,False,False,0.752,True,True,,,
+ffmpeg,final,Forkupines - Semantics,v3-stem-gain,stem_gain,drums,2.5,,,False,False,False,0.752,True,True,,,-113.5
+audacity,final,Forkupines - Semantics,v3-stem-gain,stem_gain,drums,2.5,,,False,False,False,0.734,True,True,,,-56.4
+sox,final,Forkupines - Semantics,v3-stem-reverb,stem_reverb,other,0.6,,,False,False,False,0.782,True,True,,,
+ffmpeg,final,Forkupines - Semantics,v3-stem-reverb,stem_reverb,other,0.6,,,False,False,False,0.95,True,True,,,-13.1
+audacity,final,Forkupines - Semantics,v3-stem-reverb,stem_reverb,other,0.6,,,False,False,False,0.844,True,True,,,-16.6
+sox,final,Forkupines - Semantics,v3-stem-eq,stem_eq,bass,bass +8.5,stem_gain:bass,0.73,False,False,True,1.0,True,True,,,
+ffmpeg,final,Forkupines - Semantics,v3-stem-eq,stem_eq,bass,bass +8.5,stem_gain:bass,0.66,False,False,True,1.0,True,True,,,-21.8
+audacity,final,Forkupines - Semantics,v3-stem-eq,stem_eq,bass,bass +8.5,stem_gain:bass,0.74,False,False,True,1.0,True,True,,,-12.2
+sox,final,Forkupines - Semantics,v3-gain,gain,,4.6,gain,1.00,True,True,True,0.997,True,True,4.6,0.0,
+ffmpeg,final,Forkupines - Semantics,v3-gain,gain,,4.6,gain,1.00,True,True,True,0.997,True,True,4.6,0.0,-117.8
+audacity,final,Forkupines - Semantics,v3-gain,gain,,4.6,gain,1.00,True,True,True,0.997,True,True,4.6,0.0,-59.8
+sox,final,Forkupines - Semantics,v3-eq,eq,,bass -2.6,eq,0.62,True,True,True,0.997,True,True,-2.1,0.5,
+ffmpeg,final,Forkupines - Semantics,v3-eq,eq,,bass -2.6,eq,0.73,True,True,True,0.999,True,True,-2.5,0.1,-29.4
+audacity,final,Forkupines - Semantics,v3-eq,eq,,bass -2.6,eq,0.76,True,True,True,0.998,True,True,-2.2,0.4,-20.9
+sox,final,Forkupines - Semantics,v3-compression,compression,,13.1 dB 3.5:1,compression,0.81,True,True,True,0.988,True,True,,,
+ffmpeg,final,Forkupines - Semantics,v3-compression,compression,,13.1 dB 3.5:1,compression,0.99,True,True,True,0.999,True,True,,,-21.1
+audacity,final,Forkupines - Semantics,v3-compression,compression,,13.1 dB 3.5:1,compression,0.78,True,True,True,0.989,True,True,,,-37.0
+sox,final,Forkupines - Semantics,v3-reverb,reverb,,0.68,reverb,0.73,True,True,True,0.998,True,True,,,
+ffmpeg,final,Forkupines - Semantics,v3-reverb,reverb,,0.68,,,False,False,False,1.0,True,True,,,-6.1
+audacity,final,Forkupines - Semantics,v3-reverb,reverb,,0.68,reverb,0.87,True,True,True,0.999,True,True,,,-11.4
+sox,final,Forkupines - Semantics,v3-tempo,tempo,,1.19,tempo,1.00,True,True,True,1.0,True,True,1.1894,0.05,
+ffmpeg,final,Forkupines - Semantics,v3-tempo,tempo,,1.19,tempo,1.00,True,True,True,0.999,True,True,1.1901,0.008,-0.0
+audacity,final,Forkupines - Semantics,v3-tempo,tempo,,1.19,tempo,1.00,True,True,True,1.0,True,True,1.1898,0.017,-0.0
+sox,final,Forkupines - Semantics,v3-pitch,pitch,,3,pitch,1.00,True,True,True,1.0,True,True,3.0,0.0,
+ffmpeg,final,Forkupines - Semantics,v3-pitch,pitch,,3,pitch,1.00,True,True,True,1.0,True,True,3.0,0.0,0.0
+audacity,final,Forkupines - Semantics,v3-pitch,pitch,,3,pitch,1.00,True,True,True,1.0,True,True,3.0,0.0,-0.0
+sox,final,Hollow Ground - Ill Fate,v3-stem-gain,stem_gain,other,-3.6,,,False,False,False,1.0,True,True,,,
+ffmpeg,final,Hollow Ground - Ill Fate,v3-stem-gain,stem_gain,other,-3.6,,,False,False,False,1.0,True,True,,,-114.1
+audacity,final,Hollow Ground - Ill Fate,v3-stem-gain,stem_gain,other,-3.6,,,False,False,False,1.0,True,True,,,-56.3
+sox,final,Hollow Ground - Ill Fate,v3-stem-reverb,stem_reverb,drums,0.79,,,False,False,False,0.994,True,True,,,
+ffmpeg,final,Hollow Ground - Ill Fate,v3-stem-reverb,stem_reverb,drums,0.79,,,False,False,False,0.991,True,True,,,-12.0
+audacity,final,Hollow Ground - Ill Fate,v3-stem-reverb,stem_reverb,drums,0.79,,,False,False,False,0.998,True,True,,,-18.7
+sox,final,Hollow Ground - Ill Fate,v3-stem-eq,stem_eq,drums,bass +7.6,,,False,False,False,1.0,True,True,,,
+ffmpeg,final,Hollow Ground - Ill Fate,v3-stem-eq,stem_eq,drums,bass +7.6,,,False,False,False,1.0,True,True,,,-21.8
+audacity,final,Hollow Ground - Ill Fate,v3-stem-eq,stem_eq,drums,bass +7.6,,,False,False,False,1.0,True,True,,,-13.1
+sox,final,Hollow Ground - Ill Fate,v3-gain,gain,,4.1,gain,1.00,True,True,True,0.991,True,True,4.1,0.0,
+ffmpeg,final,Hollow Ground - Ill Fate,v3-gain,gain,,4.1,gain,1.00,True,True,True,0.991,True,True,4.1,0.0,-120.0
+audacity,final,Hollow Ground - Ill Fate,v3-gain,gain,,4.1,gain,1.00,True,True,True,0.993,True,True,4.1,0.0,-61.7
+sox,final,Hollow Ground - Ill Fate,v3-eq,eq,,mid +3.3,eq,0.93,True,True,True,0.999,True,True,3.1,0.2,
+ffmpeg,final,Hollow Ground - Ill Fate,v3-eq,eq,,mid +3.3,eq,0.93,True,True,True,0.999,True,True,3.1,0.2,-116.2
+audacity,final,Hollow Ground - Ill Fate,v3-eq,eq,,mid +3.3,eq,0.94,True,True,True,0.998,True,True,3.0,0.3,-21.3
+sox,final,Hollow Ground - Ill Fate,v3-compression,compression,,15.5 dB 2.4:1,compression,0.58,True,True,True,0.994,True,True,,,
+ffmpeg,final,Hollow Ground - Ill Fate,v3-compression,compression,,15.5 dB 2.4:1,compression,0.78,True,True,True,1.0,True,True,,,-24.3
+audacity,final,Hollow Ground - Ill Fate,v3-compression,compression,,15.5 dB 2.4:1,,,False,False,False,0.998,True,True,,,-42.4
+sox,final,Hollow Ground - Ill Fate,v3-reverb,reverb,,0.79,,,False,False,False,1.0,True,True,,,
+ffmpeg,final,Hollow Ground - Ill Fate,v3-reverb,reverb,,0.79,,,False,False,False,1.0,True,True,,,-6.6
+audacity,final,Hollow Ground - Ill Fate,v3-reverb,reverb,,0.79,compression,0.51,False,False,True,1.0,True,True,,,-12.3
+sox,final,Hollow Ground - Ill Fate,v3-tempo,tempo,,1.034,tempo,0.86,True,True,True,0.918,True,True,1.0338,0.019,
+ffmpeg,final,Hollow Ground - Ill Fate,v3-tempo,tempo,,1.034,tempo,0.87,True,True,True,0.743,True,True,1.034,0.0,-0.0
+audacity,final,Hollow Ground - Ill Fate,v3-tempo,tempo,,1.034,tempo,0.86,True,True,True,0.968,True,True,1.0342,0.019,-0.0
+sox,final,Hollow Ground - Ill Fate,v3-pitch,pitch,,-4,pitch,1.00,True,True,True,1.0,True,True,-3.98,0.02,
+ffmpeg,final,Hollow Ground - Ill Fate,v3-pitch,pitch,,-4,pitch,1.00,True,True,True,1.0,True,True,-4.0,0.0,0.0
+audacity,final,Hollow Ground - Ill Fate,v3-pitch,pitch,,-4,pitch,1.00,True,True,True,1.0,True,True,-3.98,0.02,-0.0
+sox,final,James Elder & Mark M Thompson - The English Actor,v3-stem-gain,stem_gain,drums,4.9,,,False,False,False,1.0,True,True,,,
+ffmpeg,final,James Elder & Mark M Thompson - The English Actor,v3-stem-gain,stem_gain,drums,4.9,,,False,False,False,1.0,True,True,,,-109.4
+audacity,final,James Elder & Mark M Thompson - The English Actor,v3-stem-gain,stem_gain,drums,4.9,,,False,False,False,1.0,True,True,,,-53.2
+sox,final,James Elder & Mark M Thompson - The English Actor,v3-stem-reverb,stem_reverb,other,0.53,,,False,False,False,0.269,True,False,,,
+ffmpeg,final,James Elder & Mark M Thompson - The English Actor,v3-stem-reverb,stem_reverb,other,0.53,,,False,False,False,0.341,True,False,,,-14.1
+audacity,final,James Elder & Mark M Thompson - The English Actor,v3-stem-reverb,stem_reverb,other,0.53,,,False,False,False,0.724,True,True,,,-17.7
+sox,final,James Elder & Mark M Thompson - The English Actor,v3-stem-eq,stem_eq,bass,bass -7.3,stem_gain:bass,0.58,False,False,True,0.999,True,True,,,
+ffmpeg,final,James Elder & Mark M Thompson - The English Actor,v3-stem-eq,stem_eq,bass,bass -7.3,stem_gain:bass,0.57,False,False,True,1.0,True,True,,,-28.0
+audacity,final,James Elder & Mark M Thompson - The English Actor,v3-stem-eq,stem_eq,bass,bass -7.3,stem_gain:bass,0.60,False,False,True,0.999,True,True,,,-19.4
+sox,final,James Elder & Mark M Thompson - The English Actor,v3-gain,gain,,2.1,gain,0.98,True,True,True,0.646,True,True,2.1,0.0,
+ffmpeg,final,James Elder & Mark M Thompson - The English Actor,v3-gain,gain,,2.1,gain,0.98,True,True,True,0.695,True,True,2.1,0.0,-112.4
+audacity,final,James Elder & Mark M Thompson - The English Actor,v3-gain,gain,,2.1,gain,0.94,True,True,True,0.727,True,True,2.1,0.0,-53.1
+sox,final,James Elder & Mark M Thompson - The English Actor,v3-eq,eq,,treble -2.5,eq,0.55,True,True,True,0.287,True,True,-1.3,1.2,
+ffmpeg,final,James Elder & Mark M Thompson - The English Actor,v3-eq,eq,,treble -2.5,eq,0.51,True,True,True,0.424,True,True,-1.3,1.2,-39.6
+audacity,final,James Elder & Mark M Thompson - The English Actor,v3-eq,eq,,treble -2.5,eq,0.54,True,True,True,0.299,True,True,-1.3,1.2,-38.5
+sox,final,James Elder & Mark M Thompson - The English Actor,v3-compression,compression,,21.4 dB 2.5:1,compression,0.81,True,True,True,0.999,True,True,,,
+ffmpeg,final,James Elder & Mark M Thompson - The English Actor,v3-compression,compression,,21.4 dB 2.5:1,compression,0.97,True,True,True,1.0,True,True,,,-21.3
+audacity,final,James Elder & Mark M Thompson - The English Actor,v3-compression,compression,,21.4 dB 2.5:1,compression,0.83,True,True,True,0.999,True,True,,,-34.9
+sox,final,James Elder & Mark M Thompson - The English Actor,v3-reverb,reverb,,0.77,reverb,0.85,True,True,True,0.958,True,True,,,
+ffmpeg,final,James Elder & Mark M Thompson - The English Actor,v3-reverb,reverb,,0.77,,,False,False,False,1.0,True,True,,,-6.3
+audacity,final,James Elder & Mark M Thompson - The English Actor,v3-reverb,reverb,,0.77,reverb,0.71,True,True,True,0.995,True,True,,,-10.8
+sox,final,James Elder & Mark M Thompson - The English Actor,v3-tempo,tempo,,0.876,tempo,1.00,True,True,True,1.0,True,True,0.8762,0.023,
+ffmpeg,final,James Elder & Mark M Thompson - The English Actor,v3-tempo,tempo,,0.876,tempo,1.00,True,True,True,1.0,True,True,0.8762,0.023,-0.0
+audacity,final,James Elder & Mark M Thompson - The English Actor,v3-tempo,tempo,,0.876,tempo,1.00,True,True,True,1.0,True,True,0.8761,0.011,-0.0
+sox,final,James Elder & Mark M Thompson - The English Actor,v3-pitch,pitch,,4,pitch; stem_removed:vocals,1.00; 0.60,True,False,True,1.0,True,True,4.0,0.0,
+ffmpeg,final,James Elder & Mark M Thompson - The English Actor,v3-pitch,pitch,,4,pitch; stem_removed:vocals,1.00; 0.96,True,False,True,1.0,True,True,4.0,0.0,-0.0
+audacity,final,James Elder & Mark M Thompson - The English Actor,v3-pitch,pitch,,4,pitch; stem_removed:vocals,1.00; 0.84,True,False,True,1.0,True,True,4.0,0.0,-0.0
+sox,final,Juliet's Rescue - Heartbeats,v3-stem-gain,stem_gain,vocals,2.3,stem_gain:vocals,0.77,True,True,True,0.859,True,True,2.7,0.4,
+ffmpeg,final,Juliet's Rescue - Heartbeats,v3-stem-gain,stem_gain,vocals,2.3,stem_gain:vocals; stem_reverb:vocals,0.77; 0.50,True,False,True,0.858,True,True,2.7,0.4,-113.3
+audacity,final,Juliet's Rescue - Heartbeats,v3-stem-gain,stem_gain,vocals,2.3,stem_gain:vocals; stem_reverb:vocals,0.77; 0.62,True,False,True,0.883,True,True,2.7,0.4,-56.1
+sox,final,Juliet's Rescue - Heartbeats,v3-stem-reverb,stem_reverb,vocals,0.83,stem_reverb:vocals,0.93,True,True,True,0.745,True,True,,,
+ffmpeg,final,Juliet's Rescue - Heartbeats,v3-stem-reverb,stem_reverb,vocals,0.83,stem_reverb:other,0.54,False,False,True,0.912,True,True,,,-15.6
+audacity,final,Juliet's Rescue - Heartbeats,v3-stem-reverb,stem_reverb,vocals,0.83,stem_reverb:vocals,0.99,True,True,True,0.952,True,True,,,-19.1
+sox,final,Juliet's Rescue - Heartbeats,v3-stem-eq,stem_eq,bass,bass +4.3,stem_eq:bass,0.54,True,True,True,0.992,True,True,-2.8,7.1,
+ffmpeg,final,Juliet's Rescue - Heartbeats,v3-stem-eq,stem_eq,bass,bass +4.3,stem_eq:bass,0.84,True,True,True,0.998,True,True,-3.8,8.1,-26.3
+audacity,final,Juliet's Rescue - Heartbeats,v3-stem-eq,stem_eq,bass,bass +4.3,,,False,False,False,0.994,True,True,,,-18.0
+sox,final,Juliet's Rescue - Heartbeats,v3-gain,gain,,4.0,gain,1.00,True,True,True,0.99,True,True,4.0,0.0,
+ffmpeg,final,Juliet's Rescue - Heartbeats,v3-gain,gain,,4.0,gain,1.00,True,True,True,0.992,True,True,4.0,0.0,-118.1
+audacity,final,Juliet's Rescue - Heartbeats,v3-gain,gain,,4.0,gain,1.00,True,True,True,0.992,True,True,4.0,0.0,-59.7
+sox,final,Juliet's Rescue - Heartbeats,v3-eq,eq,,bass +4.3,eq,0.97,True,True,True,0.992,True,True,3.0,1.3,
+ffmpeg,final,Juliet's Rescue - Heartbeats,v3-eq,eq,,bass +4.3,eq,0.98,True,True,True,0.999,True,True,4.0,0.3,-25.4
+audacity,final,Juliet's Rescue - Heartbeats,v3-eq,eq,,bass +4.3,eq,0.97,True,True,True,0.991,True,True,3.0,1.3,-15.4
+sox,final,Juliet's Rescue - Heartbeats,v3-compression,compression,,21.1 dB 2.3:1,compression,0.67,True,True,True,1.0,True,True,,,
+ffmpeg,final,Juliet's Rescue - Heartbeats,v3-compression,compression,,21.1 dB 2.3:1,compression,0.94,True,True,True,1.0,True,True,,,-20.1
+audacity,final,Juliet's Rescue - Heartbeats,v3-compression,compression,,21.1 dB 2.3:1,compression,0.74,True,True,True,1.0,True,True,,,-32.5
+sox,final,Juliet's Rescue - Heartbeats,v3-reverb,reverb,,0.51,reverb,0.82,True,True,True,0.999,True,True,,,
+ffmpeg,final,Juliet's Rescue - Heartbeats,v3-reverb,reverb,,0.51,stem_reverb:other,0.57,False,False,True,1.0,True,True,,,-3.5
+audacity,final,Juliet's Rescue - Heartbeats,v3-reverb,reverb,,0.51,reverb,0.98,True,True,True,1.0,True,True,,,-9.6
+sox,final,Juliet's Rescue - Heartbeats,v3-tempo,tempo,,1.032,tempo,0.78,True,True,True,0.178,True,True,1.0322,0.019,
+ffmpeg,final,Juliet's Rescue - Heartbeats,v3-tempo,tempo,,1.032,tempo,0.82,True,True,True,0.946,True,True,1.0321,0.01,-0.3
+audacity,final,Juliet's Rescue - Heartbeats,v3-tempo,tempo,,1.032,tempo,0.83,True,True,True,0.719,True,True,1.0321,0.01,-0.3
+sox,final,Juliet's Rescue - Heartbeats,v3-pitch,pitch,,4,pitch,1.00,True,True,True,1.0,True,True,4.0,0.0,
+ffmpeg,final,Juliet's Rescue - Heartbeats,v3-pitch,pitch,,4,pitch,1.00,True,True,True,1.0,True,True,4.0,0.0,-0.0
+audacity,final,Juliet's Rescue - Heartbeats,v3-pitch,pitch,,4,pitch,1.00,True,True,True,1.0,True,True,4.0,0.0,-0.0
+sox,final,Little Chicago's Finest - My Own,v3-stem-gain,stem_gain,bass,-2.3,stem_gain:bass; stem_eq:bass,0.79; 0.66,True,False,True,0.714,True,True,-2.3,0.0,
+ffmpeg,final,Little Chicago's Finest - My Own,v3-stem-gain,stem_gain,bass,-2.3,stem_gain:bass; stem_eq:bass,0.79; 0.66,True,False,True,0.714,True,True,-2.3,0.0,-111.2
+audacity,final,Little Chicago's Finest - My Own,v3-stem-gain,stem_gain,bass,-2.3,stem_gain:bass,0.66,True,True,True,0.741,True,True,-2.3,0.0,-53.3
+sox,final,Little Chicago's Finest - My Own,v3-stem-reverb,stem_reverb,drums,0.69,stem_reverb:drums; reverb,0.93; 0.69,True,False,True,0.997,True,True,,,
+ffmpeg,final,Little Chicago's Finest - My Own,v3-stem-reverb,stem_reverb,drums,0.69,reverb,0.98,False,False,True,1.0,True,True,,,-7.4
+audacity,final,Little Chicago's Finest - My Own,v3-stem-reverb,stem_reverb,drums,0.69,reverb; stem_reverb:drums,0.94; 0.78,True,False,True,1.0,True,True,,,-13.9
+sox,final,Little Chicago's Finest - My Own,v3-stem-eq,stem_eq,other,mid -6.0,stem_eq:other,0.68,True,True,True,0.945,True,True,-4.2,1.8,
+ffmpeg,final,Little Chicago's Finest - My Own,v3-stem-eq,stem_eq,other,mid -6.0,stem_eq:other,0.68,True,True,True,0.945,True,True,-4.2,1.8,-110.4
+audacity,final,Little Chicago's Finest - My Own,v3-stem-eq,stem_eq,other,mid -6.0,stem_eq:other,0.71,True,True,True,0.933,True,True,-4.1,1.9,-24.8
+sox,final,Little Chicago's Finest - My Own,v3-gain,gain,,-2.9,gain,1.00,True,True,True,0.907,True,True,-2.9,0.0,
+ffmpeg,final,Little Chicago's Finest - My Own,v3-gain,gain,,-2.9,gain,1.00,True,True,True,0.905,True,True,-2.9,0.0,-112.4
+audacity,final,Little Chicago's Finest - My Own,v3-gain,gain,,-2.9,gain,0.99,True,True,True,0.957,True,True,-2.9,0.0,-50.6
+sox,final,Little Chicago's Finest - My Own,v3-eq,eq,,treble -3.6,eq,0.85,True,True,True,0.76,True,True,-2.7,0.9,
+ffmpeg,final,Little Chicago's Finest - My Own,v3-eq,eq,,treble -3.6,eq,0.85,True,True,True,0.899,True,True,-3.3,0.3,-36.5
+audacity,final,Little Chicago's Finest - My Own,v3-eq,eq,,treble -3.6,eq,0.80,True,True,True,0.773,True,True,-2.7,0.9,-31.0
+sox,final,Little Chicago's Finest - My Own,v3-compression,compression,,20.4 dB 5.0:1,compression,0.85,True,True,True,1.0,True,True,,,
+ffmpeg,final,Little Chicago's Finest - My Own,v3-compression,compression,,20.4 dB 5.0:1,compression,0.97,True,True,True,1.0,True,True,,,-17.9
+audacity,final,Little Chicago's Finest - My Own,v3-compression,compression,,20.4 dB 5.0:1,compression,0.89,True,True,True,1.0,True,True,,,-32.4
+sox,final,Little Chicago's Finest - My Own,v3-reverb,reverb,,0.48,reverb,1.00,True,True,True,1.0,True,True,,,
+ffmpeg,final,Little Chicago's Finest - My Own,v3-reverb,reverb,,0.48,,,False,False,False,1.0,True,True,,,-4.2
+audacity,final,Little Chicago's Finest - My Own,v3-reverb,reverb,,0.48,reverb,1.00,True,True,True,1.0,True,True,,,-11.0
+sox,final,Little Chicago's Finest - My Own,v3-tempo,tempo,,0.848,tempo,1.00,True,True,True,0.996,True,True,0.848,0.0,
+ffmpeg,final,Little Chicago's Finest - My Own,v3-tempo,tempo,,0.848,tempo,1.00,True,True,True,0.999,True,True,0.8479,0.012,-0.1
+audacity,final,Little Chicago's Finest - My Own,v3-tempo,tempo,,0.848,tempo,1.00,True,True,True,0.995,True,True,0.848,0.0,-0.0
+sox,final,Little Chicago's Finest - My Own,v3-pitch,pitch,,-1,pitch,0.91,True,True,True,0.992,True,True,-1.0,0.0,
+ffmpeg,final,Little Chicago's Finest - My Own,v3-pitch,pitch,,-1,pitch,0.92,True,True,True,0.993,True,True,-1.0,0.0,-0.1
+audacity,final,Little Chicago's Finest - My Own,v3-pitch,pitch,,-1,pitch,0.94,True,True,True,1.0,True,True,-1.0,0.0,-0.1
+sox,final,M.E.R.C. Music - Knockout,v3-stem-gain,stem_gain,bass,-3.7,stem_gain:bass,0.68,True,True,True,0.982,True,True,-3.6,0.1,
+ffmpeg,final,M.E.R.C. Music - Knockout,v3-stem-gain,stem_gain,bass,-3.7,stem_gain:bass,0.68,True,True,True,0.982,True,True,-3.6,0.1,-112.0
+audacity,final,M.E.R.C. Music - Knockout,v3-stem-gain,stem_gain,bass,-3.7,stem_gain:bass,0.61,True,True,True,0.981,True,True,-3.6,0.1,-54.2
+sox,final,M.E.R.C. Music - Knockout,v3-stem-reverb,stem_reverb,other,0.72,stem_reverb:other,0.57,True,True,True,0.493,True,True,,,
+ffmpeg,final,M.E.R.C. Music - Knockout,v3-stem-reverb,stem_reverb,other,0.72,stem_reverb:other,0.68,True,True,True,0.373,True,True,,,-14.4
+audacity,final,M.E.R.C. Music - Knockout,v3-stem-reverb,stem_reverb,other,0.72,stem_reverb:other,0.83,True,True,True,0.892,True,True,,,-17.2
+sox,final,M.E.R.C. Music - Knockout,v3-stem-eq,stem_eq,other,bass -5.0,,,False,False,False,0.509,True,True,,,
+ffmpeg,final,M.E.R.C. Music - Knockout,v3-stem-eq,stem_eq,other,bass -5.0,,,False,False,False,0.551,True,True,,,-32.4
+audacity,final,M.E.R.C. Music - Knockout,v3-stem-eq,stem_eq,other,bass -5.0,,,False,False,False,0.602,True,True,,,-23.4
+sox,final,M.E.R.C. Music - Knockout,v3-gain,gain,,-4.4,gain,1.00,True,True,True,0.995,True,True,-4.4,0.0,
+ffmpeg,final,M.E.R.C. Music - Knockout,v3-gain,gain,,-4.4,gain,1.00,True,True,True,0.995,True,True,-4.4,0.0,-112.6
+audacity,final,M.E.R.C. Music - Knockout,v3-gain,gain,,-4.4,gain,1.00,True,True,True,0.997,True,True,-4.4,0.0,-50.3
+sox,final,M.E.R.C. Music - Knockout,v3-eq,eq,,bass -4.6,eq,0.98,True,True,True,1.0,True,True,-3.6,1.0,
+ffmpeg,final,M.E.R.C. Music - Knockout,v3-eq,eq,,bass -4.6,eq,0.98,True,True,True,1.0,True,True,-4.4,0.2,-24.1
+audacity,final,M.E.R.C. Music - Knockout,v3-eq,eq,,bass -4.6,eq,0.98,True,True,True,1.0,True,True,-3.5,1.1,-15.5
+sox,final,M.E.R.C. Music - Knockout,v3-compression,compression,,12.8 dB 2.1:1,,,False,False,False,0.831,True,True,,,
+ffmpeg,final,M.E.R.C. Music - Knockout,v3-compression,compression,,12.8 dB 2.1:1,,,False,False,False,0.945,True,True,,,-28.4
+audacity,final,M.E.R.C. Music - Knockout,v3-compression,compression,,12.8 dB 2.1:1,,,False,False,False,0.883,True,True,,,-39.0
+sox,final,M.E.R.C. Music - Knockout,v3-reverb,reverb,,0.71,reverb,0.93,True,True,True,1.0,True,True,,,
+ffmpeg,final,M.E.R.C. Music - Knockout,v3-reverb,reverb,,0.71,,,False,False,False,1.0,True,True,,,-6.2
+audacity,final,M.E.R.C. Music - Knockout,v3-reverb,reverb,,0.71,reverb,0.99,True,True,True,1.0,True,True,,,-11.3
+sox,final,M.E.R.C. Music - Knockout,v3-tempo,tempo,,1.029,tempo,0.74,True,True,True,0.157,True,True,1.029,0.0,
+ffmpeg,final,M.E.R.C. Music - Knockout,v3-tempo,tempo,,1.029,tempo,0.73,True,True,True,0.215,True,True,1.0288,0.019,-0.1
+audacity,final,M.E.R.C. Music - Knockout,v3-tempo,tempo,,1.029,tempo,0.73,True,True,True,0.261,True,True,1.029,0.0,-0.0
+sox,final,M.E.R.C. Music - Knockout,v3-pitch,pitch,,3,pitch,1.00,True,True,True,1.0,True,True,3.0,0.0,
+ffmpeg,final,M.E.R.C. Music - Knockout,v3-pitch,pitch,,3,pitch,1.00,True,True,True,1.0,True,True,3.0,0.0,-0.0
+audacity,final,M.E.R.C. Music - Knockout,v3-pitch,pitch,,3,pitch,1.00,True,True,True,1.0,True,True,3.0,0.0,-0.0
+sox,final,Motor Tapes - Shore,v3-stem-gain,stem_gain,bass,5.2,stem_gain:bass,0.96,True,True,True,1.0,True,True,5.2,0.0,
+ffmpeg,final,Motor Tapes - Shore,v3-stem-gain,stem_gain,bass,5.2,stem_gain:bass,0.96,True,True,True,1.0,True,True,5.2,0.0,-112.9
+audacity,final,Motor Tapes - Shore,v3-stem-gain,stem_gain,bass,5.2,stem_gain:bass,0.91,True,True,True,1.0,True,True,5.2,0.0,-56.9
+sox,final,Motor Tapes - Shore,v3-stem-reverb,stem_reverb,other,0.67,,,False,False,False,0.928,True,True,,,
+ffmpeg,final,Motor Tapes - Shore,v3-stem-reverb,stem_reverb,other,0.67,,,False,False,False,0.966,True,True,,,-8.8
+audacity,final,Motor Tapes - Shore,v3-stem-reverb,stem_reverb,other,0.67,,,False,False,False,0.987,True,True,,,-12.9
+sox,final,Motor Tapes - Shore,v3-stem-eq,stem_eq,other,mid -4.0,stem_eq:other,0.59,True,True,True,0.921,True,True,-3.1,0.9,
+ffmpeg,final,Motor Tapes - Shore,v3-stem-eq,stem_eq,other,mid -4.0,stem_eq:other,0.59,True,True,True,0.921,True,True,-3.1,0.9,-112.0
+audacity,final,Motor Tapes - Shore,v3-stem-eq,stem_eq,other,mid -4.0,,,False,False,False,0.942,True,True,,,-19.5
+sox,final,Motor Tapes - Shore,v3-gain,gain,,4.5,gain,1.00,True,True,True,0.996,True,True,4.5,0.0,
+ffmpeg,final,Motor Tapes - Shore,v3-gain,gain,,4.5,gain,1.00,True,True,True,0.996,True,True,4.5,0.0,-118.4
+audacity,final,Motor Tapes - Shore,v3-gain,gain,,4.5,gain,1.00,True,True,True,0.999,True,True,4.5,0.0,-60.3
+sox,final,Motor Tapes - Shore,v3-eq,eq,,mid -2.4,eq,0.80,True,True,True,0.803,True,True,-2.1,0.3,
+ffmpeg,final,Motor Tapes - Shore,v3-eq,eq,,mid -2.4,eq,0.80,True,True,True,0.803,True,True,-2.1,0.3,-115.1
+audacity,final,Motor Tapes - Shore,v3-eq,eq,,mid -2.4,eq,0.83,True,True,True,0.855,True,True,-2.0,0.4,-21.1
+sox,final,Motor Tapes - Shore,v3-compression,compression,,20.9 dB 4.5:1,compression,0.88,True,True,True,0.99,True,True,,,
+ffmpeg,final,Motor Tapes - Shore,v3-compression,compression,,20.9 dB 4.5:1,compression,0.97,True,True,True,0.999,True,True,,,-23.0
+audacity,final,Motor Tapes - Shore,v3-compression,compression,,20.9 dB 4.5:1,compression,0.93,True,True,True,0.997,True,True,,,-31.6
+sox,final,Motor Tapes - Shore,v3-reverb,reverb,,0.62,,,False,False,False,1.0,True,True,,,
+ffmpeg,final,Motor Tapes - Shore,v3-reverb,reverb,,0.62,,,False,False,False,1.0,True,True,,,-6.2
+audacity,final,Motor Tapes - Shore,v3-reverb,reverb,,0.62,,,False,False,False,1.0,True,True,,,-10.7
+sox,final,Motor Tapes - Shore,v3-tempo,tempo,,0.826,tempo,1.00,True,True,True,1.0,True,True,0.8261,0.012,
+ffmpeg,final,Motor Tapes - Shore,v3-tempo,tempo,,0.826,tempo,1.00,True,True,True,1.0,True,True,0.826,0.0,-0.1
+audacity,final,Motor Tapes - Shore,v3-tempo,tempo,,0.826,tempo,1.00,True,True,True,1.0,True,True,0.826,0.0,-0.1
+sox,final,Motor Tapes - Shore,v3-pitch,pitch,,4,pitch; stem_added:vocals,1.00; 1.00,True,False,True,1.0,True,True,4.0,0.0,
+ffmpeg,final,Motor Tapes - Shore,v3-pitch,pitch,,4,pitch; stem_added:vocals,1.00; 0.60,True,False,True,1.0,True,True,4.0,0.0,-0.1
+audacity,final,Motor Tapes - Shore,v3-pitch,pitch,,4,pitch; stem_added:vocals,1.00; 1.00,True,False,True,1.0,True,True,4.0,0.0,-0.1
+sox,final,Mu - Too Bright,v3-stem-gain,stem_gain,other,2.7,stem_gain:other,0.87,True,True,True,0.999,True,True,2.9,0.2,
+ffmpeg,final,Mu - Too Bright,v3-stem-gain,stem_gain,other,2.7,stem_gain:other,0.87,True,True,True,0.999,True,True,2.9,0.2,-112.2
+audacity,final,Mu - Too Bright,v3-stem-gain,stem_gain,other,2.7,stem_gain:other,0.86,True,True,True,0.998,True,True,2.9,0.2,-55.4
+sox,final,Mu - Too Bright,v3-stem-reverb,stem_reverb,other,0.79,stem_reverb:other,0.95,True,True,True,0.89,True,True,,,
+ffmpeg,final,Mu - Too Bright,v3-stem-reverb,stem_reverb,other,0.79,stem_reverb:other,0.89,True,True,True,0.76,True,True,,,-16.5
+audacity,final,Mu - Too Bright,v3-stem-reverb,stem_reverb,other,0.79,stem_reverb:other,0.98,True,True,True,0.964,True,True,,,-20.6
+sox,final,Mu - Too Bright,v3-stem-eq,stem_eq,other,treble -4.5,,,False,False,False,0.027,True,False,,,
+ffmpeg,final,Mu - Too Bright,v3-stem-eq,stem_eq,other,treble -4.5,,,False,False,False,0.053,True,False,,,-45.0
+audacity,final,Mu - Too Bright,v3-stem-eq,stem_eq,other,treble -4.5,,,False,False,False,0.014,True,False,,,-34.8
+sox,final,Mu - Too Bright,v3-gain,gain,,4.3,gain,1.00,True,True,True,0.993,True,True,4.3,0.0,
+ffmpeg,final,Mu - Too Bright,v3-gain,gain,,4.3,gain,1.00,True,True,True,0.994,True,True,4.3,0.0,-117.4
+audacity,final,Mu - Too Bright,v3-gain,gain,,4.3,gain,1.00,True,True,True,0.993,True,True,4.3,0.0,-59.2
+sox,final,Mu - Too Bright,v3-eq,eq,,mid +3.8,eq,0.96,True,True,True,0.994,True,True,3.5,0.3,
+ffmpeg,final,Mu - Too Bright,v3-eq,eq,,mid +3.8,eq,0.96,True,True,True,0.994,True,True,3.5,0.3,-114.6
+audacity,final,Mu - Too Bright,v3-eq,eq,,mid +3.8,eq,0.95,True,True,True,0.993,True,True,3.5,0.3,-21.3
+sox,final,Mu - Too Bright,v3-compression,compression,,22.6 dB 2.0:1,compression,0.94,True,True,True,0.999,True,True,,,
+ffmpeg,final,Mu - Too Bright,v3-compression,compression,,22.6 dB 2.0:1,compression,0.99,True,True,True,1.0,True,True,,,-20.1
+audacity,final,Mu - Too Bright,v3-compression,compression,,22.6 dB 2.0:1,compression,0.95,True,True,True,1.0,True,True,,,-29.6
+sox,final,Mu - Too Bright,v3-reverb,reverb,,0.75,reverb,0.78,True,True,True,1.0,True,True,,,
+ffmpeg,final,Mu - Too Bright,v3-reverb,reverb,,0.75,,,False,False,False,1.0,True,True,,,-5.0
+audacity,final,Mu - Too Bright,v3-reverb,reverb,,0.75,reverb,0.74,True,True,True,1.0,True,True,,,-10.8
+sox,final,Mu - Too Bright,v3-tempo,tempo,,0.97,tempo,0.82,True,True,True,0.567,True,True,0.97,0.0,
+ffmpeg,final,Mu - Too Bright,v3-tempo,tempo,,0.97,tempo,0.84,True,True,True,0.595,True,True,0.97,0.0,-0.2
+audacity,final,Mu - Too Bright,v3-tempo,tempo,,0.97,tempo,0.81,True,True,True,0.457,True,True,0.97,0.0,-0.3
+sox,final,Mu - Too Bright,v3-pitch,pitch,,4,pitch,1.00,True,True,True,1.0,True,True,4.0,0.0,
+ffmpeg,final,Mu - Too Bright,v3-pitch,pitch,,4,pitch,1.00,True,True,True,1.0,True,True,4.0,0.0,-0.1
+audacity,final,Mu - Too Bright,v3-pitch,pitch,,4,pitch,1.00,True,True,True,1.0,True,True,4.0,0.0,-0.0
+sox,final,Nerve 9 - Pray For The Rain,v3-stem-gain,stem_gain,drums,-3.4,stem_gain:drums,0.87,True,True,True,0.99,True,True,-3.5,0.1,
+ffmpeg,final,Nerve 9 - Pray For The Rain,v3-stem-gain,stem_gain,drums,-3.4,stem_gain:drums,0.87,True,True,True,0.99,True,True,-3.5,0.1,-108.8
+audacity,final,Nerve 9 - Pray For The Rain,v3-stem-gain,stem_gain,drums,-3.4,stem_gain:drums,0.86,True,True,True,0.99,True,True,-3.5,0.1,-50.8
+sox,final,Nerve 9 - Pray For The Rain,v3-stem-reverb,stem_reverb,vocals,0.71,stem_reverb:vocals,0.90,True,True,True,0.519,True,True,,,
+ffmpeg,final,Nerve 9 - Pray For The Rain,v3-stem-reverb,stem_reverb,vocals,0.71,stem_reverb:vocals,0.66,True,True,True,0.649,True,True,,,-16.4
+audacity,final,Nerve 9 - Pray For The Rain,v3-stem-reverb,stem_reverb,vocals,0.71,stem_reverb:vocals,0.59,True,True,True,0.882,True,True,,,-20.1
+sox,final,Nerve 9 - Pray For The Rain,v3-stem-eq,stem_eq,drums,bass +5.8,stem_eq:drums; stem_gain:drums,0.96; 0.56,True,False,True,0.896,True,True,-4.1,9.9,
+ffmpeg,final,Nerve 9 - Pray For The Rain,v3-stem-eq,stem_eq,drums,bass +5.8,stem_eq:drums,0.98,True,True,True,0.984,True,True,-4.8,10.6,-24.8
+audacity,final,Nerve 9 - Pray For The Rain,v3-stem-eq,stem_eq,drums,bass +5.8,stem_eq:drums; stem_gain:drums,0.96; 0.55,True,False,True,0.888,True,True,-4.1,9.9,-14.8
+sox,final,Nerve 9 - Pray For The Rain,v3-gain,gain,,-1.2,gain,0.76,True,True,True,0.357,True,True,-1.2,0.0,
+ffmpeg,final,Nerve 9 - Pray For The Rain,v3-gain,gain,,-1.2,gain,0.76,True,True,True,0.325,True,True,-1.2,0.0,-111.4
+audacity,final,Nerve 9 - Pray For The Rain,v3-gain,gain,,-1.2,gain,0.68,True,True,True,0.312,True,True,-1.2,0.0,-50.4
+sox,final,Nerve 9 - Pray For The Rain,v3-eq,eq,,bass -3.2,eq,0.93,True,True,True,1.0,True,True,-2.1,1.1,
+ffmpeg,final,Nerve 9 - Pray For The Rain,v3-eq,eq,,bass -3.2,eq,0.96,True,True,True,1.0,True,True,-2.9,0.3,-25.2
+audacity,final,Nerve 9 - Pray For The Rain,v3-eq,eq,,bass -3.2,eq,0.93,True,True,True,0.999,True,True,-2.1,1.1,-17.1
+sox,final,Nerve 9 - Pray For The Rain,v3-compression,compression,,19.8 dB 2.4:1,compression,0.99,True,True,True,1.0,True,True,,,
+ffmpeg,final,Nerve 9 - Pray For The Rain,v3-compression,compression,,19.8 dB 2.4:1,compression,1.00,True,True,True,1.0,True,True,,,-20.0
+audacity,final,Nerve 9 - Pray For The Rain,v3-compression,compression,,19.8 dB 2.4:1,compression,0.99,True,True,True,1.0,True,True,,,-31.0
+sox,final,Nerve 9 - Pray For The Rain,v3-reverb,reverb,,0.48,,,False,False,False,1.0,True,True,,,
+ffmpeg,final,Nerve 9 - Pray For The Rain,v3-reverb,reverb,,0.48,,,False,False,False,1.0,True,True,,,-4.7
+audacity,final,Nerve 9 - Pray For The Rain,v3-reverb,reverb,,0.48,reverb,0.82,True,True,True,1.0,True,True,,,-10.5
+sox,final,Nerve 9 - Pray For The Rain,v3-tempo,tempo,,1.128,tempo,0.99,True,True,True,0.998,True,True,1.1279,0.009,
+ffmpeg,final,Nerve 9 - Pray For The Rain,v3-tempo,tempo,,1.128,tempo,0.99,True,True,True,0.971,True,True,1.1279,0.009,-0.0
+audacity,final,Nerve 9 - Pray For The Rain,v3-tempo,tempo,,1.128,tempo,0.99,True,True,True,0.967,True,True,1.1279,0.009,-0.0
+sox,final,Nerve 9 - Pray For The Rain,v3-pitch,pitch,,-2,pitch,1.00,True,True,True,0.998,True,True,-2.0,0.0,
+ffmpeg,final,Nerve 9 - Pray For The Rain,v3-pitch,pitch,,-2,pitch,1.00,True,True,True,0.998,True,True,-1.99,0.01,0.0
+audacity,final,Nerve 9 - Pray For The Rain,v3-pitch,pitch,,-2,pitch,1.00,True,True,True,0.999,True,True,-2.0,0.0,-0.0
+sox,final,Punkdisco - Oral Hygiene,v3-stem-gain,stem_gain,drums,3.9,stem_gain:drums,0.69,True,True,True,0.994,True,True,4.3,0.4,
+ffmpeg,final,Punkdisco - Oral Hygiene,v3-stem-gain,stem_gain,drums,3.9,stem_gain:drums,0.69,True,True,True,0.994,True,True,4.3,0.4,-113.5
+audacity,final,Punkdisco - Oral Hygiene,v3-stem-gain,stem_gain,drums,3.9,stem_gain:drums,0.68,True,True,True,0.992,True,True,4.3,0.4,-56.7
+sox,final,Punkdisco - Oral Hygiene,v3-stem-reverb,stem_reverb,drums,0.85,,,False,False,False,1.0,True,True,,,
+ffmpeg,final,Punkdisco - Oral Hygiene,v3-stem-reverb,stem_reverb,drums,0.85,,,False,False,False,1.0,True,True,,,-7.3
+audacity,final,Punkdisco - Oral Hygiene,v3-stem-reverb,stem_reverb,drums,0.85,,,False,False,False,1.0,True,True,,,-12.4
+sox,final,Punkdisco - Oral Hygiene,v3-stem-eq,stem_eq,drums,treble +8.1,,,False,False,False,1.0,True,True,,,
+ffmpeg,final,Punkdisco - Oral Hygiene,v3-stem-eq,stem_eq,drums,treble +8.1,eq,0.72,False,False,True,1.0,True,True,,,-31.8
+audacity,final,Punkdisco - Oral Hygiene,v3-stem-eq,stem_eq,drums,treble +8.1,eq,0.54,False,False,True,1.0,True,True,,,-24.8
+sox,final,Punkdisco - Oral Hygiene,v3-gain,gain,,-2.3,gain,0.99,True,True,True,0.802,True,True,-2.3,0.0,
+ffmpeg,final,Punkdisco - Oral Hygiene,v3-gain,gain,,-2.3,gain,0.99,True,True,True,0.829,True,True,-2.3,0.0,-113.5
+audacity,final,Punkdisco - Oral Hygiene,v3-gain,gain,,-2.3,gain,0.97,True,True,True,0.89,True,True,-2.3,0.0,-52.1
+sox,final,Punkdisco - Oral Hygiene,v3-eq,eq,,mid -2.7,eq,0.96,True,True,True,0.733,True,True,-2.6,0.1,
+ffmpeg,final,Punkdisco - Oral Hygiene,v3-eq,eq,,mid -2.7,eq,0.96,True,True,True,0.733,True,True,-2.6,0.1,-114.3
+audacity,final,Punkdisco - Oral Hygiene,v3-eq,eq,,mid -2.7,eq,0.94,True,True,True,0.598,True,True,-2.5,0.2,-28.6
+sox,final,Punkdisco - Oral Hygiene,v3-compression,compression,,14.4 dB 3.6:1,compression,0.64,True,True,True,0.999,True,True,,,
+ffmpeg,final,Punkdisco - Oral Hygiene,v3-compression,compression,,14.4 dB 3.6:1,compression; gain,0.91; 0.61,True,False,True,1.0,True,True,,,-19.4
+audacity,final,Punkdisco - Oral Hygiene,v3-compression,compression,,14.4 dB 3.6:1,,,False,False,False,0.997,True,True,,,-32.4
+sox,final,Punkdisco - Oral Hygiene,v3-reverb,reverb,,0.88,,,False,False,False,1.0,True,True,,,
+ffmpeg,final,Punkdisco - Oral Hygiene,v3-reverb,reverb,,0.88,,,False,False,False,1.0,True,True,,,-4.4
+audacity,final,Punkdisco - Oral Hygiene,v3-reverb,reverb,,0.88,,,False,False,False,1.0,True,True,,,-10.2
+sox,final,Punkdisco - Oral Hygiene,v3-tempo,tempo,,1.052,tempo,0.97,True,True,True,1.0,True,True,1.052,0.0,
+ffmpeg,final,Punkdisco - Oral Hygiene,v3-tempo,tempo,,1.052,tempo,0.97,True,True,True,0.98,True,True,1.052,0.0,-0.4
+audacity,final,Punkdisco - Oral Hygiene,v3-tempo,tempo,,1.052,tempo,0.96,True,True,True,0.887,True,True,1.052,0.0,-0.3
+sox,final,Punkdisco - Oral Hygiene,v3-pitch,pitch,,-1,pitch,0.93,True,True,True,0.846,True,True,-1.0,0.0,
+ffmpeg,final,Punkdisco - Oral Hygiene,v3-pitch,pitch,,-1,pitch,0.92,True,True,True,0.852,True,True,-0.99,0.01,-0.1
+audacity,final,Punkdisco - Oral Hygiene,v3-pitch,pitch,,-1,pitch,0.95,True,True,True,0.998,True,True,-1.0,0.0,-0.2
+sox,final,Raft Monk - Tiring,v3-stem-gain,stem_gain,drums,2.7,stem_gain:drums,0.87,True,True,True,0.581,True,True,2.8,0.1,
+ffmpeg,final,Raft Monk - Tiring,v3-stem-gain,stem_gain,drums,2.7,stem_gain:drums,0.87,True,True,True,0.58,True,True,2.8,0.1,-114.2
+audacity,final,Raft Monk - Tiring,v3-stem-gain,stem_gain,drums,2.7,stem_gain:drums,0.88,True,True,True,0.608,True,True,2.8,0.1,-56.7
+sox,final,Raft Monk - Tiring,v3-stem-reverb,stem_reverb,vocals,0.51,,,False,False,False,0.412,True,False,,,
+ffmpeg,final,Raft Monk - Tiring,v3-stem-reverb,stem_reverb,vocals,0.51,,,False,False,False,0.538,True,True,,,-14.0
+audacity,final,Raft Monk - Tiring,v3-stem-reverb,stem_reverb,vocals,0.51,stem_reverb:vocals,0.56,True,True,True,0.372,True,True,,,-17.1
+sox,final,Raft Monk - Tiring,v3-stem-eq,stem_eq,bass,bass -7.8,,,False,False,False,1.0,True,True,,,
+ffmpeg,final,Raft Monk - Tiring,v3-stem-eq,stem_eq,bass,bass -7.8,,,False,False,False,1.0,True,True,,,-26.4
+audacity,final,Raft Monk - Tiring,v3-stem-eq,stem_eq,bass,bass -7.8,,,False,False,False,1.0,True,True,,,-17.3
+sox,final,Raft Monk - Tiring,v3-gain,gain,,1.5,gain,0.89,True,True,True,0.41,True,True,1.5,0.0,
+ffmpeg,final,Raft Monk - Tiring,v3-gain,gain,,1.5,gain,0.89,True,True,True,0.42,True,True,1.5,0.0,-117.1
+audacity,final,Raft Monk - Tiring,v3-gain,gain,,1.5,gain,0.87,True,True,True,0.592,True,True,1.5,0.0,-57.5
+sox,final,Raft Monk - Tiring,v3-eq,eq,,mid +5.4,eq,0.97,True,True,True,1.0,True,True,5.0,0.4,
+ffmpeg,final,Raft Monk - Tiring,v3-eq,eq,,mid +5.4,eq,0.97,True,True,True,1.0,True,True,5.0,0.4,-114.8
+audacity,final,Raft Monk - Tiring,v3-eq,eq,,mid +5.4,eq,0.98,True,True,True,1.0,True,True,4.9,0.5,-17.8
+sox,final,Raft Monk - Tiring,v3-compression,compression,,12.3 dB 2.3:1,,,False,False,False,0.988,True,True,,,
+ffmpeg,final,Raft Monk - Tiring,v3-compression,compression,,12.3 dB 2.3:1,compression,0.71,True,True,True,0.998,True,True,,,-25.6
+audacity,final,Raft Monk - Tiring,v3-compression,compression,,12.3 dB 2.3:1,,,False,False,False,0.987,True,True,,,-39.9
+sox,final,Raft Monk - Tiring,v3-reverb,reverb,,0.41,,,False,False,False,1.0,True,True,,,
+ffmpeg,final,Raft Monk - Tiring,v3-reverb,reverb,,0.41,,,False,False,False,1.0,True,True,,,-5.0
+audacity,final,Raft Monk - Tiring,v3-reverb,reverb,,0.41,,,False,False,False,1.0,True,True,,,-11.3
+sox,final,Raft Monk - Tiring,v3-tempo,tempo,,1.047,tempo,0.94,True,True,True,0.972,True,True,1.0469,0.01,
+ffmpeg,final,Raft Monk - Tiring,v3-tempo,tempo,,1.047,tempo,0.91,True,True,True,0.53,True,True,1.0469,0.01,-0.0
+audacity,final,Raft Monk - Tiring,v3-tempo,tempo,,1.047,tempo,0.91,True,True,True,0.68,True,True,1.0471,0.01,-0.0
+sox,final,Raft Monk - Tiring,v3-pitch,pitch,,-3,pitch,1.00,True,True,True,1.0,True,True,-3.0,0.0,
+ffmpeg,final,Raft Monk - Tiring,v3-pitch,pitch,,-3,pitch,1.00,True,True,True,1.0,True,True,-3.02,0.02,-0.0
+audacity,final,Raft Monk - Tiring,v3-pitch,pitch,,-3,pitch,1.00,True,True,True,1.0,True,True,-3.01,0.01,-0.0
+sox,final,Sambasevam Shanmugam - Kaathaadi,v3-stem-gain,stem_gain,vocals,-4.8,,,False,False,False,1.0,True,True,,,
+ffmpeg,final,Sambasevam Shanmugam - Kaathaadi,v3-stem-gain,stem_gain,vocals,-4.8,,,False,False,False,1.0,True,True,,,-110.0
+audacity,final,Sambasevam Shanmugam - Kaathaadi,v3-stem-gain,stem_gain,vocals,-4.8,,,False,False,False,0.999,True,True,,,-49.8
+sox,final,Sambasevam Shanmugam - Kaathaadi,v3-stem-reverb,stem_reverb,other,0.48,,,False,False,False,0.486,True,False,,,
+ffmpeg,final,Sambasevam Shanmugam - Kaathaadi,v3-stem-reverb,stem_reverb,other,0.48,stem_reverb:other,0.55,True,True,True,0.884,True,True,,,-13.5
+audacity,final,Sambasevam Shanmugam - Kaathaadi,v3-stem-reverb,stem_reverb,other,0.48,stem_reverb:other,0.52,True,True,True,0.885,True,True,,,-20.3
+sox,final,Sambasevam Shanmugam - Kaathaadi,v3-stem-eq,stem_eq,bass,bass +5.3,stem_gain:bass; stem_eq:bass,0.61; 0.61,True,False,True,0.999,True,True,-4.8,10.1,
+ffmpeg,final,Sambasevam Shanmugam - Kaathaadi,v3-stem-eq,stem_eq,bass,bass +5.3,stem_eq:bass,0.57,True,True,True,1.0,True,True,-5.6,10.9,-27.0
+audacity,final,Sambasevam Shanmugam - Kaathaadi,v3-stem-eq,stem_eq,bass,bass +5.3,stem_gain:bass,0.52,False,False,True,1.0,True,True,,,-15.9
+sox,final,Sambasevam Shanmugam - Kaathaadi,v3-gain,gain,,-1.7,gain,0.94,True,True,True,0.537,True,True,-1.7,0.0,
+ffmpeg,final,Sambasevam Shanmugam - Kaathaadi,v3-gain,gain,,-1.7,gain,0.93,True,True,True,0.448,True,True,-1.7,0.0,-111.0
+audacity,final,Sambasevam Shanmugam - Kaathaadi,v3-gain,gain,,-1.7,gain,0.80,True,True,True,0.749,True,True,-1.7,0.0,-49.8
+sox,final,Sambasevam Shanmugam - Kaathaadi,v3-eq,eq,,bass -2.3,eq,0.79,True,True,True,0.998,True,True,-1.7,0.6,
+ffmpeg,final,Sambasevam Shanmugam - Kaathaadi,v3-eq,eq,,bass -2.3,eq,0.83,True,True,True,0.999,True,True,-2.2,0.1,-27.9
+audacity,final,Sambasevam Shanmugam - Kaathaadi,v3-eq,eq,,bass -2.3,eq,0.72,True,True,True,0.998,True,True,-1.7,0.6,-19.8
+sox,final,Sambasevam Shanmugam - Kaathaadi,v3-compression,compression,,20.5 dB 2.7:1,compression,0.95,True,True,True,1.0,True,True,,,
+ffmpeg,final,Sambasevam Shanmugam - Kaathaadi,v3-compression,compression,,20.5 dB 2.7:1,compression,0.95,True,True,True,1.0,True,True,,,-24.3
+audacity,final,Sambasevam Shanmugam - Kaathaadi,v3-compression,compression,,20.5 dB 2.7:1,compression,0.91,True,True,True,1.0,True,True,,,-36.0
+sox,final,Sambasevam Shanmugam - Kaathaadi,v3-reverb,reverb,,0.45,reverb,0.90,True,True,True,0.998,True,True,,,
+ffmpeg,final,Sambasevam Shanmugam - Kaathaadi,v3-reverb,reverb,,0.45,reverb,0.95,True,True,True,1.0,True,True,,,-5.5
+audacity,final,Sambasevam Shanmugam - Kaathaadi,v3-reverb,reverb,,0.45,reverb,0.97,True,True,True,0.999,True,True,,,-13.9
+sox,final,Sambasevam Shanmugam - Kaathaadi,v3-tempo,tempo,,1.104,tempo,0.98,True,True,True,0.95,True,True,1.104,0.0,
+ffmpeg,final,Sambasevam Shanmugam - Kaathaadi,v3-tempo,tempo,,1.104,tempo,0.98,True,True,True,0.972,True,True,1.104,0.0,-0.3
+audacity,final,Sambasevam Shanmugam - Kaathaadi,v3-tempo,tempo,,1.104,tempo,0.99,True,True,True,0.994,True,True,1.1044,0.036,-0.1
+sox,final,Sambasevam Shanmugam - Kaathaadi,v3-pitch,pitch,,2,pitch,1.00,True,True,True,1.0,True,True,2.0,0.0,
+ffmpeg,final,Sambasevam Shanmugam - Kaathaadi,v3-pitch,pitch,,2,pitch,1.00,True,True,True,0.997,True,True,2.0,0.0,0.1
+audacity,final,Sambasevam Shanmugam - Kaathaadi,v3-pitch,pitch,,2,pitch,1.00,True,True,True,1.0,True,True,2.0,0.0,-0.5
+sox,final,Secretariat - Borderline,v3-stem-gain,stem_gain,vocals,-2.2,stem_gain:vocals,0.94,True,True,True,0.456,True,True,-2.3,0.1,
+ffmpeg,final,Secretariat - Borderline,v3-stem-gain,stem_gain,vocals,-2.2,stem_gain:vocals,0.94,True,True,True,0.454,True,True,-2.3,0.1,-112.2
+audacity,final,Secretariat - Borderline,v3-stem-gain,stem_gain,vocals,-2.2,stem_gain:vocals,0.89,True,True,True,0.406,True,True,-2.4,0.2,-54.0
+sox,final,Secretariat - Borderline,v3-stem-reverb,stem_reverb,other,0.6,,,False,False,False,0.321,True,False,,,
+ffmpeg,final,Secretariat - Borderline,v3-stem-reverb,stem_reverb,other,0.6,,,False,False,False,0.703,True,True,,,-10.4
+audacity,final,Secretariat - Borderline,v3-stem-reverb,stem_reverb,other,0.6,,,False,False,False,0.711,True,True,,,-14.3
+sox,final,Secretariat - Borderline,v3-stem-eq,stem_eq,drums,treble +8.9,stem_eq:drums,0.92,True,True,True,1.0,True,True,-4.3,13.2,
+ffmpeg,final,Secretariat - Borderline,v3-stem-eq,stem_eq,drums,treble +8.9,stem_eq:drums,0.87,True,True,True,1.0,True,True,4.7,4.2,-28.9
+audacity,final,Secretariat - Borderline,v3-stem-eq,stem_eq,drums,treble +8.9,stem_eq:drums,0.91,True,True,True,1.0,True,True,-4.6,13.5,-22.6
+sox,final,Secretariat - Borderline,v3-gain,gain,,5.8,gain,1.00,True,True,True,1.0,True,True,5.8,0.0,
+ffmpeg,final,Secretariat - Borderline,v3-gain,gain,,5.8,gain,1.00,True,True,True,1.0,True,True,5.8,0.0,-117.8
+audacity,final,Secretariat - Borderline,v3-gain,gain,,5.8,gain,1.00,True,True,True,0.999,True,True,5.8,0.0,-60.3
+sox,final,Secretariat - Borderline,v3-eq,eq,,mid -5.7,eq,1.00,True,True,True,1.0,True,True,-5.2,0.5,
+ffmpeg,final,Secretariat - Borderline,v3-eq,eq,,mid -5.7,eq,1.00,True,True,True,1.0,True,True,-5.2,0.5,-113.2
+audacity,final,Secretariat - Borderline,v3-eq,eq,,mid -5.7,eq,1.00,True,True,True,0.999,True,True,-5.1,0.6,-16.8
+sox,final,Secretariat - Borderline,v3-compression,compression,,19.6 dB 2.4:1,,,False,False,False,0.998,True,True,,,
+ffmpeg,final,Secretariat - Borderline,v3-compression,compression,,19.6 dB 2.4:1,compression,0.91,True,True,True,1.0,True,True,,,-24.5
+audacity,final,Secretariat - Borderline,v3-compression,compression,,19.6 dB 2.4:1,compression,0.81,True,True,True,0.999,True,True,,,-34.1
+sox,final,Secretariat - Borderline,v3-reverb,reverb,,0.6,,,False,False,False,0.984,True,True,,,
+ffmpeg,final,Secretariat - Borderline,v3-reverb,reverb,,0.6,,,False,False,False,0.996,True,True,,,-7.1
+audacity,final,Secretariat - Borderline,v3-reverb,reverb,,0.6,reverb,0.67,True,True,True,0.997,True,True,,,-11.8
+sox,final,Secretariat - Borderline,v3-tempo,tempo,,0.818,tempo,1.00,True,True,True,1.0,True,True,0.8181,0.012,
+ffmpeg,final,Secretariat - Borderline,v3-tempo,tempo,,0.818,tempo,1.00,True,True,True,1.0,True,True,0.8181,0.012,-0.0
+audacity,final,Secretariat - Borderline,v3-tempo,tempo,,0.818,tempo,1.00,True,True,True,1.0,True,True,0.8181,0.012,-0.1
+sox,final,Secretariat - Borderline,v3-pitch,pitch,,1,pitch,0.95,True,True,True,0.998,True,True,1.0,0.0,
+ffmpeg,final,Secretariat - Borderline,v3-pitch,pitch,,1,pitch,0.95,True,True,True,0.999,True,True,1.0,0.0,-0.0
+audacity,final,Secretariat - Borderline,v3-pitch,pitch,,1,pitch,0.94,True,True,True,1.0,True,True,1.0,0.0,-0.0
+sox,final,Signe Jakobsen - What Have You Done To Me,v3-stem-gain,stem_gain,other,5.6,,,False,False,False,1.0,True,True,,,
+ffmpeg,final,Signe Jakobsen - What Have You Done To Me,v3-stem-gain,stem_gain,other,5.6,,,False,False,False,1.0,True,True,,,-110.9
+audacity,final,Signe Jakobsen - What Have You Done To Me,v3-stem-gain,stem_gain,other,5.6,,,False,False,False,1.0,True,True,,,-55.2
+sox,final,Signe Jakobsen - What Have You Done To Me,v3-stem-reverb,stem_reverb,other,0.5,stem_reverb:other,0.77,True,True,True,0.668,True,True,,,
+ffmpeg,final,Signe Jakobsen - What Have You Done To Me,v3-stem-reverb,stem_reverb,other,0.5,stem_reverb:other,0.74,True,True,True,0.987,True,True,,,-15.0
+audacity,final,Signe Jakobsen - What Have You Done To Me,v3-stem-reverb,stem_reverb,other,0.5,stem_reverb:other,0.91,True,True,True,0.806,True,True,,,-18.9
+sox,final,Signe Jakobsen - What Have You Done To Me,v3-stem-eq,stem_eq,vocals,bass -6.5,stem_eq:vocals,0.57,True,True,True,0.069,True,True,-1.9,4.6,
+ffmpeg,final,Signe Jakobsen - What Have You Done To Me,v3-stem-eq,stem_eq,vocals,bass -6.5,,,False,False,False,0.023,True,False,,,-30.0
+audacity,final,Signe Jakobsen - What Have You Done To Me,v3-stem-eq,stem_eq,vocals,bass -6.5,,,False,False,False,0.062,True,False,,,-20.6
+sox,final,Signe Jakobsen - What Have You Done To Me,v3-gain,gain,,-5.5,gain,1.00,True,True,True,0.999,True,True,-5.5,0.0,
+ffmpeg,final,Signe Jakobsen - What Have You Done To Me,v3-gain,gain,,-5.5,gain,1.00,True,True,True,0.999,True,True,-5.5,0.0,-111.0
+audacity,final,Signe Jakobsen - What Have You Done To Me,v3-gain,gain,,-5.5,gain,1.00,True,True,True,1.0,True,True,-5.5,0.0,-47.9
+sox,final,Signe Jakobsen - What Have You Done To Me,v3-eq,eq,,mid +4.9,eq,0.96,True,True,True,0.996,True,True,4.4,0.5,
+ffmpeg,final,Signe Jakobsen - What Have You Done To Me,v3-eq,eq,,mid +4.9,eq,0.96,True,True,True,0.996,True,True,4.4,0.5,-113.3
+audacity,final,Signe Jakobsen - What Have You Done To Me,v3-eq,eq,,mid +4.9,eq,0.96,True,True,True,0.996,True,True,4.4,0.5,-16.0
+sox,final,Signe Jakobsen - What Have You Done To Me,v3-compression,compression,,12.7 dB 3.2:1,,,False,False,False,0.888,True,True,,,
+ffmpeg,final,Signe Jakobsen - What Have You Done To Me,v3-compression,compression,,12.7 dB 3.2:1,,,False,False,False,0.979,True,True,,,-23.4
+audacity,final,Signe Jakobsen - What Have You Done To Me,v3-compression,compression,,12.7 dB 3.2:1,,,False,False,False,0.94,True,True,,,-36.5
+sox,final,Signe Jakobsen - What Have You Done To Me,v3-reverb,reverb,,0.66,reverb,0.93,True,True,True,1.0,True,True,,,
+ffmpeg,final,Signe Jakobsen - What Have You Done To Me,v3-reverb,reverb,,0.66,,,False,False,False,1.0,True,True,,,-6.2
+audacity,final,Signe Jakobsen - What Have You Done To Me,v3-reverb,reverb,,0.66,reverb; stem_reverb:other,0.98; 0.54,True,False,True,1.0,True,True,,,-11.5
+sox,final,Signe Jakobsen - What Have You Done To Me,v3-tempo,tempo,,0.966,tempo,0.88,True,True,True,0.426,True,True,0.966,0.0,
+ffmpeg,final,Signe Jakobsen - What Have You Done To Me,v3-tempo,tempo,,0.966,tempo,0.89,True,True,True,0.685,True,True,0.9662,0.021,-0.1
+audacity,final,Signe Jakobsen - What Have You Done To Me,v3-tempo,tempo,,0.966,tempo,0.86,True,True,True,0.458,True,True,0.966,0.0,-0.0
+sox,final,Signe Jakobsen - What Have You Done To Me,v3-pitch,pitch,,-2,pitch,1.00,True,True,True,0.917,True,True,-2.0,0.0,
+ffmpeg,final,Signe Jakobsen - What Have You Done To Me,v3-pitch,pitch,,-2,pitch,1.00,True,True,True,0.97,True,True,-2.0,0.0,0.0
+audacity,final,Signe Jakobsen - What Have You Done To Me,v3-pitch,pitch,,-2,pitch,1.00,True,True,True,0.984,True,True,-2.0,0.0,-0.0
+sox,final,Speak Softly - Broken Man,v3-stem-gain,stem_gain,other,-2.5,,,False,False,False,0.87,True,True,,,
+ffmpeg,final,Speak Softly - Broken Man,v3-stem-gain,stem_gain,other,-2.5,,,False,False,False,0.871,True,True,,,-108.3
+audacity,final,Speak Softly - Broken Man,v3-stem-gain,stem_gain,other,-2.5,,,False,False,False,0.895,True,True,,,-49.7
+sox,final,Speak Softly - Broken Man,v3-stem-reverb,stem_reverb,vocals,0.79,stem_reverb:vocals,0.81,True,True,True,0.534,True,True,,,
+ffmpeg,final,Speak Softly - Broken Man,v3-stem-reverb,stem_reverb,vocals,0.79,,,False,False,False,0.438,True,False,,,-12.1
+audacity,final,Speak Softly - Broken Man,v3-stem-reverb,stem_reverb,vocals,0.79,stem_reverb:vocals,0.78,True,True,True,0.752,True,True,,,-16.9
+sox,final,Speak Softly - Broken Man,v3-stem-eq,stem_eq,bass,bass -8.4,,,False,False,False,0.97,True,True,,,
+ffmpeg,final,Speak Softly - Broken Man,v3-stem-eq,stem_eq,bass,bass -8.4,,,False,False,False,0.981,True,True,,,-47.6
+audacity,final,Speak Softly - Broken Man,v3-stem-eq,stem_eq,bass,bass -8.4,,,False,False,False,0.971,True,True,,,-46.1
+sox,final,Speak Softly - Broken Man,v3-gain,gain,,-2.4,gain,0.99,True,True,True,0.826,True,True,-2.4,0.0,
+ffmpeg,final,Speak Softly - Broken Man,v3-gain,gain,,-2.4,gain,0.99,True,True,True,0.834,True,True,-2.4,0.0,-109.3
+audacity,final,Speak Softly - Broken Man,v3-gain,gain,,-2.4,gain,0.98,True,True,True,0.924,True,True,-2.4,0.0,-47.8
+sox,final,Speak Softly - Broken Man,v3-eq,eq,,mid -5.2,eq,0.78,True,True,True,0.987,True,True,-4.9,0.3,
+ffmpeg,final,Speak Softly - Broken Man,v3-eq,eq,,mid -5.2,eq,0.78,True,True,True,0.987,True,True,-4.9,0.3,-110.3
+audacity,final,Speak Softly - Broken Man,v3-eq,eq,,mid -5.2,eq,0.79,True,True,True,0.99,True,True,-4.8,0.4,-20.6
+sox,final,Speak Softly - Broken Man,v3-compression,compression,,13.8 dB 3.6:1,compression; gain,0.59; 0.51,True,False,True,0.999,True,True,,,
+ffmpeg,final,Speak Softly - Broken Man,v3-compression,compression,,13.8 dB 3.6:1,compression; gain,0.86; 0.66,True,False,True,1.0,True,True,,,-25.4
+audacity,final,Speak Softly - Broken Man,v3-compression,compression,,13.8 dB 3.6:1,compression,0.55,True,True,True,0.998,True,True,,,-32.9
+sox,final,Speak Softly - Broken Man,v3-reverb,reverb,,0.46,reverb,0.73,True,True,True,1.0,True,True,,,
+ffmpeg,final,Speak Softly - Broken Man,v3-reverb,reverb,,0.46,,,False,False,False,1.0,True,True,,,-3.1
+audacity,final,Speak Softly - Broken Man,v3-reverb,reverb,,0.46,reverb,0.94,True,True,True,1.0,True,True,,,-11.9
+sox,final,Speak Softly - Broken Man,v3-tempo,tempo,,1.131,tempo,1.00,True,True,True,1.0,True,True,1.1308,0.018,
+ffmpeg,final,Speak Softly - Broken Man,v3-tempo,tempo,,1.131,tempo,1.00,True,True,True,1.0,True,True,1.1307,0.027,0.0
+audacity,final,Speak Softly - Broken Man,v3-tempo,tempo,,1.131,tempo,1.00,True,True,True,1.0,True,True,1.1309,0.009,0.0
+sox,final,Speak Softly - Broken Man,v3-pitch,pitch,,-1,pitch,0.97,True,True,True,1.0,True,True,-1.0,0.0,
+ffmpeg,final,Speak Softly - Broken Man,v3-pitch,pitch,,-1,pitch,0.97,True,True,True,1.0,True,True,-1.0,0.0,0.2
+audacity,final,Speak Softly - Broken Man,v3-pitch,pitch,,-1,pitch,0.98,True,True,True,1.0,True,True,-1.0,0.0,0.1
+sox,final,The Doppler Shift - Atrophy,v3-stem-gain,stem_gain,vocals,4.1,stem_gain:vocals,0.95,True,True,True,0.994,True,True,4.2,0.1,
+ffmpeg,final,The Doppler Shift - Atrophy,v3-stem-gain,stem_gain,vocals,4.1,stem_gain:vocals,0.95,True,True,True,0.994,True,True,4.2,0.1,-114.1
+audacity,final,The Doppler Shift - Atrophy,v3-stem-gain,stem_gain,vocals,4.1,stem_gain:vocals,0.95,True,True,True,0.997,True,True,4.3,0.2,-57.4
+sox,final,The Doppler Shift - Atrophy,v3-stem-reverb,stem_reverb,vocals,0.66,,,False,False,False,0.263,True,False,,,
+ffmpeg,final,The Doppler Shift - Atrophy,v3-stem-reverb,stem_reverb,vocals,0.66,,,False,False,False,0.341,True,False,,,-13.6
+audacity,final,The Doppler Shift - Atrophy,v3-stem-reverb,stem_reverb,vocals,0.66,stem_reverb:vocals,0.63,True,True,True,0.62,True,True,,,-15.9
+sox,final,The Doppler Shift - Atrophy,v3-stem-eq,stem_eq,bass,bass +8.0,,,False,False,False,1.0,True,True,,,
+ffmpeg,final,The Doppler Shift - Atrophy,v3-stem-eq,stem_eq,bass,bass +8.0,,,False,False,False,1.0,True,True,,,-21.9
+audacity,final,The Doppler Shift - Atrophy,v3-stem-eq,stem_eq,bass,bass +8.0,,,False,False,False,1.0,True,True,,,-11.3
+sox,final,The Doppler Shift - Atrophy,v3-gain,gain,,6.0,gain,1.00,True,True,True,1.0,True,True,6.0,0.0,
+ffmpeg,final,The Doppler Shift - Atrophy,v3-gain,gain,,6.0,gain,1.00,True,True,True,1.0,True,True,6.0,0.0,-118.8
+audacity,final,The Doppler Shift - Atrophy,v3-gain,gain,,6.0,gain,1.00,True,True,True,1.0,True,True,6.0,0.0,-61.6
+sox,final,The Doppler Shift - Atrophy,v3-eq,eq,,mid +5.1,eq,0.99,True,True,True,1.0,True,True,4.7,0.4,
+ffmpeg,final,The Doppler Shift - Atrophy,v3-eq,eq,,mid +5.1,eq,0.99,True,True,True,1.0,True,True,4.7,0.4,-115.6
+audacity,final,The Doppler Shift - Atrophy,v3-eq,eq,,mid +5.1,eq,0.99,True,True,True,1.0,True,True,4.6,0.5,-18.7
+sox,final,The Doppler Shift - Atrophy,v3-compression,compression,,15.1 dB 2.7:1,compression,0.79,True,True,True,0.999,True,True,,,
+ffmpeg,final,The Doppler Shift - Atrophy,v3-compression,compression,,15.1 dB 2.7:1,compression,0.93,True,True,True,1.0,True,True,,,-24.4
+audacity,final,The Doppler Shift - Atrophy,v3-compression,compression,,15.1 dB 2.7:1,compression,0.78,True,True,True,1.0,True,True,,,-38.5
+sox,final,The Doppler Shift - Atrophy,v3-reverb,reverb,,0.42,,,False,False,False,1.0,True,True,,,
+ffmpeg,final,The Doppler Shift - Atrophy,v3-reverb,reverb,,0.42,,,False,False,False,1.0,True,True,,,-5.1
+audacity,final,The Doppler Shift - Atrophy,v3-reverb,reverb,,0.42,reverb,0.62,True,True,True,1.0,True,True,,,-12.5
+sox,final,The Doppler Shift - Atrophy,v3-tempo,tempo,,1.045,tempo,0.90,True,True,True,0.695,True,True,1.0451,0.01,
+ffmpeg,final,The Doppler Shift - Atrophy,v3-tempo,tempo,,1.045,tempo,0.92,True,True,True,0.858,True,True,1.0449,0.01,-0.2
+audacity,final,The Doppler Shift - Atrophy,v3-tempo,tempo,,1.045,tempo,0.91,True,True,True,0.878,True,True,1.045,0.0,-0.5
+sox,final,The Doppler Shift - Atrophy,v3-pitch,pitch,,-1,pitch,0.81,True,True,True,1.0,True,True,-1.0,0.0,
+ffmpeg,final,The Doppler Shift - Atrophy,v3-pitch,pitch,,-1,pitch,0.84,True,True,True,1.0,True,True,-1.0,0.0,-0.1
+audacity,final,The Doppler Shift - Atrophy,v3-pitch,pitch,,-1,pitch,0.84,True,True,True,1.0,True,True,-1.0,0.0,-0.4
+sox,final,The Easton Ellises - Falcon 69,v3-stem-gain,stem_gain,bass,-2.1,,,False,False,False,0.557,True,True,,,
+ffmpeg,final,The Easton Ellises - Falcon 69,v3-stem-gain,stem_gain,bass,-2.1,,,False,False,False,0.557,True,True,,,-113.7
+audacity,final,The Easton Ellises - Falcon 69,v3-stem-gain,stem_gain,bass,-2.1,,,False,False,False,0.526,True,True,,,-56.1
+sox,final,The Easton Ellises - Falcon 69,v3-stem-reverb,stem_reverb,drums,0.74,stem_reverb:drums,0.98,True,True,True,0.998,True,True,,,
+ffmpeg,final,The Easton Ellises - Falcon 69,v3-stem-reverb,stem_reverb,drums,0.74,,,False,False,False,1.0,True,True,,,-9.1
+audacity,final,The Easton Ellises - Falcon 69,v3-stem-reverb,stem_reverb,drums,0.74,stem_reverb:drums,0.89,True,True,True,1.0,True,True,,,-15.6
+sox,final,The Easton Ellises - Falcon 69,v3-stem-eq,stem_eq,vocals,mid -7.3,,,False,False,False,0.979,True,True,,,
+ffmpeg,final,The Easton Ellises - Falcon 69,v3-stem-eq,stem_eq,vocals,mid -7.3,,,False,False,False,0.979,True,True,,,-112.8
+audacity,final,The Easton Ellises - Falcon 69,v3-stem-eq,stem_eq,vocals,mid -7.3,,,False,False,False,0.978,True,True,,,-19.1
+sox,final,The Easton Ellises - Falcon 69,v3-gain,gain,,-2.1,gain,0.98,True,True,True,0.738,True,True,-2.1,0.0,
+ffmpeg,final,The Easton Ellises - Falcon 69,v3-gain,gain,,-2.1,gain,0.98,True,True,True,0.75,True,True,-2.1,0.0,-115.8
+audacity,final,The Easton Ellises - Falcon 69,v3-gain,gain,,-2.1,gain,0.96,True,True,True,0.775,True,True,-2.1,0.0,-54.4
+sox,final,The Easton Ellises - Falcon 69,v3-eq,eq,,treble -2.6,eq,0.84,True,True,True,0.289,True,True,-1.4,1.2,
+ffmpeg,final,The Easton Ellises - Falcon 69,v3-eq,eq,,treble -2.6,eq,0.87,True,True,True,0.627,True,True,-1.6,1.0,-36.5
+audacity,final,The Easton Ellises - Falcon 69,v3-eq,eq,,treble -2.6,eq,0.81,True,True,True,0.301,True,True,-1.4,1.2,-32.8
+sox,final,The Easton Ellises - Falcon 69,v3-compression,compression,,17.2 dB 2.7:1,compression,0.87,True,True,True,0.991,True,True,,,
+ffmpeg,final,The Easton Ellises - Falcon 69,v3-compression,compression,,17.2 dB 2.7:1,compression,0.99,True,True,True,1.0,True,True,,,-22.9
+audacity,final,The Easton Ellises - Falcon 69,v3-compression,compression,,17.2 dB 2.7:1,compression,0.91,True,True,True,0.994,True,True,,,-37.5
+sox,final,The Easton Ellises - Falcon 69,v3-reverb,reverb,,0.65,reverb; stem_reverb:drums,0.62; 0.52,True,False,True,1.0,True,True,,,
+ffmpeg,final,The Easton Ellises - Falcon 69,v3-reverb,reverb,,0.65,,,False,False,False,1.0,True,True,,,-6.4
+audacity,final,The Easton Ellises - Falcon 69,v3-reverb,reverb,,0.65,reverb,0.86,True,True,True,1.0,True,True,,,-11.2
+sox,final,The Easton Ellises - Falcon 69,v3-tempo,tempo,,0.884,tempo,1.00,True,True,True,0.998,True,True,0.8841,0.011,
+ffmpeg,final,The Easton Ellises - Falcon 69,v3-tempo,tempo,,0.884,tempo,1.00,True,True,True,0.994,True,True,0.8841,0.011,-0.0
+audacity,final,The Easton Ellises - Falcon 69,v3-tempo,tempo,,0.884,tempo,1.00,True,True,True,0.992,True,True,0.8841,0.011,0.0
+sox,final,The Easton Ellises - Falcon 69,v3-pitch,pitch,,4,pitch,1.00,True,True,True,1.0,True,True,4.0,0.0,
+ffmpeg,final,The Easton Ellises - Falcon 69,v3-pitch,pitch,,4,pitch,1.00,True,True,True,1.0,True,True,4.0,0.0,-0.0
+audacity,final,The Easton Ellises - Falcon 69,v3-pitch,pitch,,4,pitch,1.00,True,True,True,1.0,True,True,4.0,0.0,-0.0
+sox,final,The Long Wait - Dark Horses,v3-stem-gain,stem_gain,other,3.2,stem_gain:other,0.60,True,True,True,0.997,True,True,3.5,0.3,
+ffmpeg,final,The Long Wait - Dark Horses,v3-stem-gain,stem_gain,other,3.2,stem_gain:other,0.60,True,True,True,0.997,True,True,3.5,0.3,-112.2
+audacity,final,The Long Wait - Dark Horses,v3-stem-gain,stem_gain,other,3.2,stem_gain:other,0.67,True,True,True,0.997,True,True,3.5,0.3,-55.6
+sox,final,The Long Wait - Dark Horses,v3-stem-reverb,stem_reverb,vocals,0.83,stem_reverb:vocals,0.87,True,True,True,0.705,True,True,,,
+ffmpeg,final,The Long Wait - Dark Horses,v3-stem-reverb,stem_reverb,vocals,0.83,,,False,False,False,0.689,True,True,,,-14.2
+audacity,final,The Long Wait - Dark Horses,v3-stem-reverb,stem_reverb,vocals,0.83,stem_reverb:vocals,0.96,True,True,True,0.963,True,True,,,-17.3
+sox,final,The Long Wait - Dark Horses,v3-stem-eq,stem_eq,other,treble +8.2,stem_eq:other,0.62,True,True,True,0.827,True,True,6.8,1.4,
+ffmpeg,final,The Long Wait - Dark Horses,v3-stem-eq,stem_eq,other,treble +8.2,,,False,False,False,0.796,True,True,,,-35.0
+audacity,final,The Long Wait - Dark Horses,v3-stem-eq,stem_eq,other,treble +8.2,stem_eq:other,0.75,True,True,True,0.799,True,True,6.9,1.3,-25.9
+sox,final,The Long Wait - Dark Horses,v3-gain,gain,,-4.3,gain,1.00,True,True,True,0.996,True,True,-4.3,0.0,
+ffmpeg,final,The Long Wait - Dark Horses,v3-gain,gain,,-4.3,gain,1.00,True,True,True,0.996,True,True,-4.3,0.0,-112.4
+audacity,final,The Long Wait - Dark Horses,v3-gain,gain,,-4.3,gain,1.00,True,True,True,0.996,True,True,-4.3,0.0,-49.9
+sox,final,The Long Wait - Dark Horses,v3-eq,eq,,bass +4.8,eq,0.98,True,True,True,0.999,True,True,2.3,2.5,
+ffmpeg,final,The Long Wait - Dark Horses,v3-eq,eq,,bass +4.8,eq,0.98,True,True,True,1.0,True,True,3.2,1.6,-21.6
+audacity,final,The Long Wait - Dark Horses,v3-eq,eq,,bass +4.8,eq,0.99,True,True,True,0.998,True,True,2.3,2.5,-13.2
+sox,final,The Long Wait - Dark Horses,v3-compression,compression,,13.1 dB 4.1:1,compression,0.55,True,True,True,0.932,True,True,,,
+ffmpeg,final,The Long Wait - Dark Horses,v3-compression,compression,,13.1 dB 4.1:1,compression,0.97,True,True,True,0.998,True,True,,,-21.7
+audacity,final,The Long Wait - Dark Horses,v3-compression,compression,,13.1 dB 4.1:1,compression,0.55,True,True,True,0.971,True,True,,,-34.8
+sox,final,The Long Wait - Dark Horses,v3-reverb,reverb,,0.69,reverb,0.75,True,True,True,0.977,True,True,,,
+ffmpeg,final,The Long Wait - Dark Horses,v3-reverb,reverb,,0.69,,,False,False,False,1.0,True,True,,,-6.1
+audacity,final,The Long Wait - Dark Horses,v3-reverb,reverb,,0.69,reverb; stem_reverb:other,0.94; 0.53,True,False,True,1.0,True,True,,,-11.9
+sox,final,The Long Wait - Dark Horses,v3-tempo,tempo,,0.88,tempo,1.00,True,True,True,0.989,True,True,0.88,0.0,
+ffmpeg,final,The Long Wait - Dark Horses,v3-tempo,tempo,,0.88,tempo,1.00,True,True,True,0.994,True,True,0.88,0.0,0.0
+audacity,final,The Long Wait - Dark Horses,v3-tempo,tempo,,0.88,tempo,1.00,True,True,True,0.994,True,True,0.8801,0.011,-0.0
+sox,final,The Long Wait - Dark Horses,v3-pitch,pitch,,1,pitch,0.95,True,True,True,0.987,True,True,1.0,0.0,
+ffmpeg,final,The Long Wait - Dark Horses,v3-pitch,pitch,,1,pitch,0.94,True,True,True,0.992,True,True,1.0,0.0,-0.1
+audacity,final,The Long Wait - Dark Horses,v3-pitch,pitch,,1,pitch,0.95,True,True,True,0.995,True,True,1.0,0.0,-0.0
+sox,final,The Sunshine Garcia Band - For I Am The Moon,v3-stem-gain,stem_gain,vocals,-4.9,stem_gain:vocals,0.87,True,True,True,0.995,True,True,-5.2,0.3,
+ffmpeg,final,The Sunshine Garcia Band - For I Am The Moon,v3-stem-gain,stem_gain,vocals,-4.9,stem_gain:vocals,0.87,True,True,True,0.995,True,True,-5.2,0.3,-113.6
+audacity,final,The Sunshine Garcia Band - For I Am The Moon,v3-stem-gain,stem_gain,vocals,-4.9,stem_gain:vocals,0.85,True,True,True,0.995,True,True,-5.2,0.3,-55.8
+sox,final,The Sunshine Garcia Band - For I Am The Moon,v3-stem-reverb,stem_reverb,vocals,0.68,stem_reverb:vocals,0.81,True,True,True,0.709,True,True,,,
+ffmpeg,final,The Sunshine Garcia Band - For I Am The Moon,v3-stem-reverb,stem_reverb,vocals,0.68,stem_reverb:other,0.67,False,False,True,0.531,True,True,,,-14.5
+audacity,final,The Sunshine Garcia Band - For I Am The Moon,v3-stem-reverb,stem_reverb,vocals,0.68,stem_reverb:vocals,0.91,True,True,True,0.926,True,True,,,-18.1
+sox,final,The Sunshine Garcia Band - For I Am The Moon,v3-stem-eq,stem_eq,drums,treble +7.7,stem_eq:drums,0.80,True,True,True,1.0,True,True,7.3,0.4,
+ffmpeg,final,The Sunshine Garcia Band - For I Am The Moon,v3-stem-eq,stem_eq,drums,treble +7.7,stem_eq:drums; eq,0.73; 0.53,True,False,True,1.0,True,True,7.6,0.1,-34.7
+audacity,final,The Sunshine Garcia Band - For I Am The Moon,v3-stem-eq,stem_eq,drums,treble +7.7,stem_eq:drums,0.81,True,True,True,1.0,True,True,7.3,0.4,-29.7
+sox,final,The Sunshine Garcia Band - For I Am The Moon,v3-gain,gain,,3.7,gain,1.00,True,True,True,0.978,True,True,3.7,0.0,
+ffmpeg,final,The Sunshine Garcia Band - For I Am The Moon,v3-gain,gain,,3.7,gain,1.00,True,True,True,0.978,True,True,3.7,0.0,-118.5
+audacity,final,The Sunshine Garcia Band - For I Am The Moon,v3-gain,gain,,3.7,gain,1.00,True,True,True,0.979,True,True,3.7,0.0,-60.0
+sox,final,The Sunshine Garcia Band - For I Am The Moon,v3-eq,eq,,bass +5.2,eq,0.98,True,True,True,1.0,True,True,2.3,2.9,
+ffmpeg,final,The Sunshine Garcia Band - For I Am The Moon,v3-eq,eq,,bass +5.2,eq,0.99,True,True,True,1.0,True,True,-2.8,8.0,-23.6
+audacity,final,The Sunshine Garcia Band - For I Am The Moon,v3-eq,eq,,bass +5.2,eq,0.98,True,True,True,1.0,True,True,2.3,2.9,-13.3
+sox,final,The Sunshine Garcia Band - For I Am The Moon,v3-compression,compression,,20.6 dB 3.3:1,compression,0.95,True,True,True,0.983,True,True,,,
+ffmpeg,final,The Sunshine Garcia Band - For I Am The Moon,v3-compression,compression,,20.6 dB 3.3:1,compression,0.96,True,True,True,0.997,True,True,,,-22.7
+audacity,final,The Sunshine Garcia Band - For I Am The Moon,v3-compression,compression,,20.6 dB 3.3:1,compression,0.96,True,True,True,0.994,True,True,,,-33.6
+sox,final,The Sunshine Garcia Band - For I Am The Moon,v3-reverb,reverb,,0.89,reverb,0.79,True,True,True,0.999,True,True,,,
+ffmpeg,final,The Sunshine Garcia Band - For I Am The Moon,v3-reverb,reverb,,0.89,reverb,0.90,True,True,True,1.0,True,True,,,-4.9
+audacity,final,The Sunshine Garcia Band - For I Am The Moon,v3-reverb,reverb,,0.89,reverb,0.93,True,True,True,1.0,True,True,,,-11.0
+sox,final,The Sunshine Garcia Band - For I Am The Moon,v3-tempo,tempo,,1.186,tempo,1.00,True,True,True,1.0,True,True,1.1858,0.017,
+ffmpeg,final,The Sunshine Garcia Band - For I Am The Moon,v3-tempo,tempo,,1.186,tempo,1.00,True,True,True,0.989,True,True,1.1858,0.017,-0.1
+audacity,final,The Sunshine Garcia Band - For I Am The Moon,v3-tempo,tempo,,1.186,tempo,1.00,True,True,True,0.999,True,True,1.186,0.0,-0.1
+sox,final,The Sunshine Garcia Band - For I Am The Moon,v3-pitch,pitch,,-3,pitch,1.00,True,True,True,1.0,True,True,-2.99,0.01,
+ffmpeg,final,The Sunshine Garcia Band - For I Am The Moon,v3-pitch,pitch,,-3,pitch,1.00,True,True,True,1.0,True,True,-2.98,0.02,0.0
+audacity,final,The Sunshine Garcia Band - For I Am The Moon,v3-pitch,pitch,,-3,pitch,1.00,True,True,True,1.0,True,True,-2.99,0.01,-0.0
+sox,final,Timboz - Pony,v3-stem-gain,stem_gain,vocals,-2.3,stem_gain:vocals,0.86,True,True,True,0.679,True,True,-2.6,0.3,
+ffmpeg,final,Timboz - Pony,v3-stem-gain,stem_gain,vocals,-2.3,stem_gain:vocals,0.86,True,True,True,0.679,True,True,-2.6,0.3,-114.1
+audacity,final,Timboz - Pony,v3-stem-gain,stem_gain,vocals,-2.3,stem_gain:vocals,0.73,True,True,True,0.679,True,True,-2.5,0.2,-56.2
+sox,final,Timboz - Pony,v3-stem-reverb,stem_reverb,vocals,0.63,,,False,False,False,0.137,True,False,,,
+ffmpeg,final,Timboz - Pony,v3-stem-reverb,stem_reverb,vocals,0.63,,,False,False,False,0.375,True,False,,,-15.8
+audacity,final,Timboz - Pony,v3-stem-reverb,stem_reverb,vocals,0.63,stem_reverb:vocals,0.51,True,True,True,0.258,True,True,,,-19.0
+sox,final,Timboz - Pony,v3-stem-eq,stem_eq,drums,bass -6.5,,,False,False,False,0.999,True,True,,,
+ffmpeg,final,Timboz - Pony,v3-stem-eq,stem_eq,drums,bass -6.5,,,False,False,False,1.0,True,True,,,-30.5
+audacity,final,Timboz - Pony,v3-stem-eq,stem_eq,drums,bass -6.5,,,False,False,False,0.999,True,True,,,-22.0
+sox,final,Timboz - Pony,v3-gain,gain,,-2.3,gain,0.99,True,True,True,0.733,True,True,-2.3,0.0,
+ffmpeg,final,Timboz - Pony,v3-gain,gain,,-2.3,gain,0.99,True,True,True,0.758,True,True,-2.3,0.0,-115.6
+audacity,final,Timboz - Pony,v3-gain,gain,,-2.3,gain,0.97,True,True,True,0.799,True,True,-2.3,0.0,-54.2
+sox,final,Timboz - Pony,v3-eq,eq,,mid -2.0,eq,0.87,True,True,True,0.486,True,True,-1.8,0.2,
+ffmpeg,final,Timboz - Pony,v3-eq,eq,,mid -2.0,eq,0.87,True,True,True,0.484,True,True,-1.8,0.2,-115.9
+audacity,final,Timboz - Pony,v3-eq,eq,,mid -2.0,eq,0.91,True,True,True,0.572,True,True,-1.8,0.2,-27.2
+sox,final,Timboz - Pony,v3-compression,compression,,23.7 dB 2.1:1,compression,0.90,True,True,True,0.98,True,True,,,
+ffmpeg,final,Timboz - Pony,v3-compression,compression,,23.7 dB 2.1:1,compression,0.98,True,True,True,0.999,True,True,,,-25.3
+audacity,final,Timboz - Pony,v3-compression,compression,,23.7 dB 2.1:1,compression,0.89,True,True,True,0.982,True,True,,,-35.8
+sox,final,Timboz - Pony,v3-reverb,reverb,,0.43,,,False,False,False,0.999,True,True,,,
+ffmpeg,final,Timboz - Pony,v3-reverb,reverb,,0.43,,,False,False,False,0.996,True,True,,,-8.0
+audacity,final,Timboz - Pony,v3-reverb,reverb,,0.43,,,False,False,False,0.999,True,True,,,-13.8
+sox,final,Timboz - Pony,v3-tempo,tempo,,1.125,tempo,1.00,True,True,True,1.0,True,True,1.1249,0.009,
+ffmpeg,final,Timboz - Pony,v3-tempo,tempo,,1.125,tempo,1.00,True,True,True,1.0,True,True,1.1249,0.009,-0.0
+audacity,final,Timboz - Pony,v3-tempo,tempo,,1.125,tempo,1.00,True,True,True,1.0,True,True,1.1254,0.036,-0.1
+sox,final,Timboz - Pony,v3-pitch,pitch,,-3,pitch,1.00,True,True,True,1.0,True,True,-3.03,0.03,
+ffmpeg,final,Timboz - Pony,v3-pitch,pitch,,-3,pitch; eq,1.00; 0.51,True,False,True,1.0,True,True,-3.06,0.06,-0.0
+audacity,final,Timboz - Pony,v3-pitch,pitch,,-3,pitch,1.00,True,True,True,1.0,True,True,-3.03,0.03,-0.0
+sox,final,We Fell From The Sky - Not You,v3-stem-gain,stem_gain,drums,-3.5,stem_gain:drums,0.76,True,True,True,0.999,True,True,-3.5,0.0,
+ffmpeg,final,We Fell From The Sky - Not You,v3-stem-gain,stem_gain,drums,-3.5,stem_gain:drums,0.76,True,True,True,0.999,True,True,-3.5,0.0,-112.1
+audacity,final,We Fell From The Sky - Not You,v3-stem-gain,stem_gain,drums,-3.5,stem_gain:drums,0.74,True,True,True,0.999,True,True,-3.5,0.0,-53.9
+sox,final,We Fell From The Sky - Not You,v3-stem-reverb,stem_reverb,vocals,0.41,stem_reverb:vocals,0.78,True,True,True,0.324,True,True,,,
+ffmpeg,final,We Fell From The Sky - Not You,v3-stem-reverb,stem_reverb,vocals,0.41,stem_reverb:vocals,0.56,True,True,True,0.282,True,True,,,-19.1
+audacity,final,We Fell From The Sky - Not You,v3-stem-reverb,stem_reverb,vocals,0.41,,,False,False,False,0.262,True,False,,,-22.4
+sox,final,We Fell From The Sky - Not You,v3-stem-eq,stem_eq,vocals,bass -8.9,,,False,False,False,0.052,True,False,,,
+ffmpeg,final,We Fell From The Sky - Not You,v3-stem-eq,stem_eq,vocals,bass -8.9,,,False,False,False,0.03,True,False,,,-38.8
+audacity,final,We Fell From The Sky - Not You,v3-stem-eq,stem_eq,vocals,bass -8.9,,,False,False,False,0.027,True,False,,,-29.0
+sox,final,We Fell From The Sky - Not You,v3-gain,gain,,5.9,gain,1.00,True,True,True,1.0,True,True,5.9,0.0,
+ffmpeg,final,We Fell From The Sky - Not You,v3-gain,gain,,5.9,gain,1.00,True,True,True,1.0,True,True,5.9,0.0,-118.4
+audacity,final,We Fell From The Sky - Not You,v3-gain,gain,,5.9,gain,1.00,True,True,True,1.0,True,True,5.9,0.0,-61.0
+sox,final,We Fell From The Sky - Not You,v3-eq,eq,,bass -3.5,eq,0.91,True,True,True,1.0,True,True,-2.8,0.7,
+ffmpeg,final,We Fell From The Sky - Not You,v3-eq,eq,,bass -3.5,eq,0.96,True,True,True,1.0,True,True,-3.4,0.1,-28.2
+audacity,final,We Fell From The Sky - Not You,v3-eq,eq,,bass -3.5,eq,0.88,True,True,True,1.0,True,True,-2.9,0.6,-19.3
+sox,final,We Fell From The Sky - Not You,v3-compression,compression,,13.8 dB 3.5:1,,,False,False,False,0.973,True,True,,,
+ffmpeg,final,We Fell From The Sky - Not You,v3-compression,compression,,13.8 dB 3.5:1,compression,0.99,True,True,True,1.0,True,True,,,-17.7
+audacity,final,We Fell From The Sky - Not You,v3-compression,compression,,13.8 dB 3.5:1,,,False,False,False,0.979,True,True,,,-36.4
+sox,final,We Fell From The Sky - Not You,v3-reverb,reverb,,0.62,,,False,False,False,1.0,True,True,,,
+ffmpeg,final,We Fell From The Sky - Not You,v3-reverb,reverb,,0.62,eq; part_replaced,0.86; 0.73,False,False,True,1.0,True,True,,,-4.5
+audacity,final,We Fell From The Sky - Not You,v3-reverb,reverb,,0.62,reverb,0.57,True,True,True,1.0,True,True,,,-10.5
+sox,final,We Fell From The Sky - Not You,v3-tempo,tempo,,1.139,tempo,1.00,True,True,True,1.0,True,True,1.1384,0.053,
+ffmpeg,final,We Fell From The Sky - Not You,v3-tempo,tempo,,1.139,tempo,1.00,True,True,True,1.0,True,True,1.1391,0.009,-0.1
+audacity,final,We Fell From The Sky - Not You,v3-tempo,tempo,,1.139,tempo,1.00,True,True,True,1.0,True,True,1.1388,0.018,-0.0
+sox,final,We Fell From The Sky - Not You,v3-pitch,pitch,,3,pitch,1.00,True,True,True,1.0,True,True,3.0,0.0,
+ffmpeg,final,We Fell From The Sky - Not You,v3-pitch,pitch,,3,pitch,1.00,True,True,True,1.0,True,True,3.0,0.0,-0.0
+audacity,final,We Fell From The Sky - Not You,v3-pitch,pitch,,3,pitch,1.00,True,True,True,1.0,True,True,3.0,0.0,-0.0

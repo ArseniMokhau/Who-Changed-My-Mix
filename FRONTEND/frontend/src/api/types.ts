@@ -94,6 +94,15 @@ export interface ChainStatus {
   error: string | null;
 }
 
+export interface WorkerStatus {
+  alive: boolean;
+  /** Null when the worker never ran, or when the queue cannot be reached. */
+  lastSeenAt: string | null;
+  modelVersion: string | null;
+  jobsWaiting: number | null;
+  error: string | null;
+}
+
 export type ArtifactType = 'stem' | 'mix' | 'master' | 'draft';
 
 export type ChangeType = 'initial' | 'edit' | 'mix' | 'master' | 'metadata' | 'other';
@@ -165,6 +174,8 @@ export interface FoundChange {
   stem: string | null;
   amount: number | null;
   detail: string | null;
+  /** No rule named it, but its value was measured. Missing in reports made before December 29, 2026. */
+  measured?: boolean;
 }
 
 export interface Loudness {
@@ -235,6 +246,10 @@ export interface IntegrityMatch {
   history: HistoryPosition & { versionsInTrack: number };
   chain: BlockchainMatch;
   storage: { original: StoredState; standard: StoredState; metadata: StoredState };
+  /** Does the database still say what the author signed? UNAVAILABLE: the signed metadata cannot be used. */
+  record: 'VALID' | 'CHANGED' | 'UNAVAILABLE';
+  /** The fields of the database that differ from the signed metadata. */
+  changedFields: string[];
 }
 
 export interface IntegrityCheck {

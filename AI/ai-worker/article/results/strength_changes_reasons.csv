@@ -1,0 +1,991 @@
+split,song,version,type,stem,strength,true_amount,measured,rules_for_several_steps,right_with_rules_for_one_step,named
+check,Al James - Schoolboy Facination,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+check,Al James - Schoolboy Facination,gain-up-1,gain,,1,1.0,1.0,False,True,True
+check,Al James - Schoolboy Facination,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+check,Al James - Schoolboy Facination,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+check,Al James - Schoolboy Facination,stem_gain-up-2,stem_gain,vocals,2,2.0,2.0703,False,True,True
+check,Al James - Schoolboy Facination,stem_gain-up-3,stem_gain,vocals,3,3.0,3.125,False,True,True
+check,Al James - Schoolboy Facination,stem_gain-up-6,stem_gain,vocals,6,6.0,6.3097,False,True,True
+check,Al James - Schoolboy Facination,stem_gain-up-9,stem_gain,vocals,9,9.0,9.5192,False,False,False
+check,Al James - Schoolboy Facination,stem_gain-down-2,stem_gain,vocals,2,-2.0,-2.1035,False,True,True
+check,Al James - Schoolboy Facination,stem_gain-down-3,stem_gain,vocals,3,-3.0,-3.1562,False,True,True
+check,Al James - Schoolboy Facination,stem_gain-down-6,stem_gain,vocals,6,-6.0,-6.4922,False,True,True
+check,Al James - Schoolboy Facination,stem_gain-down-9,stem_gain,vocals,9,-9.0,-10.29,False,False,False
+check,Al James - Schoolboy Facination,tempo-up-0.5,tempo,,0.5,1.005,1.005,False,False,False
+check,Al James - Schoolboy Facination,tempo-up-1,tempo,,1,1.01,1.01,False,False,False
+check,Al James - Schoolboy Facination,tempo-down-0.5,tempo,,0.5,0.995,0.995,False,False,False
+check,Al James - Schoolboy Facination,tempo-down-1,tempo,,1,0.99,0.99,False,False,False
+check,Al James - Schoolboy Facination,pitch-up-10,pitch,,10,0.1,0.1,False,False,False
+check,Al James - Schoolboy Facination,pitch-up-25,pitch,,25,0.25,0.25,False,False,False
+check,Al James - Schoolboy Facination,pitch-down-10,pitch,,10,-0.1,-0.1,False,False,False
+check,Al James - Schoolboy Facination,pitch-down-25,pitch,,25,-0.25,-0.24,False,False,False
+check,Al James - Schoolboy Facination,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+check,Al James - Schoolboy Facination,cut--1,cut,,1,1.0,1.01,False,True,True
+check,AM Contra - Heart Peripheral,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+check,AM Contra - Heart Peripheral,gain-up-1,gain,,1,1.0,1.0,False,True,True
+check,AM Contra - Heart Peripheral,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+check,AM Contra - Heart Peripheral,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+check,AM Contra - Heart Peripheral,stem_gain-up-2,stem_gain,vocals,2,2.0,2.0352,False,True,True
+check,AM Contra - Heart Peripheral,stem_gain-up-3,stem_gain,vocals,3,3.0,3.0703,False,True,True
+check,AM Contra - Heart Peripheral,stem_gain-up-6,stem_gain,vocals,6,6.0,6.3445,False,True,True
+check,AM Contra - Heart Peripheral,stem_gain-up-9,stem_gain,vocals,9,9.0,9.6623,False,True,True
+check,AM Contra - Heart Peripheral,stem_gain-down-2,stem_gain,vocals,2,-2.0,-2.0234,False,True,True
+check,AM Contra - Heart Peripheral,stem_gain-down-3,stem_gain,vocals,3,-3.0,-3.0078,False,True,True
+check,AM Contra - Heart Peripheral,stem_gain-down-6,stem_gain,vocals,6,-6.0,-6.1328,False,True,True
+check,AM Contra - Heart Peripheral,stem_gain-down-9,stem_gain,vocals,9,-9.0,-9.8516,False,False,False
+check,AM Contra - Heart Peripheral,tempo-up-0.5,tempo,,0.5,1.005,1.005,False,False,False
+check,AM Contra - Heart Peripheral,tempo-up-1,tempo,,1,1.01,1.01,False,False,False
+check,AM Contra - Heart Peripheral,tempo-down-0.5,tempo,,0.5,0.995,0.995,False,False,False
+check,AM Contra - Heart Peripheral,tempo-down-1,tempo,,1,0.99,0.99,False,False,False
+check,AM Contra - Heart Peripheral,pitch-up-10,pitch,,10,0.1,0.1,False,False,False
+check,AM Contra - Heart Peripheral,pitch-up-25,pitch,,25,0.25,0.24,False,False,False
+check,AM Contra - Heart Peripheral,pitch-down-10,pitch,,10,-0.1,-0.09,False,False,False
+check,AM Contra - Heart Peripheral,pitch-down-25,pitch,,25,-0.25,-0.25,False,False,False
+check,AM Contra - Heart Peripheral,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+check,AM Contra - Heart Peripheral,cut--1,cut,,1,1.0,1.01,False,True,True
+check,BKS - Bulldozer,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+check,BKS - Bulldozer,gain-up-1,gain,,1,1.0,1.0,False,True,True
+check,BKS - Bulldozer,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+check,BKS - Bulldozer,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+check,BKS - Bulldozer,stem_gain-up-2,stem_gain,bass,2,2.0,2.0469,False,True,True
+check,BKS - Bulldozer,stem_gain-up-3,stem_gain,bass,3,3.0,3.0859,False,True,True
+check,BKS - Bulldozer,stem_gain-up-6,stem_gain,bass,6,6.0,6.1641,False,True,True
+check,BKS - Bulldozer,stem_gain-up-9,stem_gain,bass,9,9.0,9.2656,False,False,False
+check,BKS - Bulldozer,stem_gain-down-2,stem_gain,bass,2,-2.0,-2.1094,False,True,True
+check,BKS - Bulldozer,stem_gain-down-3,stem_gain,bass,3,-3.0,-3.2441,False,True,True
+check,BKS - Bulldozer,stem_gain-down-6,stem_gain,bass,6,-6.0,-7.3672,False,False,False
+check,BKS - Bulldozer,stem_gain-down-9,stem_gain,bass,9,-9.0,-14.4785,False,False,False
+check,BKS - Bulldozer,tempo-up-0.5,tempo,,0.5,1.005,1.0049,False,False,False
+check,BKS - Bulldozer,tempo-up-1,tempo,,1,1.01,1.0099,False,False,False
+check,BKS - Bulldozer,tempo-down-0.5,tempo,,0.5,0.995,0.995,False,False,False
+check,BKS - Bulldozer,tempo-down-1,tempo,,1,0.99,0.99,False,False,False
+check,BKS - Bulldozer,pitch-up-10,pitch,,10,0.1,0.1,False,False,False
+check,BKS - Bulldozer,pitch-up-25,pitch,,25,0.25,0.24,False,False,False
+check,BKS - Bulldozer,pitch-down-10,pitch,,10,-0.1,-0.1,False,False,False
+check,BKS - Bulldozer,pitch-down-25,pitch,,25,-0.25,-0.24,False,False,False
+check,BKS - Bulldozer,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+check,BKS - Bulldozer,cut--1,cut,,1,1.0,1.01,False,True,True
+check,Bobby Nobody - Stitch Up,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+check,Bobby Nobody - Stitch Up,gain-up-1,gain,,1,1.0,1.0,False,True,True
+check,Bobby Nobody - Stitch Up,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+check,Bobby Nobody - Stitch Up,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+check,Bobby Nobody - Stitch Up,stem_gain-up-2,stem_gain,vocals,2,2.0,2.0469,False,True,True
+check,Bobby Nobody - Stitch Up,stem_gain-up-3,stem_gain,vocals,3,3.0,3.0894,False,True,True
+check,Bobby Nobody - Stitch Up,stem_gain-up-6,stem_gain,vocals,6,6.0,6.1641,False,True,True
+check,Bobby Nobody - Stitch Up,stem_gain-up-9,stem_gain,vocals,9,9.0,9.2771,False,True,True
+check,Bobby Nobody - Stitch Up,stem_gain-down-2,stem_gain,vocals,2,-2.0,-2.0742,False,True,True
+check,Bobby Nobody - Stitch Up,stem_gain-down-3,stem_gain,vocals,3,-3.0,-3.1582,False,True,True
+check,Bobby Nobody - Stitch Up,stem_gain-down-6,stem_gain,vocals,6,-6.0,-6.7109,False,True,True
+check,Bobby Nobody - Stitch Up,stem_gain-down-9,stem_gain,vocals,9,-9.0,-10.5644,False,False,False
+check,Bobby Nobody - Stitch Up,tempo-up-0.5,tempo,,0.5,1.005,1.005,False,False,False
+check,Bobby Nobody - Stitch Up,tempo-up-1,tempo,,1,1.01,1.01,False,False,False
+check,Bobby Nobody - Stitch Up,tempo-down-0.5,tempo,,0.5,0.995,0.9949,False,False,False
+check,Bobby Nobody - Stitch Up,tempo-down-1,tempo,,1,0.99,0.99,False,False,False
+check,Bobby Nobody - Stitch Up,pitch-up-10,pitch,,10,0.1,0.09,False,False,False
+check,Bobby Nobody - Stitch Up,pitch-up-25,pitch,,25,0.25,0.24,False,False,False
+check,Bobby Nobody - Stitch Up,pitch-down-10,pitch,,10,-0.1,-0.1,False,False,False
+check,Bobby Nobody - Stitch Up,pitch-down-25,pitch,,25,-0.25,-0.24,False,False,False
+check,Bobby Nobody - Stitch Up,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+check,Bobby Nobody - Stitch Up,cut--1,cut,,1,1.0,1.01,False,True,True
+check,Detsky Sad - Walkie Talkie,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+check,Detsky Sad - Walkie Talkie,gain-up-1,gain,,1,1.0,1.0,False,True,True
+check,Detsky Sad - Walkie Talkie,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+check,Detsky Sad - Walkie Talkie,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+check,Detsky Sad - Walkie Talkie,stem_gain-up-2,stem_gain,drums,2,2.0,1.7656,False,False,False
+check,Detsky Sad - Walkie Talkie,stem_gain-up-3,stem_gain,drums,3,3.0,2.6406,False,False,False
+check,Detsky Sad - Walkie Talkie,stem_gain-up-6,stem_gain,drums,6,6.0,5.1073,True,False,False
+check,Detsky Sad - Walkie Talkie,stem_gain-up-9,stem_gain,drums,9,9.0,4.9268,True,False,False
+check,Detsky Sad - Walkie Talkie,stem_gain-down-2,stem_gain,drums,2,-2.0,-1.9063,False,False,False
+check,Detsky Sad - Walkie Talkie,stem_gain-down-3,stem_gain,drums,3,-3.0,-2.8245,False,False,False
+check,Detsky Sad - Walkie Talkie,stem_gain-down-6,stem_gain,drums,6,-6.0,-6.0879,False,False,False
+check,Detsky Sad - Walkie Talkie,stem_gain-down-9,stem_gain,drums,9,-9.0,-9.5336,True,False,False
+check,Detsky Sad - Walkie Talkie,tempo-up-0.5,tempo,,0.5,1.005,1.0051,False,False,False
+check,Detsky Sad - Walkie Talkie,tempo-up-1,tempo,,1,1.01,1.01,False,False,False
+check,Detsky Sad - Walkie Talkie,tempo-down-0.5,tempo,,0.5,0.995,0.995,False,False,False
+check,Detsky Sad - Walkie Talkie,tempo-down-1,tempo,,1,0.99,0.99,False,False,False
+check,Detsky Sad - Walkie Talkie,pitch-up-10,pitch,,10,0.1,0.09,False,False,False
+check,Detsky Sad - Walkie Talkie,pitch-up-25,pitch,,25,0.25,0.24,False,False,False
+check,Detsky Sad - Walkie Talkie,pitch-down-10,pitch,,10,-0.1,-0.09,False,False,False
+check,Detsky Sad - Walkie Talkie,pitch-down-25,pitch,,25,-0.25,-0.25,False,False,False
+check,Detsky Sad - Walkie Talkie,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+check,Detsky Sad - Walkie Talkie,cut--1,cut,,1,1.0,1.01,False,True,True
+check,Enda Reilly - Cur An Long Ag Seol,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+check,Enda Reilly - Cur An Long Ag Seol,gain-up-1,gain,,1,1.0,1.0,False,True,True
+check,Enda Reilly - Cur An Long Ag Seol,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+check,Enda Reilly - Cur An Long Ag Seol,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+check,Enda Reilly - Cur An Long Ag Seol,stem_gain-up-2,stem_gain,drums,2,2.0,nan,False,False,False
+check,Enda Reilly - Cur An Long Ag Seol,stem_gain-up-3,stem_gain,drums,3,3.0,nan,False,False,False
+check,Enda Reilly - Cur An Long Ag Seol,stem_gain-up-6,stem_gain,drums,6,6.0,nan,False,False,False
+check,Enda Reilly - Cur An Long Ag Seol,stem_gain-up-9,stem_gain,drums,9,9.0,nan,False,False,False
+check,Enda Reilly - Cur An Long Ag Seol,stem_gain-down-2,stem_gain,drums,2,-2.0,nan,False,False,False
+check,Enda Reilly - Cur An Long Ag Seol,stem_gain-down-3,stem_gain,drums,3,-3.0,nan,False,False,False
+check,Enda Reilly - Cur An Long Ag Seol,stem_gain-down-6,stem_gain,drums,6,-6.0,nan,False,False,False
+check,Enda Reilly - Cur An Long Ag Seol,stem_gain-down-9,stem_gain,drums,9,-9.0,nan,False,False,False
+check,Enda Reilly - Cur An Long Ag Seol,tempo-up-0.5,tempo,,0.5,1.005,1.005,False,False,False
+check,Enda Reilly - Cur An Long Ag Seol,tempo-up-1,tempo,,1,1.01,1.0101,False,False,False
+check,Enda Reilly - Cur An Long Ag Seol,tempo-down-0.5,tempo,,0.5,0.995,0.9949,False,False,False
+check,Enda Reilly - Cur An Long Ag Seol,tempo-down-1,tempo,,1,0.99,0.9898,False,False,False
+check,Enda Reilly - Cur An Long Ag Seol,pitch-up-10,pitch,,10,0.1,0.09,False,False,False
+check,Enda Reilly - Cur An Long Ag Seol,pitch-up-25,pitch,,25,0.25,0.24,False,False,False
+check,Enda Reilly - Cur An Long Ag Seol,pitch-down-10,pitch,,10,-0.1,-0.1,False,False,False
+check,Enda Reilly - Cur An Long Ag Seol,pitch-down-25,pitch,,25,-0.25,-0.25,False,False,False
+check,Enda Reilly - Cur An Long Ag Seol,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+check,Enda Reilly - Cur An Long Ag Seol,cut--1,cut,,1,1.0,1.01,False,True,True
+check,Georgia Wonder - Siren,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+check,Georgia Wonder - Siren,gain-up-1,gain,,1,1.0,1.0,False,True,True
+check,Georgia Wonder - Siren,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+check,Georgia Wonder - Siren,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+check,Georgia Wonder - Siren,stem_gain-up-2,stem_gain,other,2,2.0,2.1016,False,True,True
+check,Georgia Wonder - Siren,stem_gain-up-3,stem_gain,other,3,3.0,3.1406,False,True,True
+check,Georgia Wonder - Siren,stem_gain-up-6,stem_gain,other,6,6.0,6.3516,False,False,False
+check,Georgia Wonder - Siren,stem_gain-up-9,stem_gain,other,9,9.0,9.4844,True,False,True
+check,Georgia Wonder - Siren,stem_gain-down-2,stem_gain,other,2,-2.0,-2.1641,False,True,True
+check,Georgia Wonder - Siren,stem_gain-down-3,stem_gain,other,3,-3.0,-3.2969,False,True,True
+check,Georgia Wonder - Siren,stem_gain-down-6,stem_gain,other,6,-6.0,-7.0806,False,False,False
+check,Georgia Wonder - Siren,stem_gain-down-9,stem_gain,other,9,-9.0,-11.7795,False,False,False
+check,Georgia Wonder - Siren,tempo-up-0.5,tempo,,0.5,1.005,1.005,False,False,False
+check,Georgia Wonder - Siren,tempo-up-1,tempo,,1,1.01,1.0099,False,False,False
+check,Georgia Wonder - Siren,tempo-down-0.5,tempo,,0.5,0.995,0.995,False,False,False
+check,Georgia Wonder - Siren,tempo-down-1,tempo,,1,0.99,0.99,False,False,False
+check,Georgia Wonder - Siren,pitch-up-10,pitch,,10,0.1,0.09,False,False,False
+check,Georgia Wonder - Siren,pitch-up-25,pitch,,25,0.25,0.25,False,False,False
+check,Georgia Wonder - Siren,pitch-down-10,pitch,,10,-0.1,-0.09,False,False,False
+check,Georgia Wonder - Siren,pitch-down-25,pitch,,25,-0.25,-0.24,False,False,False
+check,Georgia Wonder - Siren,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+check,Georgia Wonder - Siren,cut--1,cut,,1,1.0,1.01,False,True,True
+check,Girls Under Glass - We Feel Alright,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+check,Girls Under Glass - We Feel Alright,gain-up-1,gain,,1,1.0,1.0,False,True,True
+check,Girls Under Glass - We Feel Alright,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+check,Girls Under Glass - We Feel Alright,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+check,Girls Under Glass - We Feel Alright,stem_gain-up-2,stem_gain,other,2,2.0,2.1875,False,True,True
+check,Girls Under Glass - We Feel Alright,stem_gain-up-3,stem_gain,other,3,3.0,3.3245,False,True,True
+check,Girls Under Glass - We Feel Alright,stem_gain-up-6,stem_gain,other,6,6.0,6.7587,False,False,False
+check,Girls Under Glass - We Feel Alright,stem_gain-up-9,stem_gain,other,9,9.0,10.1756,True,False,False
+check,Girls Under Glass - We Feel Alright,stem_gain-down-2,stem_gain,other,2,-2.0,-2.2266,False,True,True
+check,Girls Under Glass - We Feel Alright,stem_gain-down-3,stem_gain,other,3,-3.0,-3.375,False,True,True
+check,Girls Under Glass - We Feel Alright,stem_gain-down-6,stem_gain,other,6,-6.0,-6.8257,False,True,True
+check,Girls Under Glass - We Feel Alright,stem_gain-down-9,stem_gain,other,9,-9.0,-10.2366,False,False,False
+check,Girls Under Glass - We Feel Alright,tempo-up-0.5,tempo,,0.5,1.005,1.005,False,False,False
+check,Girls Under Glass - We Feel Alright,tempo-up-1,tempo,,1,1.01,1.01,False,False,False
+check,Girls Under Glass - We Feel Alright,tempo-down-0.5,tempo,,0.5,0.995,0.995,False,False,False
+check,Girls Under Glass - We Feel Alright,tempo-down-1,tempo,,1,0.99,0.99,False,False,False
+check,Girls Under Glass - We Feel Alright,pitch-up-10,pitch,,10,0.1,0.1,False,False,False
+check,Girls Under Glass - We Feel Alright,pitch-up-25,pitch,,25,0.25,0.25,False,False,False
+check,Girls Under Glass - We Feel Alright,pitch-down-10,pitch,,10,-0.1,-0.09,False,False,False
+check,Girls Under Glass - We Feel Alright,pitch-down-25,pitch,,25,-0.25,-0.25,False,False,False
+check,Girls Under Glass - We Feel Alright,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+check,Girls Under Glass - We Feel Alright,cut--1,cut,,1,1.0,1.01,False,True,True
+check,Louis Cressy Band - Good Time,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+check,Louis Cressy Band - Good Time,gain-up-1,gain,,1,1.0,1.0,False,True,True
+check,Louis Cressy Band - Good Time,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+check,Louis Cressy Band - Good Time,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+check,Louis Cressy Band - Good Time,stem_gain-up-2,stem_gain,drums,2,2.0,2.0781,False,True,True
+check,Louis Cressy Band - Good Time,stem_gain-up-3,stem_gain,drums,3,3.0,3.1211,False,True,True
+check,Louis Cressy Band - Good Time,stem_gain-up-6,stem_gain,drums,6,6.0,6.4469,False,True,True
+check,Louis Cressy Band - Good Time,stem_gain-up-9,stem_gain,drums,9,9.0,9.6755,False,True,True
+check,Louis Cressy Band - Good Time,stem_gain-down-2,stem_gain,drums,2,-2.0,-2.0937,False,True,True
+check,Louis Cressy Band - Good Time,stem_gain-down-3,stem_gain,drums,3,-3.0,-3.1484,False,True,True
+check,Louis Cressy Band - Good Time,stem_gain-down-6,stem_gain,drums,6,-6.0,-6.5447,False,True,True
+check,Louis Cressy Band - Good Time,stem_gain-down-9,stem_gain,drums,9,-9.0,-9.9424,False,True,True
+check,Louis Cressy Band - Good Time,tempo-up-0.5,tempo,,0.5,1.005,1.005,False,False,False
+check,Louis Cressy Band - Good Time,tempo-up-1,tempo,,1,1.01,1.0101,False,False,False
+check,Louis Cressy Band - Good Time,tempo-down-0.5,tempo,,0.5,0.995,0.9951,False,False,False
+check,Louis Cressy Band - Good Time,tempo-down-1,tempo,,1,0.99,0.99,False,False,False
+check,Louis Cressy Band - Good Time,pitch-up-10,pitch,,10,0.1,0.1,False,False,False
+check,Louis Cressy Band - Good Time,pitch-up-25,pitch,,25,0.25,0.25,False,False,False
+check,Louis Cressy Band - Good Time,pitch-down-10,pitch,,10,-0.1,-0.1,False,False,False
+check,Louis Cressy Band - Good Time,pitch-down-25,pitch,,25,-0.25,-0.24,False,False,False
+check,Louis Cressy Band - Good Time,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+check,Louis Cressy Band - Good Time,cut--1,cut,,1,1.0,1.01,False,True,True
+check,Moosmusic - Big Dummy Shake,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+check,Moosmusic - Big Dummy Shake,gain-up-1,gain,,1,1.0,1.0,False,True,True
+check,Moosmusic - Big Dummy Shake,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+check,Moosmusic - Big Dummy Shake,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+check,Moosmusic - Big Dummy Shake,stem_gain-up-2,stem_gain,other,2,2.0,2.2031,False,False,False
+check,Moosmusic - Big Dummy Shake,stem_gain-up-3,stem_gain,other,3,3.0,3.3359,False,False,False
+check,Moosmusic - Big Dummy Shake,stem_gain-up-6,stem_gain,other,6,6.0,6.8633,False,False,False
+check,Moosmusic - Big Dummy Shake,stem_gain-up-9,stem_gain,other,9,9.0,11.0097,False,False,False
+check,Moosmusic - Big Dummy Shake,stem_gain-down-2,stem_gain,other,2,-2.0,-2.2559,False,False,False
+check,Moosmusic - Big Dummy Shake,stem_gain-down-3,stem_gain,other,3,-3.0,-3.4531,False,False,False
+check,Moosmusic - Big Dummy Shake,stem_gain-down-6,stem_gain,other,6,-6.0,-7.5991,False,False,False
+check,Moosmusic - Big Dummy Shake,stem_gain-down-9,stem_gain,other,9,-9.0,-12.6238,False,False,False
+check,Moosmusic - Big Dummy Shake,tempo-up-0.5,tempo,,0.5,1.005,1.0051,False,False,False
+check,Moosmusic - Big Dummy Shake,tempo-up-1,tempo,,1,1.01,1.01,False,False,False
+check,Moosmusic - Big Dummy Shake,tempo-down-0.5,tempo,,0.5,0.995,0.995,False,False,False
+check,Moosmusic - Big Dummy Shake,tempo-down-1,tempo,,1,0.99,0.9901,False,False,False
+check,Moosmusic - Big Dummy Shake,pitch-up-10,pitch,,10,0.1,0.09,False,False,False
+check,Moosmusic - Big Dummy Shake,pitch-up-25,pitch,,25,0.25,0.24,False,False,False
+check,Moosmusic - Big Dummy Shake,pitch-down-10,pitch,,10,-0.1,-0.09,False,False,False
+check,Moosmusic - Big Dummy Shake,pitch-down-25,pitch,,25,-0.25,-0.24,False,False,False
+check,Moosmusic - Big Dummy Shake,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+check,Moosmusic - Big Dummy Shake,cut--1,cut,,1,1.0,1.01,False,True,True
+check,PR - Happy Daze,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+check,PR - Happy Daze,gain-up-1,gain,,1,1.0,1.0,False,True,True
+check,PR - Happy Daze,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+check,PR - Happy Daze,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+check,PR - Happy Daze,stem_gain-up-2,stem_gain,vocals,2,2.0,nan,False,False,False
+check,PR - Happy Daze,stem_gain-up-3,stem_gain,vocals,3,3.0,nan,False,False,False
+check,PR - Happy Daze,stem_gain-up-6,stem_gain,vocals,6,6.0,nan,False,False,False
+check,PR - Happy Daze,stem_gain-up-9,stem_gain,vocals,9,9.0,nan,False,False,False
+check,PR - Happy Daze,stem_gain-down-2,stem_gain,vocals,2,-2.0,nan,False,False,False
+check,PR - Happy Daze,stem_gain-down-3,stem_gain,vocals,3,-3.0,nan,False,False,False
+check,PR - Happy Daze,stem_gain-down-6,stem_gain,vocals,6,-6.0,nan,False,False,False
+check,PR - Happy Daze,stem_gain-down-9,stem_gain,vocals,9,-9.0,nan,False,False,False
+check,PR - Happy Daze,tempo-up-0.5,tempo,,0.5,1.005,1.005,False,False,False
+check,PR - Happy Daze,tempo-up-1,tempo,,1,1.01,1.01,False,True,True
+check,PR - Happy Daze,tempo-down-0.5,tempo,,0.5,0.995,0.995,False,False,False
+check,PR - Happy Daze,tempo-down-1,tempo,,1,0.99,0.99,False,True,True
+check,PR - Happy Daze,pitch-up-10,pitch,,10,0.1,0.08,False,False,False
+check,PR - Happy Daze,pitch-up-25,pitch,,25,0.25,0.25,False,False,False
+check,PR - Happy Daze,pitch-down-10,pitch,,10,-0.1,-0.11,False,False,False
+check,PR - Happy Daze,pitch-down-25,pitch,,25,-0.25,-0.25,False,False,False
+check,PR - Happy Daze,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+check,PR - Happy Daze,cut--1,cut,,1,1.0,1.01,False,True,True
+check,PR - Oh No,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+check,PR - Oh No,gain-up-1,gain,,1,1.0,1.0,False,True,True
+check,PR - Oh No,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+check,PR - Oh No,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+check,PR - Oh No,stem_gain-up-2,stem_gain,vocals,2,2.0,2.5352,False,True,True
+check,PR - Oh No,stem_gain-up-3,stem_gain,vocals,3,3.0,3.8164,False,True,True
+check,PR - Oh No,stem_gain-up-6,stem_gain,vocals,6,6.0,7.6959,False,True,True
+check,PR - Oh No,stem_gain-up-9,stem_gain,vocals,9,9.0,11.3876,False,True,True
+check,PR - Oh No,stem_gain-down-2,stem_gain,vocals,2,-2.0,-2.4375,False,False,False
+check,PR - Oh No,stem_gain-down-3,stem_gain,vocals,3,-3.0,nan,False,False,False
+check,PR - Oh No,stem_gain-down-6,stem_gain,vocals,6,-6.0,nan,False,False,False
+check,PR - Oh No,stem_gain-down-9,stem_gain,vocals,9,-9.0,nan,False,False,False
+check,PR - Oh No,tempo-up-0.5,tempo,,0.5,1.005,1.0051,False,False,False
+check,PR - Oh No,tempo-up-1,tempo,,1,1.01,1.01,False,True,True
+check,PR - Oh No,tempo-down-0.5,tempo,,0.5,0.995,0.995,False,False,False
+check,PR - Oh No,tempo-down-1,tempo,,1,0.99,0.99,False,False,False
+check,PR - Oh No,pitch-up-10,pitch,,10,0.1,0.07,False,False,False
+check,PR - Oh No,pitch-up-25,pitch,,25,0.25,0.23,False,False,False
+check,PR - Oh No,pitch-down-10,pitch,,10,-0.1,-0.1,False,False,False
+check,PR - Oh No,pitch-down-25,pitch,,25,-0.25,-0.25,False,False,False
+check,PR - Oh No,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+check,PR - Oh No,cut--1,cut,,1,1.0,1.01,False,False,False
+check,Secretariat - Over The Top,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+check,Secretariat - Over The Top,gain-up-1,gain,,1,1.0,1.0,False,True,True
+check,Secretariat - Over The Top,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+check,Secretariat - Over The Top,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+check,Secretariat - Over The Top,stem_gain-up-2,stem_gain,other,2,2.0,2.1445,False,True,True
+check,Secretariat - Over The Top,stem_gain-up-3,stem_gain,other,3,3.0,3.2227,False,True,True
+check,Secretariat - Over The Top,stem_gain-up-6,stem_gain,other,6,6.0,6.5156,False,True,True
+check,Secretariat - Over The Top,stem_gain-up-9,stem_gain,other,9,9.0,10.2734,False,False,False
+check,Secretariat - Over The Top,stem_gain-down-2,stem_gain,other,2,-2.0,-2.1953,False,True,True
+check,Secretariat - Over The Top,stem_gain-down-3,stem_gain,other,3,-3.0,-3.3437,False,True,True
+check,Secretariat - Over The Top,stem_gain-down-6,stem_gain,other,6,-6.0,-7.0285,False,True,True
+check,Secretariat - Over The Top,stem_gain-down-9,stem_gain,other,9,-9.0,-11.1106,False,False,False
+check,Secretariat - Over The Top,tempo-up-0.5,tempo,,0.5,1.005,1.005,False,False,False
+check,Secretariat - Over The Top,tempo-up-1,tempo,,1,1.01,1.0101,False,False,False
+check,Secretariat - Over The Top,tempo-down-0.5,tempo,,0.5,0.995,0.995,False,False,False
+check,Secretariat - Over The Top,tempo-down-1,tempo,,1,0.99,0.99,False,False,False
+check,Secretariat - Over The Top,pitch-up-10,pitch,,10,0.1,0.09,False,False,False
+check,Secretariat - Over The Top,pitch-up-25,pitch,,25,0.25,0.25,False,False,False
+check,Secretariat - Over The Top,pitch-down-10,pitch,,10,-0.1,-0.1,False,False,False
+check,Secretariat - Over The Top,pitch-down-25,pitch,,25,-0.25,-0.25,False,False,False
+check,Secretariat - Over The Top,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+check,Secretariat - Over The Top,cut--1,cut,,1,1.0,1.01,False,False,False
+check,Side Effects Project - Sing With Me,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+check,Side Effects Project - Sing With Me,gain-up-1,gain,,1,1.0,1.0,False,True,True
+check,Side Effects Project - Sing With Me,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+check,Side Effects Project - Sing With Me,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+check,Side Effects Project - Sing With Me,stem_gain-up-2,stem_gain,other,2,2.0,2.5348,False,True,True
+check,Side Effects Project - Sing With Me,stem_gain-up-3,stem_gain,other,3,3.0,3.7773,False,True,True
+check,Side Effects Project - Sing With Me,stem_gain-up-6,stem_gain,other,6,6.0,7.7554,False,True,True
+check,Side Effects Project - Sing With Me,stem_gain-up-9,stem_gain,other,9,9.0,12.4614,False,False,False
+check,Side Effects Project - Sing With Me,stem_gain-down-2,stem_gain,other,2,-2.0,-2.6719,False,True,True
+check,Side Effects Project - Sing With Me,stem_gain-down-3,stem_gain,other,3,-3.0,-4.2644,False,True,True
+check,Side Effects Project - Sing With Me,stem_gain-down-6,stem_gain,other,6,-6.0,nan,False,False,False
+check,Side Effects Project - Sing With Me,stem_gain-down-9,stem_gain,other,9,-9.0,nan,False,False,False
+check,Side Effects Project - Sing With Me,tempo-up-0.5,tempo,,0.5,1.005,1.005,False,False,False
+check,Side Effects Project - Sing With Me,tempo-up-1,tempo,,1,1.01,1.01,False,False,False
+check,Side Effects Project - Sing With Me,tempo-down-0.5,tempo,,0.5,0.995,0.9949,False,False,False
+check,Side Effects Project - Sing With Me,tempo-down-1,tempo,,1,0.99,0.9899,False,False,False
+check,Side Effects Project - Sing With Me,pitch-up-10,pitch,,10,0.1,0.09,False,False,False
+check,Side Effects Project - Sing With Me,pitch-up-25,pitch,,25,0.25,0.23,False,False,False
+check,Side Effects Project - Sing With Me,pitch-down-10,pitch,,10,-0.1,-0.09,False,False,False
+check,Side Effects Project - Sing With Me,pitch-down-25,pitch,,25,-0.25,-0.24,False,False,False
+check,Side Effects Project - Sing With Me,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+check,Side Effects Project - Sing With Me,cut--1,cut,,1,1.0,1.01,False,True,True
+check,Skelpolu - Resurrection,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+check,Skelpolu - Resurrection,gain-up-1,gain,,1,1.0,1.0,False,True,True
+check,Skelpolu - Resurrection,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+check,Skelpolu - Resurrection,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+check,Skelpolu - Resurrection,stem_gain-up-2,stem_gain,vocals,2,2.0,1.6172,False,False,False
+check,Skelpolu - Resurrection,stem_gain-up-3,stem_gain,vocals,3,3.0,2.5197,False,False,False
+check,Skelpolu - Resurrection,stem_gain-up-6,stem_gain,vocals,6,6.0,6.3265,False,False,False
+check,Skelpolu - Resurrection,stem_gain-up-9,stem_gain,vocals,9,9.0,10.1829,True,False,False
+check,Skelpolu - Resurrection,stem_gain-down-2,stem_gain,vocals,2,-2.0,-1.4219,False,False,False
+check,Skelpolu - Resurrection,stem_gain-down-3,stem_gain,vocals,3,-3.0,-2.2871,False,False,False
+check,Skelpolu - Resurrection,stem_gain-down-6,stem_gain,vocals,6,-6.0,-4.9141,False,False,False
+check,Skelpolu - Resurrection,stem_gain-down-9,stem_gain,vocals,9,-9.0,-5.92,False,False,False
+check,Skelpolu - Resurrection,tempo-up-0.5,tempo,,0.5,1.005,1.005,False,False,False
+check,Skelpolu - Resurrection,tempo-up-1,tempo,,1,1.01,1.0098,False,False,False
+check,Skelpolu - Resurrection,tempo-down-0.5,tempo,,0.5,0.995,0.995,False,False,False
+check,Skelpolu - Resurrection,tempo-down-1,tempo,,1,0.99,0.9899,False,False,False
+check,Skelpolu - Resurrection,pitch-up-10,pitch,,10,0.1,0.09,False,False,False
+check,Skelpolu - Resurrection,pitch-up-25,pitch,,25,0.25,0.23,False,False,False
+check,Skelpolu - Resurrection,pitch-down-10,pitch,,10,-0.1,-0.08,False,False,False
+check,Skelpolu - Resurrection,pitch-down-25,pitch,,25,-0.25,-0.23,True,False,False
+check,Skelpolu - Resurrection,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+check,Skelpolu - Resurrection,cut--1,cut,,1,1.0,1.01,False,False,False
+check,Speak Softly - Like Horses,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+check,Speak Softly - Like Horses,gain-up-1,gain,,1,1.0,1.0,False,True,True
+check,Speak Softly - Like Horses,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+check,Speak Softly - Like Horses,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+check,Speak Softly - Like Horses,stem_gain-up-2,stem_gain,vocals,2,2.0,2.1406,False,True,True
+check,Speak Softly - Like Horses,stem_gain-up-3,stem_gain,vocals,3,3.0,3.2344,False,True,True
+check,Speak Softly - Like Horses,stem_gain-up-6,stem_gain,vocals,6,6.0,6.5781,False,True,True
+check,Speak Softly - Like Horses,stem_gain-up-9,stem_gain,vocals,9,9.0,9.8281,False,True,True
+check,Speak Softly - Like Horses,stem_gain-down-2,stem_gain,vocals,2,-2.0,-2.1563,False,True,True
+check,Speak Softly - Like Horses,stem_gain-down-3,stem_gain,vocals,3,-3.0,-3.2656,False,True,True
+check,Speak Softly - Like Horses,stem_gain-down-6,stem_gain,vocals,6,-6.0,-7.1484,False,True,True
+check,Speak Softly - Like Horses,stem_gain-down-9,stem_gain,vocals,9,-9.0,-15.6875,False,False,False
+check,Speak Softly - Like Horses,tempo-up-0.5,tempo,,0.5,1.005,1.005,False,False,False
+check,Speak Softly - Like Horses,tempo-up-1,tempo,,1,1.01,1.01,False,False,False
+check,Speak Softly - Like Horses,tempo-down-0.5,tempo,,0.5,0.995,0.995,False,False,False
+check,Speak Softly - Like Horses,tempo-down-1,tempo,,1,0.99,0.99,False,False,False
+check,Speak Softly - Like Horses,pitch-up-10,pitch,,10,0.1,0.09,False,False,False
+check,Speak Softly - Like Horses,pitch-up-25,pitch,,25,0.25,0.24,False,False,False
+check,Speak Softly - Like Horses,pitch-down-10,pitch,,10,-0.1,-0.1,False,False,False
+check,Speak Softly - Like Horses,pitch-down-25,pitch,,25,-0.25,-0.25,False,False,False
+check,Speak Softly - Like Horses,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+check,Speak Softly - Like Horses,cut--1,cut,,1,1.0,1.01,False,True,True
+check,The Easton Ellises (Baumi) - SDRNR,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+check,The Easton Ellises (Baumi) - SDRNR,gain-up-1,gain,,1,1.0,1.0,False,True,True
+check,The Easton Ellises (Baumi) - SDRNR,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+check,The Easton Ellises (Baumi) - SDRNR,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+check,The Easton Ellises (Baumi) - SDRNR,stem_gain-up-2,stem_gain,bass,2,2.0,1.9805,False,True,True
+check,The Easton Ellises (Baumi) - SDRNR,stem_gain-up-3,stem_gain,bass,3,3.0,2.9648,False,True,True
+check,The Easton Ellises (Baumi) - SDRNR,stem_gain-up-6,stem_gain,bass,6,6.0,5.9354,False,True,True
+check,The Easton Ellises (Baumi) - SDRNR,stem_gain-up-9,stem_gain,bass,9,9.0,9.0251,False,False,False
+check,The Easton Ellises (Baumi) - SDRNR,stem_gain-down-2,stem_gain,bass,2,-2.0,-1.9375,False,False,False
+check,The Easton Ellises (Baumi) - SDRNR,stem_gain-down-3,stem_gain,bass,3,-3.0,-2.8594,False,False,False
+check,The Easton Ellises (Baumi) - SDRNR,stem_gain-down-6,stem_gain,bass,6,-6.0,-5.7183,False,False,False
+check,The Easton Ellises (Baumi) - SDRNR,stem_gain-down-9,stem_gain,bass,9,-9.0,-8.4805,False,False,False
+check,The Easton Ellises (Baumi) - SDRNR,tempo-up-0.5,tempo,,0.5,1.005,1.005,False,False,False
+check,The Easton Ellises (Baumi) - SDRNR,tempo-up-1,tempo,,1,1.01,1.01,False,False,False
+check,The Easton Ellises (Baumi) - SDRNR,tempo-down-0.5,tempo,,0.5,0.995,0.995,False,False,False
+check,The Easton Ellises (Baumi) - SDRNR,tempo-down-1,tempo,,1,0.99,0.9899,False,False,False
+check,The Easton Ellises (Baumi) - SDRNR,pitch-up-10,pitch,,10,0.1,0.09,False,False,False
+check,The Easton Ellises (Baumi) - SDRNR,pitch-up-25,pitch,,25,0.25,0.24,False,False,False
+check,The Easton Ellises (Baumi) - SDRNR,pitch-down-10,pitch,,10,-0.1,-0.09,False,False,False
+check,The Easton Ellises (Baumi) - SDRNR,pitch-down-25,pitch,,25,-0.25,-0.24,False,False,False
+check,The Easton Ellises (Baumi) - SDRNR,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+check,The Easton Ellises (Baumi) - SDRNR,cut--1,cut,,1,1.0,1.01,False,True,True
+check,The Mountaineering Club - Mallory,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+check,The Mountaineering Club - Mallory,gain-up-1,gain,,1,1.0,1.0,False,True,True
+check,The Mountaineering Club - Mallory,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+check,The Mountaineering Club - Mallory,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+check,The Mountaineering Club - Mallory,stem_gain-up-2,stem_gain,vocals,2,2.0,2.0,False,True,True
+check,The Mountaineering Club - Mallory,stem_gain-up-3,stem_gain,vocals,3,3.0,3.0273,False,True,True
+check,The Mountaineering Club - Mallory,stem_gain-up-6,stem_gain,vocals,6,6.0,6.1262,False,True,True
+check,The Mountaineering Club - Mallory,stem_gain-up-9,stem_gain,vocals,9,9.0,9.1637,False,True,True
+check,The Mountaineering Club - Mallory,stem_gain-down-2,stem_gain,vocals,2,-2.0,-2.0078,False,True,True
+check,The Mountaineering Club - Mallory,stem_gain-down-3,stem_gain,vocals,3,-3.0,-3.0912,False,True,True
+check,The Mountaineering Club - Mallory,stem_gain-down-6,stem_gain,vocals,6,-6.0,-6.3509,False,True,True
+check,The Mountaineering Club - Mallory,stem_gain-down-9,stem_gain,vocals,9,-9.0,-9.874,False,True,True
+check,The Mountaineering Club - Mallory,tempo-up-0.5,tempo,,0.5,1.005,1.005,False,False,False
+check,The Mountaineering Club - Mallory,tempo-up-1,tempo,,1,1.01,1.01,False,False,False
+check,The Mountaineering Club - Mallory,tempo-down-0.5,tempo,,0.5,0.995,0.9951,False,False,False
+check,The Mountaineering Club - Mallory,tempo-down-1,tempo,,1,0.99,0.99,False,False,False
+check,The Mountaineering Club - Mallory,pitch-up-10,pitch,,10,0.1,0.1,False,False,False
+check,The Mountaineering Club - Mallory,pitch-up-25,pitch,,25,0.25,0.24,False,False,False
+check,The Mountaineering Club - Mallory,pitch-down-10,pitch,,10,-0.1,-0.1,False,False,False
+check,The Mountaineering Club - Mallory,pitch-down-25,pitch,,25,-0.25,-0.25,False,False,False
+check,The Mountaineering Club - Mallory,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+check,The Mountaineering Club - Mallory,cut--1,cut,,1,1.0,1.01,False,False,False
+check,Triviul feat. The Fiend - Widow,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+check,Triviul feat. The Fiend - Widow,gain-up-1,gain,,1,1.0,1.0,False,True,True
+check,Triviul feat. The Fiend - Widow,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+check,Triviul feat. The Fiend - Widow,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+check,Triviul feat. The Fiend - Widow,stem_gain-up-2,stem_gain,drums,2,2.0,2.1719,False,True,True
+check,Triviul feat. The Fiend - Widow,stem_gain-up-3,stem_gain,drums,3,3.0,3.2647,False,True,True
+check,Triviul feat. The Fiend - Widow,stem_gain-up-6,stem_gain,drums,6,6.0,6.5664,False,True,True
+check,Triviul feat. The Fiend - Widow,stem_gain-up-9,stem_gain,drums,9,9.0,9.995,False,False,False
+check,Triviul feat. The Fiend - Widow,stem_gain-down-2,stem_gain,drums,2,-2.0,-2.3509,False,True,True
+check,Triviul feat. The Fiend - Widow,stem_gain-down-3,stem_gain,drums,3,-3.0,-3.6171,False,True,True
+check,Triviul feat. The Fiend - Widow,stem_gain-down-6,stem_gain,drums,6,-6.0,-8.1913,False,True,True
+check,Triviul feat. The Fiend - Widow,stem_gain-down-9,stem_gain,drums,9,-9.0,-14.4265,False,False,False
+check,Triviul feat. The Fiend - Widow,tempo-up-0.5,tempo,,0.5,1.005,1.005,False,False,False
+check,Triviul feat. The Fiend - Widow,tempo-up-1,tempo,,1,1.01,1.01,False,False,False
+check,Triviul feat. The Fiend - Widow,tempo-down-0.5,tempo,,0.5,0.995,0.9949,False,False,False
+check,Triviul feat. The Fiend - Widow,tempo-down-1,tempo,,1,0.99,0.99,False,False,False
+check,Triviul feat. The Fiend - Widow,pitch-up-10,pitch,,10,0.1,0.09,False,False,False
+check,Triviul feat. The Fiend - Widow,pitch-up-25,pitch,,25,0.25,0.23,False,False,False
+check,Triviul feat. The Fiend - Widow,pitch-down-10,pitch,,10,-0.1,-0.09,False,False,False
+check,Triviul feat. The Fiend - Widow,pitch-down-25,pitch,,25,-0.25,-0.23,False,False,False
+check,Triviul feat. The Fiend - Widow,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+check,Triviul feat. The Fiend - Widow,cut--1,cut,,1,1.0,1.0,False,True,True
+check,Zeno - Signs,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+check,Zeno - Signs,gain-up-1,gain,,1,1.0,1.0,False,True,True
+check,Zeno - Signs,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+check,Zeno - Signs,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+check,Zeno - Signs,stem_gain-up-2,stem_gain,drums,2,2.0,2.3125,False,True,True
+check,Zeno - Signs,stem_gain-up-3,stem_gain,drums,3,3.0,3.4609,False,True,True
+check,Zeno - Signs,stem_gain-up-6,stem_gain,drums,6,6.0,7.0047,False,True,True
+check,Zeno - Signs,stem_gain-up-9,stem_gain,drums,9,9.0,10.6935,False,False,False
+check,Zeno - Signs,stem_gain-down-2,stem_gain,drums,2,-2.0,-2.3594,False,True,True
+check,Zeno - Signs,stem_gain-down-3,stem_gain,drums,3,-3.0,-3.5703,False,True,True
+check,Zeno - Signs,stem_gain-down-6,stem_gain,drums,6,-6.0,-7.6482,False,True,True
+check,Zeno - Signs,stem_gain-down-9,stem_gain,drums,9,-9.0,-12.091,False,False,False
+check,Zeno - Signs,tempo-up-0.5,tempo,,0.5,1.005,1.005,False,False,False
+check,Zeno - Signs,tempo-up-1,tempo,,1,1.01,1.0098,False,False,False
+check,Zeno - Signs,tempo-down-0.5,tempo,,0.5,0.995,0.9951,False,False,False
+check,Zeno - Signs,tempo-down-1,tempo,,1,0.99,0.99,False,False,False
+check,Zeno - Signs,pitch-up-10,pitch,,10,0.1,0.1,False,False,False
+check,Zeno - Signs,pitch-up-25,pitch,,25,0.25,0.24,False,False,False
+check,Zeno - Signs,pitch-down-10,pitch,,10,-0.1,-0.1,False,False,False
+check,Zeno - Signs,pitch-down-25,pitch,,25,-0.25,-0.24,False,False,False
+check,Zeno - Signs,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+check,Zeno - Signs,cut--1,cut,,1,1.0,1.01,False,False,False
+final,Angels In Amplifiers - I'm Alright,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+final,Angels In Amplifiers - I'm Alright,gain-up-1,gain,,1,1.0,1.0,False,True,True
+final,Angels In Amplifiers - I'm Alright,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+final,Angels In Amplifiers - I'm Alright,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+final,Angels In Amplifiers - I'm Alright,stem_gain-up-2,stem_gain,bass,2,2.0,2.0312,False,True,True
+final,Angels In Amplifiers - I'm Alright,stem_gain-up-3,stem_gain,bass,3,3.0,3.0469,False,True,True
+final,Angels In Amplifiers - I'm Alright,stem_gain-up-6,stem_gain,bass,6,6.0,6.201,False,True,True
+final,Angels In Amplifiers - I'm Alright,stem_gain-up-9,stem_gain,bass,9,9.0,9.332,False,True,True
+final,Angels In Amplifiers - I'm Alright,stem_gain-down-2,stem_gain,bass,2,-2.0,-2.0339,False,True,True
+final,Angels In Amplifiers - I'm Alright,stem_gain-down-3,stem_gain,bass,3,-3.0,-3.0625,False,True,True
+final,Angels In Amplifiers - I'm Alright,stem_gain-down-6,stem_gain,bass,6,-6.0,-6.1172,False,True,True
+final,Angels In Amplifiers - I'm Alright,stem_gain-down-9,stem_gain,bass,9,-9.0,-8.8281,False,True,True
+final,Angels In Amplifiers - I'm Alright,tempo-up-0.5,tempo,,0.5,1.005,1.005,False,False,False
+final,Angels In Amplifiers - I'm Alright,tempo-up-1,tempo,,1,1.01,1.01,False,False,False
+final,Angels In Amplifiers - I'm Alright,tempo-down-0.5,tempo,,0.5,0.995,0.995,False,False,False
+final,Angels In Amplifiers - I'm Alright,tempo-down-1,tempo,,1,0.99,0.99,False,False,False
+final,Angels In Amplifiers - I'm Alright,pitch-up-10,pitch,,10,0.1,0.09,False,False,False
+final,Angels In Amplifiers - I'm Alright,pitch-up-25,pitch,,25,0.25,0.24,False,False,False
+final,Angels In Amplifiers - I'm Alright,pitch-down-10,pitch,,10,-0.1,-0.09,False,False,False
+final,Angels In Amplifiers - I'm Alright,pitch-down-25,pitch,,25,-0.25,-0.24,False,False,False
+final,Angels In Amplifiers - I'm Alright,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+final,Angels In Amplifiers - I'm Alright,cut--1,cut,,1,1.0,1.01,False,True,True
+final,Ben Carrigan - We'll Talk About It All Tonight,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+final,Ben Carrigan - We'll Talk About It All Tonight,gain-up-1,gain,,1,1.0,1.0,False,True,True
+final,Ben Carrigan - We'll Talk About It All Tonight,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+final,Ben Carrigan - We'll Talk About It All Tonight,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+final,Ben Carrigan - We'll Talk About It All Tonight,stem_gain-up-2,stem_gain,other,2,2.0,2.3145,False,False,False
+final,Ben Carrigan - We'll Talk About It All Tonight,stem_gain-up-3,stem_gain,other,3,3.0,3.5254,False,False,False
+final,Ben Carrigan - We'll Talk About It All Tonight,stem_gain-up-6,stem_gain,other,6,6.0,7.3033,False,False,False
+final,Ben Carrigan - We'll Talk About It All Tonight,stem_gain-up-9,stem_gain,other,9,9.0,11.4477,True,False,False
+final,Ben Carrigan - We'll Talk About It All Tonight,stem_gain-down-2,stem_gain,other,2,-2.0,-2.3193,False,False,False
+final,Ben Carrigan - We'll Talk About It All Tonight,stem_gain-down-3,stem_gain,other,3,-3.0,-3.5366,False,True,True
+final,Ben Carrigan - We'll Talk About It All Tonight,stem_gain-down-6,stem_gain,other,6,-6.0,-7.1588,False,False,False
+final,Ben Carrigan - We'll Talk About It All Tonight,stem_gain-down-9,stem_gain,other,9,-9.0,-11.1872,False,False,False
+final,Ben Carrigan - We'll Talk About It All Tonight,tempo-up-0.5,tempo,,0.5,1.005,1.0051,False,False,False
+final,Ben Carrigan - We'll Talk About It All Tonight,tempo-up-1,tempo,,1,1.01,1.0101,False,False,False
+final,Ben Carrigan - We'll Talk About It All Tonight,tempo-down-0.5,tempo,,0.5,0.995,0.9949,False,False,False
+final,Ben Carrigan - We'll Talk About It All Tonight,tempo-down-1,tempo,,1,0.99,0.99,False,False,False
+final,Ben Carrigan - We'll Talk About It All Tonight,pitch-up-10,pitch,,10,0.1,0.1,False,False,False
+final,Ben Carrigan - We'll Talk About It All Tonight,pitch-up-25,pitch,,25,0.25,0.24,False,False,False
+final,Ben Carrigan - We'll Talk About It All Tonight,pitch-down-10,pitch,,10,-0.1,-0.1,False,False,False
+final,Ben Carrigan - We'll Talk About It All Tonight,pitch-down-25,pitch,,25,-0.25,-0.24,False,False,False
+final,Ben Carrigan - We'll Talk About It All Tonight,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+final,Ben Carrigan - We'll Talk About It All Tonight,cut--1,cut,,1,1.0,1.01,False,False,False
+final,BKS - Too Much,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+final,BKS - Too Much,gain-up-1,gain,,1,1.0,1.0,False,True,True
+final,BKS - Too Much,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+final,BKS - Too Much,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+final,BKS - Too Much,stem_gain-up-2,stem_gain,drums,2,2.0,2.1719,False,True,True
+final,BKS - Too Much,stem_gain-up-3,stem_gain,drums,3,3.0,3.2813,False,True,True
+final,BKS - Too Much,stem_gain-up-6,stem_gain,drums,6,6.0,6.4758,False,False,False
+final,BKS - Too Much,stem_gain-up-9,stem_gain,drums,9,9.0,9.672,False,False,False
+final,BKS - Too Much,stem_gain-down-2,stem_gain,drums,2,-2.0,-2.2187,False,True,True
+final,BKS - Too Much,stem_gain-down-3,stem_gain,drums,3,-3.0,-3.4382,False,True,True
+final,BKS - Too Much,stem_gain-down-6,stem_gain,drums,6,-6.0,-7.2888,False,True,True
+final,BKS - Too Much,stem_gain-down-9,stem_gain,drums,9,-9.0,-11.5671,False,False,False
+final,BKS - Too Much,tempo-up-0.5,tempo,,0.5,1.005,1.0048,False,False,False
+final,BKS - Too Much,tempo-up-1,tempo,,1,1.01,1.01,False,False,False
+final,BKS - Too Much,tempo-down-0.5,tempo,,0.5,0.995,0.995,False,False,False
+final,BKS - Too Much,tempo-down-1,tempo,,1,0.99,0.99,False,False,False
+final,BKS - Too Much,pitch-up-10,pitch,,10,0.1,0.1,False,False,False
+final,BKS - Too Much,pitch-up-25,pitch,,25,0.25,0.25,False,False,False
+final,BKS - Too Much,pitch-down-10,pitch,,10,-0.1,-0.1,False,False,False
+final,BKS - Too Much,pitch-down-25,pitch,,25,-0.25,-0.25,False,False,False
+final,BKS - Too Much,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+final,BKS - Too Much,cut--1,cut,,1,1.0,1.01,False,True,True
+final,Buitraker - Revo X,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+final,Buitraker - Revo X,gain-up-1,gain,,1,1.0,1.0,False,True,True
+final,Buitraker - Revo X,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+final,Buitraker - Revo X,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+final,Buitraker - Revo X,stem_gain-up-2,stem_gain,bass,2,2.0,1.9062,False,True,True
+final,Buitraker - Revo X,stem_gain-up-3,stem_gain,bass,3,3.0,2.8828,False,True,True
+final,Buitraker - Revo X,stem_gain-up-6,stem_gain,bass,6,6.0,5.9313,False,True,True
+final,Buitraker - Revo X,stem_gain-up-9,stem_gain,bass,9,9.0,9.1998,False,True,True
+final,Buitraker - Revo X,stem_gain-down-2,stem_gain,bass,2,-2.0,-1.8437,False,False,False
+final,Buitraker - Revo X,stem_gain-down-3,stem_gain,bass,3,-3.0,-2.7813,False,False,False
+final,Buitraker - Revo X,stem_gain-down-6,stem_gain,bass,6,-6.0,-5.623,False,False,False
+final,Buitraker - Revo X,stem_gain-down-9,stem_gain,bass,9,-9.0,-8.8005,False,False,False
+final,Buitraker - Revo X,tempo-up-0.5,tempo,,0.5,1.005,1.0048,False,False,False
+final,Buitraker - Revo X,tempo-up-1,tempo,,1,1.01,1.0098,False,False,False
+final,Buitraker - Revo X,tempo-down-0.5,tempo,,0.5,0.995,0.9949,False,False,False
+final,Buitraker - Revo X,tempo-down-1,tempo,,1,0.99,0.99,False,False,False
+final,Buitraker - Revo X,pitch-up-10,pitch,,10,0.1,0.06,False,False,False
+final,Buitraker - Revo X,pitch-up-25,pitch,,25,0.25,0.21,False,False,False
+final,Buitraker - Revo X,pitch-down-10,pitch,,10,-0.1,-0.07,False,False,False
+final,Buitraker - Revo X,pitch-down-25,pitch,,25,-0.25,-0.21,False,False,False
+final,Buitraker - Revo X,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+final,Buitraker - Revo X,cut--1,cut,,1,1.0,1.01,False,True,True
+final,Forkupines - Semantics,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+final,Forkupines - Semantics,gain-up-1,gain,,1,1.0,1.0,False,True,True
+final,Forkupines - Semantics,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+final,Forkupines - Semantics,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+final,Forkupines - Semantics,stem_gain-up-2,stem_gain,other,2,2.0,2.5547,False,False,False
+final,Forkupines - Semantics,stem_gain-up-3,stem_gain,other,3,3.0,3.8047,False,True,True
+final,Forkupines - Semantics,stem_gain-up-6,stem_gain,other,6,6.0,7.7227,False,False,False
+final,Forkupines - Semantics,stem_gain-up-9,stem_gain,other,9,9.0,12.1294,True,False,False
+final,Forkupines - Semantics,stem_gain-down-2,stem_gain,other,2,-2.0,-2.8203,False,True,True
+final,Forkupines - Semantics,stem_gain-down-3,stem_gain,other,3,-3.0,-4.3672,False,False,False
+final,Forkupines - Semantics,stem_gain-down-6,stem_gain,other,6,-6.0,-9.7594,False,False,False
+final,Forkupines - Semantics,stem_gain-down-9,stem_gain,other,9,-9.0,-16.8008,False,False,False
+final,Forkupines - Semantics,tempo-up-0.5,tempo,,0.5,1.005,1.0051,False,False,False
+final,Forkupines - Semantics,tempo-up-1,tempo,,1,1.01,1.0099,False,False,False
+final,Forkupines - Semantics,tempo-down-0.5,tempo,,0.5,0.995,0.9951,False,False,False
+final,Forkupines - Semantics,tempo-down-1,tempo,,1,0.99,0.9901,False,False,False
+final,Forkupines - Semantics,pitch-up-10,pitch,,10,0.1,0.09,False,False,False
+final,Forkupines - Semantics,pitch-up-25,pitch,,25,0.25,0.24,False,False,False
+final,Forkupines - Semantics,pitch-down-10,pitch,,10,-0.1,-0.1,False,False,False
+final,Forkupines - Semantics,pitch-down-25,pitch,,25,-0.25,-0.24,False,False,False
+final,Forkupines - Semantics,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+final,Forkupines - Semantics,cut--1,cut,,1,1.0,1.01,False,True,True
+final,Hollow Ground - Ill Fate,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+final,Hollow Ground - Ill Fate,gain-up-1,gain,,1,1.0,1.0,False,True,True
+final,Hollow Ground - Ill Fate,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+final,Hollow Ground - Ill Fate,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+final,Hollow Ground - Ill Fate,stem_gain-up-2,stem_gain,drums,2,2.0,2.5198,False,False,False
+final,Hollow Ground - Ill Fate,stem_gain-up-3,stem_gain,drums,3,3.0,3.6997,False,False,False
+final,Hollow Ground - Ill Fate,stem_gain-up-6,stem_gain,drums,6,6.0,7.4743,False,False,False
+final,Hollow Ground - Ill Fate,stem_gain-up-9,stem_gain,drums,9,9.0,11.0934,False,False,False
+final,Hollow Ground - Ill Fate,stem_gain-down-2,stem_gain,drums,2,-2.0,-2.7164,False,False,False
+final,Hollow Ground - Ill Fate,stem_gain-down-3,stem_gain,drums,3,-3.0,-4.315,False,False,False
+final,Hollow Ground - Ill Fate,stem_gain-down-6,stem_gain,drums,6,-6.0,-12.4297,False,False,False
+final,Hollow Ground - Ill Fate,stem_gain-down-9,stem_gain,drums,9,-9.0,nan,False,False,False
+final,Hollow Ground - Ill Fate,tempo-up-0.5,tempo,,0.5,1.005,1.0051,False,False,False
+final,Hollow Ground - Ill Fate,tempo-up-1,tempo,,1,1.01,1.0099,False,False,False
+final,Hollow Ground - Ill Fate,tempo-down-0.5,tempo,,0.5,0.995,0.9949,False,False,False
+final,Hollow Ground - Ill Fate,tempo-down-1,tempo,,1,0.99,0.9901,False,False,False
+final,Hollow Ground - Ill Fate,pitch-up-10,pitch,,10,0.1,0.09,False,False,False
+final,Hollow Ground - Ill Fate,pitch-up-25,pitch,,25,0.25,0.24,False,False,False
+final,Hollow Ground - Ill Fate,pitch-down-10,pitch,,10,-0.1,-0.09,False,False,False
+final,Hollow Ground - Ill Fate,pitch-down-25,pitch,,25,-0.25,-0.24,False,False,False
+final,Hollow Ground - Ill Fate,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+final,Hollow Ground - Ill Fate,cut--1,cut,,1,1.0,1.01,False,True,True
+final,James Elder & Mark M Thompson - The English Actor,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+final,James Elder & Mark M Thompson - The English Actor,gain-up-1,gain,,1,1.0,1.0,False,True,True
+final,James Elder & Mark M Thompson - The English Actor,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+final,James Elder & Mark M Thompson - The English Actor,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+final,James Elder & Mark M Thompson - The English Actor,stem_gain-up-2,stem_gain,bass,2,2.0,2.0156,False,True,True
+final,James Elder & Mark M Thompson - The English Actor,stem_gain-up-3,stem_gain,bass,3,3.0,3.0156,False,True,True
+final,James Elder & Mark M Thompson - The English Actor,stem_gain-up-6,stem_gain,bass,6,6.0,6.0849,False,True,True
+final,James Elder & Mark M Thompson - The English Actor,stem_gain-up-9,stem_gain,bass,9,9.0,9.2212,False,True,True
+final,James Elder & Mark M Thompson - The English Actor,stem_gain-down-2,stem_gain,bass,2,-2.0,-1.9922,False,True,True
+final,James Elder & Mark M Thompson - The English Actor,stem_gain-down-3,stem_gain,bass,3,-3.0,-2.9766,False,True,True
+final,James Elder & Mark M Thompson - The English Actor,stem_gain-down-6,stem_gain,bass,6,-6.0,-5.9375,False,True,True
+final,James Elder & Mark M Thompson - The English Actor,stem_gain-down-9,stem_gain,bass,9,-9.0,-8.8906,False,True,True
+final,James Elder & Mark M Thompson - The English Actor,tempo-up-0.5,tempo,,0.5,1.005,1.005,False,False,False
+final,James Elder & Mark M Thompson - The English Actor,tempo-up-1,tempo,,1,1.01,1.01,False,False,False
+final,James Elder & Mark M Thompson - The English Actor,tempo-down-0.5,tempo,,0.5,0.995,0.9949,False,False,False
+final,James Elder & Mark M Thompson - The English Actor,tempo-down-1,tempo,,1,0.99,0.99,False,False,False
+final,James Elder & Mark M Thompson - The English Actor,pitch-up-10,pitch,,10,0.1,0.1,False,False,False
+final,James Elder & Mark M Thompson - The English Actor,pitch-up-25,pitch,,25,0.25,0.25,False,False,False
+final,James Elder & Mark M Thompson - The English Actor,pitch-down-10,pitch,,10,-0.1,-0.1,False,False,False
+final,James Elder & Mark M Thompson - The English Actor,pitch-down-25,pitch,,25,-0.25,-0.25,False,False,False
+final,James Elder & Mark M Thompson - The English Actor,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+final,James Elder & Mark M Thompson - The English Actor,cut--1,cut,,1,1.0,1.01,False,True,True
+final,Juliet's Rescue - Heartbeats,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+final,Juliet's Rescue - Heartbeats,gain-up-1,gain,,1,1.0,1.0,False,True,True
+final,Juliet's Rescue - Heartbeats,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+final,Juliet's Rescue - Heartbeats,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+final,Juliet's Rescue - Heartbeats,stem_gain-up-2,stem_gain,other,2,2.0,2.5,False,True,True
+final,Juliet's Rescue - Heartbeats,stem_gain-up-3,stem_gain,other,3,3.0,3.7031,False,True,True
+final,Juliet's Rescue - Heartbeats,stem_gain-up-6,stem_gain,other,6,6.0,7.411,False,False,False
+final,Juliet's Rescue - Heartbeats,stem_gain-up-9,stem_gain,other,9,9.0,11.0523,True,False,False
+final,Juliet's Rescue - Heartbeats,stem_gain-down-2,stem_gain,other,2,-2.0,-2.8477,False,True,True
+final,Juliet's Rescue - Heartbeats,stem_gain-down-3,stem_gain,other,3,-3.0,-4.5859,False,True,True
+final,Juliet's Rescue - Heartbeats,stem_gain-down-6,stem_gain,other,6,-6.0,-11.3149,False,False,False
+final,Juliet's Rescue - Heartbeats,stem_gain-down-9,stem_gain,other,9,-9.0,-20.0129,False,False,False
+final,Juliet's Rescue - Heartbeats,tempo-up-0.5,tempo,,0.5,1.005,1.0052,False,False,False
+final,Juliet's Rescue - Heartbeats,tempo-up-1,tempo,,1,1.01,1.01,False,False,False
+final,Juliet's Rescue - Heartbeats,tempo-down-0.5,tempo,,0.5,0.995,0.995,False,False,False
+final,Juliet's Rescue - Heartbeats,tempo-down-1,tempo,,1,0.99,0.99,False,False,False
+final,Juliet's Rescue - Heartbeats,pitch-up-10,pitch,,10,0.1,0.1,False,False,False
+final,Juliet's Rescue - Heartbeats,pitch-up-25,pitch,,25,0.25,0.25,False,False,False
+final,Juliet's Rescue - Heartbeats,pitch-down-10,pitch,,10,-0.1,-0.1,False,False,False
+final,Juliet's Rescue - Heartbeats,pitch-down-25,pitch,,25,-0.25,-0.25,False,False,False
+final,Juliet's Rescue - Heartbeats,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+final,Juliet's Rescue - Heartbeats,cut--1,cut,,1,1.0,1.0,False,True,True
+final,Little Chicago's Finest - My Own,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+final,Little Chicago's Finest - My Own,gain-up-1,gain,,1,1.0,1.0,False,True,True
+final,Little Chicago's Finest - My Own,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+final,Little Chicago's Finest - My Own,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+final,Little Chicago's Finest - My Own,stem_gain-up-2,stem_gain,drums,2,2.0,2.2129,False,True,True
+final,Little Chicago's Finest - My Own,stem_gain-up-3,stem_gain,drums,3,3.0,3.3202,False,True,True
+final,Little Chicago's Finest - My Own,stem_gain-up-6,stem_gain,drums,6,6.0,6.7708,False,True,True
+final,Little Chicago's Finest - My Own,stem_gain-up-9,stem_gain,drums,9,9.0,10.3558,False,False,False
+final,Little Chicago's Finest - My Own,stem_gain-down-2,stem_gain,drums,2,-2.0,-2.1523,False,True,True
+final,Little Chicago's Finest - My Own,stem_gain-down-3,stem_gain,drums,3,-3.0,-3.3981,False,True,True
+final,Little Chicago's Finest - My Own,stem_gain-down-6,stem_gain,drums,6,-6.0,-7.2379,False,True,True
+final,Little Chicago's Finest - My Own,stem_gain-down-9,stem_gain,drums,9,-9.0,-11.4444,False,False,False
+final,Little Chicago's Finest - My Own,tempo-up-0.5,tempo,,0.5,1.005,1.005,False,False,False
+final,Little Chicago's Finest - My Own,tempo-up-1,tempo,,1,1.01,1.01,False,False,False
+final,Little Chicago's Finest - My Own,tempo-down-0.5,tempo,,0.5,0.995,0.995,False,False,False
+final,Little Chicago's Finest - My Own,tempo-down-1,tempo,,1,0.99,0.9901,False,False,False
+final,Little Chicago's Finest - My Own,pitch-up-10,pitch,,10,0.1,0.1,False,False,False
+final,Little Chicago's Finest - My Own,pitch-up-25,pitch,,25,0.25,0.25,False,False,False
+final,Little Chicago's Finest - My Own,pitch-down-10,pitch,,10,-0.1,-0.1,False,False,False
+final,Little Chicago's Finest - My Own,pitch-down-25,pitch,,25,-0.25,-0.25,False,False,False
+final,Little Chicago's Finest - My Own,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+final,Little Chicago's Finest - My Own,cut--1,cut,,1,1.0,1.01,False,True,True
+final,M.E.R.C. Music - Knockout,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+final,M.E.R.C. Music - Knockout,gain-up-1,gain,,1,1.0,1.0,False,True,True
+final,M.E.R.C. Music - Knockout,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+final,M.E.R.C. Music - Knockout,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+final,M.E.R.C. Music - Knockout,stem_gain-up-2,stem_gain,bass,2,2.0,1.9219,False,True,True
+final,M.E.R.C. Music - Knockout,stem_gain-up-3,stem_gain,bass,3,3.0,2.8984,False,True,True
+final,M.E.R.C. Music - Knockout,stem_gain-up-6,stem_gain,bass,6,6.0,5.92,False,True,True
+final,M.E.R.C. Music - Knockout,stem_gain-up-9,stem_gain,bass,9,9.0,9.0114,False,False,False
+final,M.E.R.C. Music - Knockout,stem_gain-down-2,stem_gain,bass,2,-2.0,-1.9141,False,True,True
+final,M.E.R.C. Music - Knockout,stem_gain-down-3,stem_gain,bass,3,-3.0,-2.8818,False,True,True
+final,M.E.R.C. Music - Knockout,stem_gain-down-6,stem_gain,bass,6,-6.0,-5.8438,False,True,True
+final,M.E.R.C. Music - Knockout,stem_gain-down-9,stem_gain,bass,9,-9.0,-9.0625,False,False,False
+final,M.E.R.C. Music - Knockout,tempo-up-0.5,tempo,,0.5,1.005,1.005,False,False,False
+final,M.E.R.C. Music - Knockout,tempo-up-1,tempo,,1,1.01,1.0101,False,False,False
+final,M.E.R.C. Music - Knockout,tempo-down-0.5,tempo,,0.5,0.995,0.995,False,False,False
+final,M.E.R.C. Music - Knockout,tempo-down-1,tempo,,1,0.99,0.99,False,False,False
+final,M.E.R.C. Music - Knockout,pitch-up-10,pitch,,10,0.1,0.09,False,False,False
+final,M.E.R.C. Music - Knockout,pitch-up-25,pitch,,25,0.25,0.24,False,False,False
+final,M.E.R.C. Music - Knockout,pitch-down-10,pitch,,10,-0.1,-0.09,False,False,False
+final,M.E.R.C. Music - Knockout,pitch-down-25,pitch,,25,-0.25,-0.24,False,False,False
+final,M.E.R.C. Music - Knockout,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+final,M.E.R.C. Music - Knockout,cut--1,cut,,1,1.0,1.01,False,True,True
+final,Motor Tapes - Shore,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+final,Motor Tapes - Shore,gain-up-1,gain,,1,1.0,1.0,False,True,True
+final,Motor Tapes - Shore,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+final,Motor Tapes - Shore,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+final,Motor Tapes - Shore,stem_gain-up-2,stem_gain,vocals,2,2.0,1.375,False,False,False
+final,Motor Tapes - Shore,stem_gain-up-3,stem_gain,vocals,3,3.0,2.207,False,False,False
+final,Motor Tapes - Shore,stem_gain-up-6,stem_gain,vocals,6,6.0,5.8369,False,False,False
+final,Motor Tapes - Shore,stem_gain-up-9,stem_gain,vocals,9,9.0,8.9707,False,False,False
+final,Motor Tapes - Shore,stem_gain-down-2,stem_gain,vocals,2,-2.0,-1.0938,False,False,False
+final,Motor Tapes - Shore,stem_gain-down-3,stem_gain,vocals,3,-3.0,-1.6094,False,False,False
+final,Motor Tapes - Shore,stem_gain-down-6,stem_gain,vocals,6,-6.0,-3.4844,False,False,False
+final,Motor Tapes - Shore,stem_gain-down-9,stem_gain,vocals,9,-9.0,-9.0234,False,True,True
+final,Motor Tapes - Shore,tempo-up-0.5,tempo,,0.5,1.005,1.005,False,False,False
+final,Motor Tapes - Shore,tempo-up-1,tempo,,1,1.01,1.01,False,False,False
+final,Motor Tapes - Shore,tempo-down-0.5,tempo,,0.5,0.995,0.9951,False,False,False
+final,Motor Tapes - Shore,tempo-down-1,tempo,,1,0.99,0.99,False,False,False
+final,Motor Tapes - Shore,pitch-up-10,pitch,,10,0.1,0.1,False,False,False
+final,Motor Tapes - Shore,pitch-up-25,pitch,,25,0.25,0.25,False,False,False
+final,Motor Tapes - Shore,pitch-down-10,pitch,,10,-0.1,-0.1,False,False,False
+final,Motor Tapes - Shore,pitch-down-25,pitch,,25,-0.25,-0.25,False,False,False
+final,Motor Tapes - Shore,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+final,Motor Tapes - Shore,cut--1,cut,,1,1.0,1.02,False,False,False
+final,Mu - Too Bright,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+final,Mu - Too Bright,gain-up-1,gain,,1,1.0,1.0,False,True,True
+final,Mu - Too Bright,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+final,Mu - Too Bright,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+final,Mu - Too Bright,stem_gain-up-2,stem_gain,bass,2,2.0,2.0,False,True,True
+final,Mu - Too Bright,stem_gain-up-3,stem_gain,bass,3,3.0,3.0117,False,True,True
+final,Mu - Too Bright,stem_gain-up-6,stem_gain,bass,6,6.0,6.0078,False,True,True
+final,Mu - Too Bright,stem_gain-up-9,stem_gain,bass,9,9.0,9.1466,False,True,True
+final,Mu - Too Bright,stem_gain-down-2,stem_gain,bass,2,-2.0,-2.0156,False,True,True
+final,Mu - Too Bright,stem_gain-down-3,stem_gain,bass,3,-3.0,-3.0156,False,True,True
+final,Mu - Too Bright,stem_gain-down-6,stem_gain,bass,6,-6.0,-6.0625,False,True,True
+final,Mu - Too Bright,stem_gain-down-9,stem_gain,bass,9,-9.0,-9.1445,False,True,True
+final,Mu - Too Bright,tempo-up-0.5,tempo,,0.5,1.005,1.005,False,False,False
+final,Mu - Too Bright,tempo-up-1,tempo,,1,1.01,1.01,False,False,False
+final,Mu - Too Bright,tempo-down-0.5,tempo,,0.5,0.995,0.995,False,False,False
+final,Mu - Too Bright,tempo-down-1,tempo,,1,0.99,0.99,False,False,False
+final,Mu - Too Bright,pitch-up-10,pitch,,10,0.1,0.09,False,False,False
+final,Mu - Too Bright,pitch-up-25,pitch,,25,0.25,0.24,False,False,False
+final,Mu - Too Bright,pitch-down-10,pitch,,10,-0.1,-0.09,False,False,False
+final,Mu - Too Bright,pitch-down-25,pitch,,25,-0.25,-0.24,False,False,False
+final,Mu - Too Bright,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+final,Mu - Too Bright,cut--1,cut,,1,1.0,1.01,False,True,True
+final,Nerve 9 - Pray For The Rain,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+final,Nerve 9 - Pray For The Rain,gain-up-1,gain,,1,1.0,1.0,False,True,True
+final,Nerve 9 - Pray For The Rain,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+final,Nerve 9 - Pray For The Rain,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+final,Nerve 9 - Pray For The Rain,stem_gain-up-2,stem_gain,drums,2,2.0,2.0781,False,True,True
+final,Nerve 9 - Pray For The Rain,stem_gain-up-3,stem_gain,drums,3,3.0,3.1328,False,True,True
+final,Nerve 9 - Pray For The Rain,stem_gain-up-6,stem_gain,drums,6,6.0,6.3438,False,True,True
+final,Nerve 9 - Pray For The Rain,stem_gain-up-9,stem_gain,drums,9,9.0,9.5469,False,True,True
+final,Nerve 9 - Pray For The Rain,stem_gain-down-2,stem_gain,drums,2,-2.0,-2.0781,False,True,True
+final,Nerve 9 - Pray For The Rain,stem_gain-down-3,stem_gain,drums,3,-3.0,-3.125,False,True,True
+final,Nerve 9 - Pray For The Rain,stem_gain-down-6,stem_gain,drums,6,-6.0,-6.2969,False,True,True
+final,Nerve 9 - Pray For The Rain,stem_gain-down-9,stem_gain,drums,9,-9.0,-9.5,False,True,True
+final,Nerve 9 - Pray For The Rain,tempo-up-0.5,tempo,,0.5,1.005,1.0049,False,False,False
+final,Nerve 9 - Pray For The Rain,tempo-up-1,tempo,,1,1.01,1.0099,False,False,False
+final,Nerve 9 - Pray For The Rain,tempo-down-0.5,tempo,,0.5,0.995,0.9949,False,False,False
+final,Nerve 9 - Pray For The Rain,tempo-down-1,tempo,,1,0.99,0.9899,False,False,False
+final,Nerve 9 - Pray For The Rain,pitch-up-10,pitch,,10,0.1,0.08,False,False,False
+final,Nerve 9 - Pray For The Rain,pitch-up-25,pitch,,25,0.25,0.24,False,False,False
+final,Nerve 9 - Pray For The Rain,pitch-down-10,pitch,,10,-0.1,-0.08,False,False,False
+final,Nerve 9 - Pray For The Rain,pitch-down-25,pitch,,25,-0.25,-0.24,False,False,False
+final,Nerve 9 - Pray For The Rain,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+final,Nerve 9 - Pray For The Rain,cut--1,cut,,1,1.0,1.01,False,False,False
+final,Punkdisco - Oral Hygiene,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+final,Punkdisco - Oral Hygiene,gain-up-1,gain,,1,1.0,1.0,False,True,True
+final,Punkdisco - Oral Hygiene,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+final,Punkdisco - Oral Hygiene,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+final,Punkdisco - Oral Hygiene,stem_gain-up-2,stem_gain,drums,2,2.0,2.2235,False,True,True
+final,Punkdisco - Oral Hygiene,stem_gain-up-3,stem_gain,drums,3,3.0,3.3481,False,True,True
+final,Punkdisco - Oral Hygiene,stem_gain-up-6,stem_gain,drums,6,6.0,6.7697,False,True,True
+final,Punkdisco - Oral Hygiene,stem_gain-up-9,stem_gain,drums,9,9.0,10.1836,False,False,False
+final,Punkdisco - Oral Hygiene,stem_gain-down-2,stem_gain,drums,2,-2.0,-2.1001,False,True,True
+final,Punkdisco - Oral Hygiene,stem_gain-down-3,stem_gain,drums,3,-3.0,-3.2273,False,True,True
+final,Punkdisco - Oral Hygiene,stem_gain-down-6,stem_gain,drums,6,-6.0,-6.7063,False,True,True
+final,Punkdisco - Oral Hygiene,stem_gain-down-9,stem_gain,drums,9,-9.0,-10.3654,False,True,True
+final,Punkdisco - Oral Hygiene,tempo-up-0.5,tempo,,0.5,1.005,1.0049,False,False,False
+final,Punkdisco - Oral Hygiene,tempo-up-1,tempo,,1,1.01,1.01,False,False,False
+final,Punkdisco - Oral Hygiene,tempo-down-0.5,tempo,,0.5,0.995,0.995,False,False,False
+final,Punkdisco - Oral Hygiene,tempo-down-1,tempo,,1,0.99,0.9901,False,True,True
+final,Punkdisco - Oral Hygiene,pitch-up-10,pitch,,10,0.1,0.09,False,False,False
+final,Punkdisco - Oral Hygiene,pitch-up-25,pitch,,25,0.25,0.24,False,False,False
+final,Punkdisco - Oral Hygiene,pitch-down-10,pitch,,10,-0.1,-0.08,False,False,False
+final,Punkdisco - Oral Hygiene,pitch-down-25,pitch,,25,-0.25,-0.23,False,False,False
+final,Punkdisco - Oral Hygiene,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+final,Punkdisco - Oral Hygiene,cut--1,cut,,1,1.0,1.01,False,True,True
+final,Raft Monk - Tiring,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+final,Raft Monk - Tiring,gain-up-1,gain,,1,1.0,1.0,False,True,True
+final,Raft Monk - Tiring,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+final,Raft Monk - Tiring,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+final,Raft Monk - Tiring,stem_gain-up-2,stem_gain,vocals,2,2.0,2.0391,False,True,True
+final,Raft Monk - Tiring,stem_gain-up-3,stem_gain,vocals,3,3.0,3.082,False,True,True
+final,Raft Monk - Tiring,stem_gain-up-6,stem_gain,vocals,6,6.0,6.3371,False,True,True
+final,Raft Monk - Tiring,stem_gain-up-9,stem_gain,vocals,9,9.0,9.5004,False,False,False
+final,Raft Monk - Tiring,stem_gain-down-2,stem_gain,vocals,2,-2.0,-2.0234,False,True,True
+final,Raft Monk - Tiring,stem_gain-down-3,stem_gain,vocals,3,-3.0,-3.1196,False,True,True
+final,Raft Monk - Tiring,stem_gain-down-6,stem_gain,vocals,6,-6.0,-6.5138,False,True,True
+final,Raft Monk - Tiring,stem_gain-down-9,stem_gain,vocals,9,-9.0,-11.301,False,False,False
+final,Raft Monk - Tiring,tempo-up-0.5,tempo,,0.5,1.005,1.005,False,False,False
+final,Raft Monk - Tiring,tempo-up-1,tempo,,1,1.01,1.0102,False,False,False
+final,Raft Monk - Tiring,tempo-down-0.5,tempo,,0.5,0.995,0.9951,False,False,False
+final,Raft Monk - Tiring,tempo-down-1,tempo,,1,0.99,0.99,False,False,False
+final,Raft Monk - Tiring,pitch-up-10,pitch,,10,0.1,0.07,False,False,False
+final,Raft Monk - Tiring,pitch-up-25,pitch,,25,0.25,0.23,False,False,False
+final,Raft Monk - Tiring,pitch-down-10,pitch,,10,-0.1,-0.08,False,False,False
+final,Raft Monk - Tiring,pitch-down-25,pitch,,25,-0.25,-0.23,False,False,False
+final,Raft Monk - Tiring,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+final,Raft Monk - Tiring,cut--1,cut,,1,1.0,1.01,False,False,False
+final,Sambasevam Shanmugam - Kaathaadi,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+final,Sambasevam Shanmugam - Kaathaadi,gain-up-1,gain,,1,1.0,1.0,False,True,True
+final,Sambasevam Shanmugam - Kaathaadi,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+final,Sambasevam Shanmugam - Kaathaadi,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+final,Sambasevam Shanmugam - Kaathaadi,stem_gain-up-2,stem_gain,bass,2,2.0,1.9844,False,True,True
+final,Sambasevam Shanmugam - Kaathaadi,stem_gain-up-3,stem_gain,bass,3,3.0,3.016,False,True,True
+final,Sambasevam Shanmugam - Kaathaadi,stem_gain-up-6,stem_gain,bass,6,6.0,6.0317,False,False,False
+final,Sambasevam Shanmugam - Kaathaadi,stem_gain-up-9,stem_gain,bass,9,9.0,9.0922,False,False,False
+final,Sambasevam Shanmugam - Kaathaadi,stem_gain-down-2,stem_gain,bass,2,-2.0,-1.9844,False,False,False
+final,Sambasevam Shanmugam - Kaathaadi,stem_gain-down-3,stem_gain,bass,3,-3.0,-2.9688,False,True,True
+final,Sambasevam Shanmugam - Kaathaadi,stem_gain-down-6,stem_gain,bass,6,-6.0,-5.9537,False,True,True
+final,Sambasevam Shanmugam - Kaathaadi,stem_gain-down-9,stem_gain,bass,9,-9.0,-8.9229,False,False,False
+final,Sambasevam Shanmugam - Kaathaadi,tempo-up-0.5,tempo,,0.5,1.005,1.005,False,False,False
+final,Sambasevam Shanmugam - Kaathaadi,tempo-up-1,tempo,,1,1.01,1.0101,False,False,False
+final,Sambasevam Shanmugam - Kaathaadi,tempo-down-0.5,tempo,,0.5,0.995,0.9949,False,False,False
+final,Sambasevam Shanmugam - Kaathaadi,tempo-down-1,tempo,,1,0.99,0.9901,False,False,False
+final,Sambasevam Shanmugam - Kaathaadi,pitch-up-10,pitch,,10,0.1,0.1,False,False,False
+final,Sambasevam Shanmugam - Kaathaadi,pitch-up-25,pitch,,25,0.25,0.25,False,False,False
+final,Sambasevam Shanmugam - Kaathaadi,pitch-down-10,pitch,,10,-0.1,-0.1,False,False,False
+final,Sambasevam Shanmugam - Kaathaadi,pitch-down-25,pitch,,25,-0.25,-0.25,False,False,False
+final,Sambasevam Shanmugam - Kaathaadi,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+final,Sambasevam Shanmugam - Kaathaadi,cut--1,cut,,1,1.0,1.01,False,False,False
+final,Secretariat - Borderline,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+final,Secretariat - Borderline,gain-up-1,gain,,1,1.0,1.0,False,True,True
+final,Secretariat - Borderline,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+final,Secretariat - Borderline,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+final,Secretariat - Borderline,stem_gain-up-2,stem_gain,other,2,2.0,2.1719,False,False,False
+final,Secretariat - Borderline,stem_gain-up-3,stem_gain,other,3,3.0,3.2656,False,False,False
+final,Secretariat - Borderline,stem_gain-up-6,stem_gain,other,6,6.0,6.7832,False,False,False
+final,Secretariat - Borderline,stem_gain-up-9,stem_gain,other,9,9.0,10.6299,False,False,False
+final,Secretariat - Borderline,stem_gain-down-2,stem_gain,other,2,-2.0,-2.2307,False,False,False
+final,Secretariat - Borderline,stem_gain-down-3,stem_gain,other,3,-3.0,-3.3593,False,False,False
+final,Secretariat - Borderline,stem_gain-down-6,stem_gain,other,6,-6.0,-6.9814,False,False,False
+final,Secretariat - Borderline,stem_gain-down-9,stem_gain,other,9,-9.0,-11.222,False,False,False
+final,Secretariat - Borderline,tempo-up-0.5,tempo,,0.5,1.005,1.005,False,False,False
+final,Secretariat - Borderline,tempo-up-1,tempo,,1,1.01,1.0081,False,False,False
+final,Secretariat - Borderline,tempo-down-0.5,tempo,,0.5,0.995,0.9949,False,False,False
+final,Secretariat - Borderline,tempo-down-1,tempo,,1,0.99,0.9899,False,False,False
+final,Secretariat - Borderline,pitch-up-10,pitch,,10,0.1,0.08,False,False,False
+final,Secretariat - Borderline,pitch-up-25,pitch,,25,0.25,0.24,False,False,False
+final,Secretariat - Borderline,pitch-down-10,pitch,,10,-0.1,-0.09,False,False,False
+final,Secretariat - Borderline,pitch-down-25,pitch,,25,-0.25,-0.24,False,False,False
+final,Secretariat - Borderline,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+final,Secretariat - Borderline,cut--1,cut,,1,1.0,1.0,False,False,False
+final,Signe Jakobsen - What Have You Done To Me,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+final,Signe Jakobsen - What Have You Done To Me,gain-up-1,gain,,1,1.0,1.0,False,True,True
+final,Signe Jakobsen - What Have You Done To Me,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+final,Signe Jakobsen - What Have You Done To Me,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+final,Signe Jakobsen - What Have You Done To Me,stem_gain-up-2,stem_gain,bass,2,2.0,1.6719,False,False,False
+final,Signe Jakobsen - What Have You Done To Me,stem_gain-up-3,stem_gain,bass,3,3.0,2.5937,False,False,False
+final,Signe Jakobsen - What Have You Done To Me,stem_gain-up-6,stem_gain,bass,6,6.0,5.4219,False,False,False
+final,Signe Jakobsen - What Have You Done To Me,stem_gain-up-9,stem_gain,bass,9,9.0,8.5234,False,False,False
+final,Signe Jakobsen - What Have You Done To Me,stem_gain-down-2,stem_gain,bass,2,-2.0,-1.4712,False,False,False
+final,Signe Jakobsen - What Have You Done To Me,stem_gain-down-3,stem_gain,bass,3,-3.0,-2.2441,False,False,False
+final,Signe Jakobsen - What Have You Done To Me,stem_gain-down-6,stem_gain,bass,6,-6.0,-4.7178,False,False,False
+final,Signe Jakobsen - What Have You Done To Me,stem_gain-down-9,stem_gain,bass,9,-9.0,-6.2437,False,False,False
+final,Signe Jakobsen - What Have You Done To Me,tempo-up-0.5,tempo,,0.5,1.005,1.005,False,False,False
+final,Signe Jakobsen - What Have You Done To Me,tempo-up-1,tempo,,1,1.01,1.01,False,False,False
+final,Signe Jakobsen - What Have You Done To Me,tempo-down-0.5,tempo,,0.5,0.995,0.9949,False,False,False
+final,Signe Jakobsen - What Have You Done To Me,tempo-down-1,tempo,,1,0.99,0.99,False,False,False
+final,Signe Jakobsen - What Have You Done To Me,pitch-up-10,pitch,,10,0.1,0.09,False,False,False
+final,Signe Jakobsen - What Have You Done To Me,pitch-up-25,pitch,,25,0.25,0.24,False,False,False
+final,Signe Jakobsen - What Have You Done To Me,pitch-down-10,pitch,,10,-0.1,-0.1,False,False,False
+final,Signe Jakobsen - What Have You Done To Me,pitch-down-25,pitch,,25,-0.25,-0.25,False,False,False
+final,Signe Jakobsen - What Have You Done To Me,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+final,Signe Jakobsen - What Have You Done To Me,cut--1,cut,,1,1.0,1.01,False,True,True
+final,Speak Softly - Broken Man,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+final,Speak Softly - Broken Man,gain-up-1,gain,,1,1.0,1.0,False,True,True
+final,Speak Softly - Broken Man,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+final,Speak Softly - Broken Man,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+final,Speak Softly - Broken Man,stem_gain-up-2,stem_gain,vocals,2,2.0,2.0078,False,True,True
+final,Speak Softly - Broken Man,stem_gain-up-3,stem_gain,vocals,3,3.0,3.0156,False,True,True
+final,Speak Softly - Broken Man,stem_gain-up-6,stem_gain,vocals,6,6.0,6.0312,False,True,True
+final,Speak Softly - Broken Man,stem_gain-up-9,stem_gain,vocals,9,9.0,9.0469,False,False,False
+final,Speak Softly - Broken Man,stem_gain-down-2,stem_gain,vocals,2,-2.0,-2.0107,False,True,True
+final,Speak Softly - Broken Man,stem_gain-down-3,stem_gain,vocals,3,-3.0,-3.0156,False,True,True
+final,Speak Softly - Broken Man,stem_gain-down-6,stem_gain,vocals,6,-6.0,-6.1546,False,True,True
+final,Speak Softly - Broken Man,stem_gain-down-9,stem_gain,vocals,9,-9.0,-9.2752,False,True,True
+final,Speak Softly - Broken Man,tempo-up-0.5,tempo,,0.5,1.005,1.005,False,False,False
+final,Speak Softly - Broken Man,tempo-up-1,tempo,,1,1.01,1.01,False,False,False
+final,Speak Softly - Broken Man,tempo-down-0.5,tempo,,0.5,0.995,0.9949,False,False,False
+final,Speak Softly - Broken Man,tempo-down-1,tempo,,1,0.99,0.9899,False,False,False
+final,Speak Softly - Broken Man,pitch-up-10,pitch,,10,0.1,0.1,False,False,False
+final,Speak Softly - Broken Man,pitch-up-25,pitch,,25,0.25,0.24,False,False,False
+final,Speak Softly - Broken Man,pitch-down-10,pitch,,10,-0.1,-0.09,False,False,False
+final,Speak Softly - Broken Man,pitch-down-25,pitch,,25,-0.25,-0.24,False,False,False
+final,Speak Softly - Broken Man,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+final,Speak Softly - Broken Man,cut--1,cut,,1,1.0,1.01,False,False,False
+final,The Doppler Shift - Atrophy,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+final,The Doppler Shift - Atrophy,gain-up-1,gain,,1,1.0,1.0,False,True,True
+final,The Doppler Shift - Atrophy,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+final,The Doppler Shift - Atrophy,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+final,The Doppler Shift - Atrophy,stem_gain-up-2,stem_gain,bass,2,2.0,1.7656,False,False,False
+final,The Doppler Shift - Atrophy,stem_gain-up-3,stem_gain,bass,3,3.0,2.6875,False,False,False
+final,The Doppler Shift - Atrophy,stem_gain-up-6,stem_gain,bass,6,6.0,5.6028,False,False,False
+final,The Doppler Shift - Atrophy,stem_gain-up-9,stem_gain,bass,9,9.0,8.6248,False,False,False
+final,The Doppler Shift - Atrophy,stem_gain-down-2,stem_gain,bass,2,-2.0,-1.7813,False,False,False
+final,The Doppler Shift - Atrophy,stem_gain-down-3,stem_gain,bass,3,-3.0,-2.6699,False,False,False
+final,The Doppler Shift - Atrophy,stem_gain-down-6,stem_gain,bass,6,-6.0,-4.3867,False,False,False
+final,The Doppler Shift - Atrophy,stem_gain-down-9,stem_gain,bass,9,-9.0,-4.8828,False,False,False
+final,The Doppler Shift - Atrophy,tempo-up-0.5,tempo,,0.5,1.005,1.005,False,False,False
+final,The Doppler Shift - Atrophy,tempo-up-1,tempo,,1,1.01,1.0087,False,False,False
+final,The Doppler Shift - Atrophy,tempo-down-0.5,tempo,,0.5,0.995,0.9949,False,False,False
+final,The Doppler Shift - Atrophy,tempo-down-1,tempo,,1,0.99,0.9914,False,False,False
+final,The Doppler Shift - Atrophy,pitch-up-10,pitch,,10,0.1,0.1,False,False,False
+final,The Doppler Shift - Atrophy,pitch-up-25,pitch,,25,0.25,0.25,False,False,False
+final,The Doppler Shift - Atrophy,pitch-down-10,pitch,,10,-0.1,-0.1,False,False,False
+final,The Doppler Shift - Atrophy,pitch-down-25,pitch,,25,-0.25,-0.25,False,False,False
+final,The Doppler Shift - Atrophy,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+final,The Doppler Shift - Atrophy,cut--1,cut,,1,1.0,1.01,False,True,True
+final,The Easton Ellises - Falcon 69,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+final,The Easton Ellises - Falcon 69,gain-up-1,gain,,1,1.0,1.0,False,True,True
+final,The Easton Ellises - Falcon 69,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+final,The Easton Ellises - Falcon 69,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+final,The Easton Ellises - Falcon 69,stem_gain-up-2,stem_gain,other,2,2.0,2.2891,False,True,True
+final,The Easton Ellises - Falcon 69,stem_gain-up-3,stem_gain,other,3,3.0,3.4297,False,True,True
+final,The Easton Ellises - Falcon 69,stem_gain-up-6,stem_gain,other,6,6.0,6.8516,False,False,False
+final,The Easton Ellises - Falcon 69,stem_gain-up-9,stem_gain,other,9,9.0,10.206,True,False,False
+final,The Easton Ellises - Falcon 69,stem_gain-down-2,stem_gain,other,2,-2.0,-2.5547,False,True,True
+final,The Easton Ellises - Falcon 69,stem_gain-down-3,stem_gain,other,3,-3.0,-4.0156,False,True,True
+final,The Easton Ellises - Falcon 69,stem_gain-down-6,stem_gain,other,6,-6.0,-10.1484,False,False,False
+final,The Easton Ellises - Falcon 69,stem_gain-down-9,stem_gain,other,9,-9.0,-17.6256,False,False,False
+final,The Easton Ellises - Falcon 69,tempo-up-0.5,tempo,,0.5,1.005,1.005,False,False,False
+final,The Easton Ellises - Falcon 69,tempo-up-1,tempo,,1,1.01,1.01,False,False,False
+final,The Easton Ellises - Falcon 69,tempo-down-0.5,tempo,,0.5,0.995,0.9949,False,False,False
+final,The Easton Ellises - Falcon 69,tempo-down-1,tempo,,1,0.99,0.99,False,False,False
+final,The Easton Ellises - Falcon 69,pitch-up-10,pitch,,10,0.1,0.09,False,False,False
+final,The Easton Ellises - Falcon 69,pitch-up-25,pitch,,25,0.25,0.24,False,False,False
+final,The Easton Ellises - Falcon 69,pitch-down-10,pitch,,10,-0.1,-0.1,False,False,False
+final,The Easton Ellises - Falcon 69,pitch-down-25,pitch,,25,-0.25,-0.25,False,False,False
+final,The Easton Ellises - Falcon 69,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+final,The Easton Ellises - Falcon 69,cut--1,cut,,1,1.0,1.01,False,True,True
+final,The Long Wait - Dark Horses,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+final,The Long Wait - Dark Horses,gain-up-1,gain,,1,1.0,1.0,False,True,True
+final,The Long Wait - Dark Horses,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+final,The Long Wait - Dark Horses,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+final,The Long Wait - Dark Horses,stem_gain-up-2,stem_gain,drums,2,2.0,2.1562,False,True,True
+final,The Long Wait - Dark Horses,stem_gain-up-3,stem_gain,drums,3,3.0,3.2188,False,True,True
+final,The Long Wait - Dark Horses,stem_gain-up-6,stem_gain,drums,6,6.0,6.4868,False,True,True
+final,The Long Wait - Dark Horses,stem_gain-up-9,stem_gain,drums,9,9.0,9.7318,False,True,True
+final,The Long Wait - Dark Horses,stem_gain-down-2,stem_gain,drums,2,-2.0,-2.1953,False,True,True
+final,The Long Wait - Dark Horses,stem_gain-down-3,stem_gain,drums,3,-3.0,-3.4062,False,True,True
+final,The Long Wait - Dark Horses,stem_gain-down-6,stem_gain,drums,6,-6.0,-7.5289,False,True,True
+final,The Long Wait - Dark Horses,stem_gain-down-9,stem_gain,drums,9,-9.0,-12.1326,False,False,False
+final,The Long Wait - Dark Horses,tempo-up-0.5,tempo,,0.5,1.005,1.0049,False,False,False
+final,The Long Wait - Dark Horses,tempo-up-1,tempo,,1,1.01,1.0101,False,False,False
+final,The Long Wait - Dark Horses,tempo-down-0.5,tempo,,0.5,0.995,0.995,False,False,False
+final,The Long Wait - Dark Horses,tempo-down-1,tempo,,1,0.99,0.9899,False,False,False
+final,The Long Wait - Dark Horses,pitch-up-10,pitch,,10,0.1,0.08,False,False,False
+final,The Long Wait - Dark Horses,pitch-up-25,pitch,,25,0.25,0.24,False,False,False
+final,The Long Wait - Dark Horses,pitch-down-10,pitch,,10,-0.1,-0.09,False,False,False
+final,The Long Wait - Dark Horses,pitch-down-25,pitch,,25,-0.25,-0.24,False,False,False
+final,The Long Wait - Dark Horses,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+final,The Long Wait - Dark Horses,cut--1,cut,,1,1.0,1.01,False,True,True
+final,The Sunshine Garcia Band - For I Am The Moon,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+final,The Sunshine Garcia Band - For I Am The Moon,gain-up-1,gain,,1,1.0,1.0,False,True,True
+final,The Sunshine Garcia Band - For I Am The Moon,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+final,The Sunshine Garcia Band - For I Am The Moon,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+final,The Sunshine Garcia Band - For I Am The Moon,stem_gain-up-2,stem_gain,bass,2,2.0,1.9658,False,True,True
+final,The Sunshine Garcia Band - For I Am The Moon,stem_gain-up-3,stem_gain,bass,3,3.0,2.9531,False,True,True
+final,The Sunshine Garcia Band - For I Am The Moon,stem_gain-up-6,stem_gain,bass,6,6.0,6.0684,False,True,True
+final,The Sunshine Garcia Band - For I Am The Moon,stem_gain-up-9,stem_gain,bass,9,9.0,9.2955,False,True,True
+final,The Sunshine Garcia Band - For I Am The Moon,stem_gain-down-2,stem_gain,bass,2,-2.0,-1.9316,False,True,True
+final,The Sunshine Garcia Band - For I Am The Moon,stem_gain-down-3,stem_gain,bass,3,-3.0,-2.8984,False,True,True
+final,The Sunshine Garcia Band - For I Am The Moon,stem_gain-down-6,stem_gain,bass,6,-6.0,-5.75,False,True,True
+final,The Sunshine Garcia Band - For I Am The Moon,stem_gain-down-9,stem_gain,bass,9,-9.0,-8.6445,False,True,True
+final,The Sunshine Garcia Band - For I Am The Moon,tempo-up-0.5,tempo,,0.5,1.005,1.005,False,False,False
+final,The Sunshine Garcia Band - For I Am The Moon,tempo-up-1,tempo,,1,1.01,1.01,False,False,False
+final,The Sunshine Garcia Band - For I Am The Moon,tempo-down-0.5,tempo,,0.5,0.995,0.995,False,False,False
+final,The Sunshine Garcia Band - For I Am The Moon,tempo-down-1,tempo,,1,0.99,0.9901,False,False,False
+final,The Sunshine Garcia Band - For I Am The Moon,pitch-up-10,pitch,,10,0.1,0.07,False,False,False
+final,The Sunshine Garcia Band - For I Am The Moon,pitch-up-25,pitch,,25,0.25,0.23,False,False,False
+final,The Sunshine Garcia Band - For I Am The Moon,pitch-down-10,pitch,,10,-0.1,-0.09,False,False,False
+final,The Sunshine Garcia Band - For I Am The Moon,pitch-down-25,pitch,,25,-0.25,-0.23,False,False,False
+final,The Sunshine Garcia Band - For I Am The Moon,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+final,The Sunshine Garcia Band - For I Am The Moon,cut--1,cut,,1,1.0,1.01,False,True,True
+final,Timboz - Pony,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+final,Timboz - Pony,gain-up-1,gain,,1,1.0,1.0,False,True,True
+final,Timboz - Pony,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+final,Timboz - Pony,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+final,Timboz - Pony,stem_gain-up-2,stem_gain,other,2,2.0,2.6797,False,True,True
+final,Timboz - Pony,stem_gain-up-3,stem_gain,other,3,3.0,4.1238,False,True,True
+final,Timboz - Pony,stem_gain-up-6,stem_gain,other,6,6.0,8.553,False,False,False
+final,Timboz - Pony,stem_gain-up-9,stem_gain,other,9,9.0,14.0625,True,False,False
+final,Timboz - Pony,stem_gain-down-2,stem_gain,other,2,-2.0,-2.7572,False,True,True
+final,Timboz - Pony,stem_gain-down-3,stem_gain,other,3,-3.0,-4.2718,False,True,True
+final,Timboz - Pony,stem_gain-down-6,stem_gain,other,6,-6.0,-9.9506,False,False,False
+final,Timboz - Pony,stem_gain-down-9,stem_gain,other,9,-9.0,-17.7807,False,False,False
+final,Timboz - Pony,tempo-up-0.5,tempo,,0.5,1.005,1.0051,False,False,False
+final,Timboz - Pony,tempo-up-1,tempo,,1,1.01,1.01,False,False,False
+final,Timboz - Pony,tempo-down-0.5,tempo,,0.5,0.995,0.9951,False,False,False
+final,Timboz - Pony,tempo-down-1,tempo,,1,0.99,0.99,False,False,False
+final,Timboz - Pony,pitch-up-10,pitch,,10,0.1,0.08,False,False,False
+final,Timboz - Pony,pitch-up-25,pitch,,25,0.25,0.24,False,False,False
+final,Timboz - Pony,pitch-down-10,pitch,,10,-0.1,-0.07,False,False,False
+final,Timboz - Pony,pitch-down-25,pitch,,25,-0.25,-0.23,False,False,False
+final,Timboz - Pony,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+final,Timboz - Pony,cut--1,cut,,1,1.0,1.01,False,False,False
+final,We Fell From The Sky - Not You,gain-up-0.5,gain,,0.5,0.5,0.5,False,False,False
+final,We Fell From The Sky - Not You,gain-up-1,gain,,1,1.0,1.0,False,True,True
+final,We Fell From The Sky - Not You,gain-down-0.5,gain,,0.5,-0.5,-0.5,False,False,False
+final,We Fell From The Sky - Not You,gain-down-1,gain,,1,-1.0,-1.0,False,True,True
+final,We Fell From The Sky - Not You,stem_gain-up-2,stem_gain,drums,2,2.0,2.0313,False,True,True
+final,We Fell From The Sky - Not You,stem_gain-up-3,stem_gain,drums,3,3.0,3.0999,False,True,True
+final,We Fell From The Sky - Not You,stem_gain-up-6,stem_gain,drums,6,6.0,6.3069,False,True,True
+final,We Fell From The Sky - Not You,stem_gain-up-9,stem_gain,drums,9,9.0,9.6535,False,False,False
+final,We Fell From The Sky - Not You,stem_gain-down-2,stem_gain,drums,2,-2.0,-1.9585,False,True,True
+final,We Fell From The Sky - Not You,stem_gain-down-3,stem_gain,drums,3,-3.0,-2.9656,False,True,True
+final,We Fell From The Sky - Not You,stem_gain-down-6,stem_gain,drums,6,-6.0,-6.0024,False,True,True
+final,We Fell From The Sky - Not You,stem_gain-down-9,stem_gain,drums,9,-9.0,-9.2712,False,False,False
+final,We Fell From The Sky - Not You,tempo-up-0.5,tempo,,0.5,1.005,1.005,False,False,False
+final,We Fell From The Sky - Not You,tempo-up-1,tempo,,1,1.01,1.01,False,False,False
+final,We Fell From The Sky - Not You,tempo-down-0.5,tempo,,0.5,0.995,0.9951,False,False,False
+final,We Fell From The Sky - Not You,tempo-down-1,tempo,,1,0.99,0.99,False,False,False
+final,We Fell From The Sky - Not You,pitch-up-10,pitch,,10,0.1,0.1,False,False,False
+final,We Fell From The Sky - Not You,pitch-up-25,pitch,,25,0.25,0.24,False,False,False
+final,We Fell From The Sky - Not You,pitch-down-10,pitch,,10,-0.1,-0.1,False,False,False
+final,We Fell From The Sky - Not You,pitch-down-25,pitch,,25,-0.25,-0.24,False,False,False
+final,We Fell From The Sky - Not You,cut--0.5,cut,,0.5,0.5,0.51,False,False,False
+final,We Fell From The Sky - Not You,cut--1,cut,,1,1.0,1.01,False,True,True

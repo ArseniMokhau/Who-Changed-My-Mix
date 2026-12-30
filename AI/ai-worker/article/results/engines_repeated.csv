@@ -1,0 +1,11 @@
+method,files,same_answer,largest_score_difference
+rules,8,8,0.0
+svm,8,8,0.0
+forest,8,8,0.0
+v1,8,8,0.0
+v2_seed0,8,8,0.0
+v2_seed1,8,8,0.0
+v2_seed2,8,8,0.0
+v3_seed0,8,8,0.0
+v3_seed1,8,8,0.0
+v3_seed2,8,8,0.0

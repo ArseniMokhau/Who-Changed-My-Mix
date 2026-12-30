@@ -7,7 +7,9 @@ const found = {
   track: { title: 'Song' },
   chain: 'REGISTERED',
   storage: { original: 'VALID', standard: 'CHANGED', metadata: 'UNAVAILABLE' },
-} as IntegrityMatch;
+  record: 'UNAVAILABLE',
+  changedFields: [],
+} as unknown as IntegrityMatch;
 
 describe('integrityHeadline', () => {
   it('tells the exact file, the same sound and an unknown file apart', () => {
@@ -22,6 +24,16 @@ describe('integrityHeadline', () => {
 
 describe('integrityChecks', () => {
   it('reports a changed copy as an error, but not one that could not be read', () => {
-    expect(integrityChecks(found).map((c) => c.tone)).toEqual(['original', 'original', 'error', 'neutral']);
+    expect(integrityChecks(found).map((c) => c.tone)).toEqual(['original', 'original', 'error', 'neutral', 'neutral']);
+  });
+
+  it('names the fields that were edited only in the database', () => {
+    const edited: IntegrityMatch = { ...found, record: 'CHANGED', changedFields: ['description', 'authorName'] };
+
+    expect(integrityChecks(edited).at(-1)).toMatchObject({
+      name: 'Database entry',
+      text: 'Not as signed: description, author',
+      tone: 'error',
+    });
   });
 });

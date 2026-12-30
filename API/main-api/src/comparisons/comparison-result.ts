@@ -12,6 +12,8 @@ export interface FoundChange {
   /** Tempo ratio, semitones, dB, or seconds for cuts and replaced parts. */
   amount: number | null;
   detail: string | null;
+  /** No rule named it, but its value was measured. Then `confidence` is that of the silent rule. */
+  measured: boolean;
 }
 
 /** The JSON of AI/ai-worker/report.py. Only the parts the API looks at are listed. */
@@ -69,6 +71,9 @@ function changeProblems(change: unknown, at: string): string[] {
   if (typeof change.type !== 'string') problems.push(`${at}.type is required.`);
   if (!SCOPES.includes(change.scope as Scope)) {
     problems.push(`${at}.scope must be one of ${SCOPES.join(', ')}.`);
+  }
+  if (typeof change.measured !== 'boolean') {
+    problems.push(`${at}.measured must be true or false.`);
   }
   if (!isShare(change.confidence)) {
     problems.push(`${at}.confidence must be a number from 0 to 1.`);

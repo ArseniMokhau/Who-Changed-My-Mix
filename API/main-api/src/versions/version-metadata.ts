@@ -1,6 +1,7 @@
 import type { StandardCopy } from './standard-copy.service';
 import type { Track } from './track.entity';
 import type { NewVersion } from './version-rules';
+import type { Version } from './version.entity';
 
 export interface MetadataInput {
   track: Track;
@@ -11,13 +12,9 @@ export interface MetadataInput {
   parentHashes: string[];
 }
 
-/**
- * The full description of a version. Its SHA-256 goes to the chain, so these exact bytes are
- * stored and never written again. Paths, passwords and other private details do not belong here.
- */
-export function buildMetadata(input: MetadataInput): Buffer {
+function metadataOf(input: MetadataInput) {
   const { track, version, file, audio } = input;
-  const metadata = {
+  return {
     schema: 'wcmm-version-1',
     track: { id: track.id, title: track.title, artist: track.artist },
     artifactType: version.artifactType,
@@ -37,5 +34,41 @@ export function buildMetadata(input: MetadataInput): Buffer {
     },
     parents: input.parentHashes,
   };
-  return Buffer.from(JSON.stringify(metadata, null, 2) + '\n', 'utf8');
+}
+
+/**
+ * The full description of a version. Its SHA-256 goes to the chain, so these exact bytes are
+ * stored and never written again. Paths, passwords and other private details do not belong here.
+ */
+export function buildMetadata(input: MetadataInput): Buffer {
+  return Buffer.from(JSON.stringify(metadataOf(input), null, 2) + '\n', 'utf8');
+}
+
+/** The fields in which the database no longer says what the author signed. */
+export function changedFields(
+  signed: Buffer,
+  version: Version,
+  track: Track,
+): string[] {
+  const metadata = JSON.parse(signed.toString('utf8')) as ReturnType<
+    typeof metadataOf
+  >;
+  const pairs: Record<string, [signed: unknown, stored: unknown]> = {
+    track: [metadata.track.id, track.id],
+    title: [metadata.track.title, track.title],
+    artist: [metadata.track.artist, track.artist],
+    artifactType: [metadata.artifactType, version.artifactType],
+    changeType: [metadata.changeType, version.changeType],
+    description: [metadata.description, version.description],
+    source: [metadata.source, version.source],
+    authorName: [metadata.author.name, version.authorName],
+    authorAddress: [metadata.author.address, version.authorAddress],
+    createdAt: [metadata.createdAt, version.createdAt.toISOString()],
+    fileName: [metadata.file.name, version.originalFileName],
+    fileHash: [metadata.file.sha256, version.fileHash],
+    audioHash: [metadata.standardCopy.sha256, version.audioHash],
+    durationSec: [metadata.standardCopy.durationSec, version.durationSec],
+    parentHashes: [metadata.parents.join(), version.parentHashes.join()],
+  };
+  return Object.keys(pairs).filter((name) => pairs[name][0] !== pairs[name][1]);
 }

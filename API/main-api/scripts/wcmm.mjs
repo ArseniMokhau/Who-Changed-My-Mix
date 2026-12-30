@@ -113,6 +113,8 @@ async function check(file) {
     history: place,
     chain,
     storage,
+    record,
+    changedFields,
   } of answer.matches) {
     console.log(
       `  ${track.title}, "${version.fileName}" by ${version.author.name} ${version.author.address}`,
@@ -125,6 +127,9 @@ async function check(file) {
     );
     console.log(
       `  stored file ${storage.original}, sound ${storage.standard}, metadata ${storage.metadata}`,
+    );
+    console.log(
+      `  database ${record}${changedFields.length > 0 ? `: ${changedFields.join(', ')} not as signed` : ''}`,
     );
   }
 }
@@ -167,7 +172,7 @@ async function compare(originalId, suspect, { json }) {
   for (const c of comparison.report.changes) {
     const amount = c.amount === null ? '' : `  ${c.amount}`;
     console.log(
-      `  ${Math.round(100 * c.confidence)}%  ${c.scope}: ${c.type}${c.stem ? ` (${c.stem})` : ''}${amount}`,
+      `  ${c.measured ? 'measured' : `${Math.round(100 * c.confidence)}%`}  ${c.scope}: ${c.type}${c.stem ? ` (${c.stem})` : ''}${amount}`,
     );
   }
 }

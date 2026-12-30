@@ -80,8 +80,9 @@ const MATCH_SHORT: Record<string, string> = {
   null: 'Not checked',
 };
 
+/** What the model says about a segment. Whether a file is a registered original is another question. */
 export const LABEL_NAME: Record<AiLabel, string> = {
-  original: 'Original',
+  original: 'No signs found',
   time_stretch: 'Time-stretch',
   pitch_shift: 'Pitch-shift',
   resample: 'Speed change',

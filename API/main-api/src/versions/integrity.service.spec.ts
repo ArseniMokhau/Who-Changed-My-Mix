@@ -4,7 +4,9 @@ import { sha256Hex } from '../blockchain/file-hash';
 import type { StorageService } from '../storage/storage.service';
 import { IntegrityService } from './integrity.service';
 import type { StandardCopyService } from './standard-copy.service';
+import type { Track } from './track.entity';
 import type { TracksService } from './tracks.service';
+import { buildMetadata } from './version-metadata';
 import { Version } from './version.entity';
 import type { VersionsService } from './versions.service';
 
@@ -12,6 +14,13 @@ const file = {
   buffer: Buffer.from('mix'),
   originalname: 'mix.wav',
 } as Express.Multer.File;
+const createdAt = new Date('2026-12-29T10:00:00Z');
+const track = {
+  id: 'track-1',
+  title: 'Song',
+  artist: null,
+  createdAt,
+} as Track;
 const drums = Object.assign(new Version(), {
   id: 'drums',
   trackId: 'track-1',
@@ -24,22 +33,45 @@ const mix = Object.assign(new Version(), {
   trackId: 'track-1',
   fileHash: sha256Hex(file.buffer),
   audioHash: '0xaudio',
-  metadataHash: '0xmeta',
+  artifactType: 'mix',
+  changeType: 'mix',
+  description: 'louder vocals',
+  source: null,
+  originalFileName: 'mix.wav',
+  durationSec: 40,
+  createdAt,
   parentHashes: ['0xdrums'],
+  authorName: 'Anna',
   authorAddress: '0xAnna',
   status: RegistrationStatus.Confirmed,
   signature: '0xsigned',
 });
+const signedMetadata = buildMetadata({
+  track,
+  version: { ...mix, parentIds: ['drums'] },
+  createdAt,
+  file: { name: 'mix.wav', sizeBytes: 3, sha256: mix.fileHash, uri: '' },
+  audio: {
+    sha256: '0xaudio',
+    format: 'wav',
+    channels: 2,
+    durationSec: 40,
+    madeWith: 'ffmpeg',
+    uri: '',
+  },
+  parentHashes: ['0xdrums'],
+});
+mix.metadataHash = sha256Hex(signedMetadata);
 
-function setup(sound = '0xaudio') {
+function setup(sound = '0xaudio', stored = mix) {
   const versions = {
     findSigned: (by: { fileHash?: string; audioHash?: string }) =>
       Promise.resolve(
         by.fileHash === mix.fileHash || by.audioHash === mix.audioHash
-          ? [mix]
+          ? [stored]
           : [],
       ),
-    ofTrack: () => Promise.resolve([drums, mix]),
+    ofTrack: () => Promise.resolve([drums, stored]),
     describe: ([v]: Version[]) => Promise.resolve([{ id: v.id }]),
   };
   const blockchain = {
@@ -47,7 +79,7 @@ function setup(sound = '0xaudio') {
       Promise.resolve({
         registeredAt: new Date(0),
         author: '0xAnna',
-        metadataHash: '0xmeta',
+        metadataHash: mix.metadataHash,
         parents: ['0xdrums'],
       }),
     ),
@@ -56,8 +88,8 @@ function setup(sound = '0xaudio') {
     currentHash: jest.fn((_: string, hash: string) =>
       Promise.resolve<string | null>(hash),
     ),
+    read: jest.fn(() => Promise.resolve<Buffer | null>(signedMetadata)),
   };
-  const track = { id: 'track-1', title: 'Song', createdAt: new Date(0) };
   const service = new IntegrityService(
     versions as unknown as VersionsService,
     { get: () => Promise.resolve(track) } as unknown as TracksService,
@@ -80,7 +112,40 @@ describe('IntegrityService', () => {
       history: { generation: 2, parentIds: ['drums'], versionsInTrack: 2 },
       chain: 'REGISTERED',
       storage: { original: 'VALID', standard: 'VALID', metadata: 'VALID' },
+      record: 'VALID',
+      changedFields: [],
     });
+  });
+
+  it('names what was edited only in the database, although the chain is right', async () => {
+    const edited = Object.assign(new Version(), mix, {
+      description: 'something else',
+      authorName: 'Piotr',
+    });
+
+    expect(
+      (await setup('0xaudio', edited).service.check(file)).matches[0],
+    ).toMatchObject({
+      chain: 'REGISTERED',
+      storage: { metadata: 'VALID' },
+      record: 'CHANGED',
+      changedFields: ['description', 'authorName'],
+    });
+  });
+
+  it('does not compare the database with metadata that is missing or not the signed one', async () => {
+    const { service, storage } = setup();
+    storage.read
+      .mockResolvedValueOnce(null)
+      .mockResolvedValueOnce(Buffer.from('{}'));
+
+    for (const metadata of ['MISSING', 'CHANGED']) {
+      expect((await service.check(file)).matches[0]).toMatchObject({
+        storage: { metadata },
+        record: 'UNAVAILABLE',
+        changedFields: [],
+      });
+    }
   });
 
   it('recognises the same sound in another file, and says when nothing fits', async () => {
@@ -98,7 +163,7 @@ describe('IntegrityService', () => {
     blockchain.getVersion.mockResolvedValue({
       registeredAt: new Date(0),
       author: '0xPiotr',
-      metadataHash: '0xmeta',
+      metadataHash: mix.metadataHash,
       parents: ['0xdrums'],
     });
 
@@ -110,8 +175,8 @@ describe('IntegrityService', () => {
     blockchain.getVersion.mockRejectedValue(new Error('offline'));
     storage.currentHash
       .mockResolvedValueOnce('0xother')
-      .mockResolvedValueOnce(null)
-      .mockRejectedValueOnce(new Error('offline'));
+      .mockResolvedValueOnce(null);
+    storage.read.mockRejectedValue(new Error('offline'));
 
     expect((await service.check(file)).matches[0]).toMatchObject({
       chain: 'CHAIN_UNAVAILABLE',
@@ -120,6 +185,7 @@ describe('IntegrityService', () => {
         standard: 'MISSING',
         metadata: 'UNAVAILABLE',
       },
+      record: 'UNAVAILABLE',
     });
   });
 });

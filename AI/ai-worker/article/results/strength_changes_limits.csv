@@ -1,0 +1,115 @@
+type,direction,ratio,measure,share_needed,smallest_strength,unit,weakest_tested,strongest_tested
+gain,up,,right,0.9,1,dB,0.25,6
+gain,up,,right,0.5,1,dB,0.25,6
+gain,up,,exactly_right,0.9,1,dB,0.25,6
+gain,up,,exactly_right,0.5,1,dB,0.25,6
+gain,up,,noticed,0.9,1,dB,0.25,6
+gain,up,,noticed,0.5,1,dB,0.25,6
+gain,down,,right,0.9,1,dB,0.25,6
+gain,down,,right,0.5,1,dB,0.25,6
+gain,down,,exactly_right,0.9,1,dB,0.25,6
+gain,down,,exactly_right,0.5,1,dB,0.25,6
+gain,down,,noticed,0.9,1,dB,0.25,6
+gain,down,,noticed,0.5,1,dB,0.25,6
+eq,up,,right,0.9,3,dB,0.5,6
+eq,up,,right,0.5,2,dB,0.5,6
+eq,up,,exactly_right,0.9,3,dB,0.5,6
+eq,up,,exactly_right,0.5,2,dB,0.5,6
+eq,up,,noticed,0.9,2,dB,0.5,6
+eq,up,,noticed,0.5,2,dB,0.5,6
+eq,down,,right,0.9,3,dB,0.5,6
+eq,down,,right,0.5,2,dB,0.5,6
+eq,down,,exactly_right,0.9,3,dB,0.5,6
+eq,down,,exactly_right,0.5,2,dB,0.5,6
+eq,down,,noticed,0.9,3,dB,0.5,6
+eq,down,,noticed,0.5,2,dB,0.5,6
+compression,,1.5,right,0.9,not reached,dB below the peak,6,24
+compression,,1.5,right,0.5,not reached,dB below the peak,6,24
+compression,,1.5,exactly_right,0.9,not reached,dB below the peak,6,24
+compression,,1.5,exactly_right,0.5,not reached,dB below the peak,6,24
+compression,,1.5,noticed,0.9,12,dB below the peak,6,24
+compression,,1.5,noticed,0.5,12,dB below the peak,6,24
+compression,,2,right,0.9,24,dB below the peak,6,24
+compression,,2,right,0.5,18,dB below the peak,6,24
+compression,,2,exactly_right,0.9,not reached,dB below the peak,6,24
+compression,,2,exactly_right,0.5,18,dB below the peak,6,24
+compression,,2,noticed,0.9,12,dB below the peak,6,24
+compression,,2,noticed,0.5,12,dB below the peak,6,24
+compression,,4,right,0.9,18,dB below the peak,6,24
+compression,,4,right,0.5,18,dB below the peak,6,24
+compression,,4,exactly_right,0.9,24,dB below the peak,6,24
+compression,,4,exactly_right,0.5,18,dB below the peak,6,24
+compression,,4,noticed,0.9,12,dB below the peak,6,24
+compression,,4,noticed,0.5,12,dB below the peak,6,24
+reverb,,,right,0.9,not reached,dB below dry,30,6
+reverb,,,right,0.5,6,dB below dry,30,6
+reverb,,,exactly_right,0.9,not reached,dB below dry,30,6
+reverb,,,exactly_right,0.5,6,dB below dry,30,6
+reverb,,,noticed,0.9,12,dB below dry,30,6
+reverb,,,noticed,0.5,12,dB below dry,30,6
+stem_gain,up,,right,0.9,not reached,dB,0.5,9
+stem_gain,up,,right,0.5,not reached,dB,0.5,9
+stem_gain,up,,exactly_right,0.9,not reached,dB,0.5,9
+stem_gain,up,,exactly_right,0.5,not reached,dB,0.5,9
+stem_gain,up,,noticed,0.9,2,dB,0.5,9
+stem_gain,up,,noticed,0.5,1,dB,0.5,9
+stem_gain,down,,right,0.9,not reached,dB,0.5,9
+stem_gain,down,,right,0.5,not reached,dB,0.5,9
+stem_gain,down,,exactly_right,0.9,not reached,dB,0.5,9
+stem_gain,down,,exactly_right,0.5,not reached,dB,0.5,9
+stem_gain,down,,noticed,0.9,2,dB,0.5,9
+stem_gain,down,,noticed,0.5,1,dB,0.5,9
+stem_eq,up,,right,0.9,not reached,dB,2,12
+stem_eq,up,,right,0.5,6,dB,2,12
+stem_eq,up,,exactly_right,0.9,not reached,dB,2,12
+stem_eq,up,,exactly_right,0.5,not reached,dB,2,12
+stem_eq,up,,noticed,0.9,6,dB,2,12
+stem_eq,up,,noticed,0.5,2,dB,2,12
+stem_eq,down,,right,0.9,not reached,dB,2,12
+stem_eq,down,,right,0.5,not reached,dB,2,12
+stem_eq,down,,exactly_right,0.9,not reached,dB,2,12
+stem_eq,down,,exactly_right,0.5,not reached,dB,2,12
+stem_eq,down,,noticed,0.9,12,dB,2,12
+stem_eq,down,,noticed,0.5,2,dB,2,12
+stem_reverb,,,right,0.9,not reached,dB below dry,30,6
+stem_reverb,,,right,0.5,6,dB below dry,30,6
+stem_reverb,,,exactly_right,0.9,not reached,dB below dry,30,6
+stem_reverb,,,exactly_right,0.5,6,dB below dry,30,6
+stem_reverb,,,noticed,0.9,6,dB below dry,30,6
+stem_reverb,,,noticed,0.5,6,dB below dry,30,6
+cut,,,right,0.9,2,s,0.1,4
+cut,,,right,0.5,1,s,0.1,4
+cut,,,exactly_right,0.9,2,s,0.1,4
+cut,,,exactly_right,0.5,1,s,0.1,4
+cut,,,noticed,0.9,2,s,0.1,4
+cut,,,noticed,0.5,1,s,0.1,4
+part_replaced,,,right,0.9,2,s,0.25,4
+part_replaced,,,right,0.5,1,s,0.25,4
+part_replaced,,,exactly_right,0.9,2,s,0.25,4
+part_replaced,,,exactly_right,0.5,1,s,0.25,4
+part_replaced,,,noticed,0.9,2,s,0.25,4
+part_replaced,,,noticed,0.5,1,s,0.25,4
+tempo,up,,right,0.9,2,%,0.1,2
+tempo,up,,right,0.5,2,%,0.1,2
+tempo,up,,exactly_right,0.9,2,%,0.1,2
+tempo,up,,exactly_right,0.5,2,%,0.1,2
+tempo,up,,noticed,0.9,2,%,0.1,2
+tempo,up,,noticed,0.5,2,%,0.1,2
+tempo,down,,right,0.9,2,%,0.1,2
+tempo,down,,right,0.5,2,%,0.1,2
+tempo,down,,exactly_right,0.9,2,%,0.1,2
+tempo,down,,exactly_right,0.5,2,%,0.1,2
+tempo,down,,noticed,0.9,2,%,0.1,2
+tempo,down,,noticed,0.5,2,%,0.1,2
+pitch,up,,right,0.9,50,cents,5,100
+pitch,up,,right,0.5,50,cents,5,100
+pitch,up,,exactly_right,0.9,50,cents,5,100
+pitch,up,,exactly_right,0.5,50,cents,5,100
+pitch,up,,noticed,0.9,25,cents,5,100
+pitch,up,,noticed,0.5,10,cents,5,100
+pitch,down,,right,0.9,50,cents,5,100
+pitch,down,,right,0.5,50,cents,5,100
+pitch,down,,exactly_right,0.9,50,cents,5,100
+pitch,down,,exactly_right,0.5,50,cents,5,100
+pitch,down,,noticed,0.9,25,cents,5,100
+pitch,down,,noticed,0.5,10,cents,5,100

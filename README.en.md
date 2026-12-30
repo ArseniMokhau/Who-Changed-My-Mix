@@ -1,4 +1,4 @@
-# 🎵 Audio-VIPS: Who changed my mix?
+# 🎵 WCMM: Who changed my mix?
 
 **Blockchain + AI for auditing song versions** · [Polski](README.md) | English
 
@@ -44,7 +44,7 @@ Every upload goes down two paths at once.
 1. The API stores the file and a standard copy (WAV, 44.1 kHz, 24 bit) in off-chain storage, together with a JSON file that describes the version: type, author, time, what changed, source and parents.
 2. The author's browser wallet signs the hash of the file, the hashes of the parents and the hash of the description. The browser first computes the hashes itself, so nobody signs something else by accident. Signing is free.
 3. The backend sends signed versions to the contract and pays for the transaction. The contract checks the signature, so the backend cannot invent an author.
-4. An integrity check tells which registered version a file is, who signed it, when, where it stands in the history, and whether the stored files are still intact. If only the tags of a file changed, it reports the same sound in another file.
+4. An integrity check tells which registered version a file is, who signed it, when, where it stands in the history, whether the stored files are still intact, and whether the texts in the database are still the signed ones. If only the tags of a file changed, it reports the same sound in another file.
 **Comparisons** say what was changed between two versions, or between a version and a file that is not registered.
 
 1. The API hands both sounds to the AI worker. The worker lines them up, separates the instruments, measures each one and names the changes. The report is ready at this point, with a text of fixed sentences.
@@ -133,6 +133,8 @@ docker compose up -d --build
 
 Run it in the repository root. It builds and starts PostgreSQL, Redis, the file storage, the local chain (and deploys the contract), the API, the AI worker and the dashboard. The first build takes several minutes, mostly for PyTorch and the model that separates instruments.
 
+Use `--build` for the first start and after a change to the code. Otherwise `docker compose up -d` is enough. With `--build` Docker replaces the chain container even if nothing changed, and the chain starts empty.
+
 The language model is not part of it. Install [Ollama](https://ollama.com) on your computer, run `ollama pull qwen3.5:4b` once (3.3 GB) and leave Ollama running. Without it everything works, but the comparisons keep their fixed sentences.
 
 - Dashboard: http://localhost:3001
@@ -203,7 +205,7 @@ npm run node                # terminal 1: chain on http://127.0.0.1:8545 (chain 
 npm run deploy:localhost    # terminal 2: writes deployments/localhost.json
 ```
 
-The deploy step writes `BLOCKCHAIN/deployments/localhost.json` (address, chain id, ABI); the API reads this file and picks up a new deployment without a restart. The chain lives in memory: restarting it wipes every block, and `docker compose up -d` runs the deploy job again. More in [BLOCKCHAIN/README.md](BLOCKCHAIN/README.md) and [docs/blockchain.pdf](docs/blockchain.pdf).
+The deploy step writes `BLOCKCHAIN/deployments/localhost.json` (address, chain id, ABI); the API reads this file and picks up a new deployment without a restart. The chain lives in memory: restarting it wipes every block, and `docker compose up -d` runs the deploy job again. The job keeps the contract if it is still on the chain, so songs and versions registered before stay valid. More in [BLOCKCHAIN/README.md](BLOCKCHAIN/README.md) and [docs/blockchain.pdf](docs/blockchain.pdf).
 
 ### API
 
@@ -301,11 +303,12 @@ Colour never stands alone: every state also has an icon and text. Blue means ori
 | `POST /api/tracks/:id/versions` (multipart: `file`, `artifactType`, `changeType`, `authorName`, `authorAddress`, optional `source`, `description`, repeated `parentIds`) | Uploads a version. 201 with `Location`, status `AWAITING_SIGNATURE` and a `signatureRequest` for the wallet (EIP-712). |
 | `PUT /api/versions/:id/signature` (JSON: `signature`) | Accepts only the author's signature. Then the version goes `PENDING` → `SUBMITTED` → `CONFIRMED`, like a song. Sending it again for a `FAILED` version starts over. |
 | `GET /api/versions/:id`, `GET /api/versions/:id/metadata` | One version, and its description byte for byte: the SHA-256 is the `metadataHash`. |
-| `POST /api/integrity-checks` (multipart: `file`) | Which registered version is this? `match` is `EXACT_FILE`, `SAME_AUDIO` or `NONE`; each match has the version, track, place in the history, `chain` (values below) and the state of the stored files. Nothing is saved, so the answer is 200. |
+| `POST /api/integrity-checks` (multipart: `file`) | Which registered version is this? `match` is `EXACT_FILE`, `SAME_AUDIO` or `NONE`; each match has the version, track, place in the history, `chain` (values below), the state of the stored files, and `record`: `VALID`, `CHANGED` when the database no longer says what was signed (`changedFields` names the fields), or `UNAVAILABLE`. Nothing is saved, so the answer is 200. |
 | `POST /api/comparisons` (multipart or JSON: `originalId` and either `suspectId` or `file`) | Compares a version with another one of the same track, or with a file. 201 with `Location`, or 200 when the same comparison was already made. |
 | `GET /api/comparisons`, `GET /api/comparisons/:id` | Newest comparisons (`?limit`, default 20, max 100), or one: `status` (`PENDING`, `COMPLETED`, `FAILED`), `report`, `text` and `textStatus`: `WRITING` while the language model is asked, `CHECKED` when its sentences passed, otherwise `FIXED`. |
 | `PUT /api/comparisons/:id/result`, `PUT /api/comparisons/:id/text` | Used by the AI worker. |
 | `GET /api/blockchain` | Whether the chain answers, the current block and whether the contract is deployed. Always 200. |
+| `GET /api/worker` | Whether the AI worker is running (`alive`), its last sign of life, the model version and the number of waiting jobs. Always 200. |
 | `POST /audio/verify`, `GET /audio/status/:id` | Older verify routes, same flow as `/api/verifications`. |
 | `POST /audio/webhook/ai-result` | Used by the AI worker: `completed` with `score`, `isManipulated`, `label`, `segments` (at most 20) and `modelVersion`, or `failed` with `error`. The body is validated; a 400 lists every problem. |
 
@@ -367,10 +370,10 @@ All settings are optional for local use.
 
 | Part | Commands | What runs |
 |---|---|---|
-| Blockchain | `cd BLOCKCHAIN` · `npm test` · `npm run typecheck` | 17 contract tests |
-| API | `cd API/main-api` · `npx jest` · `npm run build` | 111 unit tests. The standard copy tests need FFmpeg. |
-| AI worker | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `pip install -r requirements-train.txt` · `python -m pytest` · `python -m ruff check --line-length 125 analysis_result.py settings.py webhook.py detector.py edits.py dataset.py make_pool.py compare.py alignment.py loudness.py measures.py stems.py classify.py report.py find_stem.py changed.py comparison_job.py facts.py describe.py check_text.py language_model.py experiments tests` | 197 tests (webhook payload, segment summary, settings, detector, edit generator, test sets, thresholds, comparison, loudness, naming changes, checked texts, version histories, several changes at once, comparison of approaches, scoring of the study, ranking of experiments). The edit tests need FFmpeg and SoX. |
-| Frontend | `cd FRONTEND/frontend` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build` | 117 tests (headline, comparison, integrity check, history, segment chart, result steps, stepper, formatting, wallet, checks before signing) |
+| Blockchain | `cd BLOCKCHAIN` · `npm test` · `npm run typecheck` | 21 contract tests |
+| API | `cd API/main-api` · `npx jest` · `npm run build` | 138 unit tests. The standard copy tests need FFmpeg. |
+| AI worker | `cd AI/ai-worker` · `pip install -r requirements-dev.txt` · `pip install -r requirements-train.txt` · `python -m pytest` · `python -m ruff check --line-length 125 analysis_result.py settings.py webhook.py heartbeat.py detector.py edits.py dataset.py make_pool.py compare.py alignment.py loudness.py measures.py stems.py classify.py report.py find_stem.py changed.py comparison_job.py facts.py describe.py check_text.py language_model.py experiments article tests` | 226 tests (webhook payload, sign of life, segment summary, settings, detector, edit generator, test sets, thresholds, comparison, loudness, naming changes, checked texts, version histories, several changes at once, comparison of approaches, scoring of the study, ranking of experiments, additional measurements for the article). The edit tests need FFmpeg and SoX. |
+| Frontend | `cd FRONTEND/frontend` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build` | 124 tests (headline, comparison, integrity check, worker state, history, segment chart, result steps, stepper, formatting, wallet, checks before signing) |
 
 Run the frontend tests from PowerShell or cmd. From Git Bash the lower-case drive letter in the path makes Vitest load itself twice and fail.
 
@@ -381,9 +384,11 @@ Run the frontend tests from PowerShell or cmd. From Git Bash the lower-case driv
 - **Exact copies only on the chain.** The fingerprint is the SHA-256 of the file bytes, so re-encoding or trimming gives a different hash. Recognising edited versions is the AI's job.
 - **The AI misses many edits.** It listens only for speed and pitch changes. In our final test on 100 new songs it flagged 76% of files edited with librosa, 38% with pedalboard and 33% with ffmpeg. Of the files edited with two tools it was not trained on, it flagged 30% (SoX) and 18% (Audacity). It found about a quarter of the plain speed changes. The results differ a lot from song to song. So "no signs found" does not prove that a file is original.
 - **Naming changes was tested on synthetic versions only.** On 25 songs kept for the last test, `report.py` found every cut, replaced part, tempo and pitch change, and the exact list of changes for 81% of the pairs. An equaliser or reverb on a single stem is found only about half of the time. Real studio sessions and stereo changes were not tested.
+- **Small changes get no name.** Cuts from 0.5 s, tempo changes from 0.5% and pitch changes from a quarter of a semitone are always named in our test, the small ones as "measured". A cut of 0.1 s is often called a change of tempo. For the others the right name comes in nine of ten cases from about 1 dB of volume, 3 dB of equaliser and 2 s of a replaced part. Reverb, and any change to a single stem, never reached that share. The echo of a real church was always noticed, but called reverb in only 6 of 45 songs.
 - **Many changes at once are harder.** With several changes between two versions, or 2 to 5 at once, the program names only about 64% of them, and about 90% of what it names is true. A change to a single instrument is almost never among them. Compare step by step where you can. Two files that share less than 10% of their sound are not compared at all; an early draft against a finished mix can be such a case.
 - **"Something was changed" misses weak changes.** On the 25 songs of the last test this second opinion noticed 92% of the clear changes without a name, with 5 false alarms in 200 harmless copies. Very quiet hiss or a light tremolo was never noticed.
 - **The text can only be as good as the report.** `describe.py` checks its sentences against the report, not against the sound. On its own the language model worded 96% of the facts correctly. The text is in English.
+- **Harmless copies are flagged more often in some music.** On 100 songs of another collection the comparison flagged 20% of the copies that were only saved again, mostly as MP3 or Opus, against 2.5% on the 25 songs of the last test. 7% got the name of a change, mostly reverb on one stem.
 - **False alarms are rare but happen.** In the final test about 1% of the unedited files were flagged by mistake, nearly always the same one or two songs, and 0–2% in the strong echo of two churches. In an earlier test in a train station it was 5%. Real live recordings were not tested.
 - **A signature proves an account, not a person.** Whoever has the wallet's key can sign. The author's name is only text. Wallets that are contracts themselves are not supported.
 - **First come, first served.** A file can be registered once, in one track, by whoever signs it first.
@@ -409,6 +414,7 @@ Run the frontend tests from PowerShell or cmd. From Git Bash the lower-case driv
 - [BLOCKCHAIN/README.md](BLOCKCHAIN/README.md): the contract and running the local chain.
 - [docs/model-guide.pdf](docs/model-guide.pdf): how the audio model works, its code and every change to it, for beginners.
 - [AI/ai-worker/EXPERIMENTS.md](AI/ai-worker/EXPERIMENTS.md): all model experiments with data, methods, results and limits.
+- [AI/ai-worker/article/REPORT.md](AI/ai-worker/article/REPORT.md): additional measurements for the article: smallest changes, places, other effect programs, attacks on the registry.
 - [CLAUDE.md](CLAUDE.md): rules for code, the API, tests and commits.
 
 ---

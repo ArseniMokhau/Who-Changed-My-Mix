@@ -1,0 +1,151 @@
+id,group,song,version,fact,type,our_check
+S001,final,Sambasevam Shanmugam - Kaathaadi,v3-replaced,C1,stem_reverb,passed
+S002,final,Ben Carrigan - We'll Talk About It All Tonight,v3-stem-eq,C1,stem_eq,passed
+S003,final,Mu - Too Bright,v3-stem-gain,C1,stem_gain,passed
+S004,final,Secretariat - Borderline,v2,C1,stem_added,passed
+S005,final,The Sunshine Garcia Band - For I Am The Moon,v3-reverb,C1,reverb,passed
+S006,final,Raft Monk - Tiring,v7,C1.1,cut,passed
+S007,final,Timboz - Pony,v3-stem-removed,C1,stem_removed,passed
+S008,final-mixed,Raft Monk - Tiring,mixed-6,C3,compression,passed
+S009,final,Little Chicago's Finest - My Own,v6,C1,gain,passed
+S010,final,Speak Softly - Broken Man,v7,C1.1,part_replaced,passed
+S011,final,Signe Jakobsen - What Have You Done To Me,v6,C2,eq,passed
+S012,final,Timboz - Pony,v3-pitch,C1,pitch,passed
+S013,final-mixed,Timboz - Pony,mixed-4,C1,tempo,passed
+S014,final,We Fell From The Sky - Not You,v3-cut,C2,stem_reverb,passed
+S015,final,Signe Jakobsen - What Have You Done To Me,v3-stem-eq,C1,stem_eq,passed
+S016,final,BKS - Too Much,v3-stem-removed,C2,stem_gain,passed
+S017,final,The Long Wait - Dark Horses,v2,C1,stem_added,passed
+S018,final-mixed,Mu - Too Bright,mixed-6,C2,reverb,passed
+S019,final,Mu - Too Bright,v3-cut,C1.1,cut,passed
+S020,final-mixed,Nerve 9 - Pray For The Rain,mixed-5,C1,stem_removed,passed
+S021,final-mixed,We Fell From The Sky - Not You,mixed-6,C4,compression,passed
+S022,final,Raft Monk - Tiring,v6,C1,gain,passed
+S023,final,Signe Jakobsen - What Have You Done To Me,v7,C1.1,part_replaced,passed
+S024,final,James Elder & Mark M Thompson - The English Actor,v6,C2,eq,passed
+S025,final-mixed,The Easton Ellises - Falcon 69,mixed-4,C1,pitch,passed
+S026,final,Punkdisco - Oral Hygiene,v3-tempo,C1,tempo,passed
+S027,final,Speak Softly - Broken Man,v3-stem-reverb,C1,stem_reverb,passed
+S028,final,Timboz - Pony,v2,C2,stem_eq,passed
+S029,final,Motor Tapes - Shore,v3-stem-gain,C1,stem_gain,passed
+S030,final,Motor Tapes - Shore,v2,C1,stem_added,passed
+S031,final-mixed,BKS - Too Much,mixed-1,C1,reverb,passed
+S032,final,The Sunshine Garcia Band - For I Am The Moon,v3-cut,C1.1,cut,passed
+S033,final,The Easton Ellises - Falcon 69,v3-stem-removed,C1,stem_removed,passed
+S034,final,Nerve 9 - Pray For The Rain,v3-compression,C1,compression,passed
+S035,final,Punkdisco - Oral Hygiene,v6,C1,gain,passed
+S036,final,The Long Wait - Dark Horses,v3-replaced,C1.1,part_replaced,passed
+S037,final-mixed,Secretariat - Borderline,mixed-0,C2,eq,passed
+S038,final,The Easton Ellises - Falcon 69,v8,C1,pitch,passed
+S039,final,We Fell From The Sky - Not You,v3-speed,C1,tempo,passed
+S040,final,We Fell From The Sky - Not You,v4,C1,stem_reverb,passed
+S041,final,Secretariat - Borderline,v3-stem-eq,C1,stem_eq,passed
+S042,final,Raft Monk - Tiring,v4,C1,stem_gain,passed
+S043,final,Signe Jakobsen - What Have You Done To Me,v3,C1,stem_added,passed
+S044,final-mixed,M.E.R.C. Music - Knockout,mixed-5,C2,reverb,passed
+S045,final,Nerve 9 - Pray For The Rain,v7,C1.1,cut,passed
+S046,final-mixed,Nerve 9 - Pray For The Rain,mixed-3,C1,stem_removed,passed
+S047,final-mixed,We Fell From The Sky - Not You,mixed-7,C3,compression,passed
+S048,final-mixed,Mu - Too Bright,mixed-7,C1,gain,passed
+S049,final-mixed,James Elder & Mark M Thompson - The English Actor,mixed-7,C3.1,part_replaced,passed
+S050,final-mixed,Secretariat - Borderline,mixed-5,C3,eq,passed
+S051,final,We Fell From The Sky - Not You,v3-pitch,C1,pitch,passed
+S052,final,Secretariat - Borderline,v3-speed,C2,tempo,passed
+S053,final-mixed,The Easton Ellises - Falcon 69,mixed-3,C2,stem_reverb,passed
+S054,final,Ben Carrigan - We'll Talk About It All Tonight,v3-stem-gain,C1,stem_eq,passed
+S055,final,Timboz - Pony,v4,C1,stem_gain,passed
+S056,final,Ben Carrigan - We'll Talk About It All Tonight,v3,C1,stem_added,passed
+S057,final,BKS - Too Much,v3-reverb,C1,reverb,passed
+S058,final-mixed,Angels In Amplifiers - I'm Alright,mixed-3,C1.1,cut,passed
+S059,final,Little Chicago's Finest - My Own,v3-stem-removed,C1,stem_removed,passed
+S060,final-mixed,The Doppler Shift - Atrophy,mixed-6,C5,compression,passed
+S061,final-mixed,The Doppler Shift - Atrophy,mixed-2,C3,gain,passed
+S062,final,BKS - Too Much,v3-replaced,C1.1,part_replaced,passed
+S063,final,Mu - Too Bright,v3-eq,C1,eq,passed
+S064,final,Motor Tapes - Shore,v8,C1,pitch,passed
+S065,final-mixed,BKS - Too Much,mixed-6,C1,tempo,passed
+S066,final-mixed,Punkdisco - Oral Hygiene,mixed-3,C3,stem_reverb,passed
+S067,final,Punkdisco - Oral Hygiene,v5,C1,stem_eq,passed
+S068,final,Nerve 9 - Pray For The Rain,v3-stem-gain,C1,stem_gain,passed
+S069,final,The Long Wait - Dark Horses,v3,C1,stem_added,passed
+S070,final-mixed,Little Chicago's Finest - My Own,mixed-2,C1,reverb,passed
+S071,final,Punkdisco - Oral Hygiene,v7,C1.1,cut,passed
+S072,final-mixed,Mu - Too Bright,mixed-4,C1,stem_removed,passed
+S073,final-mixed,The Doppler Shift - Atrophy,mixed-7,C6,compression,passed
+S074,final-mixed,Motor Tapes - Shore,mixed-5,C2,gain,passed
+S075,final,Angels In Amplifiers - I'm Alright,v7,C1.1,part_replaced,passed
+S076,final,Little Chicago's Finest - My Own,v3-eq,C1,eq,passed
+S077,final-mixed,Buitraker - Revo X,mixed-4,C1,pitch,passed
+S078,final-mixed,The Easton Ellises - Falcon 69,mixed-6,C3,tempo,passed
+S079,final,We Fell From The Sky - Not You,v3-stem-reverb,C1,stem_reverb,passed
+S080,final,The Long Wait - Dark Horses,v5,C1,stem_eq,passed
+S081,final,We Fell From The Sky - Not You,v3-stem-gain,C1,stem_gain,passed
+S082,final,Punkdisco - Oral Hygiene,v3,C1,stem_added,passed
+S083,final-mixed,Hollow Ground - Ill Fate,mixed-5,C2,reverb,passed
+S084,final-mixed,Angels In Amplifiers - I'm Alright,mixed-7,C2.1,cut,passed
+S085,final,Juliet's Rescue - Heartbeats,v3-stem-removed,C1,stem_removed,passed
+S086,final-mixed,Raft Monk - Tiring,mixed-2,C1,compression,passed
+S087,final,The Doppler Shift - Atrophy,v3-gain,C1,gain,passed
+S088,final,Speak Softly - Broken Man,v3-replaced,C1.1,part_replaced,passed
+S089,final-mixed,Sambasevam Shanmugam - Kaathaadi,mixed-2,C4,eq,passed
+S090,final-mixed,Timboz - Pony,mixed-7,C1,pitch,passed
+S091,final-mixed,Nerve 9 - Pray For The Rain,mixed-1,C2,tempo,passed
+S092,final,Mu - Too Bright,v3-stem-reverb,C1,stem_reverb,passed
+S093,final,BKS - Too Much,v3-stem-eq,C1,stem_eq,passed
+S094,final,Nerve 9 - Pray For The Rain,v3-stem-eq,C2,stem_gain,passed
+S095,final,Hollow Ground - Ill Fate,v3,C1,stem_added,passed
+S096,final-mixed,Timboz - Pony,mixed-6,C6,reverb,passed
+S097,final-mixed,Speak Softly - Broken Man,mixed-2,C2.1,cut,passed
+S098,final,Buitraker - Revo X,v3-stem-removed,C1,stem_removed,passed
+S099,final-mixed,Juliet's Rescue - Heartbeats,mixed-6,C2,compression,passed
+S100,final,Juliet's Rescue - Heartbeats,v6,C1,gain,passed
+S101,final-mixed,Nerve 9 - Pray For The Rain,mixed-0,C2.1,part_replaced,passed
+S102,final,Hollow Ground - Ill Fate,v6,C3,eq,passed
+S103,final-mixed,The Sunshine Garcia Band - For I Am The Moon,mixed-3,C1,pitch,passed
+S104,final,BKS - Too Much,v8,C1,tempo,passed
+S105,final,Buitraker - Revo X,v5,C1,stem_reverb,passed
+S106,final-mixed,Forkupines - Semantics,mixed-6,C3,stem_eq,passed
+S107,final,The Long Wait - Dark Horses,v4,C1,stem_gain,passed
+S108,final,Little Chicago's Finest - My Own,v3,C1,stem_added,passed
+S109,final-mixed,Buitraker - Revo X,mixed-5,C1,reverb,passed
+S110,final-mixed,Punkdisco - Oral Hygiene,mixed-2,C1.1,cut,passed
+S111,final-mixed,M.E.R.C. Music - Knockout,mixed-4,C2,stem_removed,passed
+S112,final,Speak Softly - Broken Man,v6,C2,compression,passed
+S113,final-mixed,We Fell From The Sky - Not You,mixed-2,C3,gain,passed
+S114,final,Forkupines - Semantics,v7,C1.1,part_replaced,passed
+S115,final,The Sunshine Garcia Band - For I Am The Moon,v6,C3,eq,passed
+S116,final,Speak Softly - Broken Man,v3-speed,C1,pitch,passed
+S117,final,James Elder & Mark M Thompson - The English Actor,v3-speed,C2,tempo,passed
+S118,final,The Easton Ellises - Falcon 69,v3-reverb,C2,stem_reverb,passed
+S119,final,Nerve 9 - Pray For The Rain,v5,C1,stem_eq,passed
+S120,final,Motor Tapes - Shore,v4,C1,stem_gain,passed
+S121,final,Nerve 9 - Pray For The Rain,v2,C1,stem_added,passed
+S122,final-mixed,BKS - Too Much,mixed-7,C3,reverb,passed
+S123,final,Hollow Ground - Ill Fate,v3-cut,C1.1,cut,passed
+S124,final-mixed,Ben Carrigan - We'll Talk About It All Tonight,mixed-1,C1,stem_removed,passed
+S125,final,Sambasevam Shanmugam - Kaathaadi,v6,C2,compression,passed
+S126,final-mixed,Ben Carrigan - We'll Talk About It All Tonight,mixed-2,C2,gain,passed
+S127,final-mixed,Forkupines - Semantics,mixed-7,C3.3,part_replaced,passed
+S128,final-mixed,Speak Softly - Broken Man,mixed-7,C3,eq,passed
+S129,final,Signe Jakobsen - What Have You Done To Me,v3-speed,C1,pitch,passed
+S130,final-mixed,The Sunshine Garcia Band - For I Am The Moon,mixed-5,C2,tempo,passed
+S131,final,Signe Jakobsen - What Have You Done To Me,v5,C1,stem_reverb,passed
+S132,final,Motor Tapes - Shore,v3-stem-eq,C1,stem_eq,passed
+S133,final-mixed,Punkdisco - Oral Hygiene,mixed-1,C1,stem_gain,passed
+S134,final,Mu - Too Bright,v2,C1,stem_added,passed
+S135,final,Little Chicago's Finest - My Own,v3-stem-reverb,C2,reverb,passed
+S136,final,Speak Softly - Broken Man,v3-cut,C1.1,cut,passed
+S137,final-mixed,Buitraker - Revo X,mixed-6,C1,stem_removed,passed
+S138,final-mixed,Hollow Ground - Ill Fate,mixed-6,C2,compression,passed
+S139,final,The Doppler Shift - Atrophy,v6,C1,gain,passed
+S140,final,Juliet's Rescue - Heartbeats,v7,C1.1,part_replaced,passed
+S141,final,Speak Softly - Broken Man,v3-eq,C1,eq,passed
+S142,final-mixed,The Long Wait - Dark Horses,mixed-4,C1,pitch,passed
+S143,final-mixed,Motor Tapes - Shore,mixed-7,C2,tempo,passed
+S144,final,The Doppler Shift - Atrophy,v5,C1,stem_eq,passed
+S145,final,Ben Carrigan - We'll Talk About It All Tonight,v3-stem-reverb,C1,stem_reverb,passed
+S146,final,Forkupines - Semantics,v3-stem-eq,C1,stem_gain,passed
+S147,final,Sambasevam Shanmugam - Kaathaadi,v2,C1,stem_added,passed
+S148,final-mixed,Mu - Too Bright,mixed-0,C2,reverb,passed
+S149,final-mixed,Signe Jakobsen - What Have You Done To Me,mixed-7,C1.1,cut,passed
+S150,final,Secretariat - Borderline,v3-stem-removed,C1,stem_removed,passed

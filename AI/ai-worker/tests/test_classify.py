@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 from classify import SCOPES, SEVERAL_RULES, StemChange, classify, load_rules, probability
-from compare import Comparison
+from compare import Comparison, Cut
 from describe import TOO_DIFFERENT, describe
 from measures import SEMITONES, SR, Change
 from report import report, scopes
@@ -119,3 +119,36 @@ def test_two_different_songs_are_not_compared() -> None:
     assert found["changes"] == [] and found["scopes"] == {} and not found["unnamed_change"]
     assert not any(np.isnan(v) for v in found["metrics"]["mix"].values())
     assert describe(found)["text"] == TOO_DIFFERENT
+
+
+@pytest.mark.parametrize(("measured", "kind", "amount"), [
+    ({"tempo_ratio": 1.005}, "tempo", 1.005), ({"tempo_ratio": 0.99}, "tempo", 0.99),
+    ({"pitch_semitones": -0.25}, "pitch", -0.25), ({"cuts": [Cut(at=12.0, missing=0.5)]}, "cut", 0.5)])
+def test_a_small_change_that_no_rule_names_is_reported_as_measured(measured: dict, kind: str, amount: float) -> None:
+    (found,) = classify(replace(STILL, **measured), NOTHING, stems())
+
+    assert (found.type, found.scope, found.amount, found.measured) == (kind, "edit", amount, True)
+
+
+def test_what_harmless_copies_measure_stays_unnamed() -> None:
+    """Up to 0.27 % and 0.1 semitones were measured on tuning songs without a change of tempo or pitch."""
+    assert classify(replace(STILL, tempo_ratio=1.0027, pitch_semitones=0.1), NOTHING, stems()) == []
+
+
+def test_a_change_that_a_rule_names_is_not_named_twice() -> None:
+    found = classify(replace(STILL, tempo_ratio=1.1), NOTHING, stems())
+
+    assert [(f.type, f.measured) for f in found] == [("tempo", False)]
+
+
+def test_a_small_volume_change_is_not_named_directly() -> None:
+    """MP3 alone already measures about -0.5 dB."""
+    quieter = replace(NOTHING, level_db=-0.5, gain_db=-0.5)
+
+    assert classify(STILL, quieter, stems(drums=quieter, bass=quieter, other=quieter, vocals=quieter)) == []
+
+
+def test_given_rules_are_tested_alone() -> None:
+    never = {key: {"start": -9.0, "weights": {}} for key in SCOPES}
+
+    assert classify(replace(STILL, tempo_ratio=1.01), NOTHING, stems(), never) == []

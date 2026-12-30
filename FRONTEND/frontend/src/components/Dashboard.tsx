@@ -17,7 +17,7 @@ function focusResult() {
 export function Dashboard() {
   const [mode, setMode] = useState<Mode>('verify');
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [latestRegistrationId, setLatestRegistrationId] = useStoredValue('audio-vips:latest-registration');
+  const [latestRegistrationId, setLatestRegistrationId] = useStoredValue('wcmm:latest-registration');
 
   function showResult(id: string) {
     setSelectedId(id);
@@ -29,8 +29,8 @@ export function Dashboard() {
       <Header />
       <main id="top" className="mx-auto w-full max-w-[1080px] space-y-8 px-4 py-8 sm:py-12">
         <Hero mode={mode} onModeChange={setMode} onVerified={showResult} onRegistered={setLatestRegistrationId} />
-        {selectedId && <ResultCard verificationId={selectedId} />}
         <StatsRow />
+        {selectedId && <ResultCard verificationId={selectedId} />}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           <RecentChecks selectedId={selectedId} onSelect={showResult} />
           <LatestRegistration latestId={latestRegistrationId} />

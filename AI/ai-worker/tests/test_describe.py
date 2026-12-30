@@ -193,3 +193,10 @@ def test_llm_settings_come_from_the_environment() -> None:
 def test_a_change_without_a_name_is_admitted() -> None:
     assert describe(report_with() | {"unnamed_change": True})["text"] == UNNAMED
     assert describe(report_with() | {"unnamed_change": False})["text"] == NOTHING
+
+
+def test_a_small_measured_change_is_said_without_probably() -> None:
+    """Its confidence is that of the rule that did not name it."""
+    slower = change("tempo", 0.995, confidence=0.03) | {"measured": True}
+
+    assert describe(report_with(slower))["text"] == "The tempo was made 0.5 % slower."
