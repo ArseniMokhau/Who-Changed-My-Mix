@@ -5,7 +5,7 @@ those of the fact, if it leaves none of them out, and if it adds no doubt, opini
 change is only probable is not left to the writer: describe.py adds that word itself.) The check knows English words only and is strict: when in doubt, a sentence fails."""
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from facts import Fact, clock
 
@@ -88,7 +88,12 @@ def _missing(text: str, fact: Fact) -> list[str]:
         out.append(f"does not say the change ({fact.type})")
     if fact.stem and not _has(STEMS[fact.stem], text):
         out.append(f"does not name the stem ({fact.stem})")
-    if fact.numbers and not any(_fits(m, fact) for m in NUMBER.finditer(text)) and not CLOCK.search(text):
+    said = [n for n in fact.numbers if any(_fits(m, replace(fact, numbers=(n,))) for m in NUMBER.finditer(CLOCK.sub("", text)))]
+    if fact.type == "cut" and fact.numbers:
+        length, at = fact.numbers
+        out += [] if length in said else ["does not say how long the cut is"]
+        out += [] if at in said or CLOCK.search(text) else ["does not say where the cut is"]
+    elif fact.numbers and not said:
         out.append("does not say how much or where")
     if fact.type in SIGNED and fact.direction and not _has(f"{UP}|{DOWN}", text) and not re.search(r"(?<!\d)[-+−]\d", text):
         out.append("does not say in which direction")

@@ -103,6 +103,8 @@ def test_a_cut_with_its_length_and_place_passes(text: str) -> None:
     ("A part was cut out at 0:12 by about 5 s.", "length of the cut"),
     ("A part of 5.0 s was cut out at 0:13.", "0:13"),
     ("A part of 0:05 was cut out at 12.4 s.", "0:05"),
+    ("A part of the track at 0:12 was cut out.", "how long"),
+    ("A part of 5.0 s was cut out.", "where"),
 ])
 def test_an_unclear_or_wrong_cut_fails(text: str, why: str) -> None:
     """Two readers did not know what "by 5.0 s" means."""
