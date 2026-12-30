@@ -497,6 +497,34 @@ MEASURED_LIMITS = {"tempo": 0.3, "pitch": 0.15, "cut": 0.3}</code></pre>
 <div class="warn"><b>One new mistake.</b> A cut of only 0.1 s is called "tempo" in 77 of 100 songs. Think of a film that lost a few pictures: if you only look at the total length, it seems to run a little faster. Before, the program said nothing here. We could move the limit now, but then we would fit it to the exam, and the exam would be worth nothing.</div>
 <div class="warn"><b>And an old one that we did not know.</b> Look at the last row. One of five harmless copies is flagged, before and now. In our last exam, on MUSDB18 songs, it was 2.5% (5 of 200). The difference is the music: the rules learned from MUSDB18, and these songs are from another collection. Maybe the reason is that our MUSDB18 files were compressed before, so saving them again changes little. We did not test that. The lesson: <b>a good number holds for the kind of data it was measured on.</b></div>
 
+<h2>Change 28: Two people read our sentences</h2>
+<p><b>The problem.</b> The language model writes the sentences, and our check compares every word with the facts. But we wrote the check ourselves. Would other people also say that the sentences are right?</p>
+<p><b>What we did.</b> Two people got the same 150 sentences in different order. Next to each sentence were the facts. They answered yes or no, each on their own. All 150 had passed our check before.</p>
+<table>
+<tr><th>Result</th><th class="n">Reader 1</th><th class="n">Reader 2</th></tr>
+<tr><td>Right</td><td class="n"><b>147 of 150</b></td><td class="n"><b>147 of 150</b></td></tr>
+</table>
+<p>Both said no to the same three sentences. With 150 sentences, the true share is probably between 94.3% and 99.3%.</p>
+<h3>What was wrong</h3>
+<p>All three were like this one: "A part was cut out at 22.7 s <b>by 4.9 s</b>." Did they remove 4.9 seconds, or was something made 4.9 seconds shorter? Every word fits the facts, so the check was happy. But a sentence can have only true words and still be unclear.</p>
+<h3>What we changed</h3>
+<table>
+<tr><th style="width:36%">Decision</th><th>Why</th></tr>
+<tr><td>The model gets "a part of 4.9 s was cut out" and "0:22", not "length: 4.9 s"</td><td>A small model repeats what it sees. If the piece is clear already, it cannot put it together in a wrong way.</td></tr>
+<tr><td>The place is written as 1:12</td><td>The page and every music player show it like that.</td></tr>
+<tr><td>The check rejects "cut … by 4.9 s", and a cut without its length or place</td><td>A model can always surprise us. Then the fixed sentence is used: "A part of 4.9 s was cut out at 1:12."</td></tr>
+<tr><td>"The tone of the vocals", not "tone" and "the vocals"</td><td>The readers accepted "the tone on the vocals" but called it clumsy.</td></tr>
+</table>
+<h3>Does it help?</h3>
+<table>
+<tr><th>588 sentences about the check songs</th><th class="n">Before</th><th class="n">Now</th></tr>
+<tr><td>"Cut … by 4.9 s" (27 sentences are about cuts)</td><td class="n">10</td><td class="n"><b>0</b></td></tr>
+<tr><td>"Tone on", "volume on" and so on</td><td class="n">99</td><td class="n"><b>0</b></td></tr>
+<tr><td>Pass the new check</td><td class="n">578</td><td class="n"><b>587</b></td></tr>
+</table>
+<p>The new check also finds exactly the three sentences that the readers had marked.</p>
+<div class="idea"><b>The lesson.</b> A check only finds the mistakes that somebody thought of. People find the others. So let people read, and then teach the check what they found.</div>
+
 <h2>Where the model stands in the app</h2>
 <p>The app uses <b>v3</b>. The pictures in this section were made with v2, but the weak points are the same.</p>
 <figure><img src="strength.png" alt="Share of files flagged against the size of the edit"><figcaption>How many files are flagged (up) for small and large edits (sideways). Orange is v2, grey is v1. The coloured band shows the best and the worst of the three models. The dashed line marks 90%.</figcaption></figure>

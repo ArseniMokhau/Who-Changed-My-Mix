@@ -1,0 +1,7 @@
+group,when,sentences,passed,about_cuts,cut_by,cut_without_length_or_place,tone_volume_tempo_pitch_on
+tune,before,261,261,6,0,0,31
+tune,after,261,261,6,0,0,0
+check,before,241,238,7,3,0,21
+check,after,241,241,7,0,0,0
+branches,before,347,340,20,7,0,78
+branches,after,347,346,20,0,1,0

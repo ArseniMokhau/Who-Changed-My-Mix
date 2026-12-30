@@ -1,0 +1,10 @@
+answers,sentences,about_cuts,rejected_now_for_by,rejected_now_without_length_or_place,rejected_in_all
+the 150 for the readers,150,12,3,0,3
+branches__gemma3_4b,347,20,0,18,38
+branches__qwen3.5_4b,347,20,7,0,7
+check__gemma3_4b,241,7,0,5,16
+check__qwen3.5_4b,241,7,3,0,3
+final-mixed__qwen3.5_4b,620,40,3,0,3
+final__qwen3.5_4b,723,35,10,0,10
+tune__gemma3_4b,261,6,0,4,10
+tune__qwen3.5_4b,261,6,0,0,0

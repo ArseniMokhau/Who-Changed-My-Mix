@@ -96,16 +96,40 @@ Files, all in `AI/ai-worker/experiments/results/`: `small_changes_named.csv`, `s
 
 The audio of the test with small changes (100 songs, 17 GB) was deleted on 30 December 2026. The results are in Git, and the source songs are still there. `python -m experiments.small_changes make` writes the audio again.
 
+## Fixes of 30 December 2026
+
+Made after the tag `v1.1`, on the branch `fix/unclear-sentences`, in both versions. No model, rule, weight or threshold was changed.
+
+**1. Clear sentences about cuts and stems**
+
+- **Changed:** a cut has its length and its place: "A part of 4.9 s was cut out at 1:12." The language model gets "the tone of the vocals", so it no longer writes "tone on". The same for volume, tempo and pitch. The place of a replaced part is still given in seconds.
+- **The check** rejects "cut … by X s", and a cut without its length or its place. The fixed sentence is used instead.
+- **Stored sentences:** it now rejects 23 of 3,041, all because of "cut … by X s". Among the 150 for the readers it rejects exactly the three that both had marked.
+- **Tested:** 12 new tests in each version. Then the language model described the check songs again: 587 of 588 sentences pass, "cut … by" fell from 10 to 0, and "tone on" and the like from 99 to 0.
+- **Files:** `text_unclear_cuts.csv` and `text_clear.csv` in `AI/ai-worker/experiments/results/`, section 16 of `AI/ai-worker/EXPERIMENTS.md`.
+
+**2. The readers** (full version)
+
+Two people, one sheet each, found 147 of 150 sentences right (98.0 %, 95 % range 94.3–99.3), with the same verdict for every sentence, kappa 1.00. The filled sheets are in `AI/ai-worker/article/readers/`, unedited. Details: part B5 of `AI/ai-worker/article/REPORT.md`.
+
+**3. False alarms**
+
+Wherever 2.5 % false alarms on harmless copies is given, the text now says that this is for MUSDB18 songs (5 of 200), and that it was 19.7 % of 700 copies on 100 RWC songs.
+
+**4. Tag**
+
+`v1.2` is on the full version and contains the new screenshot. `v1.1` was not moved.
+
 ## Tests in the short version
 
-| Part | Before | Now |
-|---|---|---|
-| `BLOCKCHAIN` | 17 | 21 |
-| `API/main-api` | 107 | 134 |
-| `FRONTEND/frontend` | 116 | 123 |
-| `AI/ai-worker` | 75 | 86 |
+| Part | Before | 29 December | 30 December |
+|---|---|---|---|
+| `BLOCKCHAIN` | 17 | 21 | 21 |
+| `API/main-api` | 107 | 134 | 134 |
+| `FRONTEND/frontend` | 116 | 123 | 123 |
+| `AI/ai-worker` | 75 | 86 | 98 |
 
-All pass, and the linters report nothing. The full version has 21, 138, 124 and 226 tests, which pass too.
+All pass, and the linters report nothing. The full version has 21, 138, 124 and 238 tests, which pass too.
 
 The short version was also started with Docker: register, start again, edit the database, stop the worker, compare a file with a cut of 0.5 s and a harmless copy, open the pages.
 
@@ -116,4 +140,4 @@ The short version was also started with Docker: register, start again, edit the 
 - The study with people is still open.
 - The type check of the API tests in the short version shows two errors in `verification.dto.spec.ts` and `comparisons.service.spec.ts`. They are older than these fixes. The tests themselves pass, and the build is not affected.
 - The linter of the API in the full version shows 17 findings in `audio.controller.ts`, `audio.entity.ts`, `audio.service.ts` and `main.ts`, nearly all about line breaks. They are older than these fixes.
-- Nothing was pushed to GitHub.
+- The new sentences of 30 December were not read by people again.

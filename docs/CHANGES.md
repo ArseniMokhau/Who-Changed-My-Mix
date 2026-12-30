@@ -468,3 +468,18 @@ Branch `fix/small-fixes`, made from `feat/article-data`. No model was trained ag
 - **Found, not fixed:** a cut of 0.1 s is called a change of tempo in 77 of 100 pairs. And the program, old and new, flags 19.7 % of the 700 harmless copies of these songs, against 2.5 % on MUSDB18 (5 of 200).
 - **Tests:** 21 contract, 138 API, 124 dashboard and 226 worker tests.
 - **No new package.**
+
+---
+
+## Milestone 20: readers, and clear sentences about cuts (30 December 2026)
+
+Branch `fix/unclear-sentences`. No model, stored rule, weight or threshold changed. The sentences, the check and the README are changed in the short version too.
+
+- **Readers (B5):** two people, one sheet each, found 147 of 150 sentences right (98.0 %, 95 % range 94.3–99.3), with the same verdict for every sentence. See [REPORT.md](../AI/ai-worker/article/REPORT.md).
+- **Cuts:** the three others said "cut … by 4.9 s". A cut now has its length and its place, "A part of 4.9 s was cut out at 1:12.", and the check rejects "cut … by X s" and cuts without one of the two. It rejects 23 of 3,041 stored sentences.
+- **Stems:** the model gets "the tone of the vocals" instead of "tone" and "the vocals", so it no longer writes "the tone on the vocals". The same for volume, tempo and pitch.
+- **Tested with the language model** on the check songs: 587 of 588 new sentences pass. See section 16 of [EXPERIMENTS.md](../AI/ai-worker/EXPERIMENTS.md).
+- **False alarms:** wherever 2.5 % is given, it now says that this is for MUSDB18 songs and that it was 19.7 % on 100 RWC songs.
+- **Left as it is:** the place of a replaced part is still given in seconds ("from 8.0 s to 13.0 s").
+- **Tests:** 21 contract, 138 API, 124 dashboard and 238 worker tests.
+- **No new package.**

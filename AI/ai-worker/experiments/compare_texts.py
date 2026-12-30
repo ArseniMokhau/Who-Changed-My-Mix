@@ -90,12 +90,12 @@ def save(name: str, rows: list[dict]) -> None:
     (ANSWERS / f"{name.replace(':', '_')}.json").write_text(json.dumps(rows, indent=1), encoding="utf-8")
 
 
-def write(split: str, settings: LlmSettings) -> None:
+def write(split: str, settings: LlmSettings, name: str = "") -> None:
     with_facts = [(r, facts) for r in load_reports(split) if (facts := facts_of(r["report"]))]
     with ThreadPoolExecutor(AT_ONCE) as pool:
         answers = list(pool.map(partial(answer, settings), [facts for _, facts in with_facts]))
     rows = [{k: r[k] for k in ("split", "song", "version")} | a for (r, _), a in zip(with_facts, answers, strict=True)]
-    save(f"{split}__{settings.model}", rows)
+    save(f"{name or split}__{settings.model}", rows)
 
 
 def sentences_of(row: dict) -> list[Sentence]:

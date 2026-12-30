@@ -1014,6 +1014,27 @@ Correct sentences of both models with one mistake each:
 
 The four that were not found are of one kind: "the loudness fell from -29.4 to -29.4 LUFS". These are mistakes we thought of, so the number is higher than it would be for unknown ones. The reading above is the fairer test.
 
+### Clearer sentences about cuts and stems (30 December 2026)
+
+Two people read 150 sentences ([section 19](#19-additional-measurements-for-the-article)). The three they marked as wrong were all like "A part was cut out at 22.7 s by 4.9 s": the length of the cut, or how much something was shortened? They also noted clumsy wording such as "the tone on the vocals". So three things were changed:
+
+- **The facts for the model:** "a part of 4.9 s was cut out" at "0:22", and "the tone of the vocals", instead of single words that the model had to put together. The place is written as on the page.
+- **The fixed sentence:** "A part of 4.9 s was cut out at 0:22."
+- **The check** rejects "cut … by X s", and a cut without its length or its place. The fixed sentence is used instead.
+
+**Stored sentences** (`text_unclear_cuts.csv`): the new check rejects 23 of 3,041 that the old one had accepted, all by Qwen and all because of "by". They are among 141 sentences about cuts. Among the 150 for the readers it rejects exactly the three that they had marked.
+
+**New sentences** by `qwen3.5:4b` (`text_clear.csv`), old and new both with the check of today. The wording was chosen on the tuning songs, then the check songs were described once:
+
+| Check songs, 588 sentences | Before | After |
+|---|---|---|
+| pass the check | 578 | 587 |
+| "cut … by X s" (27 about cuts) | 10 | 0 |
+| cut without its length or place | 0 | 1, replaced by the fixed sentence |
+| "tone", "volume", "tempo" or "pitch" followed by "on" | 99 | 0 |
+
+The requirement that a cut has its length and place was added after seeing that one sentence, so for this point the check songs are not a clean test. Nobody has read the new sentences again. The answers and tables of the other parts of this section belong to the old wording.
+
 ### Cost
 
 One report at a time on the laptop graphics card (RTX 4060, 8 GB), model already loaded, 20 reports:
@@ -1037,7 +1058,7 @@ It words facts it is given, and `qwen3.5:4b` does this well. It does not find an
 - One sentence per fact reads like a list. This is the price for being able to check every sentence.
 - Synthetic histories, as in section 15.
 
-Files: `text_clean_test.csv`, `text_clean_test_sentences.csv`, `text_summary.csv`, `text_sentences.csv` (every sentence and what was wrong with it), `text_stability.csv`, `text_mistakes.csv`, `text_speed_*.csv`. To repeat, with Ollama running and `OLLAMA_NUM_PARALLEL=2`:
+Files: `text_clean_test.csv`, `text_clean_test_sentences.csv`, `text_summary.csv`, `text_sentences.csv` (every sentence and what was wrong with it), `text_stability.csv`, `text_mistakes.csv`, `text_speed_*.csv`, `text_unclear_cuts.csv`, `text_clear.csv`. To repeat, with Ollama running and `OLLAMA_NUM_PARALLEL=2`:
 
 ```bash
 ollama pull qwen3.5:4b
@@ -1047,6 +1068,7 @@ python -m experiments.compare_texts stability qwen3.5:4b http://127.0.0.1:11434
 python -m experiments.compare_texts speed qwen3.5:4b http://127.0.0.1:11434
 python -m experiments.compare_texts mistakes
 python -m experiments.compare_texts score
+python -m experiments.clear_texts stored    # then: write, score
 ```
 
 ## 17. Which approach is best?
