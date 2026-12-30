@@ -352,9 +352,9 @@ const found = exact.length &gt; 0
 <tr><td>A change the program knows</td><td class="n">98.0%</td></tr>
 <tr><td>A clear change without a name, such as hiss</td><td class="n">92.0%</td></tr>
 <tr><td>The same, but weak</td><td class="n">28.0%</td></tr>
-<tr><td>A harmless copy, such as an MP3</td><td class="n">2.5%</td></tr>
+<tr><td>A harmless copy, such as an MP3 (MUSDB18 songs, 5 of 200)</td><td class="n">2.5%</td></tr>
 </table>
-<p>The first two should be high and the last one low, and they are. Weak changes are the blind spot: very quiet hiss was never noticed. Four of the five false alarms were the same song in four formats.</p>
+<p>The first two should be high and the last one low, and they are. Weak changes are the blind spot: very quiet hiss was never noticed. Four of the five false alarms were the same song in four formats. <b>But this holds for MUSDB18 songs only:</b> on 100 songs of another collection (RWC), 19.7% of 700 copies were flagged. Change 27 has that test.</p>
 <p>The language model wrote 1,161 sentences about these songs, and every one passed the check.</p>
 <div class="warn"><b>Know the limits.</b> We made these versions ourselves too, on a computer. With several changes at once, a change to a single instrument is almost never named. If you have the versions in between, compare step by step. And the 25 songs are now used up: whoever changes the rules later needs new ones.</div>
 
@@ -495,7 +495,7 @@ MEASURED_LIMITS = {"tempo": 0.3, "pitch": 0.15, "cut": 0.3}</code></pre>
 <tr><td>Harmless copies that are flagged</td><td class="n">19.7%</td><td class="n">19.7%</td></tr>
 </table>
 <div class="warn"><b>One new mistake.</b> A cut of only 0.1 s is called "tempo" in 77 of 100 songs. Think of a film that lost a few pictures: if you only look at the total length, it seems to run a little faster. Before, the program said nothing here. We could move the limit now, but then we would fit it to the exam, and the exam would be worth nothing.</div>
-<div class="warn"><b>And an old one that we did not know.</b> Look at the last row. One of five harmless copies is flagged, before and now. In our last exam it was 2.5%. The difference is the music: the rules learned from MUSDB18, and these songs are from another collection. Maybe the reason is that our MUSDB18 files were compressed before, so saving them again changes little. We did not test that. The lesson: <b>a good number holds for the kind of data it was measured on.</b></div>
+<div class="warn"><b>And an old one that we did not know.</b> Look at the last row. One of five harmless copies is flagged, before and now. In our last exam, on MUSDB18 songs, it was 2.5% (5 of 200). The difference is the music: the rules learned from MUSDB18, and these songs are from another collection. Maybe the reason is that our MUSDB18 files were compressed before, so saving them again changes little. We did not test that. The lesson: <b>a good number holds for the kind of data it was measured on.</b></div>
 
 <h2>Where the model stands in the app</h2>
 <p>The app uses <b>v3</b>. The pictures in this section were made with v2, but the weak points are the same.</p>

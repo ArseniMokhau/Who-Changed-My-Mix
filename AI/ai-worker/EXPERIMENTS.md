@@ -24,10 +24,10 @@ As of 24 December 2026. The worker uses **v3**. All methods have answered the un
 | Which approach names changes best? | A small learned model: 82.5 % exactly right, hand-written rules 68.6 %, a language model on its own 65.7 %. Anomaly detection notices 99 % of the changes but also flags 19 % of the harmless copies ([section 17](#17-which-approach-is-best)) |
 | Does naming hold on 25 untouched songs? | Yes: 81.6 % exactly right (check songs 82.5 %) and 86 % of the changes named; 81.1 % with the rules of today ([section 18](#18-last-test-several-changes-new-songs-and-costs)) |
 | What if several things were changed at once? | Harder: 65 % of the changes several steps apart are named, and 91 % of the names are true. With one set of rules it was 44 and 96 % ([section 18](#18-last-test-several-changes-new-songs-and-costs)) |
-| Does "something was changed" work on untouched songs? | Mostly: 92 % of the unknown changes are noticed, with 2.5 % false alarms. Weak ones are often missed ([section 18](#18-last-test-several-changes-new-songs-and-costs)) |
+| Does "something was changed" work on untouched songs? | Mostly: 92 % of the unknown changes are noticed, with 2.5 % false alarms on MUSDB18 songs (5 of 200 copies; on 100 RWC songs 19.7 % of 700). Weak ones are often missed ([section 18](#18-last-test-several-changes-new-songs-and-costs)) |
 | How small may a change be and still be named? | Volume 1 dB, equaliser 3 dB, cuts 2 s, tempo 2 %, pitch half a semitone. Reverb and changes to one stem never reach 90 % ([section 19](#19-additional-measurements-for-the-article)) |
 | Can smaller ones be named without new false alarms? | Yes, for three types: cuts from 0.5 s, tempo from 0.5 % and pitch from 25 cents are named in every pair, with no extra alarm on 700 harmless copies. A cut of 0.1 s is often called a change of tempo ([section 20](#20-small-changes-measured-but-not-named)) |
-| Are harmless copies of other music left alone too? | Less often: on 100 RWC songs 19.7 % of the copies are flagged, against 2.5 % on MUSDB18 ([section 20](#20-small-changes-measured-but-not-named)) |
+| Are harmless copies of other music left alone too? | Less often: on 100 RWC songs 19.7 % of the copies are flagged (138 of 700), against 2.5 % on MUSDB18 (5 of 200) ([section 20](#20-small-changes-measured-but-not-named)) |
 | Is the place of a cut or replaced part right? | Yes, to 0.05 s in the middle for single steps ([section 19](#19-additional-measurements-for-the-article)) |
 
 Sections 2 to 4, 8 and 12 are about v1 and v2 on the 50 development songs.
@@ -1324,6 +1324,7 @@ A change counts as noticed when it is named, when the yes or no model says *chan
 | harmless copies | 200 | 2.0 % | 2.5 % (0.0–7.0) | 0.6 % |
 
 - **It works on new songs.** Four of the five false alarms are the same song in four formats (reverb on the drums, invented by the naming rules); the yes or no model itself is wrong once in 200.
+- **The 2.5 % hold for MUSDB18 songs only** (5 of 200). On 100 RWC songs 19.7 % of 700 copies were flagged ([section 20](#20-small-changes-measured-but-not-named)).
 - **Weak changes get through.** Weak saturation is noticed in 24 of 25 songs, a fade-out of 3 s in 4, hiss at −50 dB and a light tremolo never. "No changes were found" does not prove that nothing was done.
 
 ### The text on the final songs
@@ -1493,7 +1494,7 @@ No copy measured more than 0.01 % of tempo, any pitch or any cut. **So the direc
 What the test also shows:
 
 - **Very short cuts get a wrong name.** A cut of 0.1 s is called a change of tempo in 77 of 100 pairs, one of 0.25 s in 19, in 11 of them together with the cut. The clip gets a little shorter, and lining it up as a whole gives about 0.4 % "faster". The old program said nothing here. The limits were not changed after the test. In a clip of 40 s, 0.1 s is 0.25 %; in a whole song it is much less, so this should be rarer there. That was not tested.
-- **The old program flags many harmless copies of this music.** 19.7 % here against 2.5 % on the 25 MUSDB18 songs of section 18. 53 of the 100 songs have at least one flagged copy. It depends on the format: MP3 at 112 kbit/s and Opus 39 %, MP3 at 224 kbit/s 32 %, AAC 14 %, Vorbis 8 %, 48 kHz and back 6 %, 16 bit none. 52 copies got a name, nearly always reverb on one stem (47). The new rule does not change this, but **the 2.5 % hold for MUSDB18 only**. A possible reason: the rules and the yes or no model learned from MUSDB18 in its compressed version, which has lost its highest tones already, so another compression changes little. RWC is not compressed. This was not tested.
+- **The old program flags many harmless copies of this music.** 19.7 % of 700 copies here against 2.5 % (5 of 200) on the 25 MUSDB18 songs of section 18. 53 of the 100 songs have at least one flagged copy. It depends on the format: MP3 at 112 kbit/s and Opus 39 %, MP3 at 224 kbit/s 32 %, AAC 14 %, Vorbis 8 %, 48 kHz and back 6 %, 16 bit none. 52 copies got a name, nearly always reverb on one stem (47). The new rule does not change this, but **the 2.5 % hold for MUSDB18 only**. A possible reason: the rules and the yes or no model learned from MUSDB18 in its compressed version, which has lost its highest tones already, so another compression changes little. RWC is not compressed. This was not tested.
 - **Outside the protocol:** in the 1,125 older pairs of section 18 the direct rule could give a wrong name in at most 6, none of them a harmless copy.
 
 100 % means that all pairs of 100 songs were right. Every version has one change, made with one program, in 40 s of mono sound.

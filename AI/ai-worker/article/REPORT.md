@@ -278,7 +278,7 @@ The older texts were written before these tests. This is what has to be said dif
 3. **"Every cut, replaced part, tempo and pitch change is found"** (sections 15 and 18) holds for clear changes: cuts from 2 s, replaced parts from 3 s, whole semitones. Below that see A1.
 4. **Reverb is named in about two of three pairs** (A3, with SoX), but this holds for computed reverbs like those in training. With a recorded echo it is about one in eight.
 5. **The integrity check does not cover the texts in the database** (B4). An older sentence in the system guide said it did. It is corrected. The version after `v1.0-submission` covers them.
-6. **"2.5 % false alarms on harmless copies"** (section 18) holds for MUSDB18. On 100 RWC songs the same program flags 19.7 % (15.0–24.6) of 700 copies. Measured after this report, see section 20 of [EXPERIMENTS.md](../EXPERIMENTS.md).
+6. **"2.5 % false alarms on harmless copies"** (section 18) holds for MUSDB18 songs (5 of 200). On 100 RWC songs the same program flags 19.7 % (15.0–24.6) of 700 copies. Measured after this report, see section 20 of [EXPERIMENTS.md](../EXPERIMENTS.md).
 
 ## Screenshot
 

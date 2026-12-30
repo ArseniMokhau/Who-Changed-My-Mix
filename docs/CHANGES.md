@@ -393,7 +393,7 @@ Branch `feat/evaluation`, built on `feat/version-comparison`, not merged. It is 
 
 - **Last test:** 25 songs that nothing was chosen on, each method asked once, the rules for success written down before. On single steps the program names exactly the right changes in 81.6 % of the pairs, on the check songs it was 82.5 %.
 - **Several changes at once:** only 44 % (several steps) and 41 % (random mixtures) of the changes are named, but 96 and 92 % of what is named is true. A second set of rules names 65 and 58 % and passed the test. **It is not in the program yet**, because it changes what the program answers.
-- **"Something was changed":** 92 % of the unknown changes are noticed on new songs, with 5 false alarms in 200 harmless copies. Weak changes are often missed.
+- **"Something was changed":** 92 % of the unknown changes are noticed on new songs, with 5 false alarms in 200 harmless copies of MUSDB18 songs (2.5 %; on 100 RWC songs it was 19.7 % of 700, see milestone 19). Weak changes are often missed.
 - **Text:** all 1,161 sentences of the language model passed the check.
 - **Fixed:** comparing two different songs ended in a crash and only said "failed". Now the text says that the files have too little in common, and the comparison page leaves out the measured numbers.
 - **Costs:** `npm run gas` in `BLOCKCHAIN` measures the gas, `experiments/costs.py` the time and the electricity.
@@ -465,6 +465,6 @@ Branch `fix/small-fixes`, made from `feat/article-data`. No model was trained ag
 - **State of the worker.** It writes a sign of life to Redis every 5 seconds. `GET /api/worker` returns `alive`, the last sign, the model version and the number of waiting jobs, and answers within about 2 seconds without Redis too. The header of the dashboard shows it.
 - **Dashboard:** the header says WCMM, a segment without signs has a dash and "No signs found" instead of "O" for original, and the row of main numbers stands above the result.
 - **Small changes of tempo, pitch and cuts get a name.** When no learned rule names one of these but the measured value reaches a fixed limit (0.3 %, 0.15 semitones, 0.3 s), it is reported as "measured", without a percentage. New field `measured` in every change of the report. Limits and protocol were committed before the test. On 100 new songs cuts and tempo changes from 0.5 s and 0.5 %, and pitch from 25 cents, are named in every pair, and no harmless copy is flagged on top (0 of 700). See section 20 of [EXPERIMENTS.md](../AI/ai-worker/EXPERIMENTS.md).
-- **Found, not fixed:** a cut of 0.1 s is called a change of tempo in 77 of 100 pairs. And the program, old and new, flags 19.7 % of the harmless copies of these songs, against 2.5 % on MUSDB18.
+- **Found, not fixed:** a cut of 0.1 s is called a change of tempo in 77 of 100 pairs. And the program, old and new, flags 19.7 % of the 700 harmless copies of these songs, against 2.5 % on MUSDB18 (5 of 200).
 - **Tests:** 21 contract, 138 API, 124 dashboard and 226 worker tests.
 - **No new package.**

@@ -53,7 +53,7 @@ File: `AI/ai-worker/article/results/registry_attacks_after_fix.csv`.
 Two weaknesses came out of the test:
 
 1. **New:** a cut of 0.1 s is called a change of tempo in 77 of 100 pairs, one of 0.25 s in 19 of 100. The old program said nothing there.
-2. **Old, but not known:** 19.7 % of the harmless copies are flagged on this music, against 2.5 % on the 25 MUSDB18 songs of the last test. **The article must not give the 2.5 % without saying that they hold for MUSDB18.**
+2. **Old, but not known:** 19.7 % of the harmless copies are flagged on this music (100 RWC songs, 700 copies), against 2.5 % (5 of 200) on the 25 MUSDB18 songs of the last test. **The article must not give the 2.5 % without saying that they hold for MUSDB18.**
 
 The page can also show a small change next to "Anything changed? 17% likely". The second number is from the yes or no model, which was not trained again and does not notice such small changes.
 
