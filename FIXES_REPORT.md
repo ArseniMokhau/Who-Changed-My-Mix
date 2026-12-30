@@ -86,6 +86,16 @@ Files, all in `AI/ai-worker/experiments/results/`: `small_changes_named.csv`, `s
 - The tag `v1.1` is on the full version. `v1.0-submission` is unchanged.
 - The folder is not in the short version, because its scripts need the experiments of the full one.
 
+## Screenshot of the main page
+
+- **File:** [`AI/ai-worker/article/chrome-capture-2026-11-29.png`](AI/ai-worker/article/chrome-capture-2026-11-29.png), 2560 × 2824 pixels, taken on 30 December 2026 in the short version with all fixes. It was added after the tag `v1.1`.
+- **Shown:** three registered MUSDB18 songs and four checked files. The open result is a song shifted up by 3 semitones with SoX.
+- **The example was chosen:** of the first twelve songs of this test set, the model flags seven. The picture shows the first flagged one. The page also names time-stretching as the closest match, although the pitch was changed, and says that the type is uncertain.
+
+## Test audio
+
+The audio of the test with small changes (100 songs, 17 GB) was deleted on 30 December 2026. The results are in Git, and the source songs are still there. `python -m experiments.small_changes make` writes the audio again.
+
 ## Tests in the short version
 
 | Part | Before | Now |
@@ -104,7 +114,6 @@ The short version was also started with Docker: register, start again, edit the 
 - The wrong name for very short cuts and the false alarms on other music were not fixed. The limits must not follow the test, and the learned rules were not to be changed.
 - Signing with the real MetaMask was not tested. The command line tool signed.
 - The sheets for the readers and the study with people are still open.
-- The new screenshot of the main page for the report (part 2 of the request) is not in the repository.
 - The type check of the API tests in the short version shows two errors in `verification.dto.spec.ts` and `comparisons.service.spec.ts`. They are older than these fixes. The tests themselves pass, and the build is not affected.
 - The linter of the API in the full version shows 17 findings in `audio.controller.ts`, `audio.entity.ts`, `audio.service.ts` and `main.ts`, nearly all about line breaks. They are older than these fixes.
 - Nothing was pushed to GitHub.

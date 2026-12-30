@@ -270,6 +270,10 @@ The older texts were written before these tests. This is what has to be said dif
 5. **The integrity check does not cover the texts in the database** (B4). An older sentence in the system guide said it did. It is corrected. The version after `v1.0-submission` covers them.
 6. **"2.5 % false alarms on harmless copies"** (section 18) holds for MUSDB18. On 100 RWC songs the same program flags 19.7 % (15.0–24.6) of 700 copies. Measured after this report, see section 20 of [EXPERIMENTS.md](../EXPERIMENTS.md).
 
+## Screenshot
+
+[chrome-capture-2026-11-29.png](chrome-capture-2026-11-29.png) shows the main page after the small fixes. What it shows, and how the example was chosen, is in [FIXES_REPORT.md](../../../FIXES_REPORT.md).
+
 ## Tools
 
 | Tool | Version | Licence | Used for |
