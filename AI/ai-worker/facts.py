@@ -42,6 +42,11 @@ class Fact:
         return sentence if self.certain else f"Probably {sentence[0].lower()}{sentence[1:]}"
 
 
+def clock(seconds: float) -> str:
+    """A place in the song as the dashboard shows it: 72.4 s is 1:12."""
+    return f"{int(seconds) // 60}:{int(seconds) % 60:02d}"
+
+
 def _sign(value: float) -> int:
     return (value > 0) - (value < 0)
 
@@ -58,7 +63,7 @@ def _region_facts(change: dict, i: int, report: dict) -> list[Fact]:
     if change["type"] == "cut":
         for n, cut in enumerate(report["regions"]["cuts"]):
             length, at = Number(abs(round(cut["missing"], 1)), "s"), Number(round(cut["at"], 1), "s")
-            text = f"{length} were cut out at {at}." if cut["missing"] > 0 else f"{length} were added at {at}."
+            text = f"A part of {length} was {'cut out' if cut['missing'] > 0 else 'added'} at {clock(at.value)}."
             out.append(Fact(f"C{i + 1}.{n + 1}", f"regions.cuts[{n}]", sentence=text,
                             numbers=(length, at), direction=-_sign(cut["missing"]), **common))
     else:

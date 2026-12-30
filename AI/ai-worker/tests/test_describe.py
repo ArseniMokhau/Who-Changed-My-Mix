@@ -7,7 +7,7 @@ import requests
 
 from check_text import Sentence, problems
 from classify import SCOPES
-from describe import NOTHING, UNNAMED, describe, schema_for
+from describe import NOTHING, UNNAMED, describe, messages_for, schema_for
 from facts import facts_of
 from language_model import Answer, LanguageModelError, LlmSettings, ask, load_llm_settings
 
@@ -48,7 +48,7 @@ def test_every_fixed_sentence_passes_the_check() -> None:
 def test_fixed_sentences_say_what_the_report_says() -> None:
     text = describe(EVERYTHING)["text"]
 
-    for part in ("Probably the drums were made 3.3 dB quieter.", "5.0 s were cut out at 12.4 s.", "2.0 s were added at 20.0 s.",
+    for part in ("Probably the drums were made 3.3 dB quieter.", "A part of 5.0 s was cut out at 0:12.", "A part of 2.0 s was added at 0:20.",
                  "The part from 8.0 s to 13.0 s was replaced", "The tempo was made 5.0 % slower.", "from -20.0 LUFS to -16.2 LUFS"):
         assert part in text
 
@@ -90,6 +90,44 @@ def test_false_or_unsupported_sentences_fail(text: str, why: str) -> None:
 ])
 def test_mistakes_a_language_model_really_made_fail(source: str, text: str, why: str) -> None:
     assert any(why in p for p in problems(Sentence(text, source), facts_of(EVERYTHING)))
+
+
+@pytest.mark.parametrize("text", [
+    "A part of 5.0 s was cut out at 0:12.", "A part lasting 5 seconds was cut out at 12.4 s.", "At 0:12, 5.0 s were cut out."])
+def test_a_cut_with_its_length_and_place_passes(text: str) -> None:
+    assert problems(Sentence(text, "C6.1"), facts_of(EVERYTHING)) == []
+
+
+@pytest.mark.parametrize(("text", "why"), [
+    ("A part at 12.4 s was cut out by 5.0 s.", "length of the cut"),
+    ("A part was cut out at 0:12 by about 5 s.", "length of the cut"),
+    ("A part of 5.0 s was cut out at 0:13.", "0:13"),
+    ("A part of 0:05 was cut out at 12.4 s.", "0:05"),
+])
+def test_an_unclear_or_wrong_cut_fails(text: str, why: str) -> None:
+    """Two readers did not know what "by 5.0 s" means."""
+    assert any(why in p for p in problems(Sentence(text, "C6.1"), facts_of(EVERYTHING)))
+
+
+def test_an_unclear_cut_becomes_the_fixed_sentence() -> None:
+    report = report_with(change("cut", 4.9), cuts=({"at": 72.4, "missing": 4.9},))
+
+    result = describe(report, answers(**{"C1.1": "A part was cut out at 1:12 by 4.9 s."}))
+
+    assert result["text"] == "A part of 4.9 s was cut out at 1:12."
+    assert result["sentences"][0]["written_by"] == "template"
+
+
+def test_the_model_gets_clear_words_for_cuts_and_stems() -> None:
+    asked = messages_for(facts_of(EVERYTHING))[1]["content"]
+
+    for part in ("a part of 5.0 s was cut out", '"at": "0:12"', "a part of 2.0 s was added", "the volume of the drums",
+                 '"what": "the tone of the bass"', '"with": "an equaliser"', "the tempo of the whole mix"):
+        assert part in asked
+
+
+def test_a_cut_without_a_place_can_still_be_asked_about() -> None:
+    assert '"what": "a part was cut out"' in messages_for(facts_of(report_with(change("cut", 5.0))))[1]["content"]
 
 
 def test_a_sentence_needs_a_fact_that_exists() -> None:

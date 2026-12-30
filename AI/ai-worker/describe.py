@@ -12,7 +12,7 @@ from functools import partial
 from pathlib import Path
 
 from check_text import Sentence, problems
-from facts import Fact, facts_of
+from facts import Fact, clock, facts_of
 from language_model import Answer, LanguageModelError, UnusableAnswerError, ask, load_llm_settings
 
 SCHEMA = "wcmm-text-1"
@@ -39,15 +39,22 @@ def _for_model(fact: Fact) -> dict[str, object]:
     on = {None: "the whole mix", "other": "the other instruments"}.get(fact.stem, f"the {fact.stem}")
     whole = {"stem_added": f"{on} joined the song (added)", "stem_removed": f"{on} left the song (removed)",
              "part_replaced": "a part of the song was replaced with something else",
-             "cut": f"a part was {'added' if up else 'cut out'}", "loudness": f"the loudness {'rose' if up else 'fell'}"}
-    changed = {"gain": "volume", "stem_gain": "volume", "tempo": "tempo", "pitch": "pitch", "eq": "tone, with an equaliser",
-               "stem_eq": "tone, with an equaliser", "reverb": "reverb was added", "stem_reverb": "reverb was added",
-               "compression": "compressed"}
-    names = {"cut": ("length", "at"), "part_replaced": ("start", "end"), "loudness": ("from", "to"),
+             "loudness": f"the loudness {'rose' if up else 'fell'}"}
+    # "the tone of the vocals", because from "tone" and "vocals" the model made "the tone on the vocals"
+    changed = {"gain": f"the volume of {on}", "tempo": f"the tempo of {on}", "pitch": f"the pitch of {on}", "eq": f"the tone of {on}"}
+    applied = {"reverb": "reverb was added", "compression": "compressed"}
+    names = {"part_replaced": ("start", "end"), "loudness": ("from", "to"),
              "eq": ("amount", "around"), "stem_eq": ("amount", "around")}.get(fact.type, ("amount",))
     after = {"gain": "louder" if up else "quieter", "eq": "boosted" if up else "reduced", "tempo": "faster" if up else "slower",
              "pitch": "higher" if up else "lower"}.get(fact.type.removeprefix("stem_"))
-    out: dict[str, object] = {"what": whole[fact.type]} if fact.type in whole else {"what": changed[fact.type], "on": on}
+    kind = fact.type.removeprefix("stem_")
+    if fact.type == "cut":
+        length = f" of {fact.numbers[0]}" if fact.numbers else ""
+        what = f"a part{length} was {'added' if up else 'cut out'}"
+        return {"what": what} | ({"at": clock(fact.numbers[1].value)} if fact.numbers else {})
+    out: dict[str, object] = {"what": applied[kind], "on": on} if kind in applied else {"what": whole.get(fact.type) or changed[kind]}
+    if kind == "eq":
+        out["with"] = "an equaliser"
     out |= {name: str(number) for name, number in zip(names, fact.numbers, strict=False)}
     if after and "amount" in out:
         out["amount"] = f"{out['amount']} {after}"

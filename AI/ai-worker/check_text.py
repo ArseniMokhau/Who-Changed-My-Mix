@@ -7,9 +7,10 @@ change is only probable is not left to the writer: describe.py adds that word it
 import re
 from dataclasses import dataclass
 
-from facts import Fact
+from facts import Fact, clock
 
 NUMBER = re.compile(r"(?<![\w.])([-+−]?)(\d+(?:[.,]\d+)?)\s*(dB|%|percent|LUFS|LU|kHz|Hz|semitones?|seconds?|secs?|s\b)?", re.IGNORECASE)
+CLOCK = re.compile(r"(?<![\w.:])\d+:\d\d(?:\.\d+)?")  # a place in the song, such as 1:12
 UNITS = {"db": "dB", "%": "%", "percent": "%", "lufs": "LUFS", "lu": "LU", "khz": "Hz", "hz": "Hz", "s": "s"}
 NUMBER_WORDS = r"two|three|four|five|six|seven|eight|nine|ten|half|twice|double[ds]?"
 ROUNDED = 0.1  # "3 dB" may stand for 3.3 dB, but "1 dB" not for 0.6 dB
@@ -47,6 +48,8 @@ OPINION = (r"improv\w*|better|worse|enhanc\w*|profession\w*|inten[dt]\w*|in orde
 # "something was added to the vocals" is not "the vocals were added"
 PART_OF_STEM = r"something|effects?|elements?|sounds?|extra|more|addition\w*|(?:to|from) the (?:drums?|bass|vocals?|other)|had|parts?"
 DENIAL = r"no|not|never|nothing|none|without|unchanged|unaltered|same|neither|nor|remain\w*|\w+n't"
+# "cut out by 4.9 s" can mean the length of the cut or how much a part was shortened: two readers could not tell
+UNCLEAR_CUT = r"\bby\s+(?:about\s+|around\s+)?\d"
 SIGNED = ("gain", "stem_gain", "tempo", "pitch")  # a change of these without a direction says too little
 
 
@@ -74,6 +77,10 @@ def _fits(number: re.Match[str], fact: Fact) -> bool:
     return False
 
 
+def _is_place(said: str, fact: Fact) -> bool:
+    return fact.type == "cut" and len(fact.numbers) > 1 and said == clock(fact.numbers[1].value)
+
+
 def _missing(text: str, fact: Fact) -> list[str]:
     """What the sentence leaves out: what was changed, on which stem, how much and in which direction."""
     out = []
@@ -81,7 +88,7 @@ def _missing(text: str, fact: Fact) -> list[str]:
         out.append(f"does not say the change ({fact.type})")
     if fact.stem and not _has(STEMS[fact.stem], text):
         out.append(f"does not name the stem ({fact.stem})")
-    if fact.numbers and not any(_fits(m, fact) for m in NUMBER.finditer(text)):
+    if fact.numbers and not any(_fits(m, fact) for m in NUMBER.finditer(text)) and not CLOCK.search(text):
         out.append("does not say how much or where")
     if fact.type in SIGNED and fact.direction and not _has(f"{UP}|{DOWN}", text) and not re.search(r"(?<!\d)[-+−]\d", text):
         out.append("does not say in which direction")
@@ -96,7 +103,10 @@ def problems(sentence: Sentence, facts: list[Fact]) -> list[str]:
         return ["belongs to no fact"]
     kinds = {fact.type} | ({fact.type.removeprefix("stem_")} if fact.type not in ("stem_added", "stem_removed") else set())
 
-    out = [f"the number {m[0].strip()} is not in its fact" for m in NUMBER.finditer(text) if not _fits(m, fact)]
+    out = [f"the number {m[0].strip()} is not in its fact" for m in NUMBER.finditer(CLOCK.sub("", text)) if not _fits(m, fact)]
+    out += [f"the place {said} is not in its fact" for said in CLOCK.findall(text) if not _is_place(said, fact)]
+    if fact.type == "cut" and _has("cut", text) and re.search(UNCLEAR_CUT, text, re.IGNORECASE):
+        out.append("does not say clearly that the seconds are the length of the cut")
     if fact.type == "loudness" and re.search(r"\bby\s+[-+−]?\d", text):
         out.append("gives a level as if it were the change")
     out += [f"the number '{w}' is not in its fact" for w in _has(NUMBER_WORDS, text)]
